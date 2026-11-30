@@ -19,7 +19,9 @@ observability docs.
 The shape is stable even as the flags move:
 
 1. **A project directory is bound to an agent** by a config file the CLI writes (`livekit.toml`).
-   Commands run from that directory find the agent without an id.
+   Commands run from that directory find the agent without an id, so create once and deploy after
+   that. Creating again from a copy without that file registers a second agent with the same name
+   in the project, and nothing warns you.
 2. **The agent ships as a container.** The CLI can generate a Dockerfile for the project, or you
    bring a prebuilt image. Run the container's start command locally (`lk agent start`) before the
    first deploy — it's production mode, with production logging and a shutdown drain, and it is
@@ -74,6 +76,11 @@ outages. Set timeouts — a call that hangs is worse than one that fails fast. D
 failures worth retrying from persistent ones that need a fallback or escalation. Degrade to a
 meaningful spoken response, never to silence. Log provider response times, because rising latency
 is usually the first sign of an outage.
+
+Both SDKs have fallback built in. LiveKit Inference switches STT and TTS models server-side, and a
+fallback adapter switches between plugin instances (STT, LLM, TTS) in the agent process. Use the
+one that matches where the agent's models already come from before writing your own retry logic;
+the fallback strategies page (`reading-livekit-docs`) has the parameters.
 
 Adding a provider to an existing agent: check whether the SDK already has a plugin before writing
 one; follow how the codebase already initializes, configures, and handles errors for its other

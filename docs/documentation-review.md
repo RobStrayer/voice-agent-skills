@@ -17,6 +17,7 @@ changed skills, and cases where current primary sources contradict the index.
 The [October 30 review](reviews/2026-10-30.md) records the October refresh,
 including the two corrections marked in the tables below. The [November 16 review](reviews/2026-11-16.md)
 records the November upstream sync, Hume API shutdown, `gpt-6-luna` cost-model update, California AB 1609 statute verification, and 16 added landscape products.
+The [November 30 review](reviews/2026-11-30.md) records the next upstream sync, three bundled Cartesia Managed Agents skills, nine added linked skills, and the checks added for candidate skills and repeated counts.
 
 ## Architecture and runtime sources
 
