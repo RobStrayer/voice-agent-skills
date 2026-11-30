@@ -91,6 +91,42 @@ if __name__ == '__main__':
         else:
             raise AssertionError('Drifted landscape SVG product count was accepted')
         lsvg.write_bytes(orig_lsvg)
+        tiers = copy / 'assets/diagrams/skill-architecture.svg'
+        original_tiers = tiers.read_text(encoding='utf-8')
+        tiers.write_text(original_tiers.replace(' linked skills', ' linked skill entries', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'skill-architecture.svg counts' in str(error), error
+            print('PASS: skill-tier figure counts that drift from the indexes are rejected.')
+        else:
+            raise AssertionError('Drifted skill-tier figure count was accepted')
+        tiers.write_text(original_tiers, encoding='utf-8')
+        more = copy / 'docs/more-skills.md'
+        original_more = more.read_text(encoding='utf-8')
+        row = next(line for line in original_more.splitlines() if line.startswith('| [Vapi](#vapi) | '))
+        stale = row.rsplit(' | ', 1)[0] + ' | 999 |'
+        more.write_text(original_more.replace(row, stale, 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'provider table count is stale: Vapi' in str(error), error
+            print('PASS: provider table counts that drift from their sections are rejected.')
+        else:
+            raise AssertionError('Stale provider table count was accepted')
+        more.write_text(original_more, encoding='utf-8')
+        notices = copy / 'THIRD_PARTY_NOTICES.md'
+        original_notices = notices.read_text(encoding='utf-8')
+        pinned = json.loads((copy / 'sources.json').read_text(encoding='utf-8'))['collections'][0]['sha']
+        notices.write_text(original_notices.replace(pinned, '0' * 40, 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'Recorded snapshot link is stale' in str(error), error
+            print('PASS: snapshot links that lag the recorded commit are rejected.')
+        else:
+            raise AssertionError('Stale snapshot link was accepted')
+        notices.write_text(original_notices, encoding='utf-8')
         figure = copy / 'assets/diagrams/hero.svg'
         original_figure = figure.read_bytes()
         figure.write_bytes(original_figure.replace(b'<title', b'<image href="https://example.invalid/a.png"/><title', 1))

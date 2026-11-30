@@ -245,6 +245,82 @@ def test_apply_skips_a_repository_with_removed_files():
     assert data['linked']['skills'] == before
 
 
+MID = 'c' * 40
+TREES = {('acme/linked', OLD): (['one/SKILL.md'], False),
+         ('acme/linked', MID): (['one/SKILL.md', 'seen/SKILL.md'], False),
+         ('acme/linked', NEW): (['one/SKILL.md', 'seen/SKILL.md', 'fresh/SKILL.md'], False),
+         ('acme/vendored', OLD): (['demo/SKILL.md'], False),
+         ('acme/vendored', NEW): (['demo/SKILL.md'], False)}
+
+
+def candidate_paths(findings):
+    return [(c['repo'], c['path']) for c in findings['candidates']]
+
+
+def test_reviewed_head_is_the_candidate_baseline():
+    data = fixture()
+    data['linked']['sources'][0][cu.REVIEWED] = MID
+    assert candidate_paths(run(Fake(files=urls(), trees=TREES), data)) == [('acme/linked', 'fresh/SKILL.md')]
+    data['linked']['sources'][0][cu.REVIEWED] = NEW  # reviewed through the current head: nothing to list
+    findings = run(Fake(files=urls(), trees=TREES), data)
+    assert not findings['candidates'] and findings['heads_moved'] == 2
+
+
+def test_ack_candidates_stops_them_from_being_listed_again():
+    data = fixture()
+    client = Fake(files=urls(), trees=TREES)
+    findings = run(client, data)
+    assert candidate_paths(findings) == [('acme/linked', 'seen/SKILL.md'), ('acme/linked', 'fresh/SKILL.md')]
+    with tempfile.TemporaryDirectory() as directory:
+        printed = cu.ack_candidates(data, findings, directory)
+        saved = json.loads((Path(directory) / 'linked-skills.json').read_bytes())
+    assert printed == ['candidates acme/linked: 2 reviewed through ' + NEW[:7]]
+    source = data['linked']['sources'][0]
+    assert source[cu.REVIEWED] == NEW and source['head'] == OLD  # the pin itself does not move
+    assert saved['sources'][0][cu.REVIEWED] == NEW
+    assert cu.REVIEWED not in data['sources']['collections'][0]  # no candidates there, nothing recorded
+    assert not run(client, data)['candidates']
+
+
+def test_apply_keeps_unreviewed_candidates_listed():
+    files = urls()
+    files[f'{cu.RAW}/acme/linked/{NEW}/one/SKILL.md'] = (200, BODY + b'new')
+    client = Fake(files=files, trees=TREES)
+    data = fixture()
+    findings = run(client, data)
+    with tempfile.TemporaryDirectory() as directory:
+        cu.apply(data, findings, directory, 'NOW')
+        source = data['linked']['sources'][0]
+        assert source['head'] == NEW and source[cu.REVIEWED] == OLD
+        # The head no longer moves, but the two candidates nobody reviewed are still reported.
+        again = run(client, data)
+        assert candidate_paths(again) == candidate_paths(findings) and again['heads_moved'] == 1
+        cu.ack_candidates(data, again, directory)
+    assert cu.REVIEWED not in source  # reviewed through the recorded head: the marker is redundant
+    assert not run(client, data)['candidates']
+
+
+def test_one_busy_repository_cannot_hide_other_candidates():
+    many = [f'bulk{i}/SKILL.md' for i in range(cu.LIST_CAP + 10)]
+    trees = dict(TREES)
+    trees[('acme/vendored', NEW)] = (['demo/SKILL.md'] + many, False)
+    text = cu.report(run(Fake(files=urls(), trees=trees)), FAKE_TODAY)
+    assert text.count('`bulk') == cu.CANDIDATES_PER_REPO
+    assert f'and {len(many) - cu.CANDIDATES_PER_REPO} more in `acme/vendored`' in text
+    assert '`fresh/SKILL.md`' in text and '--ack-candidates' in text
+
+
+def test_apply_refreshes_a_recorded_commit_date():
+    files = urls()
+    files[f'{cu.RAW}/acme/vendored/{NEW}/demo/SKILL.md'] = (200, BODY + b'new')
+    data = fixture()
+    data['sources']['collections'][0]['committed_at'] = '2026-01-01T00:00:00Z'
+    with tempfile.TemporaryDirectory() as directory:
+        (Path(directory) / 'skills/acme/demo').mkdir(parents=True)
+        cu.apply(data, run(Fake(files=files, trees=TREES), data), directory, 'NOW')
+    assert data['sources']['collections'][0]['committed_at'] == '2026-09-29T00:00:00Z'
+
+
 def test_written_json_matches_the_repository_byte_for_byte():
     for name in cu.FILES:
         raw = (cu.ROOT / name).read_bytes()

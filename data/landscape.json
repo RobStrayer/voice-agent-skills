@@ -1821,7 +1821,7 @@
       "https://github.com/cartesia-ai/cartesia-mcp",
       "https://docs.cartesia.ai/tools/ai/mcp"
     ],
-    "mcp_notes": "Cat A. Product scope: MCP tools seen cover TTS/STT/voices, not Line agent management. Hosted server: sign in via browser; a Cartesia MCP API key is created for the org if absent. PyPI package cartesia-mcp (repo described 'The official Cartesia MCP Server', release cartesia-mcp-v0.26.0 on 2026-09-30) can run locally. Tool table read only up to its first ~12 rows.",
+    "mcp_notes": "Cat A. Product scope: MCP tools seen cover TTS/STT/voices, not Line agent management. Hosted server: sign in via browser; a Cartesia MCP API key is created for the org if absent. PyPI package cartesia-mcp (repo described 'The official Cartesia MCP Server', release cartesia-mcp-v0.26.0 on 2026-09-30) can run locally. Tool table read only up to its first ~12 rows. Update 2026-11-30: the cartesia-agents skill added to cartesia-ai/skills on 2026-11-24 (commit 1fe9357) builds and changes Managed Agents through the hosted server's agent tools (list_agents, create_agent, update_agent and others), so the hosted MCP now covers agent management; per that skill, changes made through it go live immediately.",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []

@@ -3,9 +3,9 @@
   "snapshot_date": "2026-09-29",
   "snapshot_timezone": "America/New_York",
   "link_policy": "Original upstream default-branch URLs are primary; bundled files are dated snapshots.",
-  "checked_at": "2026-11-17T02:01:30.304889+00:00",
-  "skill_count": 40,
-  "copied_file_count": 101,
+  "checked_at": "2026-11-30T21:43:07.067396+00:00",
+  "skill_count": 43,
+  "copied_file_count": 105,
   "verification": "Every copied file was read back and compared byte-for-byte with its exact commit-pinned archive entry. Full upstream skill folder trees retained, including nested licenses and optional metadata/assets.",
   "collections": [
     {
@@ -13,8 +13,8 @@
       "url": "https://github.com/elevenlabs/skills",
       "stars": 569,
       "stars_source": "https://api.github.com/repos/elevenlabs/skills",
-      "sha": "64271c12b46efb7c9a0b65c8ec521683bb35fc4a",
-      "retrieved_at": "2026-11-16T03:43:16Z",
+      "sha": "f828f8ee766036225b64c618fac1202337f5b486",
+      "retrieved_at": "2026-11-30T21:43:07.067396+00:00",
       "decision": "vendored",
       "provider": "elevenlabs",
       "license": "MIT",
@@ -36,25 +36,25 @@
         {
           "upstream_path": "agents/SKILL.md",
           "copied_path": "skills/elevenlabs/agents/SKILL.md",
-          "sha256": "b13f539669c4231cf1c991e1ceccadc8cf47984c487e0d661070bbc8831226a0",
-          "bytes": 31026
+          "sha256": "2fa00a2afeca4886b1290743b4bdcc453d32da8cb8709c11e095b7c7d52219c3",
+          "bytes": 33799
         },
         {
           "upstream_path": "agents/references/agent-configuration.md",
           "copied_path": "skills/elevenlabs/agents/references/agent-configuration.md",
-          "sha256": "cf50a53be4f590322faa158ed4b2d4ce2b4543396f1e09f818c41af5dd284ae3",
-          "bytes": 35796
+          "sha256": "c72b42d327801b5b135c29ea5496c6d02f758f03c7544db8df433de9269f0ea7",
+          "bytes": 35819
         },
         {
           "upstream_path": "agents/references/client-tools.md",
           "copied_path": "skills/elevenlabs/agents/references/client-tools.md",
-          "sha256": "baeb30b74835c21ff92eed00399832d1e15698cecc4f17bed19d53a035440a6f",
+          "sha256": "5966ba75cb0b552022346c34399299fac1be325a633e43e739157f790a301516",
           "bytes": 20259
         },
         {
           "upstream_path": "agents/references/installation.md",
           "copied_path": "skills/elevenlabs/agents/references/installation.md",
-          "sha256": "7d821023abf0d1033ca7e38ee918c733d93aa652d1636f269804a6d7ebf61871",
+          "sha256": "d5e00d4d36b0f756503a3bd826b4c8e880d3405f22d87d33976b8b553adcd7f8",
           "bytes": 4381
         },
         {
@@ -66,8 +66,8 @@
         {
           "upstream_path": "agents/references/using-procedure-api.md",
           "copied_path": "skills/elevenlabs/agents/references/using-procedure-api.md",
-          "sha256": "8ffc7ed568beadb664eef7603130a38aa5bbdddd4dfe66e32e1ac312b368e7ad",
-          "bytes": 17559
+          "sha256": "ffc5dad9b6572e02f072a2844c4b7eaaa0f7f582853523cd1a9a742cd062f20f",
+          "bytes": 18901
         },
         {
           "upstream_path": "agents/references/widget-embedding.md",
@@ -78,8 +78,8 @@
         {
           "upstream_path": "agents/references/writing-procedures.md",
           "copied_path": "skills/elevenlabs/agents/references/writing-procedures.md",
-          "sha256": "a96d15bf80017f4cde97f8e5c1e6e2e1761f42ea3c5137b96f15fc5e6bd60365",
-          "bytes": 11487
+          "sha256": "10ba63f6bf43c2e9e55fe92483739447d6a8c102f44796513a5164a00f47ac5e",
+          "bytes": 12543
         },
         {
           "upstream_path": "speech-engine/SKILL.md",
@@ -132,14 +132,14 @@
         {
           "upstream_path": "speech-to-text/references/realtime-events.md",
           "copied_path": "skills/elevenlabs/speech-to-text/references/realtime-events.md",
-          "sha256": "ba230ca94de4b69deee53ed91800266907a2570741374d392b8f0da22d079594",
-          "bytes": 9438
+          "sha256": "5953e676301bd39517f3f76cffbd89268f68947fd66ba6777fad07866cbe45b7",
+          "bytes": 9695
         },
         {
           "upstream_path": "speech-to-text/references/realtime-server-side.md",
           "copied_path": "skills/elevenlabs/speech-to-text/references/realtime-server-side.md",
-          "sha256": "12daddfc1d1b8252aef45f52f9914e412dfec164a83d78b3238c44be8e5cef2b",
-          "bytes": 12266
+          "sha256": "f28620fd63d8b448fac9e0e3baa6537f74e53d729b952059f282d0d5d928b68d",
+          "bytes": 12278
         },
         {
           "upstream_path": "speech-to-text/references/transcription-options.md",
@@ -240,15 +240,15 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/elevenlabs/skills/tree/main",
-      "snapshot_url": "https://github.com/elevenlabs/skills/tree/64271c12b46efb7c9a0b65c8ec521683bb35fc4a"
+      "snapshot_url": "https://github.com/elevenlabs/skills/tree/f828f8ee766036225b64c618fac1202337f5b486"
     },
     {
       "repo": "livekit/agent-skills",
       "url": "https://github.com/livekit/agent-skills",
       "stars": 75,
       "stars_source": "https://api.github.com/repos/livekit/agent-skills",
-      "sha": "bc555be582a09017fd77cd9179f380c58b37090f",
-      "retrieved_at": "2026-11-17T02:01:30.304889+00:00",
+      "sha": "ea4ab0e7231e63215fd4cca4a8c8696c8a1a7235",
+      "retrieved_at": "2026-11-30T21:43:07.067396+00:00",
       "decision": "vendored",
       "provider": "livekit",
       "license": "MIT",
@@ -275,8 +275,8 @@
         {
           "upstream_path": "skills/building-livekit-agents/SKILL.md",
           "copied_path": "skills/livekit/building-livekit-agents/SKILL.md",
-          "sha256": "2e737ca5e0cb44afa009b941929f9578a068864c1317037d7f470f8f2c28513f",
-          "bytes": 13439
+          "sha256": "8987d769acf5477824241ebc282d9b3b92a4c8eb8feb3461d5c72c5f4bea966c",
+          "bytes": 13710
         },
         {
           "upstream_path": "skills/building-livekit-agents/references/state-and-effects.md",
@@ -299,8 +299,8 @@
         {
           "upstream_path": "skills/writing-livekit-scenarios/SKILL.md",
           "copied_path": "skills/livekit/writing-livekit-scenarios/SKILL.md",
-          "sha256": "6660d0790031a6ca6b08f833878f29a7648710baeec180a1f1e9b34e275e56d7",
-          "bytes": 10046
+          "sha256": "07eaf8d56f4e9267de24b7f320dd8be77c4fa03b018a6f05e625c8b876529ad7",
+          "bytes": 10268
         },
         {
           "upstream_path": "skills/writing-livekit-scenarios/references/connecting-the-agent.md",
@@ -317,20 +317,20 @@
         {
           "upstream_path": "skills/writing-livekit-scenarios/references/scenario-craft.md",
           "copied_path": "skills/livekit/writing-livekit-scenarios/references/scenario-craft.md",
-          "sha256": "ffec95016762353ea5c5c6829d6605d18d0316244925627f17c8440263b7754c",
-          "bytes": 5318
+          "sha256": "1ba8dbced1875db823e3527fc97448beb642c6b887e5f1a37a12e7279ea21919",
+          "bytes": 6205
         },
         {
           "upstream_path": "skills/running-livekit-simulations/SKILL.md",
           "copied_path": "skills/livekit/running-livekit-simulations/SKILL.md",
-          "sha256": "70b0b1aef44bb02f9c42422aed8eb2cedc23e2dbcadbf6d0b06249cd559bdb96",
-          "bytes": 7280
+          "sha256": "0c420845b3be599df204b815f390ec9a74cdab1f2d889d84484887ab937804f6",
+          "bytes": 7311
         },
         {
           "upstream_path": "skills/operating-livekit-agents/SKILL.md",
           "copied_path": "skills/livekit/operating-livekit-agents/SKILL.md",
-          "sha256": "ede121c2667697c8307a5c1d9f4cdeb2e3106160ea98919c477148137670d80c",
-          "bytes": 13083
+          "sha256": "3a6cc7ddc62567dcc263fa6cdaf81c5c983b1418c78a00049d10bbe275388924",
+          "bytes": 13623
         },
         {
           "upstream_path": "LICENSE",
@@ -341,7 +341,7 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/livekit/agent-skills/tree/main",
-      "snapshot_url": "https://github.com/livekit/agent-skills/tree/bc555be582a09017fd77cd9179f380c58b37090f"
+      "snapshot_url": "https://github.com/livekit/agent-skills/tree/ea4ab0e7231e63215fd4cca4a8c8696c8a1a7235"
     },
     {
       "repo": "pipecat-ai/skills",
@@ -414,8 +414,8 @@
       "url": "https://github.com/cartesia-ai/skills",
       "stars": 6,
       "stars_source": "https://api.github.com/repos/cartesia-ai/skills",
-      "sha": "8525a2f0878244228e20ce8aa0204913f683862a",
-      "retrieved_at": "2026-11-16T03:43:16Z",
+      "sha": "1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "retrieved_at": "2026-11-30T21:43:07.067396+00:00",
       "decision": "vendored",
       "provider": "cartesia",
       "license": "MIT",
@@ -424,21 +424,47 @@
       ],
       "vendored_skill_roots": [
         "skills/cartesia-api",
-        "skills/cartesia-line"
+        "skills/cartesia-agents",
+        "skills/cartesia-agents-intake",
+        "skills/cartesia-agents-prompting"
       ],
-      "vendored_skill_count": 2,
+      "vendored_skill_count": 4,
       "copied_files": [
         {
           "upstream_path": "skills/cartesia-api/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-api/SKILL.md",
-          "sha256": "e842706b062fc665654143eebe10cd0786e8e5afa46aaddc1cc322c894361aa1",
-          "bytes": 12128
+          "sha256": "c8cc5475bb4c161933b92b5d57f8c1a48e073a4d55c397ccd1d9f6983b1da1c9",
+          "bytes": 11983
         },
         {
           "upstream_path": "skills/cartesia-api/references/resources.md",
           "copied_path": "skills/cartesia/cartesia-api/references/resources.md",
           "sha256": "0510496749e9dad45d9e01be9abd6e8233e9727584ea6c731f328e1e829e45f2",
           "bytes": 2571
+        },
+        {
+          "upstream_path": "skills/cartesia-agents/SKILL.md",
+          "copied_path": "skills/cartesia/cartesia-agents/SKILL.md",
+          "sha256": "b748ef1f68eab846b1783ede3f1ee1c31f4c67e563db995129a366f88f9e7f3f",
+          "bytes": 12080
+        },
+        {
+          "upstream_path": "skills/cartesia-agents-intake/SKILL.md",
+          "copied_path": "skills/cartesia/cartesia-agents-intake/SKILL.md",
+          "sha256": "36809ad353d47408923d3b8569dcdcdea6a06608b8e3a07a218dfad0167db96a",
+          "bytes": 4275
+        },
+        {
+          "upstream_path": "skills/cartesia-agents-prompting/SKILL.md",
+          "copied_path": "skills/cartesia/cartesia-agents-prompting/SKILL.md",
+          "sha256": "2d3499f28262d2f03cade3efa40206ad4c7c9afc09c2ae4f0f06c38670b8ea5c",
+          "bytes": 8095
+        },
+        {
+          "upstream_path": "skills/cartesia-agents-prompting/references/example-prompt.md",
+          "copied_path": "skills/cartesia/cartesia-agents-prompting/references/example-prompt.md",
+          "sha256": "963da9f11b6e547897d5fd245c4064be99f13c3aa5d11bcfbe80cf874976f6fc",
+          "bytes": 5291
         },
         {
           "upstream_path": "LICENSE",
@@ -449,8 +475,8 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/cartesia-ai/skills/tree/main",
-      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/8525a2f0878244228e20ce8aa0204913f683862a",
-      "committed_at": "2026-11-03T03:06:58Z"
+      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "committed_at": "2026-11-24T20:20:06Z"
     },
     {
       "repo": "twilio/ai",

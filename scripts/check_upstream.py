@@ -6,11 +6,13 @@ changed (sha256 differs, file removed), never merely that a head moved.
 Upstream text is untrusted data: it is only hashed, and every upstream string
 that reaches the report is neutralised first.
 
-    GITHUB_TOKEN=... python scripts/check_upstream.py --out report.md [--apply]
+    GITHUB_TOKEN=... python scripts/check_upstream.py --out report.md [--apply] [--ack-candidates]
 
 --apply does the mechanical part only: re-copy changed vendored files, re-pin a
 linked repository whose manifests changed, refresh changed docs-hosted hashes.
-It never edits prose. Exit 0 on success, 2 on an internal error.
+It never edits prose. --ack-candidates records that every candidate skill in
+this run's report has been reviewed, so the next run lists only newer ones.
+Exit 0 on success, 2 on an internal error.
 """
 import argparse
 import hashlib
@@ -33,6 +35,8 @@ FILES = ('sources.json', 'linked-skills.json', 'resources.json')
 STALE_DAYS = {'landscape.md': 90}
 STALE_DEFAULT = 180
 LIST_CAP = 40
+CANDIDATES_PER_REPO = 5  # one busy repository must not push the others off the candidate list
+REVIEWED = 'candidates_reviewed_head'  # where the last candidate review stopped, when not the recorded head
 MAX_BYTES = 5_000_000  # default response limit; a bigger one is reported as unreachable
 MAX_TREE_BYTES = 20_000_000  # repository listings can outgrow individual skill files
 REPORT_CAP = 45000  # the issue body limit is 65,536 characters; link-checker text is added later
@@ -206,8 +210,25 @@ def check_linked(data, infos, client):
     return results
 
 
+def candidate_records(data):
+    """(record, key of its recorded head) for every repository whose new skills are watched."""
+    records = [(c, 'sha') for c in data['sources']['collections'] if c['decision'] == 'vendored']
+    return records + [(s, 'head') for s in data['linked']['sources']]
+
+
+def candidate_ranges(data, infos):
+    """(repo, last reviewed head, current head) wherever the two differ; one range per repository."""
+    ranges = {}
+    for record, key in candidate_records(data):
+        info = infos.get(record['repo'].lower())
+        base = record.get(REVIEWED) or record[key]
+        if info and info['head'] and info['head'] != base:
+            ranges.setdefault(record['repo'], (record['repo'], base, info['head']))
+    return list(ranges.values())
+
+
 def check_candidates(data, drifted, client):
-    """SKILL.md files that appeared since the recorded head and are neither indexed nor excluded."""
+    """SKILL.md files that appeared since the last reviewed head and are neither indexed nor excluded."""
     excluded = data['linked'].get('excluded_manifests', [])
     candidates, errors = [], []
     for repo, old, new in drifted:
@@ -227,7 +248,7 @@ def check_candidates(data, drifted, client):
             if path in indexed or path in skip or parent in skip_names:
                 continue
             if known is None or path not in known:
-                candidates.append({'repo': repo, 'path': path, 'head': new})
+                candidates.append({'repo': repo, 'path': path, 'head': new, 'base': old})
         if current[1]:
             errors.append(f'file tree of {repo} was truncated')
     return candidates, errors
@@ -316,7 +337,7 @@ def check(data, client, today):
     vendored = check_vendored(data, infos, client)
     linked = check_linked(data, infos, client)
     moved = list(dict.fromkeys((r['repo'], r['old'], r['new']) for r in vendored + linked))
-    candidates, errors = check_candidates(data, moved, client)
+    candidates, errors = check_candidates(data, candidate_ranges(data, infos), client)
     return {
         'repos_checked': len(infos), 'heads_moved': len(moved),
         'vendored': [r for r in vendored if r['changed'] or r['removed']],
@@ -363,10 +384,20 @@ def report(findings, today):
         lines += ['## Docs-hosted skills', ''] + capped(
             [f"- {code(d['item']['name'])} {d['state']}: {d['item']['url']}" for d in findings['docs']]) + ['']
     if findings['candidates']:
+        by_repo = {}
+        for c in findings['candidates']:
+            by_repo.setdefault(c['repo'], []).append(c)
+        shown = []
+        for repo, items in by_repo.items():
+            shown += [f"- {code(repo)} {code(c['path'])}: "
+                      f"https://github.com/{repo}/blob/{c['head']}/{quote(c['path'])}"
+                      for c in items[:CANDIDATES_PER_REPO]]
+            if len(items) > CANDIDATES_PER_REPO:
+                shown.append(f"- ... and {len(items) - CANDIDATES_PER_REPO} more in {code(repo)} "
+                             f"{compare(repo, items[0]['base'], items[0]['head'])}")
         lines += ['## Candidate new skills (not indexed, not excluded)', '',
-                  'Candidates only; nothing is added automatically.', ''] + capped(
-            [f"- {code(c['repo'])} {code(c['path'])}: "
-             f"https://github.com/{c['repo']}/blob/{c['head']}/{quote(c['path'])}" for c in findings['candidates']]) + ['']
+                  'Candidates only; nothing is added automatically. Index or exclude the relevant ones, then '
+                  'run with `--ack-candidates` so reviewed ones are not listed again.', ''] + capped(shown) + ['']
     if findings['status']:
         lines += ['## Repository status', ''] + capped(
             [f"- {code(r)} ({where}): {code(what, 200)}" for r, where, what in findings['status']]) + ['']
@@ -401,6 +432,41 @@ def write_json(path, value):
     Path(path).write_bytes((json.dumps(value, indent=2, ensure_ascii=False) + '\n').encode('utf-8'))
 
 
+def save(data, root):
+    for name in FILES:
+        write_json(Path(root) / name, {'sources.json': data['sources'], 'linked-skills.json': data['linked'],
+                                       'resources.json': data['resources']}[name])
+
+
+def keep_candidates(record, old, findings):
+    """A re-pin moves the recorded head; unreviewed candidates must stay listed, so remember the old one."""
+    tree = f"file tree of {record['repo']}"
+    unclear = tree in findings['errors'] or tree + ' was truncated' in findings['errors']
+    if unclear or any(c['repo'] == record['repo'] for c in findings['candidates']):
+        record.setdefault(REVIEWED, old)
+    else:
+        record.pop(REVIEWED, None)
+
+
+def ack_candidates(data, findings, root):
+    """Record that every candidate listed in this run was reviewed; returns the lines to print."""
+    heads = {c['repo']: c['head'] for c in findings['candidates']}
+    counts, printed = {}, []
+    for c in findings['candidates']:
+        counts[c['repo']] = counts.get(c['repo'], 0) + 1
+    for record, key in candidate_records(data):
+        new = heads.get(record['repo'])
+        if not new:
+            continue
+        if record[key] == new:
+            record.pop(REVIEWED, None)
+        else:
+            record[REVIEWED] = new
+        printed.append(f"candidates {record['repo']}: {counts[record['repo']]} reviewed through {new[:7]}")
+    save(data, root)
+    return list(dict.fromkeys(printed))
+
+
 def apply(data, findings, root, now):
     """Mechanical refresh of the JSON records; returns the lines to print."""
     root, printed = Path(root), []
@@ -419,6 +485,13 @@ def apply(data, findings, root, now):
             printed.append(f"vendored {result['repo']}: {change['item']['copied_path']}")
         collection['sha'], collection['retrieved_at'] = result['new'], now
         collection['snapshot_url'] = collection['url'] + '/tree/' + result['new']
+        if 'committed_at' in collection:  # a commit date recorded for the old snapshot would now be wrong
+            committed = (findings['_infos'].get(result['repo'].lower()) or {}).get('committed')
+            if committed:
+                collection['committed_at'] = committed.replace('+00:00', 'Z')
+            else:
+                del collection['committed_at']
+        keep_candidates(collection, result['old'], findings)
         sources['checked_at'] = now
     for result in findings['_linked_all']:
         if not result['changed'] or result['removed'] or result['errors']:
@@ -426,6 +499,7 @@ def apply(data, findings, root, now):
         source = next(s for s in linked['sources'] if s['repo'] == result['repo'])
         source['head'], source['retrieved_at'] = result['new'], now
         source['repository_head_committed_at'] = result['committed']
+        keep_candidates(source, result['old'], findings)
         for skill in linked['skills']:
             if skill['repository'] == result['repo']:
                 skill['pinned_commit'] = result['new']
@@ -446,9 +520,7 @@ def apply(data, findings, root, now):
             change['item'].update(sha256=change['sha256'], bytes=change['bytes'], retrieved_at=now)
             linked['checked_at_utc'] = now
             printed.append(f"docs-hosted {change['item']['name']}: hash refreshed; review purpose and concerns")
-    for name in FILES:
-        write_json(root / name, {'sources.json': sources, 'linked-skills.json': linked,
-                                 'resources.json': data['resources']}[name])
+    save(data, root)
     return printed
 
 
@@ -464,6 +536,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--out', required=True, help='Markdown report path')
     parser.add_argument('--apply', action='store_true', help='refresh hashes and pins in the JSON records')
+    parser.add_argument('--ack-candidates', action='store_true',
+                        help='after triage, record that the candidate skills in this report were reviewed')
     args = parser.parse_args(argv)
     token = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
     if not token:
@@ -478,6 +552,8 @@ def main(argv=None):
               f"drift in: {', '.join(drifted(findings)) or 'nothing'}")
         if args.apply:
             print('\n'.join(apply(data, findings, ROOT, datetime.now(timezone.utc).isoformat())) or 'nothing to apply')
+        if args.ack_candidates:
+            print('\n'.join(ack_candidates(data, findings, ROOT)) or 'no candidates to acknowledge')
     except (InternalError, OSError, KeyError, ValueError) as error:
         print(f'check_upstream failed: {error!r}', file=sys.stderr)
         return 2

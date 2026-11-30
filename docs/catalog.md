@@ -2,11 +2,11 @@
 
 [Home](../README.md) / Skill catalog
 
-**40 bundled skills** · **13 original foundations** · **27 provider skills**
+**43 bundled skills** · **13 original foundations** · **30 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
-Reviewed: **2026-11-17 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
+Reviewed: **2026-11-30 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
 
 ## Choose your starting point
 
@@ -65,7 +65,7 @@ Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/bc555be582a09017fd77cd9179f380c58b37090f). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
+Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/ea4ab0e7231e63215fd4cca4a8c8696c8a1a7235). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -89,7 +89,7 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/64271c12b46efb7c9a0b65c8ec521683bb35fc4a). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
+Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/f828f8ee766036225b64c618fac1202337f5b486). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -138,16 +138,19 @@ Current source: [pipecat-ai/skills](https://github.com/pipecat-ai/skills/tree/ma
 
 ## Cartesia
 
-Official Cartesia speech API workflow. Requires Cartesia service access. Cartesia removed `cartesia-line` upstream on November 3, 2026 ahead of its Line SDK hosted-agent sunset and directs hosted agents to Cartesia Managed Agents.
+Official Cartesia speech API and Managed Agents workflows. Requires Cartesia service access. Cartesia removed `cartesia-line` upstream on November 3, 2026 ahead of its Line SDK hosted-agent sunset, and on November 24, 2026 added three skills for Cartesia Managed Agents. The agents skill works through the hosted Cartesia MCP server, where a configuration change goes live at once, calls ring real people and phone numbers cost money; it tells the agent to make changes on a separate dev agent and to confirm with the user first.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
 | [cartesia-api](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-api/SKILL.md) | Integrate Cartesia Sonic TTS, Ink Whisper STT, streaming, voices, SDKs, and Managed Agents pointers. | [Snapshot](../skills/cartesia/cartesia-api/SKILL.md) |
+| [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Build, test and improve Cartesia Managed Agents through the Cartesia MCP server: dev-agent workflow, call review, tools, knowledge, phone numbers and going live. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
+| [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Work out what a new voice agent should do and write it up as an agent brief with success checks and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
+| [cartesia-agents-prompting](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-prompting/SKILL.md) | Write or revise a Cartesia voice agent's instructions and introduction for spoken delivery, with a worked example prompt. | [Snapshot](../skills/cartesia/cartesia-agents-prompting/SKILL.md) |
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/8525a2f0878244228e20ce8aa0204913f683862a). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/1fe93571314b65d43ea46eef7c0401d0631e9fe1). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>
 
