@@ -1,6 +1,6 @@
 # Maintaining the collection
 
-Reviewed: 2026-10-30 UTC.
+Reviewed: 2026-11-30 UTC.
 
 Keep source links current, repair stale guidance, and add skills that help with
 real voice engineering work. A review should produce a change only when there is
@@ -82,7 +82,8 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   hashes of the tracked files. A repository whose head moved but whose tracked
   files did not change is not drift. It also flags renamed, archived or
   relicensed repositories, changed docs-hosted skills, new `SKILL.md` files that
-  are not indexed (candidates only), pages past their review window (90 days for
+  are not indexed (candidates only, at most five listed per repository so one
+  busy repository cannot hide the rest), pages past their review window (90 days for
   the landscape page, 180 for the rest) and broken external links. Results go to
   one standing issue labelled `upstream-drift`, titled "Upstream changes", which
   the workflow updates in place and closes when nothing is left to report.
@@ -107,10 +108,22 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   repository whose manifests changed and refreshes docs-hosted hashes. It never
   edits prose, so read the `purpose` and `concerns` text of each changed entry
   it lists. Only changes to hashes, pins and dates in the JSON records may merge
-  without reading, with `verify` green. Any pull request that re-copies vendored
+  without reading, with `verify` green. `--apply` does not update prose: after
+  a vendored re-copy, bring the snapshot links in `docs/catalog.md` and
+  `THIRD_PARTY_NOTICES.md` and any changed skill description into line; the
+  verifier fails until the links match. Any pull request that re-copies vendored
   files under `skills/` needs its diff read by a maintainer before merge: those
   files are new upstream content that ships to every installer, so check scripts,
   hooks, install commands and URLs as you would for an outside pull request.
+- **Candidate skills.** A candidate is a `SKILL.md` that appeared upstream since
+  the last review and is neither indexed nor excluded. Index the ones that
+  belong, record an `excluded_manifests` entry for a voice-related one you
+  reject (so the reason is kept), and then run `python
+  scripts/check_upstream.py --out report.md --ack-candidates`. That records a
+  `candidates_reviewed_head` on each repository that had candidates, and the
+  next report lists only skills added after it. Unrelated skills in a
+  multi-domain repository need no individual exclusion. A re-pin by `--apply`
+  never acknowledges candidates: they stay listed until you do.
 - **Repository settings (check once, in the GitHub UI).** Turn off "Allow GitHub
   Actions to create and approve pull requests", so a workflow token can never
   approve a pull request. Protect `main` by requiring the verify check and
@@ -136,7 +149,10 @@ git diff --check
 
 The verifier checks snapshot hashes and retained licenses, skill names and local
 Markdown paths, source records, Python syntax, and a bounded set of credential
-patterns. Its regression check must reject tampered source content. The verify
+patterns. It also checks the numbers that are repeated by hand: headline counts
+in the README, the catalogs, the skill-tier figure and its alt text, the copied
+file count and snapshot links in the notices, and the per-provider and per-task
+counts in the linked index. Its regression check must reject tampered source content. The verify
 check runs on every pull request and must pass before merging. Review new links
 against the live original sources; a local link check cannot prove that an
 external API or skill still works.
