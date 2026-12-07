@@ -58,7 +58,7 @@ turn decisions, recognition, and playback influence one another.
 <details>
 <summary>See how streaming chunks and barge-in cancellation fit together</summary>
 
-![Forward streaming chunks overlap across VAD/STT, LLM clause chunking, TTS synthesis and endpoint playback; when confirmed caller speech barges in, a cancel wire flushes playback, closes TTS and cancels LLM generation while keeping pending tool calls in a separate ledger.](../assets/diagrams/streaming-pipeline.svg)
+![Four stages overlap going forward: speech-to-text sends words while the caller is still talking, the language model streams its reply in short phrases, speech synthesis starts on the first phrase, and small chunks of audio play as they arrive. When the caller interrupts, three things are cancelled together, in order: flush the queued audio, close the speech synthesis stream, cancel the model's reply. Actions already sent to another system keep running, so check their status separately.](../assets/diagrams/streaming-pipeline.svg)
 
 [Open the speech pipeline engineering guide →](../plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md)
 
@@ -117,12 +117,12 @@ a successful text simulation each prove only part of it.
 
 ![An illustrative timeline of one reply: the turn is committed at 260 ms, the first phrase is ready at 720 ms, playback starts at 1,060 ms and useful words are heard at 1,120 ms.](../assets/diagrams/latency-budget.svg)
 
-![Four verification layers before a voice release: deterministic logic in milliseconds, recorded audio replay on every PR, multi-turn simulated callers pre-merge, and live PSTN/WebRTC canaries.](../assets/diagrams/evaluation-layers.svg)
+![Four testing layers drawn as a ladder, cheapest at the bottom and most realistic at the top: logic checks with no audio on every edit, in milliseconds; replay of recorded audio on every pull request, in seconds; simulated calls with many turns before merge, in minutes; and real phone calls as canary and live checks. Report results by caller group, not as one average.](../assets/diagrams/evaluation-layers.svg)
 
 <details>
 <summary>See the trust boundaries in a live voice call</summary>
 
-![Caller speech, Caller ID, SIP headers, DTMF and retrieved documents sit in the untrusted zone; the session edge mints short-lived client tokens; deterministic server code enforces verified session identity, allowlists, spend caps and explicit confirmation before running tools.](../assets/diagrams/voice-trust-boundaries.svg)
+![Two zones split by a trust boundary. Everything from the caller side is untrusted: speech and background audio, caller ID and keypad digits, and documents and webhook data. All of it flows into the model, which can only propose an action. Below the boundary, trusted server code decides, with four checks: verified identity, allowlists and spending caps, explicit confirmation, and redaction in logs.](../assets/diagrams/voice-trust-boundaries.svg)
 
 [Open the voice agent security guide →](../plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md)
 

@@ -1,87 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 516" width="1080" height="516" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="1080" height="616" role="img" aria-labelledby="t d">
 <title id="t">How the three skill layers reach your coding agent</title>
-<desc id="d">Three skill tiers feed coding agents. Left: 13 original provider-neutral voice-foundations skills written in this repo, 30 bundled vendor snapshot skills pinned to upstream commits in sources.json, and 371 linked skills across 61 providers in docs/more-skills.md. Right: plugin marketplaces load bundles into Claude Code and OpenAI Codex, while npx skills or copying whole skill folders loads them into Hermes Agent, Cursor, GitHub Copilot, Windsurf and Gemini CLI.</desc>
-<defs>
-  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M1 1L9 5L1 9Z" fill="var(--net)"/>
-  </marker>
-</defs>
+<desc id="d">Two columns joined by two arrows. Left, three layers of skills. Layer 1: 13 original, provider-neutral foundation skills written in this repo, in plugins/voice-foundations/skills/. Layer 2: 33 bundled vendor snapshot skills for LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia and OpenAI, dated copies pinned to upstream commits, in skills/. Layer 3: an index of 390 linked skills from 64 providers, in docs/more-skills.md and linked-skills.json, installed from their original repos after checking the pin. Right, two ways to reach your coding agent. Plugin marketplaces for Claude Code and OpenAI Codex, with the commands to add them. Open skill folders and the npx skills command for Hermes, Cursor, GitHub Copilot, Gemini CLI and Windsurf, or copy a whole skill folder into the agent's skills directory.</desc>
 <style>
-svg{--bg:#f6f8fa;--card:#ffffff;--card2:#f0f3f6;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--listen-bg:#dafbe1;--think:#4a3aa7;--think-bg:#edeaff;--speak:#b3441a;--speak-bg:#ffedd5;--net:#57606a;--danger:#cf222e;--danger-bg:#ffebe9}
-@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--card2:#21262d;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--listen-bg:#0f2d22;--think:#a29af0;--think-bg:#221d42;--speak:#ec7a45;--speak-bg:#361d12;--net:#8b949e;--danger:#f85149;--danger-bg:#381417}}
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d}}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px}
 .bg{fill:var(--bg);stroke:var(--line)}
-.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.subcard{fill:var(--card2);stroke:var(--line);stroke-width:1}
-.h1{font-size:26px;font-weight:700}
+.card{fill:var(--card);stroke:var(--line)}
+.zone{fill:var(--net-t);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}
 .sub{font-size:16px;fill:var(--ink2)}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.3px}
-.title{font-size:17px;font-weight:700}
-.body{font-size:15px}
-.small{font-size:14px;fill:var(--ink2)}
-.foot{font-size:14.5px;fill:var(--ink2)}
-.c-listen{fill:var(--listen)}.c-think{fill:var(--think)}.c-speak{fill:var(--speak)}.c-danger{fill:var(--danger)}
-.b-listen{fill:var(--listen-bg);stroke:var(--listen);stroke-width:1.5}
-.b-think{fill:var(--think-bg);stroke:var(--think);stroke-width:1.5}
-.b-speak{fill:var(--speak-bg);stroke:var(--speak);stroke-width:1.5}
-.b-danger{fill:var(--danger-bg);stroke:var(--danger);stroke-width:1.5;stroke-dasharray:6 4}
-.wire{fill:none;stroke:var(--net);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wire-listen{fill:none;stroke:var(--listen);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-think{fill:none;stroke:var(--think);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-speak{fill:none;stroke:var(--speak);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-cancel{fill:none;stroke:var(--danger);stroke-width:2.2;stroke-dasharray:6 5;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.h2{font-size:20px;font-weight:700}
+.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.monoink{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}
+.ah{fill:var(--ink2)}
+.net{fill:var(--net)}
+.s-net{stroke:var(--net)}
+.t-net{fill:var(--net-t)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip{fill:var(--net-t);stroke:var(--line)}
 </style>
-<rect class="bg" x="0.5" y="0.5" width="1079" height="515" rx="16"/>
-<text class="h1" x="32" y="48">How the three skill layers reach your coding agent</text>
-<text class="sub" x="32" y="76">Start with provider-neutral foundations, add vendor bundles you use, and pull extra provider skills by hash.</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="615" rx="16"/>
+<text class="h1" x="32" y="50">How the three skill layers reach your coding agent</text>
+<text class="sub" x="32" y="78">Start with provider-neutral foundations, add vendor bundles you use, and pull extra provider skills by hash.</text>
 
-<!-- Left column: 3 skill tiers -->
-<rect class="card" x="32" y="102" width="492" height="106" rx="12"/>
-<rect class="b-listen" x="48" y="118" width="6" height="74" rx="3"/>
-<text class="eyebrow c-listen" x="68" y="134">1 · ORIGINAL FOUNDATIONS · 13 SKILLS (MIT)</text>
-<text class="title" x="68" y="158">plugins/voice-foundations/skills/</text>
-<text class="small" x="68" y="180">Architecture, turn-taking, latency, audio, telephony, evals, security.</text>
-<text class="mono c-listen" x="68" y="198">Provider-neutral · Maintained here</text>
+<!-- left zone: three layers -->
+<rect class="zone" x="32" y="106" width="470" height="482" rx="14"/>
+<text class="eyebrow net" x="56" y="138">THREE LAYERS OF SKILLS</text>
+<clipPath id="c1"><rect x="48" y="152" width="438" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="152" width="438" height="132" rx="14"/>
+<rect class="net" x="48" y="152" width="438" height="5" clip-path="url(#c1)"/>
+<circle class="t-net" cx="448" cy="192" r="22"/>
+<g class="ico s-net" transform="translate(436 180)"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></g>
+<text class="eyebrow net" x="66" y="182">LAYER 1 · 13 SKILLS</text>
+<text class="h2" x="66" y="206">Original foundations</text>
+<text class="desc" x="66" y="229">Provider-neutral: architecture, turn-taking,</text>
+<text class="desc" x="66" y="250">latency, audio, telephony, evals, security.</text>
+<text class="mono" x="66" y="272">plugins/voice-foundations/skills/</text>
+<clipPath id="c2"><rect x="48" y="296" width="438" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="296" width="438" height="132" rx="14"/>
+<rect class="net" x="48" y="296" width="438" height="5" clip-path="url(#c2)"/>
+<circle class="t-net" cx="448" cy="336" r="22"/>
+<g class="ico s-net" transform="translate(436 324)"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></g>
+<text class="eyebrow net" x="66" y="326">LAYER 2 · 33 SKILLS</text>
+<text class="h2" x="66" y="350">Bundled provider snapshots</text>
+<text class="desc" x="66" y="373">LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia, OpenAI</text>
+<text class="desc" x="66" y="394">Dated copies pinned to exact upstream commits.</text>
+<text class="mono" x="66" y="416">skills/</text>
+<clipPath id="c3"><rect x="48" y="440" width="438" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="440" width="438" height="132" rx="14"/>
+<rect class="net" x="48" y="440" width="438" height="5" clip-path="url(#c3)"/>
+<circle class="t-net" cx="448" cy="480" r="22"/>
+<g class="ico s-net" transform="translate(436 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
+<text class="eyebrow net" x="66" y="470">LAYER 3 · 390 SKILLS</text>
+<text class="h2" x="66" y="494">Linked index</text>
+<text class="desc" x="66" y="517">358 GitHub repo skills + 32 vendor docs skills</text>
+<text class="desc" x="66" y="538">64 providers; install upstream after checking the pin.</text>
+<text class="mono" x="66" y="560">docs/more-skills.md + linked-skills.json</text>
 
-<rect class="card" x="32" y="222" width="492" height="106" rx="12"/>
-<rect class="b-think" x="48" y="238" width="6" height="74" rx="3"/>
-<text class="eyebrow c-think" x="68" y="254">2 · BUNDLED VENDOR SNAPSHOTS · 30 SKILLS</text>
-<text class="title" x="68" y="278">skills/ (LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia)</text>
-<text class="small" x="68" y="300">Dated copies pinned to exact upstream commits and SHA-256 hashes.</text>
-<text class="mono c-think" x="68" y="318">Verified by sources.json + scripts/verify.py</text>
+<!-- right column: two ways to reach the agent -->
+<text class="eyebrow net" x="558" y="138">TWO WAYS TO REACH YOUR CODING AGENT</text>
+<clipPath id="c4"><rect x="558" y="152" width="490" height="190" rx="14"/></clipPath>
+<rect class="card" x="558" y="152" width="490" height="190" rx="14"/>
+<rect class="net" x="558" y="152" width="490" height="5" clip-path="url(#c4)"/>
+<circle class="t-net" cx="1010" cy="192" r="22"/>
+<g class="ico s-net" transform="translate(998 180)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
+<text class="eyebrow net" x="576" y="182">PLUGIN MARKETPLACES</text>
+<text class="h2" x="576" y="206">Claude Code and OpenAI Codex</text>
+<text class="desc" x="576" y="229">Claude Code gets every plugin; Codex gets voice-foundations.</text>
+<rect class="chip" x="572" y="248" width="465" height="34" rx="8"/>
+<text class="monoink" x="582" y="270.5">/plugin marketplace add RobStrayer/voice-agent-skills</text>
+<rect class="chip" x="572" y="294" width="465" height="34" rx="8"/>
+<text class="monoink" x="582" y="316.5">codex plugin add voice-foundations@voice-agent-skills</text>
+<clipPath id="c5"><rect x="558" y="354" width="490" height="218" rx="14"/></clipPath>
+<rect class="card" x="558" y="354" width="490" height="218" rx="14"/>
+<rect class="net" x="558" y="354" width="490" height="5" clip-path="url(#c5)"/>
+<circle class="t-net" cx="1010" cy="394" r="22"/>
+<g class="ico s-net" transform="translate(998 382)"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+<text class="eyebrow net" x="576" y="384">OPEN SKILL FOLDERS AND CLI</text>
+<text class="h2" x="576" y="408">Every other agent</text>
+<text class="desc" x="576" y="431">Hermes, Cursor, Copilot, Gemini CLI, Windsurf</text>
+<rect class="chip" x="572" y="450" width="465" height="34" rx="8"/>
+<text class="monoink" x="582" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
+<text class="desc" x="576" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>
+<text class="mono" x="576" y="535">~/.hermes/skills/ · .cursor/skills/ · .github/skills/</text>
+<text class="mono" x="576" y="557">~/.claude/skills/ · ~/.agents/skills/ · .gemini/</text>
 
-<rect class="card" x="32" y="342" width="492" height="106" rx="12"/>
-<rect class="b-speak" x="48" y="358" width="6" height="74" rx="3"/>
-<text class="eyebrow c-speak" x="68" y="374">3 · LINKED INDEX · 371 SKILLS · 61 PROVIDERS</text>
-<text class="title" x="68" y="398">docs/more-skills.md + linked-skills.json</text>
-<text class="small" x="68" y="420">325 GitHub repo skills + 34 vendor docs skills, reviewed with caveats.</text>
-<text class="mono c-speak" x="68" y="438">Install from original upstream repo after checking pin</text>
-
-<!-- Connectors -->
-<path class="wire" d="M524 155H556V174H574" marker-end="url(#arr)"/>
-<path class="wire" d="M524 155H544V346H574" marker-end="url(#arr)"/>
-<path class="wire" d="M524 275H556V194H574" marker-end="url(#arr)"/>
-<path class="wire" d="M524 275H544V366H574" marker-end="url(#arr)"/>
-<path class="wire" d="M524 395H574" marker-end="url(#arr)"/>
-
-<!-- Right column: Agent installation paths -->
-<rect class="card" x="580" y="102" width="468" height="156" rx="12"/>
-<text class="eyebrow c-think" x="602" y="132">PLUGIN MARKETPLACES</text>
-<text class="title" x="602" y="156">Claude Code &amp; OpenAI Codex</text>
-<rect class="subcard" x="602" y="170" width="424" height="34" rx="8"/>
-<text class="mono" x="614" y="192">/plugin marketplace add RobStrayer/voice-agent-skills</text>
-<rect class="subcard" x="602" y="210" width="424" height="34" rx="8"/>
-<text class="mono" x="614" y="232">codex plugin add voice-foundations@voice-agent-skills</text>
-
-<rect class="card" x="580" y="274" width="468" height="174" rx="12"/>
-<text class="eyebrow c-listen" x="602" y="304">OPEN SKILL FOLDERS &amp; CLI</text>
-<text class="title" x="602" y="328">Hermes, Cursor, Copilot, Gemini CLI, Windsurf</text>
-<rect class="subcard" x="602" y="340" width="424" height="34" rx="8"/>
-<text class="mono" x="614" y="362">npx skills add RobStrayer/voice-agent-skills --list</text>
-<text class="small" x="602" y="396">Or copy a whole skill folder (with references/ and scripts/) to:</text>
-<text class="mono" x="602" y="418">~/.hermes/skills/ · .cursor/skills/ · .github/skills/</text>
-<text class="mono" x="602" y="438">~/.claude/skills/ · ~/.agents/skills/ · .gemini/</text>
-
-<text class="foot" x="32" y="486">Your coding agent scans short skill descriptions at startup and loads the full SKILL.md + references only when your task matches.</text>
+<!-- two arrows, from the gaps between layers to the two ways in -->
+<path class="flow" d="M506 290H552" marker-end="url(#a)"/>
+<path class="flow" d="M506 434H552" marker-end="url(#a)"/>
 </svg>

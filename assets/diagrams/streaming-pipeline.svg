@@ -1,116 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 528" width="1080" height="528" role="img" aria-labelledby="t d">
-<title id="t">Streaming speech pipeline and the barge-in cancel wire</title>
-<desc id="d">Forward path from left to right: caller 10 to 20 ms audio frames enter VAD and streaming STT, which emits interim partials and committed finals. Streaming LLM tokens pass through a clause chunker so streaming TTS synthesizes the first sentence while later tokens generate, feeding playback and the endpoint echo reference. Below, when the caller barges in, a red dashed cancel wire flushes queued playback, closes the active TTS stream, and cancels in-flight LLM generation while preserving the separate pending-action ledger.</desc>
-<defs>
-  <marker id="arr-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M1 1L9 5L1 9Z" fill="var(--listen)"/>
-  </marker>
-  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M1 1L9 5L1 9Z" fill="var(--think)"/>
-  </marker>
-  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M1 1L9 5L1 9Z" fill="var(--speak)"/>
-  </marker>
-  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-    <path d="M1 1L9 5L1 9Z" fill="var(--danger)"/>
-  </marker>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="1080" height="616" role="img" aria-labelledby="t d">
+<title id="t">Streaming pipeline and what stops when the caller interrupts</title>
+<desc id="d">Two parts. Going forward, four stages overlap. 1, listen: speech-to-text sends words while the caller is still talking. 2, think: the language model streams its reply in short phrases. 3, speak: speech synthesis starts on the first phrase. 4, play: small chunks of audio queue up and play as they arrive. Arrows labelled words, text and audio link the four stages. When the caller interrupts, three things are cancelled together, in this order, with dashed arrows from step to step: 1, flush the audio queued for playback; 2, close the speech synthesis stream; 3, cancel the model's reply. A note says actions already sent to another system keep running, so check their status separately.</desc>
 <style>
-svg{--bg:#f6f8fa;--card:#ffffff;--card2:#f0f3f6;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--listen-bg:#dafbe1;--think:#4a3aa7;--think-bg:#edeaff;--speak:#b3441a;--speak-bg:#ffedd5;--net:#57606a;--danger:#cf222e;--danger-bg:#ffebe9}
-@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--card2:#21262d;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--listen-bg:#0f2d22;--think:#a29af0;--think-bg:#221d42;--speak:#ec7a45;--speak-bg:#361d12;--net:#8b949e;--danger:#f85149;--danger-bg:#381417}}
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--listen:#0b7a53;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--listen:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922}}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px}
 .bg{fill:var(--bg);stroke:var(--line)}
-.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-.subcard{fill:var(--card2);stroke:var(--line);stroke-width:1}
-.h1{font-size:26px;font-weight:700}
+.card{fill:var(--card);stroke:var(--line)}
+.zonewd{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:6 5}
+.strip{fill:var(--net-t);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}
 .sub{font-size:16px;fill:var(--ink2)}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.3px}
-.title{font-size:17px;font-weight:700}
-.body{font-size:15px}
-.small{font-size:14px;fill:var(--ink2)}
-.foot{font-size:14.5px;fill:var(--ink2)}
-.c-listen{fill:var(--listen)}.c-think{fill:var(--think)}.c-speak{fill:var(--speak)}.c-danger{fill:var(--danger)}
-.b-listen{fill:var(--listen-bg);stroke:var(--listen);stroke-width:1.5}
-.b-think{fill:var(--think-bg);stroke:var(--think);stroke-width:1.5}
-.b-speak{fill:var(--speak-bg);stroke:var(--speak);stroke-width:1.5}
-.b-danger{fill:var(--danger-bg);stroke:var(--danger);stroke-width:1.5;stroke-dasharray:6 4}
-.wire{fill:none;stroke:var(--net);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wire-listen{fill:none;stroke:var(--listen);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-think{fill:none;stroke:var(--think);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-speak{fill:none;stroke:var(--speak);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.wire-cancel{fill:none;stroke:var(--danger);stroke-width:2.2;stroke-dasharray:6 5;stroke-linecap:round;stroke-linejoin:round}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.h2{font-size:20px;font-weight:700}
+.name{font-size:16px;font-weight:600}
+.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}
+.dash{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:6 5}
+.ah{fill:var(--ink2)}
+.ahw{fill:var(--warn)}
+.listen{fill:var(--listen)}
+.think{fill:var(--think)}
+.speak{fill:var(--speak)}
+.net{fill:var(--net)}
+.warn{fill:var(--warn)}
+.s-listen{stroke:var(--listen)}
+.s-speak{stroke:var(--speak)}
+.s-net{stroke:var(--net)}
+.s-warn{stroke:var(--warn)}
+.t-listen{fill:var(--listen-t)}
+.t-think{fill:var(--think-t)}
+.t-speak{fill:var(--speak-t)}
+.t-net{fill:var(--net-t)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node{fill:var(--card);stroke:var(--ink2);stroke-width:2}
 </style>
-<rect class="bg" x="0.5" y="0.5" width="1079" height="527" rx="16"/>
-<text class="h1" x="32" y="48">Streaming speech pipeline and the barge-in cancel wire</text>
-<text class="sub" x="32" y="76">Overlap small chunks going forward; when the caller interrupts, cancel generation and queued audio together.</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahw"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="615" rx="16"/>
+<text class="h1" x="32" y="50">Streaming pipeline and what stops when the caller interrupts</text>
+<text class="sub" x="32" y="78">Going forward, each stage works on small pieces as they arrive. When the caller interrupts, three things stop together.</text>
 
-<!-- Stage 1: Capture + VAD + Streaming STT -->
-<rect class="card" x="32" y="106" width="232" height="192" rx="12"/>
-<text class="eyebrow c-listen" x="50" y="134">1 · LISTEN</text>
-<text class="title" x="50" y="158">VAD &amp; Streaming STT</text>
-<text class="small" x="50" y="182">10-20 ms PCM frames in</text>
-<rect class="subcard" x="50" y="196" width="196" height="40" rx="8"/>
-<text class="mono" x="62" y="221">partials -&gt; EOT hint</text>
-<rect class="b-listen" x="50" y="244" width="196" height="40" rx="8"/>
-<text class="mono" x="62" y="269">final -&gt; commit turn</text>
+<!-- forward path -->
+<text class="eyebrow net" x="32" y="122">GOING FORWARD: THE STAGES OVERLAP</text>
 
-<!-- Stage 2: LLM + Clause Chunker -->
-<rect class="card" x="304" y="106" width="248" height="192" rx="12"/>
-<text class="eyebrow c-think" x="322" y="134">2 · THINK</text>
-<text class="title" x="322" y="158">LLM + Clause Chunker</text>
-<text class="small" x="322" y="182">Streams tokens immediately</text>
-<rect class="subcard" x="322" y="196" width="212" height="40" rx="8"/>
-<text class="mono" x="334" y="221">split on clause / .,?!</text>
-<rect class="b-think" x="322" y="244" width="212" height="40" rx="8"/>
-<text class="mono" x="334" y="269">normalize numbers &amp; IDs</text>
+<!-- stage 1 · LISTEN -->
+<clipPath id="c1"><rect x="32" y="138" width="206" height="152" rx="14"/></clipPath>
+<rect class="card" x="32" y="138" width="206" height="152" rx="14"/>
+<rect class="listen" x="32" y="138" width="206" height="5" clip-path="url(#c1)"/>
+<circle class="t-listen" cx="68" cy="180" r="22"/>
+<g class="ico s-listen" transform="translate(56 168)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="eyebrow listen" x="102" y="185">1 · LISTEN</text>
+<text class="h2" x="50" y="230">Hear the caller</text>
+<text class="desc" x="50" y="254">Speech-to-text sends</text>
+<text class="desc" x="50" y="275">words as they are said</text>
 
-<!-- Stage 3: Streaming TTS -->
-<rect class="card" x="592" y="106" width="216" height="192" rx="12"/>
-<text class="eyebrow c-speak" x="610" y="134">3 · SPEAK</text>
-<text class="title" x="610" y="158">Streaming TTS</text>
-<text class="small" x="610" y="182">Synthesizes clause 1 first</text>
-<rect class="subcard" x="610" y="196" width="180" height="40" rx="8"/>
-<text class="mono" x="622" y="221">keep context_id</text>
-<rect class="b-speak" x="610" y="244" width="180" height="40" rx="8"/>
-<text class="mono" x="622" y="269">PCM / mu-law chunks</text>
+<!-- stage 2 · THINK -->
+<clipPath id="c2"><rect x="302" y="138" width="206" height="152" rx="14"/></clipPath>
+<rect class="card" x="302" y="138" width="206" height="152" rx="14"/>
+<rect class="think" x="302" y="138" width="206" height="5" clip-path="url(#c2)"/>
+<circle class="t-think" cx="338" cy="180" r="22"/>
+<path class="think" transform="translate(326 168)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
+<text class="eyebrow think" x="372" y="185">2 · THINK</text>
+<text class="h2" x="320" y="230">Write the reply</text>
+<text class="desc" x="320" y="254">The model streams its</text>
+<text class="desc" x="320" y="275">reply in short phrases</text>
 
-<!-- Stage 4: Playout & Echo Reference -->
-<rect class="card" x="848" y="106" width="200" height="192" rx="12"/>
-<text class="eyebrow" x="866" y="134">4 · ENDPOINT</text>
-<text class="title" x="866" y="158">Buffer &amp; Playout</text>
-<text class="small" x="866" y="182">Jitter buffer to speaker</text>
-<rect class="subcard" x="866" y="196" width="164" height="40" rx="8"/>
-<text class="mono" x="878" y="221">render -&gt; AEC ref</text>
-<rect class="subcard" x="866" y="244" width="164" height="40" rx="8"/>
-<text class="mono" x="878" y="269">track spoken words</text>
+<!-- stage 3 · SPEAK -->
+<clipPath id="c3"><rect x="572" y="138" width="206" height="152" rx="14"/></clipPath>
+<rect class="card" x="572" y="138" width="206" height="152" rx="14"/>
+<rect class="speak" x="572" y="138" width="206" height="5" clip-path="url(#c3)"/>
+<circle class="t-speak" cx="608" cy="180" r="22"/>
+<g class="ico s-speak" transform="translate(596 168)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="eyebrow speak" x="642" y="185">3 · SPEAK</text>
+<text class="h2" x="590" y="230">Make the voice</text>
+<text class="desc" x="590" y="254">Speech synthesis starts</text>
+<text class="desc" x="590" y="275">on the first phrase</text>
 
-<!-- Forward arrows -->
-<path class="wire-listen" d="M264 264H298" marker-end="url(#arr-l)"/>
-<path class="wire-think" d="M552 264H586" marker-end="url(#arr-t)"/>
-<path class="wire-speak" d="M808 264H842" marker-end="url(#arr-s)"/>
+<!-- stage 4 · PLAY -->
+<clipPath id="c4"><rect x="842" y="138" width="206" height="152" rx="14"/></clipPath>
+<rect class="card" x="842" y="138" width="206" height="152" rx="14"/>
+<rect class="net" x="842" y="138" width="206" height="5" clip-path="url(#c4)"/>
+<circle class="t-net" cx="878" cy="180" r="22"/>
+<g class="ico s-net" transform="translate(866 168)"><path d="M4 6h16M4 12h16M4 18h10"/></g>
+<text class="eyebrow net" x="912" y="185">4 · PLAY</text>
+<text class="h2" x="860" y="230">Play the audio</text>
+<text class="desc" x="860" y="254">Small chunks queue up</text>
+<text class="desc" x="860" y="275">and play as they arrive</text>
+<path class="flow" d="M242 214H296" marker-end="url(#a)"/>
+<text class="mono" x="270" y="205" text-anchor="middle">words</text>
+<path class="flow" d="M512 214H566" marker-end="url(#a)"/>
+<text class="mono" x="540" y="205" text-anchor="middle">text</text>
+<path class="flow" d="M782 214H836" marker-end="url(#a)"/>
+<text class="mono" x="810" y="205" text-anchor="middle">audio</text>
 
-<!-- Barge-in cancel bar -->
-<rect class="b-danger" x="32" y="330" width="1016" height="136" rx="12"/>
-<text class="eyebrow c-danger" x="52" y="358">BARGE-IN CANCEL WIRE (WHEN CONFIRMED CALLER SPEECH INTERRUPTS PLAYBACK)</text>
+<!-- interruption: cancel in order -->
+<rect class="zonewd" x="32" y="316" width="1016" height="188" rx="14"/>
+<text class="eyebrow warn" x="56" y="350">WHEN THE CALLER INTERRUPTS: THREE THINGS CANCEL TOGETHER, IN THIS ORDER</text>
+<rect class="card" x="56" y="368" width="284" height="114" rx="14"/>
+<circle class="node" cx="90" cy="406" r="15"/>
+<text class="name" x="90" y="411.5" text-anchor="middle">1</text>
+<text class="h2" x="118" y="413">Flush queued audio</text>
+<text class="desc" x="74" y="448">Clear what is still waiting to</text>
+<text class="desc" x="74" y="469">play on the phone line or browser.</text>
+<rect class="card" x="398" y="368" width="284" height="114" rx="14"/>
+<circle class="node" cx="432" cy="406" r="15"/>
+<text class="name" x="432" y="411.5" text-anchor="middle">2</text>
+<text class="h2" x="460" y="413">Close speech stream</text>
+<text class="desc" x="416" y="448">End text-to-speech and drop any</text>
+<text class="desc" x="416" y="469">chunks that arrive late.</text>
+<rect class="card" x="740" y="368" width="284" height="114" rx="14"/>
+<circle class="node" cx="774" cy="406" r="15"/>
+<text class="name" x="774" y="411.5" text-anchor="middle">3</text>
+<text class="h2" x="802" y="413">Cancel the reply</text>
+<text class="desc" x="758" y="448">Stop the model writing words</text>
+<text class="desc" x="758" y="469">that nobody will hear now.</text>
+<path class="dash" d="M344 425H392" marker-end="url(#aw)"/>
+<path class="dash" d="M686 425H734" marker-end="url(#aw)"/>
 
-<path class="wire-cancel" d="M248 392H928"/>
-<path class="wire-cancel" d="M928 392V304" marker-end="url(#arr-c)"/>
-<path class="wire-cancel" d="M700 392V304" marker-end="url(#arr-c)"/>
-<path class="wire-cancel" d="M428 392V304" marker-end="url(#arr-c)"/>
-
-<text class="body" x="52" y="396">Caller speaks</text>
-<text class="small" x="52" y="418">VAD + turn filter</text>
-<text class="small" x="52" y="438">ignores echo/coughs</text>
-
-<text class="mono c-danger" x="342" y="422">3. Cancel LLM stream</text>
-<text class="small" x="342" y="442">Keep uncommitted tools separate</text>
-
-<text class="mono c-danger" x="614" y="422">2. Close TTS context</text>
-<text class="small" x="614" y="442">Stop billing &amp; stale chunks</text>
-
-<text class="mono c-danger" x="840" y="422">1. Flush audio buffer</text>
-<text class="small" x="840" y="442">Clear Twilio / WebRTC queue</text>
-
-<text class="foot" x="32" y="498">Never assume stopping TTS undid an in-flight tool call: reconcile pending business actions in a separate state ledger.</text>
+<!-- actions already sent -->
+<rect class="strip" x="32" y="526" width="1016" height="62" rx="14"/>
+<g class="ico s-warn" transform="translate(56 545)"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.6h.01"/></g>
+<text class="h2" x="96" y="554">Actions already sent keep running.</text>
+<text class="desc" x="96" y="575">A payment, booking or transfer already sent to another system is not undone by these steps. Check its status separately.</text>
 </svg>

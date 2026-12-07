@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 832" width="1080" height="832" role="img" aria-labelledby="t d">
 <title id="t">Who does what in a voice agent</title>
-<desc id="d">The voice agent stack by provider type. Managed platforms (category A: Vapi, Retell, Bland, ElevenAgents, Mistral, Genesys) bundle everything behind a dashboard or API, billed per minute. Orchestration frameworks (category C: LiveKit Agents, Pipecat, TEN, Cloudflare Agents, jambonz) are open-source code that wires the pieces together. In the middle, turn detection and audio cleanup (category G, turn-taking and audio: Silero VAD, LiveKit turn detector, Pipecat Smart Turn, Krisp, ai-coustics) feeds either a cascade of streaming speech-to-text (D: Deepgram, AssemblyAI, Speechmatics, Soniox), a large language model (I: OpenAI, Anthropic, Google, Groq, Cerebras) and text-to-speech (E: ElevenLabs, Cartesia, Rime, MiniMax), or one speech-to-speech model (B: OpenAI Realtime, Gemini Live, Nova Sonic, Phonic, Grok). Underneath, phone and transport providers (F: Twilio, Telnyx, Vonage, Plivo, SignalWire, Sinch, and WebRTC from LiveKit, Daily and Agora) carry the call. Alongside, testing and monitoring tools (H: Coval, Hamming, Cekura, Roark, Langfuse, plus framework test tools) cover the whole stack. Names are examples, not rankings; checked November 16, 2026.</desc>
+<desc id="d">The voice agent stack by provider type. Managed platforms (category A: Vapi, Retell, Bland, ElevenAgents, Mistral, Genesys) bundle everything behind a dashboard or API, billed per minute. Orchestration frameworks (category C: LiveKit Agents, Pipecat, TEN, Cloudflare Agents, jambonz) are open-source code that wires the pieces together. In the middle, turn detection and audio cleanup (category G, turn-taking and audio: Silero VAD, LiveKit turn detector, Pipecat Smart Turn, Krisp, ai-coustics) feeds either a cascade of streaming speech-to-text (D: Deepgram, AssemblyAI, Speechmatics, Soniox), a large language model (I: OpenAI, Anthropic, Google, Groq, Cerebras) and text-to-speech (E: ElevenLabs, Cartesia, Rime, MiniMax, CAMB.AI), or one speech-to-speech model (B: OpenAI Realtime, Gemini Live, Nova Sonic, Phonic, Grok). Underneath, phone and transport providers (F: Twilio, Telnyx, Plivo, Azure ACS, Asterisk, and WebRTC from LiveKit and Daily) carry the call. Alongside, testing and monitoring tools (H: Coval, Hamming, Cekura, Roark, Langfuse, plus framework test tools) cover the whole stack. Names are examples, not rankings; checked December 7, 2026.</desc>
 <!-- Edit freely. Bands (A, C, F, H) are neutral; pipeline cards take their stage colour. Letters match the categories in docs/landscape.md. -->
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
 <style>
@@ -50,7 +50,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="bar-speak" x="659.0" y="334" width="189.0" height="5" clip-path="url(#clip-e)"/>
 <text class="eyebrow e-speak" x="677.0" y="366">E · TEXT-TO-SPEECH</text>
 <text class="desc" x="677.0" y="391"><tspan x="677.0" dy="0">Speaks the reply,</tspan><tspan x="677.0" dy="21">streaming as it goes.</tspan></text>
-<text class="names" x="677.0" y="443"><tspan x="677.0" dy="0">ElevenLabs, Cartesia,</tspan><tspan x="677.0" dy="21">Rime, MiniMax, CAMB.AI</tspan></text>
+<text class="names" x="677.0" y="443"><tspan x="677.0" dy="0">ElevenLabs, Cartesia,</tspan><tspan x="677.0" dy="21">Rime, MiniMax,</tspan><tspan x="677.0" dy="21">CAMB.AI</tspan></text>
 <path class="arrow" d="M223.0 420.0H237.0" marker-end="url(#ah)"/>
 <path class="arrow" d="M432.0 420.0H446.0" marker-end="url(#ah)"/>
 <path class="arrow" d="M641.0 420.0H655.0" marker-end="url(#ah)"/>
@@ -64,7 +64,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="names" x="259.0" y="634"><tspan x="259.0" dy="0">OpenAI Realtime, Gemini Live, Nova Sonic, Phonic, Grok</tspan></text>
 <path class="arrow" d="M223.0 598.0H237.0" marker-end="url(#ah)"/>
 <text class="desc small" x="50" y="590"><tspan x="50" dy="0">Often built into</tspan><tspan x="50" dy="21">frameworks and</tspan><tspan x="50" dy="21">realtime models.</tspan></text>
-<rect class="pill" x="522.5" y="513.0" width="44" height="26" rx="13"/>
+<rect class="pill" x="522.5" y="511.0" width="44" height="30" rx="15"/>
 <text class="mono ink2" x="544.5" y="531.0" text-anchor="middle">or</text>
 <rect class="band" x="32" y="674" width="816" height="96" rx="14"/>
 <text class="eyebrow ink" x="52" y="704">F · PHONE AND TRANSPORT</text>
@@ -74,5 +74,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="eyebrow ink" x="886" y="134"><tspan x="886" dy="0">H · TESTING AND</tspan><tspan x="886" dy="20">MONITORING</tspan></text>
 <text class="desc" x="886" y="194"><tspan x="886" dy="0">Simulates callers,</tspan><tspan x="886" dy="21">scores calls and</tspan><tspan x="886" dy="21">traces what went</tspan><tspan x="886" dy="21">wrong, across the</tspan><tspan x="886" dy="21">whole stack.</tspan></text>
 <text class="names" x="886" y="318"><tspan x="886" dy="0">Coval</tspan><tspan x="886" dy="23">Hamming</tspan><tspan x="886" dy="23">Cekura</tspan><tspan x="886" dy="23">Roark</tspan><tspan x="886" dy="23">Langfuse</tspan><tspan x="886" dy="23"></tspan><tspan x="886" dy="23">Plus the test tools</tspan><tspan x="886" dy="23">built into LiveKit</tspan><tspan x="886" dy="23">and Pipecat.</tspan></text>
-<text class="foot" x="32" y="804">Names are examples in each category, not rankings. Checked November 16, 2026. The guide covers 200 products, with prices where published.</text>
+<text class="foot" x="32" y="804">Names are examples in each category, not rankings. Checked December 7, 2026. The guide covers 212 products, with prices where published.</text>
 </svg>

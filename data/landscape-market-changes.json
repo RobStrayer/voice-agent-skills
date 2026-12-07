@@ -1021,19 +1021,19 @@
   },
   {
     "id": "j2-assemblyai-voice-agent-api",
-    "date": "2026-04-25",
+    "date": "2026-04-29",
     "vendors": [
       "AssemblyAI"
     ],
     "event_type": "launch",
     "headline": "AssemblyAI launches Voice Agent API, a single-WebSocket voice agent pipeline at $4.50 per hour all-in",
-    "detail": "AssemblyAI's changelog dated April 25, 2026 introduces the Voice Agent API, a pipeline on AssemblyAI's own models over one WebSocket. It states one all-in rate of $4.50 per hour covering speech understanding, LLM reasoning and voice generation, with server-side turn detection.",
+    "detail": "AssemblyAI's changelog dated April 29, 2026 introduces the Voice Agent API, a pipeline on AssemblyAI's own models over one WebSocket. It states one all-in rate of $4.50 per hour covering speech understanding, LLM reasoning and voice generation, with server-side turn detection. The API was later deprecated: see x-assemblyai-voice-agent-api-deprecated.",
     "why_it_matters_for_builders": "Adds a bundled, per-hour priced voice agent endpoint from an STT vendor, alongside similar bundles from other vendors.",
     "sources": [
       "https://www.assemblyai.com/changelog"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-09-30"
+    "checked_at": "2026-12-07"
   },
   {
     "id": "j2-cartesia-ink2-sonic35-ga",
@@ -1313,16 +1313,16 @@
       "PolyAI"
     ],
     "event_type": "model_release",
-    "headline": "PolyAI introduces Dialog-RSN-1, an audio-native dialog model; a self-serve API is on its pricing page by October 30",
-    "detail": "PolyAI's blog post (datePublished 2026-07-30) introduces Dialog-RSN-1, a model that takes the caller's audio directly and handles turn taking, recognition, function calling and the response; existing PolyAI customers could enable it that day. On 2026-10-30 PolyAI's pricing page offers a self-serve Dialog-RSN-1 API at $0.02 per connected minute plus text tokens, with voice output free until November 19. The date the self-serve API opened was not established; the API limits page applies its session limits from 2026-10-20.",
-    "why_it_matters_for_builders": "A contact-center vendor now sells its model directly through a Realtime-style WebSocket API, priced per connected minute; English only at launch.",
+    "headline": "PolyAI introduces Dialog-RSN-1, an audio-native dialog model, and lists a model API at 2 cents per minute plus text tokens",
+    "detail": "PolyAI's blog post (datePublished 2026-07-30) introduces Dialog-RSN-1, a model that takes the caller's audio directly and handles turn taking, recognition, function calling and the response; existing PolyAI customers could enable it that day. PolyAI's pricing page read on 2026-12-07 lists a Dialog-RSN-1 model API at 2 cents per minute plus text tokens, and its API limits page lists text tokens at $2.00 per million input, $0.20 per million cached input and $5.00 per million output. The earlier pricing-page line that voice output was free until November 19 was no longer on the page. The date the self-serve API opened was not established; the API limits page applies its session limits from 2026-10-20.",
+    "why_it_matters_for_builders": "A contact-center vendor sells its model directly through a Realtime-style WebSocket API, priced per connected minute plus text tokens.",
     "sources": [
       "https://poly.ai/blog/polyai-dialog-rsn-1",
       "https://poly.ai/pricing",
       "https://docs.poly.ai/api-reference/dialog-rsn-1/limits.md"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-10-30"
+    "checked_at": "2026-12-07"
   },
   {
     "id": "x-ovh-completes-gladia",
@@ -1348,15 +1348,15 @@
       "Cartesia"
     ],
     "event_type": "deprecation",
-    "headline": "Cartesia will stop hosting Line SDK agents on December 1, 2026 and introduces Managed Agents",
-    "detail": "Cartesia's August 2026 changelog says it stops hosting Line SDK agents on December 1, 2026; self-hosted agents are not affected and existing agents keep running until then. The same entry introduces Cartesia Managed Agents, configured by UI or API, and a migration guide maps Line features to it.",
-    "why_it_matters_for_builders": "Hosted Line code agents need a rebuild as Managed Agents, or self-hosting, before December 1, 2026.",
+    "headline": "Cartesia stops hosting Line SDK agents on January 1, 2027 (moved from December 1, 2026) and introduces Managed Agents",
+    "detail": "Cartesia's 2026 changelog introduces Cartesia Managed Agents, configured by UI or API, and says Cartesia stops hosting Line SDK agents; its entries read January 1, 2027, and one says the date was pushed back from December 1, 2026 (the date of that entry is not shown on the page read December 7, 2026). Self-hosted agents are not affected and existing agents keep running until the date. A migration guide maps Line features to Managed Agents. The changelog also lists Managed Agents at $0.03 per minute through December 31, 2026; the pricing page shows the previous price of $0.06 per minute.",
+    "why_it_matters_for_builders": "Hosted Line code agents need a rebuild as Managed Agents, or self-hosting, before January 1, 2027.",
     "sources": [
       "https://docs.cartesia.ai/changelog/2026",
       "https://docs.cartesia.ai/agents/migrate-from-line-sdk"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-09-30"
+    "checked_at": "2026-12-07"
   },
   {
     "id": "x-lmnt-shutdown",
@@ -1687,15 +1687,17 @@
     ],
     "event_type": "shutdown",
     "headline": "Hume AI announces the sunset of its EVI and text-to-speech APIs, with access ending November 13, 2026",
-    "detail": "Hume's API changelog entry dated October 2, 2026 says it is sunsetting the TTS and EVI APIs. Access ends November 13, 2026 at 12:01 a.m. EST, both APIs stay supported until then, and account data is permanently deleted afterwards. The EVI and TTS docs carry the same banner, and on October 30, 2026 hume.ai/pricing redirected to the home page.",
+    "detail": "Hume's API changelog entry dated October 2, 2026 says it is sunsetting the TTS and EVI APIs. Access ends November 13, 2026 at 12:01 a.m. EST, both APIs stay supported until then, and account data is permanently deleted afterwards. The entry was on Hume's changelog when read on October 30, 2026 and is in an Internet Archive copy captured October 3, 2026. It is no longer on dev.hume.ai/changelog (checked December 7, 2026), and the former EVI and TTS docs addresses now show the Audio Decisions page. AudioStack's changelog entry, whose URL is dated October 5, 2026, says Hume has announced it is shutting down its TTS and EVI APIs with access ending on 13 November 2026. On October 30, 2026 the EVI and TTS docs carried the same banner and hume.ai/pricing redirected to the home page.",
     "why_it_matters_for_builders": "Agents on Hume EVI or Octave TTS must move to another provider and export any data before November 13, 2026.",
     "sources": [
+      "http://web.archive.org/web/20261003165626/https://dev.hume.ai/changelog",
+      "https://docs.audiostack.ai/changelog/5th-oct-2026-deprecated-hume-and-elevenlabs-voices",
       "https://dev.hume.ai/changelog",
       "https://dev.hume.ai/docs/speech-to-speech-evi/overview",
       "https://dev.hume.ai/docs/text-to-speech-tts/overview"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-10-30"
+    "checked_at": "2026-12-07"
   },
   {
     "id": "x-amazon-nova-2-5-sonic",
@@ -1840,13 +1842,172 @@
     ],
     "event_type": "shutdown",
     "headline": "Hume AI shuts down EVI and Octave TTS APIs on November 13, 2026 after launching Audio Decisions API",
-    "detail": "Hume's October 2, 2026 notice ended access to EVI and Octave TTS on November 13, 2026 at 12:01 a.m. EST and removed HumeAI/mcp-server-hume. On November 2, 2026 Hume launched its Audio Decisions API ($0.47 per 1M input tokens) for scoring and querying audio recordings.",
+    "detail": "Hume's October 2, 2026 notice set the end of access to EVI and Octave TTS at November 13, 2026, 12:01 a.m. EST. Hume's own notice is no longer on its changelog (checked December 7, 2026); an Internet Archive copy and AudioStack's changelog record it, and the former EVI and TTS docs addresses now show the Audio Decisions page. The HumeAI/mcp-server-hume repository on GitHub returns 404 (checked December 7, 2026). On November 2, 2026 Hume launched its Audio Decisions API ($0.47 per 1M input tokens) for scoring and querying audio recordings.",
     "why_it_matters_for_builders": "Speaking agents on Hume EVI or Octave TTS must migrate to another voice provider; Hume's current API is post-call/recording analysis only.",
     "sources": [
+      "http://web.archive.org/web/20261003165626/https://dev.hume.ai/changelog",
+      "https://docs.audiostack.ai/changelog/5th-oct-2026-deprecated-hume-and-elevenlabs-voices",
       "https://dev.hume.ai/changelog",
       "https://dev.hume.ai/audio-decisions/changelog"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-11-16"
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-dynatrace-completes-arize",
+    "date": "2026-10-01",
+    "vendors": [
+      "Arize",
+      "Dynatrace"
+    ],
+    "event_type": "acquisition",
+    "headline": "Dynatrace completes its acquisition of Arize, maker of Phoenix and Arize AX",
+    "detail": "Dynatrace's press release dated October 1, 2026 says it completed the acquisition of Arize. It says Arize will keep supporting Phoenix (open source) and AX (enterprise), and that Arize capabilities will be integrated into Dynatrace over time.",
+    "why_it_matters_for_builders": "Teams that trace or evaluate voice agents with Phoenix or Arize AX now depend on a Dynatrace-owned vendor. The release commits to supporting both products but gives no integration timeline.",
+    "sources": [
+      "https://www.dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize/"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-assemblyai-voice-agent-api-deprecated",
+    "date": "2026-10-28",
+    "vendors": [
+      "AssemblyAI"
+    ],
+    "event_type": "deprecation",
+    "headline": "AssemblyAI deprecates its Voice Agent API; full retirement on February 1, 2027",
+    "detail": "AssemblyAI's changelog entry dated October 28, 2026 says the Voice Agent API is deprecated, will be fully retired on February 1, 2027, and keeps running for existing customers until then while they migrate. The API had launched on April 29, 2026 at one all-in rate of $4.50 per hour.",
+    "why_it_matters_for_builders": "Teams on the Voice Agent API need another voice-agent stack, or AssemblyAI streaming speech-to-text with their own language model and voice, before February 1, 2027.",
+    "sources": [
+      "https://www.assemblyai.com/changelog",
+      "https://www.assemblyai.com/docs/deprecations"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-deepgram-acquires-daily",
+    "date": "2026-10-29",
+    "vendors": [
+      "Deepgram",
+      "Daily",
+      "Pipecat"
+    ],
+    "event_type": "acquisition",
+    "headline": "Deepgram announces it is acquiring Daily, maker of Pipecat, and an independent Pipecat Foundation",
+    "detail": "Deepgram's release and Daily's post, both dated October 29, 2026, announce that Deepgram is acquiring Daily. Daily's post says Pipecat will remain open source and vendor neutral, an independent Pipecat Foundation is being established under a steering committee that includes companies that compete with Deepgram, Deepgram will sell, support and develop Daily's current products, and Deepgram is adopting Pipecat as the core of its new voice AI products. Deepgram's llms.txt file, last updated 2026-11-20, says Deepgram acquired Daily; no closing date was found.",
+    "why_it_matters_for_builders": "Pipecat and Daily's WebRTC, SIP and PSTN products now sit with a speech vendor. The Pipecat Foundation was described as being established, and its existence was not confirmed.",
+    "sources": [
+      "https://deepgram.com/blog/daily-pipecat-deepgram",
+      "https://www.daily.co/blog/deepgram-is-acquiring-daily-and-establishing-an-independent-pipecat-foundation",
+      "https://deepgram.com/llms.txt"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-salesforce-signs-cresta",
+    "date": "2026-11-02",
+    "vendors": [
+      "Salesforce",
+      "Cresta"
+    ],
+    "event_type": "acquisition",
+    "headline": "Salesforce signs a definitive agreement to acquire Cresta; close expected February to April 2027",
+    "detail": "Futurum Group's analyst note dated November 3, 2026 reports that Salesforce announced a definitive agreement to acquire Cresta on November 2, 2026. Cresta sells voice agents, live guidance for human agents and conversation analytics. The note says close is expected in the first quarter of Salesforce's fiscal 2028 (February to April 2027), subject to regulatory approval, and that Salesforce did not disclose a price. Salesforce's own announcement page did not load when checked on December 7, 2026, so this is recorded from the analyst note.",
+    "why_it_matters_for_builders": "The deal is pending, so Cresta is still listed as an independent product. Cresta customers on non-Salesforce contact center platforms can ask what support is committed after close.",
+    "sources": [
+      "https://futurumgroup.com/insights/salesforce-moves-to-acquire-cresta/"
+    ],
+    "evidence_grade": "single-source",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-elevenlabs-acquires-kotoba",
+    "date": "2026-11-16",
+    "vendors": [
+      "ElevenLabs",
+      "Kotoba"
+    ],
+    "event_type": "acquisition",
+    "headline": "ElevenLabs announces it is acquiring Kotoba, a Japanese voice AI lab",
+    "detail": "Kotoba's news page dated November 16, 2026 and ElevenLabs' blog post both announce the acquisition and both say it is expected to close later in Q4 2026, subject to customary regulatory approvals and closing conditions. ElevenLabs' post says Kotoba's voice model Koto covers Japanese text-to-speech, speech-to-text and speech-to-speech interpretation, and that Salesforce's Agentforce Voice uses it for Japanese conversations. The date of ElevenLabs' post is not shown on the page.",
+    "why_it_matters_for_builders": "Adds Japanese voice research to ElevenLabs. The deal had not closed when the posts were published.",
+    "sources": [
+      "https://elevenlabs.io/blog/kotoba",
+      "https://site.kotoba.tech/news/kotoba-is-joining-elevenlabs"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-elevenlabs-scribe-price-cut-2026-11",
+    "date": "2026-11-17",
+    "vendors": [
+      "ElevenLabs"
+    ],
+    "event_type": "pricing_change",
+    "headline": "ElevenLabs lists every Scribe model at $0.20 per hour batch and $0.22 per hour realtime",
+    "detail": "ElevenLabs' changelog for November 17, 2026 says Speech to Text costs $0.20 per hour of audio for batch transcription and $0.22 per hour for realtime transcription, for every Scribe model on all self-serve and Business plans. It says Enterprise pricing is unchanged.",
+    "why_it_matters_for_builders": "Lowers the stated hourly price of ElevenLabs speech-to-text for self-serve and Business plans; the changelog does not give the previous rates in the same entry.",
+    "sources": [
+      "https://elevenlabs.io/docs/changelog/2026/11/17"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-assemblyai-stt-3-7",
+    "date": "2026-11-18",
+    "vendors": [
+      "AssemblyAI"
+    ],
+    "event_type": "model_release",
+    "headline": "AssemblyAI releases AssemblyAI-STT-3.7 in realtime, realtime-agent and pre-recorded variants",
+    "detail": "AssemblyAI's changelog entry dated November 18, 2026 introduces AssemblyAI-STT-3.7 in three variants covering 32 languages: Realtime at $0.30 per hour, Realtime-Agent at $0.45 per hour, and a pre-recorded model at $0.21 per hour. It says Universal-Streaming and Universal-Streaming Multilingual are replaced, Universal-3 Pro and Universal-3.5 Pro (pre-recorded) are deprecated with a retirement date to be announced, and Universal-3.5 Pro Realtime retires on February 1, 2027. AssemblyAI's models reference gives November 17 as the release date, and its deprecations page also lists Universal-Streaming English and Multilingual with a tentative retirement of February 1, 2027. The vendor's accuracy and latency figures are vendor claims.",
+    "why_it_matters_for_builders": "Streaming speech-to-text on the Universal-Streaming models needs a move to an STT-3.7 realtime model, set through the speech_model parameter, before the retirement date.",
+    "sources": [
+      "https://www.assemblyai.com/changelog",
+      "https://www.assemblyai.com/docs/getting-started/models",
+      "https://www.assemblyai.com/docs/deprecations"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-openai-gpt-live-1-1",
+    "date": "2026-11-19",
+    "vendors": [
+      "OpenAI"
+    ],
+    "event_type": "model_release",
+    "headline": "OpenAI releases gpt-live-1.1; gpt-live-1 is deprecated with shutdown on June 1, 2027",
+    "detail": "OpenAI's changelog entry dated November 19 lists GPT-Live-1.1 as improving pronunciation, accent consistency and transcription in multilingual voice conversations, usable in an existing Live session configuration, and adds a standby setting for GPT-Live-1 and GPT-Live-1.1 WebRTC sessions. OpenAI's deprecations page lists gpt-live-1 as deprecated with a notice date of December 1, 2026 and shutdown on June 1, 2027, with gpt-live-1.1 as the replacement.",
+    "why_it_matters_for_builders": "Live API sessions on gpt-live-1 need to move to gpt-live-1.1 before June 1, 2027.",
+    "sources": [
+      "https://developers.openai.com/api/docs/changelog",
+      "https://developers.openai.com/api/docs/deprecations"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-gemini-4-live-release",
+    "date": "2026-12-02",
+    "vendors": [
+      "Google"
+    ],
+    "event_type": "model_release",
+    "headline": "Google releases gemini-4-live and gemini-4-live-translate on the Gemini Live API",
+    "detail": "Google's Gemini API changelog entry dated December 2, 2026 releases gemini-4-live on the Live API. Google says omitting thinking_level (or setting MINIMAL) gives over 3x faster time to first audio than Gemini 3.8 Live (vendor claim), and lists an extended voice library, Proactive Video, mid-session instruction and tool updates and upgraded telephony voice activity detection. It says token pricing matches Gemini 3.8 Live. The same entry releases gemini-4-live-translate for speech-to-speech translation across more than 70 languages, priced as Gemini 3.5 Live Translate.",
+    "why_it_matters_for_builders": "A new default Live API model at the same token price as Gemini 3.8 Live; the retirement dates of the older Live models are in the Gemini API deprecations page.",
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/changelog",
+      "https://ai.google.dev/gemini-api/docs/pricing"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-07"
   }
 ]

@@ -1,6 +1,6 @@
 # Maintaining the collection
 
-Reviewed: 2026-11-30 UTC.
+Reviewed: 2026-12-07 UTC.
 
 Keep source links current, repair stale guidance, and add skills that help with
 real voice engineering work. A review should produce a change only when there is

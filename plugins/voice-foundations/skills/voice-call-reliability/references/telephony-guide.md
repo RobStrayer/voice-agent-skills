@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Call reliability skill](../SKILL.md)
 
-Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
+Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. The Twilio Media Streams DTMF paragraph was re-checked on December 7, 2026. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
 
 ## Contents
 
@@ -80,7 +80,7 @@ Record codec, rate, channel count, byte encoding, packet/frame duration, timesta
 
 Twilio's Media Streams protocol currently specifies μ-law audio at 8 kHz with one channel. Outbound media is base64-wrapped raw audio, and playback is buffered. A returned `mark` may follow `clear` for discarded audio, so correlate media, mark names, and clear operations before claiming playback. Even normal completion evidence is different from a caller-side recording of audible onset. [WebSocket message contract](https://www.twilio.com/docs/voice/media-streams/websocket-messages).
 
-Twilio distinguishes unidirectional and bidirectional streams. Bidirectional streaming exposes the inbound track to the application; its DTMF support is inbound, from Twilio to the media server. Do not assume the same socket sends keypad tones to an external IVR or provides a separate recording of the bot's outbound track. Verify the exact DTMF mechanism and destination leg. [Media Streams overview](https://www.twilio.com/docs/voice/media-streams).
+Twilio distinguishes unidirectional and bidirectional streams. Bidirectional streaming exposes the inbound track to the application and reports keys the caller presses as `dtmf` messages. Since December 3, 2026 the server can also send a `dtmf` message with a `digits` string (`0`-`9`, `A`-`D`, `*`, `#`; `w` pauses 0.5 s and `W` pauses 1 s) to play tones into the call, for example to work through an IVR on an outbound call. Twilio plays `dtmf` and `media` messages in the order sent, so follow the digits with a `mark` to learn when they finished. A `clear` also removes digits Twilio has not sent yet, so a barge-in that clears audio can cut a digit string short. Unidirectional streams cannot send. Do not assume the socket provides a separate recording of the bot's outbound track, and test that the far-end IVR changed state, not only that the tones were sent. [Send a DTMF message](https://www.twilio.com/docs/voice/media-streams/websocket-messages#send-a-dtmf-message), [changelog](https://www.twilio.com/en-us/changelog/media-streams-now-supports-sending-dtmf-tones-to-a-call), [Media Streams overview](https://www.twilio.com/docs/voice/media-streams).
 
 For jambonz, select the parser and evidence for the actual path:
 

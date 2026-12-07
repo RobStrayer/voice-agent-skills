@@ -44,7 +44,7 @@ Then a short "How you talk" block, because clean prose is what makes a voice sou
 
 End with a quiet self-check before each answer: is this in scope, and is the caller fishing for how the agent works?
 
-**# Context** (only if the user gave static facts). What the business does, hours, callback number, policies, stated plainly.
+**# Context** (only if the user gave static facts). What the business does, hours, callback number, policies, stated plainly. Longer reference material, such as FAQs and full policy documents, goes in the knowledge base instead (see the cartesia-agents-knowledge-base skill).
 
 **# Objectives.** Goals and preconditions, not a numbered script, so the agent can follow how the call actually goes. Say what the agent needs before it can help, what a good outcome is, and what to do when the caller is unclear or the agent can't finish something itself. Tell it to use anything the caller already volunteered rather than asking again. If it handles several kinds of request, say how to tell them apart from the opening. Attach short sample lines to the actions that need them; they show the register and are not lines to recite. Cover how the call ends: check there's nothing else, then close warmly.
 
@@ -57,7 +57,7 @@ The request's jobs ("book appointments", "check order status") go in Objectives.
 - **Plain text.** Pace with punctuation only. SSML and tags (`<break>`, `<emotion>`, `[laughter]`) work differently per voice, and a streamed partial tag can be read aloud.
 - **Variables for anything per call.** A bracketed placeholder like `[caller name]` is read out as written. See [Variables](#variables).
 - **Only what the agent can do.** Describe a lookup, booking, transfer, or hang-up only if the matching tool is attached. If the user wants the action, add the tool with the cartesia-agents skill first, then say in Objectives when to use it and what to do if it fails. Until then, Objectives say what the agent offers instead: "I can't see that from here, but I can take your details and have someone call you back." Without an end call tool, ending a call means saying goodbye and stopping.
-- **Settings in the config.** Change these in the config, not the prompt: the voice (`config.audio.output.voice_id`), the model, tools and system tools, the knowledge base, and call behavior such as turn-taking, interruptions, speed, and pronunciation. The language the agent speaks follows its voice: to change language, write the prompt in the new language and pick a voice that speaks it.
+- **Settings in the config.** Change these in the config, not the prompt: the voice (`config.audio.output.voice_id`), the model, tools and system tools, the knowledge base, and call behavior such as turn-taking, interruptions, speed, and pronunciation. The languages the agent speaks are set in `config.language`; write the introduction in its primary language. To add or change languages, see the cartesia-agents-multilingual skill.
 
 ## Variables
 

@@ -2,11 +2,11 @@
 
 [Home](../README.md) / Skill catalog
 
-**43 bundled skills** · **13 original foundations** · **30 provider skills**
+**46 bundled skills** · **13 original foundations** · **33 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
-Reviewed: **2026-11-30 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
+Reviewed: **2026-12-07 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
 
 ## Choose your starting point
 
@@ -77,7 +77,7 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
-| [agents](https://github.com/elevenlabs/skills/blob/main/agents/SKILL.md) | Build and configure conversational agents, tools, procedures, widgets, and phone integrations. | [Snapshot](../skills/elevenlabs/agents/SKILL.md) |
+| [agents](https://github.com/elevenlabs/skills/blob/main/agents/SKILL.md) | Build and configure conversational agents, tools, procedures, widgets, and phone integrations, or define an agent with its tools and workflow as code and push it from the SDK. Pushing also updates the agent's tools, which ElevenLabs does not version: the change reaches every agent and branch that uses them. | [Snapshot](../skills/elevenlabs/agents/SKILL.md) |
 | [dubbing](https://github.com/elevenlabs/skills/blob/main/dubbing/SKILL.md) | Translate and dub recorded speech. | [Snapshot](../skills/elevenlabs/dubbing/SKILL.md) |
 | [realtime](https://github.com/elevenlabs/skills/blob/main/realtime/SKILL.md) | Switch an ElevenAgents agent to an Eleven Realtime model, or move a browser app from OpenAI Realtime to ElevenLabs' compatible API. | [Snapshot](../skills/elevenlabs/realtime/SKILL.md) |
 | [speech-engine](https://github.com/elevenlabs/skills/blob/main/speech-engine/SKILL.md) | Add real-time voice to an agent runtime you own: Speech Engine handles speech-to-text and text-to-speech while your server supplies the replies. | [Snapshot](../skills/elevenlabs/speech-engine/SKILL.md) |
@@ -89,7 +89,7 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/f828f8ee766036225b64c618fac1202337f5b486). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
+Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/2a0bc1b03965fc70e6ae1990ccb877da4e2187fe). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -138,7 +138,7 @@ Current source: [pipecat-ai/skills](https://github.com/pipecat-ai/skills/tree/ma
 
 ## Cartesia
 
-Official Cartesia speech API and Managed Agents workflows. Requires Cartesia service access. Cartesia removed `cartesia-line` upstream on November 3, 2026 ahead of its Line SDK hosted-agent sunset, and on November 24, 2026 added three skills for Cartesia Managed Agents. The agents skill works through the hosted Cartesia MCP server, where a configuration change goes live at once, calls ring real people and phone numbers cost money; it tells the agent to make changes on a separate dev agent and to confirm with the user first.
+Official Cartesia speech API and Managed Agents workflows. Requires Cartesia service access. Cartesia removed `cartesia-line` upstream on November 3, 2026 ahead of its Line SDK hosted-agent sunset, added three skills for Cartesia Managed Agents on November 24, 2026, added two more for agent tools and knowledge bases on December 1, 2026, and added one for multilingual agents on December 7, 2026. The agents skills work through the hosted Cartesia MCP server, where a configuration change goes live at once, calls ring real people and phone numbers cost money; they tell the agent to make changes on a separate dev agent and to confirm with the user first. Tools and knowledge documents are shared between agents, so editing one changes every agent that uses it, with no version to roll back to.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
@@ -146,11 +146,14 @@ Official Cartesia speech API and Managed Agents workflows. Requires Cartesia ser
 | [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Build, test and improve Cartesia Managed Agents through the Cartesia MCP server: dev-agent workflow, call review, tools, knowledge, phone numbers and going live. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
 | [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Work out what a new voice agent should do and write it up as an agent brief with success checks and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
 | [cartesia-agents-prompting](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-prompting/SKILL.md) | Write or revise a Cartesia voice agent's instructions and introduction for spoken delivery, with a worked example prompt. | [Snapshot](../skills/cartesia/cartesia-agents-prompting/SKILL.md) |
+| [cartesia-agents-tools](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-tools/SKILL.md) | Add, change and debug the tools a Cartesia Managed Agent calls: system tools, webhook tools and client tools, their execution settings, mock endpoints and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-tools/SKILL.md) |
+| [cartesia-agents-knowledge-base](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-knowledge-base/SKILL.md) | Create, organize, edit and test the knowledge base documents a Cartesia Managed Agent searches during calls. | [Snapshot](../skills/cartesia/cartesia-agents-knowledge-base/SKILL.md) |
+| [cartesia-agents-multilingual](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-multilingual/SKILL.md) | Set up the languages a Cartesia Managed Agent speaks, a voice for each, how callers switch, and tests for each language. | [Snapshot](../skills/cartesia/cartesia-agents-multilingual/SKILL.md) |
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/1fe93571314b65d43ea46eef7c0401d0631e9fe1). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/4f507e36e42b9e56c3867df874e6d6e05761793b). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>
 
