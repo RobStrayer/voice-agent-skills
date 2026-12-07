@@ -1,149 +1,201 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 424" width="1280" height="424" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 456" width="1280" height="456" role="img" aria-labelledby="t d">
 <title id="t">Voice Agent Skills</title>
-<desc id="d">Banner for Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from left to right through the three stages of a voice agent. Listen: uneven green bars, like a caller's speech. Think: a steady band of violet dots while the agent decides. Speak: smooth orange bars that build to a peak, the agent's reply.</desc>
-<!-- Edit freely. The wave is plain <rect> bars and <circle> dots on a 12 px grid, centred on y=262: change a bar's y and height to reshape it.
-     The number in each bar's style attribute is the order the one-time sweep visits it. The sweep only runs when the viewer has not asked for reduced motion. -->
+<desc id="d">Banner for Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from left to right through the three stages of a voice agent, shading from green through violet to orange. Listen: uneven bars, like a caller's speech. Think: a lattice of dots while the agent decides. Speak: smooth bars that build to a peak, the agent's reply.</desc>
+<!-- Edit freely. The wave is plain <rect> bars and <circle> dots on a 10 px grid, centred on y=302: change a bar's y and height to reshape it.
+     The number in each column's style attribute is the order the sweep visits it. The sweep only runs when the viewer has not asked for reduced motion. -->
 <style>
-svg{--bg:#f6f8fa;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--think:#4a3aa7;--speak:#b3441a}
-@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--think:#a29af0;--speak:#ec7a45}}
+svg{--bg1:#ffffff;--bg2:#f1f4f8;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--grid:#c4ccd6;--glow:.20;--chip:#ffffff;--listen:#0b7a53;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0}
+@media (prefers-color-scheme:dark){svg{--bg1:#121823;--bg2:#090c11;--line:#30363d;--ink:#f0f6fc;--ink2:#9da7b3;--grid:#2b3340;--glow:.34;--chip:#161b22;--listen:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014}}
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
-.bg{fill:var(--bg);stroke:var(--line)}
-.word{font-size:88px;font-weight:700;letter-spacing:-2px}
+.frame{fill:none;stroke:var(--line)}
+.word{font-size:92px;font-weight:700;letter-spacing:-2.5px}
+.tint{fill:url(#tg);opacity:.8}
 .tag{font-size:24px;fill:var(--ink2)}
-.lab{font-size:20px;font-weight:700;letter-spacing:2.4px}
+.pill{fill:var(--chip);stroke:var(--line)}.pilltxt{font-size:17px;font-weight:700;letter-spacing:2.2px;fill:var(--ink2)}
+.lab{font-size:19px;font-weight:700;letter-spacing:2.4px}
 .l{fill:var(--listen)}.t{fill:var(--think)}.s{fill:var(--speak)}
+.c-l{fill:var(--listen-t);stroke:var(--listen)}.c-t{fill:var(--think-t);stroke:var(--think)}.c-s{fill:var(--speak-t);stroke:var(--speak)}
+.chip{stroke-opacity:.45}
 .ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .s-l{stroke:var(--listen)}.s-t{stroke:var(--think)}.s-s{stroke:var(--speak)}
-.rule{fill:none;stroke-width:3;stroke-linecap:round}
-/* One soft swell passes through listen, think, speak once after load, then everything rests.
-   The first and last frames are the designed shape. */
+.flow{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.flow.dash{stroke-dasharray:1 8}
+.head{fill:var(--ink);opacity:0}
+/* One soft swell travels through listen, think and speak every ten seconds, then everything rests.
+   The resting frame is the designed shape. */
 @media (prefers-reduced-motion:no-preference){
-.l rect,.s rect,.t g{transform-box:fill-box;transform-origin:center;animation:sw 1s ease-in-out calc(.5s + var(--g)*.03s) 1}
-.t g{animation-name:sd}
-@keyframes sw{35%{transform:scaleY(1.15)}70%{transform:scaleY(.94)}}
-@keyframes sd{40%{transform:scale(1.25)}}
+.wave rect,.wave g{transform-box:fill-box;transform-origin:center;animation:sw 10s ease-in-out calc(1s + var(--g)*.03s) infinite}
+.wave g{animation-name:sd}
+.head{animation:ph 10s linear 1.2s infinite}
+@keyframes sw{2.5%{transform:scaleY(1.28)}6%{transform:scaleY(.95)}9%{transform:none}}
+@keyframes sd{2.5%{transform:scale(1.35)}7%{transform:none}}
+@keyframes ph{0%{transform:translateX(0);opacity:0}2%{opacity:.5}32%{opacity:.5}34%{transform:translateX(1110px);opacity:0}100%{transform:translateX(1110px);opacity:0}}
 }
 </style>
-<rect class="bg" x="0.5" y="0.5" width="1279" height="423" rx="16"/>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bg1)"/><stop offset="1" style="stop-color:var(--bg2)"/></linearGradient>
+<linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="85" y1="0" x2="1200" y2="0"><stop offset="0" style="stop-color:var(--listen)"/><stop offset=".3" style="stop-color:var(--listen)"/><stop offset=".39" style="stop-color:var(--think)"/><stop offset=".55" style="stop-color:var(--think)"/><stop offset=".62" style="stop-color:var(--speak)"/><stop offset="1" style="stop-color:var(--speak)"/></linearGradient>
+<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="1040" y2="0"><stop offset="0" style="stop-color:var(--listen)"/><stop offset=".36" style="stop-color:var(--listen);stop-opacity:0"/><stop offset=".64" style="stop-color:var(--speak);stop-opacity:0"/><stop offset="1" style="stop-color:var(--speak)"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" style="stop-color:var(--listen);stop-opacity:var(--glow)"/><stop offset="1" style="stop-color:var(--listen);stop-opacity:0"/></radialGradient>
+<radialGradient id="gt"><stop offset="0" style="stop-color:var(--think);stop-opacity:var(--glow)"/><stop offset="1" style="stop-color:var(--think);stop-opacity:0"/></radialGradient>
+<radialGradient id="gs"><stop offset="0" style="stop-color:var(--speak);stop-opacity:var(--glow)"/><stop offset="1" style="stop-color:var(--speak);stop-opacity:0"/></radialGradient>
+<radialGradient id="fade" cx=".5" cy=".7" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" style="fill:var(--grid)"/></pattern>
+<mask id="m"><rect width="1280" height="456" fill="url(#fade)"/></mask>
+<clipPath id="card"><rect x="0.5" y="0.5" width="1279" height="455" rx="20"/></clipPath>
+</defs>
 
-<text class="word" x="640" y="114" text-anchor="middle">Voice Agent Skills</text>
-<text class="tag" x="640" y="170" text-anchor="middle">Skills, guides and diagrams for building AI voice agents people enjoy talking to.</text>
+<!-- card: soft gradient, a faint dot grid, and one glow per stage behind the wave -->
+<g clip-path="url(#card)">
+<rect width="1280" height="456" fill="url(#bg)"/>
+<rect width="1280" height="456" fill="url(#dots)" mask="url(#m)"/>
+<ellipse cx="285" cy="308" rx="330" ry="150" fill="url(#gl)"/>
+<ellipse cx="615" cy="302" rx="230" ry="130" fill="url(#gt)"/>
+<ellipse cx="975" cy="308" rx="390" ry="165" fill="url(#gs)"/>
+</g>
+<rect class="frame" x="0.5" y="0.5" width="1279" height="455" rx="20"/>
+
+<rect class="pill" x="449.5" y="34.5" width="381" height="38" rx="19"/>
+<circle class="l" cx="474" cy="53.5" r="4"/><circle class="t" cx="487" cy="53.5" r="4"/><circle class="s" cx="500" cy="53.5" r="4"/>
+<text class="pilltxt" x="661" y="59.5" text-anchor="middle">FOR YOUR CODING AGENT</text>
+<text class="word" x="640" y="166" text-anchor="middle">Voice Agent Skills</text>
+<!-- the same words again, tinted green at the left end and orange at the right; hidden from screen readers -->
+<text class="word tint" x="640" y="166" text-anchor="middle" aria-hidden="true">Voice Agent Skills</text>
+<text class="tag" x="640" y="214" text-anchor="middle">Skills, guides and diagrams for building AI voice agents people enjoy talking to.</text>
 
 <!-- one conversational turn as a waveform: listen, think, speak (illustrative, not data) -->
-<g class="l">
-<!-- listen: a caller's speech, three short words with breaths between -->
-<rect x="66.5" y="255.9" width="7" height="12.2" rx="3.5" style="--g:0"/>
-<rect x="78.5" y="248.6" width="7" height="26.9" rx="3.5" style="--g:1"/>
-<rect x="90.5" y="236" width="7" height="52.1" rx="3.5" style="--g:2"/>
-<rect x="102.5" y="222.7" width="7" height="78.6" rx="3.5" style="--g:3"/>
-<rect x="114.5" y="232" width="7" height="59.9" rx="3.5" style="--g:4"/>
-<rect x="126.5" y="244" width="7" height="36" rx="3.5" style="--g:5"/>
-<rect x="138.5" y="240.5" width="7" height="43" rx="3.5" style="--g:6"/>
-<rect x="150.5" y="248.1" width="7" height="27.9" rx="3.5" style="--g:7"/>
-<rect x="162.5" y="253.5" width="7" height="17" rx="3.5" style="--g:8"/>
-<rect x="174.5" y="257.9" width="7" height="8.2" rx="3.5" style="--g:9"/>
-<rect x="186.5" y="257.8" width="7" height="8.4" rx="3.5" style="--g:10"/>
-<rect x="198.5" y="253.5" width="7" height="17" rx="3.5" style="--g:11"/>
-<rect x="210.5" y="241.1" width="7" height="41.8" rx="3.5" style="--g:12"/>
-<rect x="222.5" y="230.2" width="7" height="63.7" rx="3.5" style="--g:13"/>
-<rect x="234.5" y="236.8" width="7" height="50.3" rx="3.5" style="--g:14"/>
-<rect x="246.5" y="217.5" width="7" height="88.9" rx="3.5" style="--g:15"/>
-<rect x="258.5" y="211.7" width="7" height="100.6" rx="3.5" style="--g:16"/>
-<rect x="270.5" y="225.5" width="7" height="73" rx="3.5" style="--g:17"/>
-<rect x="282.5" y="235.8" width="7" height="52.3" rx="3.5" style="--g:18"/>
-<rect x="294.5" y="225" width="7" height="74.1" rx="3.5" style="--g:19"/>
-<rect x="306.5" y="240.2" width="7" height="43.6" rx="3.5" style="--g:20"/>
-<rect x="318.5" y="249.6" width="7" height="24.8" rx="3.5" style="--g:21"/>
-<rect x="330.5" y="254.7" width="7" height="14.6" rx="3.5" style="--g:22"/>
-<rect x="342.5" y="258.2" width="7" height="7.6" rx="3.5" style="--g:23"/>
-<rect x="354.5" y="250.8" width="7" height="22.4" rx="3.5" style="--g:24"/>
-<rect x="366.5" y="235.5" width="7" height="53.1" rx="3.5" style="--g:25"/>
-<rect x="378.5" y="223.9" width="7" height="76.3" rx="3.5" style="--g:26"/>
-<rect x="390.5" y="230.4" width="7" height="63.1" rx="3.5" style="--g:27"/>
-<rect x="402.5" y="226.5" width="7" height="71" rx="3.5" style="--g:28"/>
-<rect x="414.5" y="240.9" width="7" height="42.2" rx="3.5" style="--g:29"/>
-<rect x="426.5" y="246" width="7" height="32" rx="3.5" style="--g:30"/>
-<rect x="438.5" y="252.5" width="7" height="18.9" rx="3.5" style="--g:31"/>
-<rect x="450.5" y="257.1" width="7" height="9.7" rx="3.5" style="--g:32"/>
-<rect x="462.5" y="258.8" width="7" height="6.4" rx="3.5" style="--g:33"/>
-</g>
-<g class="t">
-<!-- think: a steady band of dots while the agent decides -->
-<g style="--g:34"><circle cx="478" cy="262" r="3.2"/></g>
-<g style="--g:35"><circle cx="490" cy="262" r="3.2"/></g>
-<g style="--g:36"><circle cx="502" cy="250" r="3.2"/><circle cx="502" cy="262" r="3.2"/><circle cx="502" cy="274" r="3.2"/></g>
-<g style="--g:37"><circle cx="514" cy="250" r="3.2"/><circle cx="514" cy="262" r="3.2"/><circle cx="514" cy="274" r="3.2"/></g>
-<g style="--g:38"><circle cx="526" cy="238" r="3.2"/><circle cx="526" cy="250" r="3.2"/><circle cx="526" cy="262" r="3.2"/><circle cx="526" cy="274" r="3.2"/><circle cx="526" cy="286" r="3.2"/></g>
-<g style="--g:39"><circle cx="538" cy="238" r="3.2"/><circle cx="538" cy="250" r="3.2"/><circle cx="538" cy="262" r="3.2"/><circle cx="538" cy="274" r="3.2"/><circle cx="538" cy="286" r="3.2"/></g>
-<g style="--g:40"><circle cx="550" cy="238" r="3.2"/><circle cx="550" cy="250" r="3.2"/><circle cx="550" cy="262" r="3.2"/><circle cx="550" cy="274" r="3.2"/><circle cx="550" cy="286" r="3.2"/></g>
-<g style="--g:41"><circle cx="562" cy="238" r="3.2"/><circle cx="562" cy="250" r="3.2"/><circle cx="562" cy="262" r="3.2"/><circle cx="562" cy="274" r="3.2"/><circle cx="562" cy="286" r="3.2"/></g>
-<g style="--g:42"><circle cx="574" cy="238" r="3.2"/><circle cx="574" cy="250" r="3.2"/><circle cx="574" cy="262" r="3.2"/><circle cx="574" cy="274" r="3.2"/><circle cx="574" cy="286" r="3.2"/></g>
-<g style="--g:43"><circle cx="586" cy="238" r="3.2"/><circle cx="586" cy="250" r="3.2"/><circle cx="586" cy="262" r="3.2"/><circle cx="586" cy="274" r="3.2"/><circle cx="586" cy="286" r="3.2"/></g>
-<g style="--g:44"><circle cx="598" cy="238" r="3.2"/><circle cx="598" cy="250" r="3.2"/><circle cx="598" cy="262" r="3.2"/><circle cx="598" cy="274" r="3.2"/><circle cx="598" cy="286" r="3.2"/></g>
-<g style="--g:45"><circle cx="610" cy="238" r="3.2"/><circle cx="610" cy="250" r="3.2"/><circle cx="610" cy="262" r="3.2"/><circle cx="610" cy="274" r="3.2"/><circle cx="610" cy="286" r="3.2"/></g>
-<g style="--g:46"><circle cx="622" cy="238" r="3.2"/><circle cx="622" cy="250" r="3.2"/><circle cx="622" cy="262" r="3.2"/><circle cx="622" cy="274" r="3.2"/><circle cx="622" cy="286" r="3.2"/></g>
-<g style="--g:47"><circle cx="634" cy="238" r="3.2"/><circle cx="634" cy="250" r="3.2"/><circle cx="634" cy="262" r="3.2"/><circle cx="634" cy="274" r="3.2"/><circle cx="634" cy="286" r="3.2"/></g>
-<g style="--g:48"><circle cx="646" cy="238" r="3.2"/><circle cx="646" cy="250" r="3.2"/><circle cx="646" cy="262" r="3.2"/><circle cx="646" cy="274" r="3.2"/><circle cx="646" cy="286" r="3.2"/></g>
-<g style="--g:49"><circle cx="658" cy="238" r="3.2"/><circle cx="658" cy="250" r="3.2"/><circle cx="658" cy="262" r="3.2"/><circle cx="658" cy="274" r="3.2"/><circle cx="658" cy="286" r="3.2"/></g>
-<g style="--g:50"><circle cx="670" cy="238" r="3.2"/><circle cx="670" cy="250" r="3.2"/><circle cx="670" cy="262" r="3.2"/><circle cx="670" cy="274" r="3.2"/><circle cx="670" cy="286" r="3.2"/></g>
-<g style="--g:51"><circle cx="682" cy="238" r="3.2"/><circle cx="682" cy="250" r="3.2"/><circle cx="682" cy="262" r="3.2"/><circle cx="682" cy="274" r="3.2"/><circle cx="682" cy="286" r="3.2"/></g>
-<g style="--g:52"><circle cx="694" cy="250" r="3.2"/><circle cx="694" cy="262" r="3.2"/><circle cx="694" cy="274" r="3.2"/></g>
-<g style="--g:53"><circle cx="706" cy="250" r="3.2"/><circle cx="706" cy="262" r="3.2"/><circle cx="706" cy="274" r="3.2"/></g>
-<g style="--g:54"><circle cx="718" cy="262" r="3.2"/></g>
-<g style="--g:55"><circle cx="730" cy="262" r="3.2"/></g>
-</g>
-<g class="s">
+<g class="wave" fill="url(#wg)">
+<!-- listen: a caller's speech, three uneven words with breaths between -->
+<rect x="85" y="299.5" width="5" height="5" rx="2.5" style="--g:0"/>
+<rect x="95" y="297.2" width="5" height="9.5" rx="2.5" style="--g:1"/>
+<rect x="105" y="295.5" width="5" height="13" rx="2.5" style="--g:2"/>
+<rect x="115" y="286.5" width="5" height="31" rx="2.5" style="--g:3"/>
+<rect x="125" y="282.2" width="5" height="39.5" rx="2.5" style="--g:4"/>
+<rect x="135" y="278.8" width="5" height="46.5" rx="2.5" style="--g:5"/>
+<rect x="145" y="279.2" width="5" height="45.5" rx="2.5" style="--g:6"/>
+<rect x="155" y="289" width="5" height="26" rx="2.5" style="--g:7"/>
+<rect x="165" y="293" width="5" height="18" rx="2.5" style="--g:8"/>
+<rect x="175" y="295.2" width="5" height="13.5" rx="2.5" style="--g:9"/>
+<rect x="185" y="294" width="5" height="16" rx="2.5" style="--g:10"/>
+<rect x="195" y="291.2" width="5" height="21.5" rx="2.5" style="--g:11"/>
+<rect x="205" y="290.2" width="5" height="23.5" rx="2.5" style="--g:12"/>
+<rect x="215" y="275.5" width="5" height="53" rx="2.5" style="--g:13"/>
+<rect x="225" y="268" width="5" height="68" rx="2.5" style="--g:14"/>
+<rect x="235" y="265.8" width="5" height="72.5" rx="2.5" style="--g:15"/>
+<rect x="245" y="246.8" width="5" height="110.5" rx="2.5" style="--g:16"/>
+<rect x="255" y="253.5" width="5" height="97" rx="2.5" style="--g:17"/>
+<rect x="265" y="245.8" width="5" height="112.5" rx="2.5" style="--g:18"/>
+<rect x="275" y="256.5" width="5" height="91" rx="2.5" style="--g:19"/>
+<rect x="285" y="250.8" width="5" height="102.5" rx="2.5" style="--g:20"/>
+<rect x="295" y="263.2" width="5" height="77.5" rx="2.5" style="--g:21"/>
+<rect x="305" y="270.2" width="5" height="63.5" rx="2.5" style="--g:22"/>
+<rect x="315" y="281.8" width="5" height="40.5" rx="2.5" style="--g:23"/>
+<rect x="325" y="290" width="5" height="24" rx="2.5" style="--g:24"/>
+<rect x="335" y="292.2" width="5" height="19.5" rx="2.5" style="--g:25"/>
+<rect x="345" y="292.8" width="5" height="18.5" rx="2.5" style="--g:26"/>
+<rect x="355" y="294" width="5" height="16" rx="2.5" style="--g:27"/>
+<rect x="365" y="289.5" width="5" height="25" rx="2.5" style="--g:28"/>
+<rect x="375" y="281" width="5" height="42" rx="2.5" style="--g:29"/>
+<rect x="385" y="265.5" width="5" height="73" rx="2.5" style="--g:30"/>
+<rect x="395" y="263.5" width="5" height="77" rx="2.5" style="--g:31"/>
+<rect x="405" y="269.8" width="5" height="64.5" rx="2.5" style="--g:32"/>
+<rect x="415" y="269.2" width="5" height="65.5" rx="2.5" style="--g:33"/>
+<rect x="425" y="278" width="5" height="48" rx="2.5" style="--g:34"/>
+<rect x="435" y="279.8" width="5" height="44.5" rx="2.5" style="--g:35"/>
+<rect x="445" y="284.2" width="5" height="35.5" rx="2.5" style="--g:36"/>
+<rect x="455" y="292" width="5" height="20" rx="2.5" style="--g:37"/>
+<rect x="465" y="297.8" width="5" height="8.5" rx="2.5" style="--g:38"/>
+<rect x="475" y="299.5" width="5" height="5" rx="2.5" style="--g:39"/>
+<!-- think: a lattice of dots while the agent decides -->
+<g style="--g:40"><circle cx="487.5" cy="302" r="2.6"/></g>
+<g style="--g:41"><circle cx="497.5" cy="302" r="2.6"/></g>
+<g style="--g:42"><circle cx="507.5" cy="297" r="2.6"/><circle cx="507.5" cy="307" r="2.6"/></g>
+<g style="--g:43"><circle cx="517.5" cy="292" r="2.6"/><circle cx="517.5" cy="302" r="2.6"/><circle cx="517.5" cy="312" r="2.6"/></g>
+<g style="--g:44"><circle cx="527.5" cy="287" r="2.6"/><circle cx="527.5" cy="297" r="2.6"/><circle cx="527.5" cy="307" r="2.6"/><circle cx="527.5" cy="317" r="2.6"/></g>
+<g style="--g:45"><circle cx="537.5" cy="282" r="2.6"/><circle cx="537.5" cy="292" r="2.6"/><circle cx="537.5" cy="302" r="2.6"/><circle cx="537.5" cy="312" r="2.6"/><circle cx="537.5" cy="322" r="2.6"/></g>
+<g style="--g:46"><circle cx="547.5" cy="282" r="2.6"/><circle cx="547.5" cy="292" r="2.6"/><circle cx="547.5" cy="302" r="2.6"/><circle cx="547.5" cy="312" r="2.6"/><circle cx="547.5" cy="322" r="2.6"/></g>
+<g style="--g:47"><circle cx="557.5" cy="282" r="2.6"/><circle cx="557.5" cy="292" r="2.6"/><circle cx="557.5" cy="302" r="2.6"/><circle cx="557.5" cy="312" r="2.6"/><circle cx="557.5" cy="322" r="2.6"/></g>
+<g style="--g:48"><circle cx="567.5" cy="282" r="2.6"/><circle cx="567.5" cy="292" r="2.6"/><circle cx="567.5" cy="302" r="2.6"/><circle cx="567.5" cy="312" r="2.6"/><circle cx="567.5" cy="322" r="2.6"/></g>
+<g style="--g:49"><circle cx="577.5" cy="282" r="2.6"/><circle cx="577.5" cy="292" r="2.6"/><circle cx="577.5" cy="302" r="2.6"/><circle cx="577.5" cy="312" r="2.6"/><circle cx="577.5" cy="322" r="2.6"/></g>
+<g style="--g:50"><circle cx="587.5" cy="282" r="2.6"/><circle cx="587.5" cy="292" r="2.6"/><circle cx="587.5" cy="302" r="2.6"/><circle cx="587.5" cy="312" r="2.6"/><circle cx="587.5" cy="322" r="2.6"/></g>
+<g style="--g:51"><circle cx="597.5" cy="282" r="2.6"/><circle cx="597.5" cy="292" r="2.6"/><circle cx="597.5" cy="302" r="2.6"/><circle cx="597.5" cy="312" r="2.6"/><circle cx="597.5" cy="322" r="2.6"/></g>
+<g style="--g:52"><circle cx="607.5" cy="282" r="2.6"/><circle cx="607.5" cy="292" r="2.6"/><circle cx="607.5" cy="302" r="2.6"/><circle cx="607.5" cy="312" r="2.6"/><circle cx="607.5" cy="322" r="2.6"/></g>
+<g style="--g:53"><circle cx="617.5" cy="282" r="2.6"/><circle cx="617.5" cy="292" r="2.6"/><circle cx="617.5" cy="302" r="2.6"/><circle cx="617.5" cy="312" r="2.6"/><circle cx="617.5" cy="322" r="2.6"/></g>
+<g style="--g:54"><circle cx="627.5" cy="282" r="2.6"/><circle cx="627.5" cy="292" r="2.6"/><circle cx="627.5" cy="302" r="2.6"/><circle cx="627.5" cy="312" r="2.6"/><circle cx="627.5" cy="322" r="2.6"/></g>
+<g style="--g:55"><circle cx="637.5" cy="282" r="2.6"/><circle cx="637.5" cy="292" r="2.6"/><circle cx="637.5" cy="302" r="2.6"/><circle cx="637.5" cy="312" r="2.6"/><circle cx="637.5" cy="322" r="2.6"/></g>
+<g style="--g:56"><circle cx="647.5" cy="282" r="2.6"/><circle cx="647.5" cy="292" r="2.6"/><circle cx="647.5" cy="302" r="2.6"/><circle cx="647.5" cy="312" r="2.6"/><circle cx="647.5" cy="322" r="2.6"/></g>
+<g style="--g:57"><circle cx="657.5" cy="282" r="2.6"/><circle cx="657.5" cy="292" r="2.6"/><circle cx="657.5" cy="302" r="2.6"/><circle cx="657.5" cy="312" r="2.6"/><circle cx="657.5" cy="322" r="2.6"/></g>
+<g style="--g:58"><circle cx="667.5" cy="282" r="2.6"/><circle cx="667.5" cy="292" r="2.6"/><circle cx="667.5" cy="302" r="2.6"/><circle cx="667.5" cy="312" r="2.6"/><circle cx="667.5" cy="322" r="2.6"/></g>
+<g style="--g:59"><circle cx="677.5" cy="282" r="2.6"/><circle cx="677.5" cy="292" r="2.6"/><circle cx="677.5" cy="302" r="2.6"/><circle cx="677.5" cy="312" r="2.6"/><circle cx="677.5" cy="322" r="2.6"/></g>
+<g style="--g:60"><circle cx="687.5" cy="282" r="2.6"/><circle cx="687.5" cy="292" r="2.6"/><circle cx="687.5" cy="302" r="2.6"/><circle cx="687.5" cy="312" r="2.6"/><circle cx="687.5" cy="322" r="2.6"/></g>
+<g style="--g:61"><circle cx="697.5" cy="287" r="2.6"/><circle cx="697.5" cy="297" r="2.6"/><circle cx="697.5" cy="307" r="2.6"/><circle cx="697.5" cy="317" r="2.6"/></g>
+<g style="--g:62"><circle cx="707.5" cy="292" r="2.6"/><circle cx="707.5" cy="302" r="2.6"/><circle cx="707.5" cy="312" r="2.6"/></g>
+<g style="--g:63"><circle cx="717.5" cy="297" r="2.6"/><circle cx="717.5" cy="307" r="2.6"/></g>
+<g style="--g:64"><circle cx="727.5" cy="302" r="2.6"/></g>
+<g style="--g:65"><circle cx="737.5" cy="302" r="2.6"/></g>
 <!-- speak: the agent's reply, even and smooth -->
-<rect x="738.5" y="259" width="7" height="6" rx="3.5" style="--g:56"/>
-<rect x="750.5" y="257.1" width="7" height="9.9" rx="3.5" style="--g:57"/>
-<rect x="762.5" y="250.2" width="7" height="23.7" rx="3.5" style="--g:58"/>
-<rect x="774.5" y="238.5" width="7" height="47" rx="3.5" style="--g:59"/>
-<rect x="786.5" y="225.3" width="7" height="73.4" rx="3.5" style="--g:60"/>
-<rect x="798.5" y="223.1" width="7" height="77.7" rx="3.5" style="--g:61"/>
-<rect x="810.5" y="230.8" width="7" height="62.4" rx="3.5" style="--g:62"/>
-<rect x="822.5" y="240.7" width="7" height="42.6" rx="3.5" style="--g:63"/>
-<rect x="834.5" y="242.7" width="7" height="38.6" rx="3.5" style="--g:64"/>
-<rect x="846.5" y="231.4" width="7" height="61.2" rx="3.5" style="--g:65"/>
-<rect x="858.5" y="219.4" width="7" height="85.3" rx="3.5" style="--g:66"/>
-<rect x="870.5" y="214" width="7" height="96" rx="3.5" style="--g:67"/>
-<rect x="882.5" y="219.4" width="7" height="85.3" rx="3.5" style="--g:68"/>
-<rect x="894.5" y="231.4" width="7" height="61.2" rx="3.5" style="--g:69"/>
-<rect x="906.5" y="242.7" width="7" height="38.6" rx="3.5" style="--g:70"/>
-<rect x="918.5" y="234" width="7" height="56.1" rx="3.5" style="--g:71"/>
-<rect x="930.5" y="218.6" width="7" height="86.8" rx="3.5" style="--g:72"/>
-<rect x="942.5" y="206.7" width="7" height="110.5" rx="3.5" style="--g:73"/>
-<rect x="954.5" y="206.7" width="7" height="110.5" rx="3.5" style="--g:74"/>
-<rect x="966.5" y="218.6" width="7" height="86.8" rx="3.5" style="--g:75"/>
-<rect x="978.5" y="234" width="7" height="56.1" rx="3.5" style="--g:76"/>
-<rect x="990.5" y="236.9" width="7" height="50.2" rx="3.5" style="--g:77"/>
-<rect x="1002.5" y="219.2" width="7" height="85.5" rx="3.5" style="--g:78"/>
-<rect x="1014.5" y="200.4" width="7" height="123.2" rx="3.5" style="--g:79"/>
-<rect x="1026.5" y="192" width="7" height="140" rx="3.5" style="--g:80"/>
-<rect x="1038.5" y="200.4" width="7" height="123.2" rx="3.5" style="--g:81"/>
-<rect x="1050.5" y="219.2" width="7" height="85.5" rx="3.5" style="--g:82"/>
-<rect x="1062.5" y="236.9" width="7" height="50.2" rx="3.5" style="--g:83"/>
-<rect x="1074.5" y="235.9" width="7" height="52.1" rx="3.5" style="--g:84"/>
-<rect x="1086.5" y="222.2" width="7" height="79.7" rx="3.5" style="--g:85"/>
-<rect x="1098.5" y="211.6" width="7" height="100.9" rx="3.5" style="--g:86"/>
-<rect x="1110.5" y="211.6" width="7" height="100.9" rx="3.5" style="--g:87"/>
-<rect x="1122.5" y="222.2" width="7" height="79.7" rx="3.5" style="--g:88"/>
-<rect x="1134.5" y="235.9" width="7" height="52.1" rx="3.5" style="--g:89"/>
-<rect x="1146.5" y="248" width="7" height="28" rx="3.5" style="--g:90"/>
-<rect x="1158.5" y="253.9" width="7" height="16.2" rx="3.5" style="--g:91"/>
-<rect x="1170.5" y="256.5" width="7" height="11" rx="3.5" style="--g:92"/>
-<rect x="1182.5" y="258.1" width="7" height="7.8" rx="3.5" style="--g:93"/>
-<rect x="1194.5" y="259" width="7" height="6" rx="3.5" style="--g:94"/>
-<rect x="1206.5" y="259" width="7" height="6" rx="3.5" style="--g:95"/>
+<rect x="745" y="297.8" width="5" height="8.5" rx="2.5" style="--g:66"/>
+<rect x="755" y="294.8" width="5" height="14.5" rx="2.5" style="--g:67"/>
+<rect x="765" y="293.2" width="5" height="17.5" rx="2.5" style="--g:68"/>
+<rect x="775" y="288.5" width="5" height="27" rx="2.5" style="--g:69"/>
+<rect x="785" y="281.5" width="5" height="41" rx="2.5" style="--g:70"/>
+<rect x="795" y="278.5" width="5" height="47" rx="2.5" style="--g:71"/>
+<rect x="805" y="281.2" width="5" height="41.5" rx="2.5" style="--g:72"/>
+<rect x="815" y="283" width="5" height="38" rx="2.5" style="--g:73"/>
+<rect x="825" y="277" width="5" height="50" rx="2.5" style="--g:74"/>
+<rect x="835" y="267.5" width="5" height="69" rx="2.5" style="--g:75"/>
+<rect x="845" y="264.8" width="5" height="74.5" rx="2.5" style="--g:76"/>
+<rect x="855" y="270.8" width="5" height="62.5" rx="2.5" style="--g:77"/>
+<rect x="865" y="275.2" width="5" height="53.5" rx="2.5" style="--g:78"/>
+<rect x="875" y="269" width="5" height="66" rx="2.5" style="--g:79"/>
+<rect x="885" y="257.5" width="5" height="89" rx="2.5" style="--g:80"/>
+<rect x="895" y="254.5" width="5" height="95" rx="2.5" style="--g:81"/>
+<rect x="905" y="262.8" width="5" height="78.5" rx="2.5" style="--g:82"/>
+<rect x="915" y="269.8" width="5" height="64.5" rx="2.5" style="--g:83"/>
+<rect x="925" y="264" width="5" height="76" rx="2.5" style="--g:84"/>
+<rect x="935" y="251.2" width="5" height="101.5" rx="2.5" style="--g:85"/>
+<rect x="945" y="247.8" width="5" height="108.5" rx="2.5" style="--g:86"/>
+<rect x="955" y="257.8" width="5" height="88.5" rx="2.5" style="--g:87"/>
+<rect x="965" y="266.8" width="5" height="70.5" rx="2.5" style="--g:88"/>
+<rect x="975" y="262" width="5" height="80" rx="2.5" style="--g:89"/>
+<rect x="985" y="249.2" width="5" height="105.5" rx="2.5" style="--g:90"/>
+<rect x="995" y="245.5" width="5" height="113" rx="2.5" style="--g:91"/>
+<rect x="1005" y="256" width="5" height="92" rx="2.5" style="--g:92"/>
+<rect x="1015" y="266.5" width="5" height="71" rx="2.5" style="--g:93"/>
+<rect x="1025" y="263.2" width="5" height="77.5" rx="2.5" style="--g:94"/>
+<rect x="1035" y="251.8" width="5" height="100.5" rx="2.5" style="--g:95"/>
+<rect x="1045" y="248.2" width="5" height="107.5" rx="2.5" style="--g:96"/>
+<rect x="1055" y="258.2" width="5" height="87.5" rx="2.5" style="--g:97"/>
+<rect x="1065" y="269.2" width="5" height="65.5" rx="2.5" style="--g:98"/>
+<rect x="1075" y="268" width="5" height="68" rx="2.5" style="--g:99"/>
+<rect x="1085" y="258.8" width="5" height="86.5" rx="2.5" style="--g:100"/>
+<rect x="1095" y="256.2" width="5" height="91.5" rx="2.5" style="--g:101"/>
+<rect x="1105" y="265.2" width="5" height="73.5" rx="2.5" style="--g:102"/>
+<rect x="1115" y="275.8" width="5" height="52.5" rx="2.5" style="--g:103"/>
+<rect x="1125" y="276.5" width="5" height="51" rx="2.5" style="--g:104"/>
+<rect x="1135" y="271" width="5" height="62" rx="2.5" style="--g:105"/>
+<rect x="1145" y="270.5" width="5" height="63" rx="2.5" style="--g:106"/>
+<rect x="1155" y="278.2" width="5" height="47.5" rx="2.5" style="--g:107"/>
+<rect x="1165" y="286.8" width="5" height="30.5" rx="2.5" style="--g:108"/>
+<rect x="1175" y="289.8" width="5" height="24.5" rx="2.5" style="--g:109"/>
+<rect x="1185" y="290.5" width="5" height="23" rx="2.5" style="--g:110"/>
+<rect x="1195" y="295.8" width="5" height="12.5" rx="2.5" style="--g:111"/>
 </g>
+<!-- playhead: crosses the wave with the swell, invisible at rest -->
+<rect class="head" x="86.5" y="234" width="2" height="136" rx="1"/>
 
-<!-- stage rules and labels -->
-<path class="rule s-l" d="M68 348H468"/>
-<path class="rule s-t" d="M476 348H732"/>
-<path class="rule s-s" d="M740 348H1212"/>
-<g class="ico s-l" transform="translate(210.6 364) scale(.9)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
-<text class="lab l" x="240.6" y="382">LISTEN</text>
-<path class="t" transform="translate(550.8 364) scale(.9)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
-<text class="lab t" x="580.8" y="382">THINK</text>
-<g class="ico s-s" transform="translate(922.5 364) scale(.9)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
-<text class="lab s" x="952.5" y="382">SPEAK</text>
+<!-- stage chips, joined left to right -->
+<rect class="chip c-l" x="209" y="388.5" width="152" height="38" rx="19"/>
+<g class="ico s-l" transform="translate(229 396.7) scale(.9)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="lab l" x="259" y="414.5">LISTEN</text>
+<rect class="chip c-t" x="544" y="388.5" width="142" height="38" rx="19"/>
+<path class="t" transform="translate(564 396.7) scale(.9)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
+<text class="lab t" x="594" y="414.5">THINK</text>
+<rect class="chip c-s" x="899" y="388.5" width="142" height="38" rx="19"/>
+<g class="ico s-s" transform="translate(919 396.7) scale(.9)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="lab s" x="949" y="414.5">SPEAK</text>
+<path class="flow dash" d="M377 407.5H516"/>
+<path class="flow" d="M521 401.5l6 6-6 6"/>
+<path class="flow dash" d="M702 407.5H871"/>
+<path class="flow" d="M876 401.5l6 6-6 6"/>
 </svg>

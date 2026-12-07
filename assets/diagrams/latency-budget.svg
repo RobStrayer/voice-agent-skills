@@ -21,6 +21,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 .wave-caller{fill:var(--ink2)}.wave-filler{fill:var(--speak-2)}.wave-agent{fill:var(--speak)}
 .silence{stroke:var(--line);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
 .pill{fill:var(--card);stroke:var(--line)}
+.halo{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
 .brace{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.brace-tick{stroke:var(--ink2);stroke-width:2}
 </style>
 <rect class="bg" x="0.5" y="0.5" width="1079" height="641" rx="16"/>
@@ -43,7 +44,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="tick" x="1000.0" y="442" text-anchor="middle">1,200 ms</text>
 <path class="axis" d="M300 420H1000"/>
 <path class="zero" d="M377.8 110V420"/>
-<text class="mono ink2" x="385.8" y="122">caller stops talking</text>
+<text class="mono ink2 halo" x="385.8" y="122">caller stops talking</text>
 <text class="eyebrow" x="56" y="150">CALLER</text>
 <text class="name" x="56" y="172">What they hear</text>
 <rect class="wave-caller" x="298.0" y="152.0" width="4" height="8" rx="2"/>
@@ -71,20 +72,20 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="eyebrow e-listen" x="56" y="208">LISTEN</text>
 <text class="name" x="56" y="230">Wait for end of turn</text>
 <rect class="b-listen" x="377.8" y="203.0" width="134.8" height="22" rx="4"/>
-<text class="mono ink2" x="522.6" y="219.0">260 ms</text>
+<text class="mono ink2 halo" x="522.6" y="219.0">260 ms</text>
 <text class="eyebrow e-think" x="56" y="266">THINK</text>
 <text class="name" x="56" y="288">Model writes a first phrase</text>
 <rect class="b-think" x="512.6" y="261.0" width="238.5" height="22" rx="4"/>
-<text class="mono ink2" x="761.1" y="277.0">+460 ms</text>
+<text class="mono ink2 halo" x="761.1" y="277.0">+460 ms</text>
 <text class="eyebrow e-speak" x="56" y="324">SPEAK</text>
 <text class="name" x="56" y="346">Make audio, then send it</text>
 <rect class="b-speak" x="751.1" y="319.0" width="93.3" height="22" rx="4"/>
 <rect class="b-speak-2" x="846.4" y="319.0" width="24.0" height="22" rx="4"/>
-<text class="mono ink2" x="880.4" y="335.0">+230 ms</text>
+<text class="mono ink2 halo" x="880.4" y="335.0">+230 ms</text>
 <text class="eyebrow e-net" x="56" y="382">DEVICE</text>
 <text class="name" x="56" y="404">Buffer, then play</text>
 <rect class="b-net" x="870.4" y="377.0" width="57.0" height="22" rx="4"/>
-<text class="mono ink2" x="937.4" y="393.0">+110 ms</text>
+<text class="mono ink2 halo" x="937.4" y="393.0">+110 ms</text>
 <text class="small ink2" x="845.4" y="358.0" text-anchor="middle">first chunk</text>
 <path class="brace" d="M377.8 468V478H958.5V468"/>
 <path class="brace-tick" d="M927.4 472V478"/>

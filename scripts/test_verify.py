@@ -82,7 +82,7 @@ if __name__ == '__main__':
         index.write_bytes(original_index)
         lsvg = copy / 'assets/diagrams/provider-landscape.svg'
         orig_lsvg = lsvg.read_bytes()
-        lsvg.write_bytes(orig_lsvg.replace(b'covers 200 products', b'covers 999 products', 1))
+        lsvg.write_bytes(orig_lsvg.replace(b'The guide covers ', b'The guide covers 9', 1))  # any count, so the test survives new products
         try:
             verify(copy)
         except AssertionError as error:

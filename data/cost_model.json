@@ -3,22 +3,22 @@
     "low": {
       "lines": [
         {
-          "label": "STT: AssemblyAI Universal-Streaming English",
+          "label": "STT: AssemblyAI AssemblyAI-STT-3.7-Realtime",
           "entry": "assemblyai-streaming",
-          "as_displayed": "$0.15/hr",
-          "item": "Universal-Streaming English (universal-streaming-english)",
+          "as_displayed": "$0.30/hr",
+          "item": "AssemblyAI-STT-3.7-Realtime (assemblyai-stt-3-7-realtime)",
           "url": "https://www.assemblyai.com/pricing",
-          "usd_per_min": 0.0025,
-          "how": "$0.15/hr / 60"
+          "usd_per_min": 0.005,
+          "how": "$0.30/hr / 60"
         },
         {
           "label": "LLM: gpt-oss-120b on GroqCloud",
           "entry": "groq-groqcloud",
-          "as_displayed": "$0.15 input / $0.075 cached input / $0.60 output",
+          "as_displayed": "$0.33 input / $0.17 cached input / $0.71 output",
           "item": "openai/gpt-oss-120b",
           "url": "https://console.groq.com/docs/models",
-          "usd_per_min": 0.000555,
-          "how": "3000 x $0.15/1M + 175 x $0.60/1M"
+          "usd_per_min": 0.001114,
+          "how": "3000 x $0.33/1M + 175 x $0.71/1M"
         },
         {
           "label": "TTS: Deepgram Aura-1 (Pay As You Go)",
@@ -39,8 +39,8 @@
           "how": "as displayed (starting at)"
         }
       ],
-      "total": 0.0153,
-      "note": "Runtime not priced (self-hosted compute excluded); all other lines are list prices."
+      "total": 0.0183,
+      "note": "Runtime not priced (self-hosted compute excluded); all other lines are list prices. AssemblyAI's model reference says AssemblyAI-STT-3.7-Realtime is not a voice agent model and names AssemblyAI-STT-3.7-Realtime-Agent ($0.45/hr = $0.0075/min) as its voice-agent default; with that model this Low total would be about $0.0208."
     },
     "mid": {
       "lines": [
@@ -164,8 +164,8 @@
   },
   "cascade_llm_sensitivity": {
     "gpt-oss-120b (Groq)": [
-      0.000555,
-      0.004605
+      0.001114,
+      0.010024
     ],
     "gpt-6-luna": [
       0.000388,
@@ -180,11 +180,11 @@
     {
       "name": "Mistral Voice Agents API",
       "entry": "mistral-voice-agents",
-      "figure": "$0.04/min (Mistral Small 4) to $0.08/min (larger models)",
+      "figure": "$0.04/min (Mistral Small 4) to $0.08/min (larger models); status unverified: not on the live pricing page on 2026-12-07, last seen in an archive copy dated 2026-11-01",
       "low": 0.04,
       "high": 0.08,
       "includes": "voice-agent engine and language model; telephony billed separately",
-      "url": "https://docs.mistral.ai/inference/pricing"
+      "url": "http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing"
     },
     {
       "name": "Telnyx AI Assistants",
@@ -270,43 +270,52 @@
     {
       "name": "AssemblyAI Voice Agent API",
       "entry": "(market-changes file)",
-      "figure": "$4.50/hr all-in (launched 2026-04-25) = $0.075/min (DERIVED: $4.50 / 60)",
+      "figure": "$4.50/hr all-in (launched 2026-04-29) = $0.075/min (DERIVED: $4.50 / 60)",
       "low": 0.075,
       "high": 0.075,
-      "includes": "speech understanding, LLM reasoning and voice generation on AssemblyAI's own models; telephony not stated; deprecated 2026-10-26 and closed to new users",
+      "includes": "speech understanding, LLM reasoning and voice generation on AssemblyAI's own models; telephony not stated; deprecated 2026-10-28, retires 2027-02-01, runs until then for existing customers",
       "url": "https://www.assemblyai.com/changelog"
+    },
+    {
+      "name": "PolyAI",
+      "entry": "polyai",
+      "figure": "Pay as you go from 9.5c/min (platform 5c, Dialog-RSN-1 3c, standard voice 1.5c); Essentials, Plus and Scale plans ($49, $199 and $299/month) include minutes, then 30c, 25c and 20c/min",
+      "low": 0.095,
+      "high": 0.3,
+      "includes": "platform, Dialog-RSN-1 and standard voice on pay as you go; telephony not stated; Enterprise rates not published",
+      "url": "https://poly.ai/pricing"
     }
   ],
   "managed_range": [
-    0.04,
+    0.05,
     0.31
   ],
   "s2s": [
     {
-      "name": "Gemini Live gemini-3.8-live (audio in + audio out)",
+      "name": "Gemini Live gemini-4-live and gemini-3.8-live (audio in + audio out)",
       "entry": "google-gemini-live",
-      "as_displayed": "$3.00 per 1M tokens or $0.005/min",
+      "as_displayed": "Input $3.00 per 1M tokens or $0.005/min; output $12.00 per 1M tokens or $0.018/min (audio)",
       "url": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
       "usd_per_min": 0.023,
-      "how": "$0.005/min in + $0.018/min out, both as displayed",
+      "how": "$0.005/min in + $0.018/min out, both as displayed; the same for both models",
       "kind": "vendor-stated per-minute figures"
     },
     {
-      "name": "OpenAI GPT-Live-1",
+      "name": "OpenAI GPT-Live-1.1",
       "entry": "openai-gpt-live",
-      "as_displayed": "$0.05 per minute, billed per second",
+      "as_displayed": "$0.05 per minute active, $0.02 per minute standby; billed per second",
       "url": "https://developers.openai.com/api/docs/pricing.md",
       "usd_per_min": 0.05,
-      "how": "flat per-minute, billed per second; backend model and tool usage extra",
+      "how": "flat per-minute (active rate), billed per second; backend model and tool usage extra",
       "kind": "vendor-stated per-minute price"
     },
     {
       "name": "xAI Grok Speech to Speech",
       "entry": "xai-grok-voice",
-      "as_displayed": "$0.08 / min ($4.80 / hr)",
+      "as_displayed": "$0.08 / min ($4.80 / hr); $0.004 / text input",
       "url": "https://docs.x.ai/developers/pricing.md",
       "usd_per_min": 0.08,
-      "how": "flat per-minute",
+      "how": "flat per-minute; the $0.004 / text input line is extra",
       "kind": "vendor-stated per-minute price"
     },
     {
@@ -353,10 +362,19 @@
       "usd_per_min": 0.07,
       "how": "flat per-minute Starter rate; no separate LLM token pass-through",
       "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "PolyAI Dialog-RSN-1 model API",
+      "entry": "polyai-dialog-rsn-1",
+      "as_displayed": "$0.02 per minute connected, billed per second; text tokens $2.00 input / $0.20 cached input / $5.00 output per 1M",
+      "url": "https://poly.ai/pricing",
+      "usd_per_min": 0.02,
+      "how": "flat per connected minute; text tokens extra (not derived)",
+      "kind": "vendor-stated per-minute price"
     }
   ],
   "s2s_range_derived_and_stated": [
-    0.023,
+    0.02,
     0.096
   ],
   "telephony_add_range": [
