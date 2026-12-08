@@ -1,3 +1,4 @@
-# Badge endpoint data
+# Badge data
 
-Holds cumulative GitHub clone counter JSON for the README Shields endpoint badge.
+Holds the cumulative GitHub clone count for the README badge: `clones.svg` (the badge image),
+`clones.json` and `clones-history.json`. The `clones-badge` workflow on `main` updates them.
