@@ -4,7 +4,7 @@
 
 **43 projects** for the runtime behind a voice agent: frameworks, media tools, speech models, examples and evaluation utilities. For instructions that guide a coding agent, browse the [core skills](catalog.md) or [expanded skill index](more-skills.md).
 
-Reviewed and expanded: **2026-09-30 UTC**. The original 28 records retain their September 29 (America/New_York) observations; 15 additions have fresh UTC timestamps. Exact dates and commits are in [resources.json](../resources.json).
+Reviewed and expanded: **2026-09-30 UTC**. The original 28 records retain their September 29 (America/New_York) observations; 15 additions have fresh UTC timestamps. MLX-Audio was re-read on November 16, 2026, after its repository moved to Neywa-Labs. Exact dates and commits are in [resources.json](../resources.json).
 
 ## Choose the part you need
 
@@ -176,7 +176,7 @@ Compare engines and checkpoints separately, including their streaming and licens
 | [Kokoro](https://github.com/hexgrad/kokoro) | Compact local TTS model and Python inference pipeline for conversational speech. | 9,079 | Apache-2.0; upstream states licensed weights |
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) | Local TTS engine suited to on-device and self-hosted speech output. | 5,716 | GPL-3.0 code; voice terms vary |
 | [F5-TTS](https://github.com/SWivid/F5-TTS) | Flow-matching TTS research and inference with reference-audio conditioning. | 15,313 | MIT code; pretrained weights CC-BY-NC |
-| [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio) | Apple Silicon speech recognition, synthesis, and speech-to-speech inference. | 7,964 | MIT library; loaded models vary |
+| [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio) | Apple Silicon speech recognition, synthesis, and speech-to-speech inference. | 8,273 | MIT library; loaded models vary |
 | [Chatterbox](https://github.com/resemble-ai/chatterbox) | Local speech synthesis and voice-cloning models with multilingual variants. | 26,617 | MIT; checked model card MIT |
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | Speech synthesis and voice-cloning research with streaming-capable model design. | 13,594 | Apache-2.0; backend streaming limits |
 
@@ -285,7 +285,7 @@ Choose evidence for the layer you are testing: speech, transport, task or model/
 | [Arize Phoenix](https://github.com/arize-ai/phoenix) | Trace inspection and evaluation for the model/tool layers of a voice agent. | 11,655 | Elastic License 2.0 |
 | [Coval evaluation skills](https://github.com/coval-ai/coval-external-skills) | Coval workflows for evidence review, bounded runs, judge calibration and matched regressions. | 2 | MIT skills; hosted runs need budget |
 | [EVA](https://github.com/ServiceNow/eva) | End-to-end voice-agent benchmark with multi-turn synthetic callers and task and speech-quality evaluation. | 221 | MIT; caller/provider usage may cost |
-| [Future AGI Simulate SDK](https://github.com/future-agi/simulate-sdk) | LiveKit voice simulation SDK with per-speaker recordings, transcripts and evaluation helpers. | 58 | Apache-2.0; check current SDK consolidation |
+| [Future AGI Simulate SDK](https://github.com/future-agi/simulate-sdk) | LiveKit voice simulation SDK with per-speaker recordings, transcripts and evaluation helpers. | 58 | Apache-2.0; repository archived; check current SDK consolidation |
 
 <details>
 <summary>Full license and deployment notes (7 projects)</summary>

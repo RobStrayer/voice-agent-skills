@@ -4,7 +4,7 @@
 
 This page compares 212 voice agent products in nine categories, from managed
 platforms and speech models to phone carriers and testing tools. Rows added or
-updated on December 7, November 16 or October 30, 2026 are as of those dates; the rest are as of September 30, 2026,
+updated on October 30, November 16 or December 7, 2026 are as of those dates; the rest are as of September 30, 2026,
 unless a row gives another date. Prices and products change often, so follow the
 links before you rely on a number.
 
@@ -13,18 +13,24 @@ links before you rely on a number.
 **On this page:** [How to choose](#how-to-choose) ·
 [What it costs per minute](#what-it-costs-per-minute) ·
 [What changed recently](#what-changed-recently) ·
+[Upcoming dates](#upcoming-dates) ·
 [How to read the product tables](#how-to-read-the-product-tables) ·
-[A. Managed voice-agent platforms](#a-managed-voice-agent-platforms) ·
-[B. Speech-to-speech and realtime models](#b-speech-to-speech-and-realtime-models) ·
-[C. Orchestration frameworks](#c-orchestration-frameworks) ·
-[D. Streaming speech-to-text](#d-streaming-speech-to-text) ·
-[E. Low-latency text-to-speech](#e-low-latency-text-to-speech) ·
-[F. Telephony and transport](#f-telephony-and-transport) ·
-[G. Turn detection, VAD and noise](#g-turn-detection-vad-and-noise) ·
-[H. Testing, evals and observability](#h-testing-evals-and-observability) ·
-[I. Language models](#i-language-models) ·
 [Skills for these providers](#skills-for-these-providers) ·
 [How this was researched](#how-this-was-researched)
+
+**The nine categories:**
+
+| Category | What it covers | Products |
+| --- | --- | ---: |
+| [A. Managed voice-agent platforms](#a-managed-voice-agent-platforms) | [Developer and no-code platforms](#developer-and-no-code-platforms) · [Enterprise customer service platforms](#enterprise-customer-service-platforms) · [Cloud provider agent builders](#cloud-provider-agent-builders) | 29 |
+| [B. Speech-to-speech and realtime models](#b-speech-to-speech-and-realtime-models) | [Hosted realtime voice APIs](#hosted-realtime-voice-apis) · [Open speech-to-speech models you run yourself](#open-speech-to-speech-models-you-run-yourself) | 24 |
+| [C. Orchestration frameworks](#c-orchestration-frameworks) | Code frameworks and runtimes that connect the speech, model and phone pieces, most of them open source. | 16 |
+| [D. Streaming speech-to-text](#d-streaming-speech-to-text) | [Hosted speech-to-text services](#hosted-speech-to-text-services) · [Cloud provider speech-to-text](#cloud-provider-speech-to-text) · [Open speech-to-text models you run yourself](#open-speech-to-text-models-you-run-yourself) · [Hosted open speech-to-text models](#hosted-open-speech-to-text-models) | 29 |
+| [E. Low-latency text-to-speech](#e-low-latency-text-to-speech) | [Hosted voice specialists](#hosted-voice-specialists) · [Cloud provider text-to-speech](#cloud-provider-text-to-speech) · [Open text-to-speech models you run yourself](#open-text-to-speech-models-you-run-yourself) · [Shut down](#shut-down) | 38 |
+| [F. Telephony and transport](#f-telephony-and-transport) | [Phone networks and programmable voice](#phone-networks-and-programmable-voice) · [SIP trunking](#sip-trunking) · [WebRTC and browser transport](#webrtc-and-browser-transport) | 19 |
+| [G. Turn detection, VAD and noise](#g-turn-detection-vad-and-noise) | [Voice activity detection](#voice-activity-detection) · [Turn detection](#turn-detection) · [Noise suppression and echo cancellation](#noise-suppression-and-echo-cancellation) | 24 |
+| [H. Testing, evals and observability](#h-testing-evals-and-observability) | [Voice agent testing tools](#voice-agent-testing-tools) · [Testing built into a platform or framework](#testing-built-into-a-platform-or-framework) · [General LLM tracing and evals](#general-llm-tracing-and-evals) | 19 |
+| [I. Language models](#i-language-models) | [Model makers](#model-makers) · [Fast inference hosts](#fast-inference-hosts) | 14 |
 
 ## How to choose
 
@@ -103,9 +109,10 @@ stated range). Prepaid packs can go lower: Bolna's pilot packs work out to about
 out of that range because it is no longer on Mistral's live pricing page. Some base or connectivity fees in section A are lower (Millis AI
 $0.02/min, Voximplant $0.004/min) but cover less. The lowest figure that already
 includes telephony and a language model is Telnyx's own example at $0.0596/min.
-Sales-only platforms (Sierra, Decagon, Parloa, Regal,
-Synthflow enterprise contracts and Voiceflow plan prices) publish no per-minute
-price and are left out. PolyAI's separate Dialog-RSN-1 model API is in
+Sales-only platforms (Sierra, Decagon, Parloa, Regal and
+Synthflow enterprise contracts) publish no per-minute price and are left out. So
+is Voiceflow: its plans are sales-only, and its docs list only phone usage, at
+$0.05/min. PolyAI's separate Dialog-RSN-1 model API is in
 [section B](#b-speech-to-speech-and-realtime-models) and in the speech-to-speech
 table below.
 
@@ -532,7 +539,7 @@ enterprise contact center suites.
 | [Telnyx AI Assistants](https://developers.telnyx.com/docs/inference/ai-assistants/no-code-voice-assistant) | Voice and chat agents that run on Telnyx's own phone network. | [$0.05/min voice engine; language model billed per token](https://telnyx.com/pricing/voice-ai-agents) | No | [Official, hosted](https://developers.telnyx.com/docs/development/mcp/remote-mcp) |
 | [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay) | Twilio handles the call and the speech, and sends text to your server over a WebSocket. | [From $0.07/min; voice costs billed separately](https://www.twilio.com/en-us/products/conversational-ai/pricing) | No | [Docs only](https://www.twilio.com/docs/ai/mcp) |
 | [Plivo Voice AI Agents](https://www.plivo.com/ai-agents/) | Voice agents on Plivo's phone network: a programmable route (WebSocket audio streaming or SIP trunking, with your own speech, language model and voice or Plivo's) and a no-code AI Agent Studio. | [$0.03/min excluding telephony; telephony from $0.0010/min outbound, $0.0028/min inbound](https://www.plivo.com/pricing) | No | Not checked |
-| [Mistral Voice Agents API](https://docs.mistral.ai/studio/audio/overview) *(status unverified; price no longer on the live pricing page on Dec 7, 2026)* | Managed voice-agent API built on Voxtral 3 transcription, Mistral text models and Voxtral TTS, launched Oct 20, 2026. The docs navigation still lists voice agent pages. | [Last seen in an archive copy dated Nov 1, 2026: $0.04/min (Mistral Small 4); $0.08/min larger models](http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing) | No | [Official, hosted](https://docs.mistral.ai/resources/mcp) |
+| [Mistral Voice Agents API](https://docs.mistral.ai/studio/audio/overview) *(status unverified; price no longer on the live pricing page on Dec 7, 2026)* | Managed voice-agent API built on Voxtral 3 transcription, Mistral text models and Voxtral TTS, launched Oct 20, 2026. The docs navigation still lists voice agent pages. | [Last seen in an archive copy dated Nov 1, 2026: $0.04/min (Mistral Small 4); $0.08/min larger models](http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing) | No | [Official, hosted](https://docs.mistral.ai/resources/mcp) (vendor-wide) |
 | [Deepgram Voice Agent API](https://developers.deepgram.com/docs/voice-agent) | One WebSocket API that runs speech-to-text, a language model and text-to-speech for an agent. | [Standard $0.075/min; Advanced $0.163/min; BYO LLM and TTS $0.050/min](https://deepgram.com/pricing) | No | [Official, local](https://github.com/deepgram/mcp) |
 | [Voximplant Voice AI (VoxEngine)](https://docs.voximplant.ai/capabilities/features) | Serverless platform where JavaScript scenarios link phone, SIP and WebRTC calls to realtime voice models. | [$0.004/min Voice AI connectivity, plus telephony](https://voximplant.ai/pricing) | No | [Docs only](https://docs.voximplant.ai/_mcp/server) |
 | [Bolna](https://www.bolna.ai/docs) | Open-source Python framework for voice agents, plus a hosted platform built on it. | [Hosted from 6.00 cents/min](https://www.bolna.ai/pricing) | Partly (framework is MIT; hosted APIs are closed) | [Official, hosted](https://mcp.bolna.ai) |
@@ -584,7 +591,7 @@ models you can run yourself.
 | [Ultravox](https://docs.ultravox.ai/overview) *(acquired by Inworld, announced Sept 30, 2026)* | Open-weight speech model plus a hosted realtime platform for voice agents. | [$0.05/min after 30 free minutes](https://www.ultravox.ai/pricing) | Partly (MIT model weights) | None found |
 | [Mistral Voxtral (Realtime 3, Transcribe, Small, TTS 3)](https://docs.mistral.ai/studio/audio/overview) | Mistral audio models for a cascade: streaming speech-to-text, an audio-input model and text-to-speech. | [Realtime 3 $0.008/min; TTS 3 $13 per 1M characters](https://docs.mistral.ai/inference/pricing) | Partly (some weights Apache-2.0; TTS is CC BY-NC 4.0) | [Official, hosted](https://docs.mistral.ai/resources/mcp) |
 | [Phonic (Phonic-1)](https://docs.phonic.co/docs/get-started/overview) | Hosted speech-to-speech voice-agent API, launched Oct 29, 2026, with mid-utterance tool calling. | [$0.07/min Starter; $0.065/min Pro ($200/mo minimum)](https://phonic.ai/pricing) | No | None found |
-| [Rime Prism](https://docs.rime.ai) | Composable speech-to-speech model, launched Oct 28, 2026, that emits an inspectable text checkpoint milliseconds before speaking. | [Priced under Rime API plans](https://www.rime.ai/pricing) | No | [Official, hosted](https://mcp.rime.ai) |
+| [Rime Prism](https://docs.rime.ai) | Composable speech-to-speech model, launched Oct 28, 2026, that emits an inspectable text checkpoint milliseconds before speaking. | [Priced under Rime API plans](https://www.rime.ai/pricing) | No | [Official, hosted](https://mcp.rime.ai) (vendor-wide) |
 | [Boson AI Higgs Realtime](https://docs.boson.ai/overview) | Bidirectional WebSocket speech-to-speech API (`wss://api.boson.ai/v1/realtime`) with turn detection and tool calling. | Usage-based (console sign-in required for rate card) | No | None found |
 
 ### Open speech-to-speech models you run yourself
@@ -767,7 +774,7 @@ agent.
 | [Telnyx SIP Trunking (Elastic SIP)](https://developers.telnyx.com/docs/voice/sip-trunking/get-started) | SIP trunks on Telnyx's network, with per-minute rates, inbound channels and numbers. | [Outbound local from $0.005/min; inbound local from $0.0032/min](https://telnyx.com/pricing/elastic-sip) | No | [Official, hosted](https://developers.telnyx.com/docs/development/mcp/remote-mcp) |
 | [Plivo Zentrunk (SIP Trunking)](https://plivo.com/docs/sip-trunking/concepts/technical-specifications) | Plivo cloud SIP trunking that connects a PBX or SIP-based agent platform to the phone network. | [US outbound local from $0.0046/min; inbound local $0.0028/min](https://www.plivo.com/sip-trunking/pricing/us/) | No | [Docs only](https://www.plivo.com/docs/faq/developer-tools/mcp-server) |
 | [Bandwidth SIP Trunking](https://dev.bandwidth.com/docs/voice/sip-trunking/sip-getting-started) | SIP trunking on Bandwidth's own network, with pricing by quote. | [Sales only](https://www.bandwidth.com/pricing/) | No | [Official, local](https://github.com/Bandwidth/mcp-server) |
-| [Amazon Chime SDK SIP Media Application](https://docs.aws.amazon.com/chime-sdk/latest/dg/) *(closed to new customers Oct 29, 2026)* | AWS feature for programmable SIP applications. AWS's notice gives Oct 29, 2026 as the day it stopped taking new customers. | Unverified (AWS pricing page not opened) | No | [Official, hosted](https://github.com/aws/agent-toolkit-for-aws) (vendor-wide) |
+| [Amazon Chime SDK SIP Media Application](https://docs.aws.amazon.com/chime-sdk/latest/dg/) *(deprecated; closed to new customers Oct 29, 2026)* | AWS feature for programmable SIP applications. AWS's notice gives Oct 29, 2026 as the day it stopped taking new customers. | Unverified (AWS pricing page not opened) | No | [Official, hosted](https://github.com/aws/agent-toolkit-for-aws) (vendor-wide) |
 
 ### WebRTC and browser transport
 
@@ -904,12 +911,12 @@ product. For ready-made skills by provider, see
 - Research ran on September 30, 2026. Each product was checked against its own
   pages (pricing, docs, GitHub, changelogs). Every price, status, license and
   date kept a source URL, and anything not seen is marked unverified.
-- Raw page text was preferred over summaries. Of 836 recorded price rows, 598
+- Raw page text was preferred over summaries. Of the 836 price rows recorded then, 598
   matched their page verbatim and 212 held no number to test. Of the 26 that did
   not match in plain HTML, 24 matched by other means (a rendered page, decoded
   pricing data or a source document) and 2 stay unconfirmed: Vonage's $1.09
-  number rental and one Together AI figure. 131 GitHub repositories cited as
-  sources were re-read through the GitHub API. The research itself had no
+  number rental and one Together AI figure. The 131 GitHub repositories cited as
+  sources then were re-read through the GitHub API. The research itself had no
   independent review beyond these checks.
 - Known limits: web search quota and one fetch provider's credits ran out
   mid-study, so several deal and deprecation checks rely on vendor pages and not
@@ -919,7 +926,7 @@ product. For ready-made skills by provider, see
   the speech and language model rows with new models or deprecations, and the
   rows named in "What changed recently". Prices and statuses it did not change
   keep their September 30 observation dates in the data files.
-- A refresh on November 16, 2026 moved Hume EVI and Octave TTS to shut down (removing the deleted `HumeAI/mcp-server-hume` link and noting Hume's Audio Decisions API), recorded AssemblyAI's October 26 Voice Agent API deprecation, swapped the mid cascade example from `gpt-4.1-mini` to `gpt-6-luna`, updated Soniox (`stt-rt-v6`), ElevenLabs (`Scribe v3` / `Scribe v3 Live`) and Mistral (`Voxtral 3`), and added 16 products across managed platforms, enterprise CCaaS, realtime speech-to-speech, orchestration, open STT, TTS, telephony bridges and evaluation.
+- A refresh on November 16, 2026 moved Hume EVI and Octave TTS to shut down (removing the deleted `HumeAI/mcp-server-hume` link and noting Hume's Audio Decisions API), recorded AssemblyAI's Voice Agent API deprecation (as October 26; corrected to October 28 on December 7), swapped the mid cascade example from `gpt-4.1-mini` to `gpt-6-luna`, updated Soniox (`stt-rt-v6`), ElevenLabs (`Scribe v3` / `Scribe v3 Live`) and Mistral (`Voxtral 3`), and added 16 products across managed platforms, enterprise CCaaS, realtime speech-to-speech, orchestration, open STT, TTS, telephony bridges and evaluation.
 - A refresh on December 7, 2026 re-read the vendors' own pages for the rows
   named in "What changed recently", the cost tables and the upcoming dates, and
   for products whose prices, models or status had changed since November 16.

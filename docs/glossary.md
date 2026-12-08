@@ -60,7 +60,7 @@ and it drives your server and cost planning more than total minutes do.
 Useful for call analytics; usually not needed for a live one-to-one agent.
 
 **Do-not-call (DNC).** National and company lists of people who have asked not to
-get telemarketing calls. US telemarketers must check them and honour requests.
+get telemarketing calls. US telemarketers must check them and honor requests.
 
 **Double-talk.** Both sides talking at once. Echo cancellation has to remove the
 agent's voice without removing the caller's.
@@ -153,7 +153,7 @@ models, such as OpenAI's Realtime API or Google's Gemini Live API.
 (narrowband); many speech models prefer 16 kHz or more. Upsampling phone audio
 does not restore detail that was never captured.
 
-**SIP (Session Initiation Protocol).** The signalling protocol most VoIP and
+**SIP (Session Initiation Protocol).** The signaling protocol most VoIP and
 business phone systems use to set up calls. A **SIP trunk** connects a phone
 provider to your own SIP-capable system, such as LiveKit SIP or a PBX.
 
@@ -171,7 +171,7 @@ pronunciation, how to read numbers. Support varies by provider; some newer model
 use their own tags or plain-language instructions instead.
 
 **STIR/SHAKEN.** The caller-ID authentication framework used by US and Canadian
-carriers. It affects whether your outbound calls show as verified or get labelled
+carriers. It affects whether your outbound calls show as verified or get labeled
 "Spam Likely".
 
 ## T–Z

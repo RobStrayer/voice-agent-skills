@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Data capture skill](../SKILL.md)
 
-Reviewed **2026-09-30 UTC** using Context7 and current provider documentation; the Deepgram material was re-checked **2026-10-30 UTC**. These are review dates, not publication dates. Provider facts are linked where they appear. Paragraphs marked *Inference* are engineering judgment, not documented provider behavior. Limits, model names and parameters change often, so open the provider page before you rely on a number. For how recognition fits the rest of the pipeline, see the [speech pipeline guide](../../voice-speech-pipeline/references/speech-pipeline-guide.md#choose-recognition-for-the-task).
+Reviewed **2026-09-30 UTC** using Context7 and current provider documentation; the Deepgram material was re-checked **2026-10-30 UTC**. AssemblyAI renamed its streaming models on November 18, 2026: the names below are the ones its pages used on September 30, and the [speech pipeline guide](../../voice-speech-pipeline/references/speech-pipeline-guide.md) has the current ones. These are review dates, not publication dates. Provider facts are linked where they appear. Paragraphs marked *Inference* are engineering judgment, not documented provider behavior. Limits, model names and parameters change often, so open the provider page before you rely on a number. For how recognition fits the rest of the pipeline, see the [speech pipeline guide](../../voice-speech-pipeline/references/speech-pipeline-guide.md#choose-recognition-for-the-task).
 
 ## What aids can and cannot do
 

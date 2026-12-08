@@ -1,0 +1,134 @@
+# Changelog
+
+What changed in each release, newest first. Each section is published as the
+notes of the GitHub release with the same version. The dated
+[review records](docs/reviews/) give the sources behind each change and say
+what a review could not check.
+
+## v1.3.0 (2026-12-08)
+
+Three weeks of upkeep since v1.2.0: two upstream syncs, a refresh of the guides
+and the provider landscape, redrawn figures, cleaner provider lists, and a
+consistency pass over every page. The plugin manifests carried the number 1.2.1
+from December 7, which was never published; its changes are part of this
+release.
+
+**In numbers:** 33 bundled provider skills (was 27), 390 linked skills from 64
+providers (was 359 from 61), 212 landscape products (was 200). The 13 original
+skills are the same set, with updated guidance.
+
+### New
+
+- **Six more Cartesia skills are bundled.** `cartesia-agents`,
+  `cartesia-agents-intake` and `cartesia-agents-prompting` cover building,
+  briefing and prompting Cartesia Managed Agents; `cartesia-agents-tools`,
+  `cartesia-agents-knowledge-base` and `cartesia-agents-multilingual` cover
+  their tools, knowledge bases and languages.
+- **Four providers join the linked index:** Zoom, Cognigy, Kore.ai and
+  Speechify. More skills were added for Plivo, Bolna, Sarvam AI, Telnyx,
+  Bluejay, Vapi, Fish Audio, Roark, Hookdeck, Google, AWS, AssemblyAI and
+  Azure (now linked from `microsoft/voice-agent`).
+- **Twelve products join the provider landscape,** among them Twilio Agent
+  Connect, Plivo Voice AI Agents, speech-to-text from Rime, xAI, NVIDIA and
+  Meta, and text-to-speech from Soniox, xAI, Gradium and Kyutai. The page now
+  has a table of upcoming shutdown and price dates rebuilt from vendor pages.
+- **A changelog and automatic releases.** This file is new. Merging a version
+  bump now publishes the GitHub release, and the README shows the version.
+- **More automatic checks.** The verifier now compares the provider tables,
+  the landscape's row labels, the resource library's star counts and the cost
+  model with their data files, checks that links to headings land on one, and
+  checks that the version and this file agree.
+
+### Updated guidance in the original skills
+
+- **Phone compliance:** the FCC stop-request rules are in force (since
+  November 25, 2026); Colorado and Idaho AI-disclosure laws are described from
+  their session laws; the EU Article 50(2) grace period has ended.
+- **Security:** references moved to the 2026 OWASP Top 10 for LLM
+  Applications; five Pipecat and LiveKit security advisories are worked in as
+  cases; US SIM-change and port-out rules are covered.
+- **Call reliability and data capture:** Twilio Media Streams can now send
+  keypad tones into a call.
+- **Speech pipeline and turn-taking:** AssemblyAI-STT-3.7, the February 1,
+  2027 retirement of Universal-3.5 Pro Realtime, and Silero VAD v6.3.
+- **Cost model:** the low-cost cascade is about $0.018 a minute (was $0.015)
+  and the managed-platform floor is $0.05 (was $0.04).
+
+### Easier to scan
+
+- **README:** "Skills by provider" is a table that lists every provider with
+  two or more skills, largest first, with a total for each category. Bolna
+  (17 skills), Hookdeck (9) and Sarvam AI (7) were missing from the old list.
+- **Linked skills index:** "Find your provider" is seven A to Z rows where it
+  was a 64-row table, and each task now links to its section.
+- **Provider landscape:** a table of the nine categories, with what each
+  covers and how many products it compares, replaces a run of links.
+- **Skill catalog:** the original skills table drops a column that repeated
+  the same text thirteen times.
+- **Figures:** four architecture figures and the README banner were redrawn.
+  The "Level up" figure now shows all thirteen original skills.
+
+### Fixed
+
+- **The thirteenth skill was missing in places.** `voice-data-capture` is now
+  in the "Level up" figure, the getting-started guide's list of failures and
+  skills, the Claude marketplace description and `SECURITY.md`.
+- **Provider landscape:** Stream Agents and Higgs TTS 3 are recorded as
+  renamed; Amazon Chime SDK SIP Media Application is labeled deprecated;
+  Mistral Voice Agents API and Rime Prism show that their MCP server is
+  vendor-wide; Voiceflow is no longer listed as publishing no per-minute
+  price.
+- **Resource library:** MLX-Audio's star count (8,273) and the archived status
+  of Future AGI's Simulate SDK match their records.
+- **Skill catalog:** Cartesia's speech-to-text is named "Ink STT", and the
+  OpenAI section notes the scheduled removal of the models its skills use.
+- **Linked skills index:** the history covers the November 16 refresh, the
+  vendor-status note adds the Ultravox and Daily acquisitions, and two skills
+  with unpinned installs are named under "Use with care".
+- **Original skills:** the EU AI Act's Article 50 is described as in force
+  since August 2, 2026; check dates in the phone-compliance and data-capture
+  skills match their guides; a spelling-alphabet note about "X-ray" is
+  corrected.
+- **Guides:** counts in the install guide and research notes are current
+  (twelve `compatibility` fields, 46 skill headers, 33 bundled skills, 108
+  files); the walkthrough says "cascade" throughout; the documentation review
+  points at Cartesia Managed Agents.
+- **Contributing:** `CONTRIBUTING.md` says where original skills and provider
+  copies each go, and lists all three checks that CI runs.
+- **Figures:** text no longer touches the card edges in the landscape and
+  use-case figures when a wider font is substituted.
+
+### Removed
+
+- **SLNG** left the linked index: its site served a domain-parking page on
+  December 7, 2026. The docs-hosted Bluejay skill was removed after its URL
+  returned 404; Bluejay's repository skills remain.
+- ElevenLabs' new `migration` skill is not bundled; it is recorded as an
+  exclusion with the reason.
+
+Sources and limits: reviews of [November 30](docs/reviews/2026-11-30.md),
+[December 7](docs/reviews/2026-12-07.md) and
+[December 8](docs/reviews/2026-12-08.md).
+
+## v1.2.0 (2026-11-16)
+
+- **Provider landscape:** 200 products in nine categories (was 184). Sixteen
+  were added, among them Mistral Voice Agents API, Genesys Cloud Virtual
+  Agent, Cresta AI Agent and Cloudflare Agents SDK (Voice).
+- **Skills:** 359 linked skills from 61 providers (was 344) and refreshed
+  copies of the ElevenLabs, LiveKit and Cartesia collections. Cartesia retired
+  its `cartesia-line` skill upstream, so it was removed here.
+- **Compliance and sources:** California AB 1609 is cited from its chaptered
+  text. Hume EVI and Octave TTS moved to shut down after November 13, 2026.
+  The mid-tier cost example moved to `gpt-6-luna`.
+- **Figures and install paths:** four architecture figures in light and dark,
+  and install paths for Hermes Agent, Cursor, GitHub Copilot, Gemini CLI and
+  Windsurf.
+- **Upkeep:** a live Clones badge, and verifier checks for the counts that
+  are repeated by hand.
+
+Sources and limits: reviews of [October 30](docs/reviews/2026-10-30.md) and
+[November 16](docs/reviews/2026-11-16.md).
+
+Earlier changes are in the [review records](docs/reviews/) and the commit
+history; they were not published as releases.

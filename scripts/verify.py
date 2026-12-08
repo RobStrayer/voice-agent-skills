@@ -83,24 +83,93 @@ def frontmatter_text(header, key):
     return ''
 
 
-def check_provider_table(more_doc: str, urls: set) -> None:
-    """The "Find your provider" and "Choose a task" counts must match the skills linked in each section."""
-    counts = {}
-    for section in re.split(r'^### ', more_doc, flags=re.M)[1:]:
-        body = re.split(r'^## ', section, flags=re.M)[0]
-        counts[section.splitlines()[0].strip()] = len(
-            {url for url in re.findall(r'\]\((https?://[^)\s]+)\)', body) if url in urls})
+def heading_slugs(text: str) -> set:
+    """Anchors GitHub gives a Markdown page: one per heading, plus explicit <a id> targets."""
+    text = re.sub(r'```.*?```', '', text, flags=re.S)
+    seen, slugs = Counter(), set(re.findall(r'<a\s+(?:id|name)="([^"]+)"', text))
+    for heading in re.findall(r'^#{1,6}[ \t]+(.*?)[ \t]*#*[ \t]*$', text, re.M):
+        heading = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', heading)
+        slug = re.sub(r'[^\w\- ]', '', heading.strip().lower()).replace(' ', '-')
+        slugs.add(f'{slug}-{seen[slug]}' if seen[slug] else slug)
+        seen[slug] += 1
+    return slugs
+
+
+def slug_of(heading: str) -> str:
+    return re.sub(r'[^\w\- ]', '', heading.strip().lower()).replace(' ', '-')
+
+
+CHIP = r'\[(\*\*)?([^\]*]+)\*{0,2}\]\(([^)#]*)#([^)]+)\)&nbsp;`(\d+)`'
+
+
+def check_provider_table(more_doc: str, urls: set) -> dict:
+    """The "Find your provider" and "Choose a task" tables must match the skills linked in each section.
+
+    Returns {group heading: {provider heading: linked skill count}}.
+    """
+    groups = {}
+    for group in re.split(r'^## ', more_doc, flags=re.M)[1:]:
+        for section in re.split(r'^### ', group, flags=re.M)[1:]:
+            total = len({url for url in re.findall(r'\]\((https?://[^)\s]+)\)', section) if url in urls})
+            if total:
+                groups.setdefault(group.splitlines()[0].strip(), {})[section.splitlines()[0].strip()] = total
+    counts = {name: total for members in groups.values() for name, total in members.items()}
+    assert sum(len(members) for members in groups.values()) == len(counts), (
+        'docs/more-skills.md has two provider sections with the same name')
     assert sum(counts.values()) == len(urls), 'docs/more-skills.md does not link every indexed skill exactly once'
-    listed = re.findall(r'^\| \[([^\]]+)\]\(#[^)]+\) \| \[[^\]]+\]\(#[^)]+\) \| (\d+) \|$', more_doc, re.M)
-    assert {name for name, _ in listed} == {name for name, total in counts.items() if total}, (
+    finder = more_doc.split('## Find your provider', 1)[1].split('\n## ', 1)[0]
+    listed = [(name, anchor, total) for _, name, _, anchor, total in re.findall(CHIP, finder)]
+    assert len(listed) == len({name for name, _, _ in listed}) and {name for name, _, _ in listed} == set(counts), (
         'docs/more-skills.md provider table does not list the same providers as its sections')
-    for name, total in listed:
+    assert [name.lower() for name, _, _ in listed] == sorted(name.lower() for name in counts), (
+        'docs/more-skills.md provider table is not in A to Z order')
+    for name, anchor, total in listed:
+        assert anchor == slug_of(name), f'docs/more-skills.md provider table link is wrong: {name}'
         assert int(total) == counts[name], f'docs/more-skills.md provider table count is stale: {name}'
+    assert f'**{len(counts)} providers**' in more_doc, (
+        f'docs/more-skills.md provider count does not match its sections ({len(counts)})')
     tasks = more_doc.split('## Choose a task', 1)[1].split('\n## ', 1)[0]
-    for providers, total in re.findall(r'^\| [^|\[]+ \| (\[[^|]+) \| (\d+) \|$', tasks, re.M):
+    rows = re.findall(r'^\| \[[^\]]+\]\(#([^)]+)\) \| (\[[^|]+) \| (\d+) \|$', tasks, re.M)
+    by_anchor = {slug_of(group): members for group, members in groups.items()}
+    assert {anchor for anchor, _, _ in rows} == set(by_anchor), (
+        'docs/more-skills.md task table does not have one row for each group of providers')
+    for anchor, providers, total in rows:
         names = re.findall(r'\[([^\]]+)\]\(#[^)]+\)', providers)
-        assert int(total) == sum(counts[name] for name in names), (
+        assert sorted(names) == sorted(by_anchor[anchor]), (
+            'docs/more-skills.md task table does not list the providers in its section: ' + anchor)
+        assert int(total) == sum(by_anchor[anchor].values()), (
             'docs/more-skills.md task table count is stale: ' + names[0])
+    return groups
+
+
+def check_readme_providers(readme_doc: str, groups: dict, bundled: dict) -> None:
+    """README "Skills by provider": every provider with two or more skills, with its bundled plus linked count."""
+    linked = {slug_of(name): total for members in groups.values() for name, total in members.items()}
+    totals = {slug: linked.get(slug, 0) + bundled.get(slug, 0) for slug in set(linked) | set(bundled)}
+    assert f'from {len(linked)} providers' in readme_doc, (
+        f'README.md provider count does not match docs/more-skills.md ({len(linked)})')
+    table = readme_doc.split('### Skills by provider', 1)[1].split('\n## ', 1)[0]
+    shown = {}
+    for row in re.findall(r'^\| \*\*[^|]+ \| (.+) \| (\d+) \|$', table, re.M):
+        cells, row_total, running = row[0], int(row[1]), 0
+        for bold, name, page, anchor, total in re.findall(CHIP, cells):
+            assert anchor not in shown, f'README.md lists a provider twice: {name}'
+            shown[anchor] = int(total)
+            running += int(total)
+            assert int(total) == totals.get(anchor), f'README.md provider count is stale: {name}'
+            assert bool(bold) == bool(bundled.get(anchor)), f'README.md bold marks bundled providers only: {name}'
+            assert page == ('docs/more-skills.md' if linked.get(anchor) else 'docs/catalog.md'), (
+                f'README.md provider link should open the page that lists its skills: {name}')
+        more = re.search(r'\[(\d+) more\]\(docs/more-skills\.md#([^)]+)\)', cells)
+        if more:
+            members = next((m for group, m in groups.items() if slug_of(group) == more[2]), None)
+            assert members is not None, 'README.md "more" link does not open a group in docs/more-skills.md'
+            singles = sum(1 for name in members if totals[slug_of(name)] == 1)
+            assert int(more[1]) == singles, f'README.md "more" count is stale: {more[2]}'
+            running += singles
+        assert running == row_total, f'README.md category total is stale: {row_total}'
+    missing = sorted(slug for slug, total in totals.items() if total >= 2 and slug not in shown)
+    assert not missing, 'README.md "Skills by provider" leaves out: ' + ', '.join(missing)
 
 
 def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_linked: int, resource_total: int,
@@ -112,12 +181,19 @@ def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_
     assert f'compares {product_total} voice agent products' in landscape_doc, (
         f'docs/landscape.md headline count does not match data/landscape.json ({product_total})'
     )
+    by_category = Counter(product['category'] for product in landscape)
+    category_rows = re.findall(r'^\| \[([A-Z])\. [^\]]+\]\(#[^)]+\) \| .+ \| (\d+) \|$', landscape_doc, re.M)
+    assert {letter: int(total) for letter, total in category_rows} == dict(by_category), (
+        'docs/landscape.md category table does not match data/landscape.json: ' + str(dict(sorted(by_category.items())))
+    )
+    check_landscape_rows(landscape_doc, landscape)
+    check_cost_model(json.loads((root / 'data/cost_model.json').read_text(encoding='utf-8')), landscape)
     landscape_svg = (root / 'assets/diagrams/provider-landscape.svg').read_text(encoding='utf-8')
     assert f'covers {product_total} products' in landscape_svg, (
         f'assets/diagrams/provider-landscape.svg product count does not match data/landscape.json ({product_total})'
     )
     catalog_doc = (root / 'docs/catalog.md').read_text(encoding='utf-8')
-    assert f'**{skill_total} bundled skills**' in catalog_doc, (
+    assert f'**{skill_total} skills in this repo**' in catalog_doc, (
         f'docs/catalog.md bundled skill count does not match sources.json ({skill_total})'
     )
     more_doc = (root / 'docs/more-skills.md').read_text(encoding='utf-8')
@@ -152,6 +228,13 @@ def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_
     assert f"each of the {sources['copied_file_count']} copied files" in notices, (
         'THIRD_PARTY_NOTICES.md copied file count does not match sources.json'
     )
+    research_doc = (root / 'docs/research.md').read_text(encoding='utf-8')
+    assert (f'| {provider_total} skills from ' in research_doc
+            and f"plus {sources['copied_file_count']} licensed files" in research_doc
+            and f'| {linked_total} skills: {repo_linked} from ' in research_doc
+            and f'and {docs_linked} on vendor documentation sites' in research_doc), (
+        'docs/research.md "What is included" counts do not match the indexes'
+    )
     for source in sources['collections']:
         if source['decision'] == 'vendored':
             snapshot = source['url'] + '/tree/' + source['sha']
@@ -159,6 +242,102 @@ def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_
                 'Recorded snapshot link is stale in THIRD_PARTY_NOTICES.md or docs/catalog.md: ' + source['repo']
             )
     return product_total
+
+
+STATUS_LABELS = (('acquired', 'acquired'), ('renamed', 'renamed'), ('deprecated', 'deprecated'),
+                 ('shut down', 'shut-down'), ('dormant', 'dormant'), ('status unverified', 'unverified'))
+OPEN_SOURCE_LABELS = {'yes': 'Yes', 'partial': 'Partly', 'no': 'No', 'unverified': 'Unverified'}
+MCP_LABELS = {'official-hosted': 'Official, hosted', 'official-local': 'Official, local', 'docs-only': 'Docs only',
+              'community-only': 'Community only', 'none-found': 'None found', 'none': 'None found',
+              'unverified': 'Not checked', 'not-covered': 'Not checked'}
+
+
+def table_cells(row: str) -> list:
+    return [cell.strip() for cell in re.split(r'(?<!\\)\|', row.strip().strip('|'))]
+
+
+def check_landscape_rows(landscape_doc: str, landscape: list) -> None:
+    """Each category's product rows carry the same labels as its records.
+
+    Page names are shortened by hand, so rows are compared with records as
+    counts per category: status label, open-source word and MCP label.
+    """
+    page, category = Counter(), None
+    for line in landscape_doc.splitlines():
+        heading = re.match(r'## ([A-Z])\. ', line)
+        if heading or line.startswith('## '):
+            category = heading[1] if heading else None
+        if not category or not line.startswith('| ['):
+            continue
+        cells = table_cells(line)
+        assert len(cells) == 5, 'docs/landscape.md product row needs five columns: ' + cells[0]
+        label = re.search(r'\)\s*\*\(([^)]*)\)\*$', cells[0])
+        status = 'active'
+        if label:
+            status = next((value for prefix, value in STATUS_LABELS if label[1].startswith(prefix)), None)
+            assert status, 'docs/landscape.md status label is not one of the six in "How to read": ' + cells[0]
+        page[category, 'status', status] += 1
+        page[category, 'open source', re.match(r'\w+', cells[3])[0]] += 1
+        page[category, 'MCP', re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', cells[4])] += 1
+    data = Counter()
+    for product in landscape:
+        category, vendor_wide = product['category'], product.get('mcp_vendor_level')
+        mcp = MCP_LABELS[product['mcp_server']]
+        assert not (vendor_wide and mcp in ('None found', 'Not checked')), (
+            product['id'] + ': mcp_vendor_level is set but no server is recorded')
+        data[category, 'status', product['status']] += 1
+        data[category, 'open source', OPEN_SOURCE_LABELS[product['open_source']]] += 1
+        data[category, 'MCP', mcp + (' (vendor-wide)' if vendor_wide else '')] += 1
+    differences = sorted((page - data).items()) + sorted((data - page).items())
+    assert page == data, (
+        'docs/landscape.md rows and data/landscape.json disagree (category, column, label): ' + str(differences))
+
+
+def check_cost_model(cost_model, landscape: list) -> None:
+    """Every cost-model line names a landscape record, and that record has a price row for the item."""
+    records = {product['id']: ' | '.join(row['item'] for row in product.get('pricing_details') or [])
+               for product in landscape}
+    stack = [cost_model]
+    while stack:
+        node = stack.pop()
+        stack.extend(node.values() if isinstance(node, dict) else node if isinstance(node, list) else ())
+        if not isinstance(node, dict) or 'entry' not in node or node['entry'].startswith('('):
+            continue
+        assert node['entry'] in records, 'data/cost_model.json names an unknown landscape record: ' + node['entry']
+        item = re.split(r' \(|,', node.get('item', ''))[0]
+        assert item in records[node['entry']], (
+            f"data/cost_model.json: {node['entry']} has no price row for {item}")
+
+
+def check_resource_rows(resource_catalog: str, resources: list) -> None:
+    """Each resource's table row shows its recorded star count and says when the repository is archived."""
+    rows = [line for line in resource_catalog.splitlines() if line.startswith('| [')]
+    for item in resources:
+        matches = [row for row in rows if f"]({item['url']}) |" in row]
+        assert len(matches) == 1, 'docs/resources.md needs one table row for ' + item['name']
+        stars = re.match(r'[\d,]+', table_cells(matches[0])[2])
+        assert stars and int(stars[0].replace(',', '')) == item['stars'], (
+            f"docs/resources.md star count for {item['name']} does not match resources.json ({item['stars']:,})")
+        assert not item.get('archived') or 'archived' in matches[0], (
+            f"docs/resources.md row for {item['name']} must say the repository is archived")
+
+
+def check_release(root: Path) -> None:
+    """One version for the collection: both plugin manifests and the newest CHANGELOG.md section agree."""
+    folder = root / 'plugins/voice-foundations'
+    version = json.loads((folder / 'plugin.json').read_text(encoding='utf-8'))['version']
+    assert re.fullmatch(r'\d+\.\d+\.\d+', version), 'Plugin version must be MAJOR.MINOR.PATCH'
+    assert json.loads((folder / '.claude-plugin/plugin.json').read_text(encoding='utf-8'))['version'] == version, (
+        'The two voice-foundations plugin manifests have different versions')
+    sections = re.findall(r'^## v(\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)$',
+                          (root / 'CHANGELOG.md').read_text(encoding='utf-8'), re.M)
+    assert sections and sections[0][0] == version, (
+        f'CHANGELOG.md must start with a section for the plugin version: ## v{version} (YYYY-MM-DD)')
+    assert sections == sorted(sections, key=lambda item: [int(part) for part in item[0].split('.')], reverse=True), (
+        'CHANGELOG.md sections must run from the newest version to the oldest')
+    assert len({number for number, _ in sections}) == len(sections), 'CHANGELOG.md has a version twice'
+    for _, day in sections:
+        datetime.strptime(day, '%Y-%m-%d')
 
 
 def verify(root=ROOT):
@@ -281,6 +460,7 @@ def verify(root=ROOT):
             assert re.fullmatch(r'[0-9a-f]{40}', item['commit']), item['name']
             assert item['metadata_source'] and item['retrieved_at'], item['name']
             assert item['url'] in resource_catalog, 'Missing resource link: ' + item['name']
+        check_resource_rows(resource_catalog, resources)
         for path in ROOT.rglob('*.py'):
             if '.git' not in path.parts:
                 ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
@@ -305,6 +485,7 @@ def verify(root=ROOT):
             assert figure.find('{http://www.w3.org/2000/svg}title') is not None, 'SVG without <title>: ' + relative
             assert not re.search(r'''<script|@import|(?:href|src)\s*=\s*["']https?:|url\(\s*["']?https?:''',
                                  path.read_text(encoding='utf-8')), 'SVG loads an external resource: ' + relative
+        anchors = {}
         for path in ROOT.rglob('*.md'):
             if '.git' in path.parts:
                 continue
@@ -313,11 +494,20 @@ def verify(root=ROOT):
             for target in re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)(?:\s+[^)]*)?\)', text):
                 target = target.strip('<>')
                 url = urlsplit(target)
-                if url.scheme or target.startswith('#'):
+                if url.scheme:
                     continue
                 local = (path.parent / unquote(url.path)).resolve()
                 assert local.is_relative_to(ROOT) and local.exists(), f'{path}: {target}'
-        check_provider_table(linked_catalog, {item['url'] for item in entries} | {item['url'] for item in docs})
+                if url.fragment and local.suffix == '.md':
+                    if local not in anchors:
+                        anchors[local] = heading_slugs(local.read_text(encoding='utf-8'))
+                    assert unquote(url.fragment) in anchors[local], f'{path}: no heading for {target}'
+        groups = check_provider_table(linked_catalog, {item['url'] for item in entries} | {item['url'] for item in docs})
+        bundled = Counter(path.relative_to(ROOT / 'skills').parts[0] for path in (ROOT / 'skills').rglob('SKILL.md'))
+        check_readme_providers(readme, groups, bundled)
+        for name, anchor, total in re.findall(r'\[([^\]]+)\]\(#([^)]+)\)&nbsp;`(\d+)`', catalog):
+            assert int(total) == bundled.get(anchor), f'docs/catalog.md provider skill count is stale: {name}'
+        check_release(ROOT)
         product_count = check_published_counts(ROOT, len(skills), len(entries), len(docs), len(resources),
                                                len(originals))
         print(f'PASS: {len(skills)} skills, {len(tracked)} upstream files, '

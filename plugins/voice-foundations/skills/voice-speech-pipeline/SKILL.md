@@ -39,5 +39,5 @@ Distinguish offline replay, synthetic examples, and observed live behavior.
 Provider calls, recordings, model downloads, and paid tests require the user's
 existing authorization for that work.
 
-Sources reviewed 2026-10-30 UTC. The guide records primary references and current
+Sources reviewed 2026-10-30 UTC, with one row added on 2026-12-07. The guide records primary references and current
 documentation caveats; verify runtime behavior against the installed SDK.

@@ -90,7 +90,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="monoink" x="582" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
 <text class="desc" x="576" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>
 <text class="mono" x="576" y="535">~/.hermes/skills/ · .cursor/skills/ · .github/skills/</text>
-<text class="mono" x="576" y="557">~/.claude/skills/ · ~/.agents/skills/ · .gemini/</text>
+<text class="mono" x="576" y="557">~/.claude/skills/ · ~/.agents/skills/ · .gemini/skills/</text>
 
 <!-- two arrows, from the gaps between layers to the two ways in -->
 <path class="flow" d="M506 290H552" marker-end="url(#a)"/>

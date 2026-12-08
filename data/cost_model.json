@@ -55,7 +55,7 @@
         },
         {
           "label": "LLM: OpenAI gpt-6-luna",
-          "entry": "openai-small-tiers",
+          "entry": "openai-gpt-6",
           "as_displayed": "$0.10 input / $0.01 cached input / $0.50 output",
           "item": "gpt-6-luna",
           "url": "https://developers.openai.com/api/docs/pricing.md",
@@ -223,7 +223,7 @@
       "url": "https://vapi.ai/pricing"
     },
     {
-      "name": "ElevenLabs Agents",
+      "name": "ElevenAgents",
       "entry": "elevenlabs-agents",
       "figure": "$0.080/min beyond plan-included minutes (+ LLM passed through, telephony at cost)",
       "low": 0.08,

@@ -1,5 +1,7 @@
 # Curation and research notes
 
+[Home](../README.md) / Research notes
+
 Expanded review: **2026-09-30 UTC**. Initial collection: September 29, 2026
 (America/New_York). This page describes the sources actually searched and the
 limits of the review. It is not an inventory of every voice skill on the internet.
@@ -9,9 +11,12 @@ limits of the review. It is not an inventory of every voice skill on the interne
 | Material | Coverage | Treatment |
 | --- | --- | --- |
 | Original foundations | 13 skills | Architecture, conversation, turn taking, audio frontends, recognition/synthesis, call reliability, latency, evaluation, media debugging, cost, compliance, security, and data capture; maintained here. |
-| Core provider skills | 27 skills from 6 repositories | Current original links, plus 104 licensed files preserved at recorded commits. |
-| Additional source links | 345 skills: 314 from 69 repositories and 31 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
+| Core provider skills | 33 skills from 6 repositories | Current original links, plus 108 licensed files preserved at recorded commits. |
+| Additional source links | 390 skills: 358 from 72 repositories and 32 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
 | Runtime resources | 43 unique projects | Frameworks, models, transport, evaluation, and learning material with dated metadata and license qualifications. |
+
+The counts in this table are kept current; the rest of this page describes the
+September 30 review unless a later date is given.
 
 A language variant counts as another skill file, not a new engineering capability.
 A project that contains skills can also appear in the resource library; those
@@ -78,7 +83,7 @@ collection's purpose.
 
 ## Checks performed
 
-All 104 copied files were rechecked against their pinned archives and freshly
+All 104 files copied at the time were rechecked against their pinned archives and freshly
 observed upstream heads. The six heads and all selected copied files matched the
 existing snapshots. Licenses and the nested OpenAI licenses remain intact. That
 proves file identity at review time, not that every upstream example is current.
@@ -115,7 +120,7 @@ counters, and a synthetic credential pattern. A separate review checks first-par
 heading anchors and publication text.
 
 All bundled frontmatter is checked as YAML. The narrower Codex skill-creator
-validator rejects nine preserved upstream metadata extensions: eight
+validator rejects thirteen preserved upstream metadata extensions: twelve
 `compatibility` fields and one Twilio `tier` field. Required names/descriptions
 remain valid; [usage notes](usage.md) explain host portability.
 
@@ -126,19 +131,19 @@ prerelease and platform-support qualifications.
 
 ## Remaining limits
 
-The reading structure was revised on 2026-09-30 UTC. The README is a substantial
-illustrated introduction, with diagrams explaining the cascade, call routing,
-timing, turns, acoustic processing, and action recovery. Relevant foundation and
-original provider skills appear beside each topic. The [handbook](handbook.md)
-groups eleven work areas into four longer reading paths; implementation guides
-stay with each foundation skill. Catalog entries and their qualifications remain
-intact. The front page begins with a task-based skill directory and uses compact
-technical diagrams without a decorative cover. Timing values and conversation
-traces in the new figures are explicitly synthetic teaching examples.
+The reading structure was revised on 2026-09-30 UTC. At that time the README was
+a substantial illustrated introduction, with diagrams explaining the cascade,
+call routing, timing, turns, acoustic processing, and action recovery. Those
+diagrams now live in the [walkthrough](walkthrough.md), and the README is a
+short front door: a banner, a "Start here" list and five overview figures. The
+[handbook](handbook.md) groups fifteen work areas into four longer reading
+paths; implementation guides stay with each foundation skill. Catalog entries
+and their qualifications remain intact. Timing values and conversation traces in
+the figures are explicitly synthetic teaching examples.
 
-Five original figures explain system responsibilities, turn state, endpoint echo
-processing, interrupted actions, and recoverable human handoff. Their editable
-HTML and exported SVG remain with the associated skills. Semantic review checked
+Six original figures explain system responsibilities, speech architectures,
+turn state, endpoint echo processing, interrupted actions, and recoverable human
+handoff. Their SVG sources remain with the associated skills. Semantic review checked
 that the diagrams preserve action uncertainty and caller ownership; a handoff
 arrow was corrected to retire only the bot leg. Diagram checks cover accessibility
 metadata, SVG references, connector geometry, and local links. Browser review

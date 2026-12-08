@@ -2,7 +2,7 @@
 
 [Home](../README.md) / Skill catalog
 
-**46 bundled skills** · **13 original foundations** · **33 provider skills**
+**46 skills in this repo** · **13 original foundations** · **33 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
@@ -20,30 +20,30 @@ Reviewed: **2026-12-07 UTC**. [More upstream skills](more-skills.md) cover addit
 | Investigate delay, silence, or stale playback | [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) · [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) |
 | Test a change before release | [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md) |
 | Estimate what it will cost | [voice-cost-estimation](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md) |
-| Stay legal on the phone, or fix spam-labelled numbers | [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
+| Stay legal on the phone, or fix spam-labeled numbers | [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Review security before launch | [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) |
 
-**Provider shortcuts:** [LiveKit](#livekit) · [ElevenLabs](#elevenlabs) · [Twilio](#twilio) · [Pipecat](#pipecat) · [Cartesia](#cartesia) · [OpenAI](#openai)
+**Provider skills:** [LiveKit](#livekit)&nbsp;`7` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`7` · [OpenAI](#openai)&nbsp;`2`
 
 ## Foundations
 
 Original provider-neutral skills. Use with project context and redacted evidence.
 
-| Skill and original source | What it helps with | Bundled copy |
-| --- | --- | --- |
-| [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md) | Design and run proportionate voice agent evaluations covering conversation success, turn taking, tool correctness, audio behavior, failures, and lifecycle cleanup. | Original Voice Agent Skills material |
-| [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) | Harden a voice agent against prompt injection by phone, spoofed caller ID, leaked keys, PII in transcripts, toll fraud and cloning misuse; includes red-team scripts. | Original Voice Agent Skills material |
-| [voice-audio-frontends](../plugins/voice-foundations/skills/voice-audio-frontends/SKILL.md) | Diagnose echo and noise, choose processing placement, preserve quiet speech, and compare enhancement with paired tests. | Original Voice Agent Skills material |
-| [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) | Design and debug telephony, transfers, capacity, shutdown, observability, and incident recovery. | Original Voice Agent Skills material |
-| [voice-conversation-design](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md) | Write and evaluate voice agent prompts for spoken turn taking, concise responses, clarification, tool progress, interruptions, and safe handoffs. | Original Voice Agent Skills material |
-| [voice-cost-estimation](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md) | Estimate cost per minute, per call and per month from your own prices, find what drives the bill, and stress-test the numbers. | Original Voice Agent Skills material |
-| [voice-data-capture](../plugins/voice-foundations/skills/voice-data-capture/SKILL.md) | Capture phone numbers, emails, names, addresses, dates, amounts and codes by voice: ask, read back, validate in code and confirm before anything is written. Includes a read-back script. | Original Voice Agent Skills material |
-| [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) | Investigate voice agent response delay using raw turn events, consistent clocks, component timings, and audio playback evidence; use for latency regressions and benchmark audits. | Original Voice Agent Skills material |
-| [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) | Isolate bad codecs, sample rates, buffering, one-way audio, and stale playback after interruption. | Original Voice Agent Skills material |
-| [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) | Keep AI phone agents legal and their numbers deliverable: consent, AI disclosure, do-not-call, calling hours, recording consent, STIR/SHAKEN and spam labels. Not legal advice. | Original Voice Agent Skills material |
-| [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) | Choose a practical architecture for a voice AI agent by comparing realtime speech models, STT-LLM-TTS pipelines, transports, and hosting against the user's constraints. | Original Voice Agent Skills material |
-| [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) | Select and integrate streaming recognition and synthesis, handle transcript revisions and playback, and test task-specific accuracy. | Original Voice Agent Skills material |
-| [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) | Design turn ownership, diagnose early endpoints and false interruptions, and coordinate output cancellation with action state. | Original Voice Agent Skills material |
+| Skill | What it helps with |
+| --- | --- |
+| [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md) | Design and run proportionate voice agent evaluations covering conversation success, turn taking, tool correctness, audio behavior, failures, and lifecycle cleanup. |
+| [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) | Harden a voice agent against prompt injection by phone, spoofed caller ID, leaked keys, PII in transcripts, toll fraud and cloning misuse; includes red-team scripts. |
+| [voice-audio-frontends](../plugins/voice-foundations/skills/voice-audio-frontends/SKILL.md) | Diagnose echo and noise, choose processing placement, preserve quiet speech, and compare enhancement with paired tests. |
+| [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) | Design and debug telephony, transfers, capacity, shutdown, observability, and incident recovery. |
+| [voice-conversation-design](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md) | Write and evaluate voice agent prompts for spoken turn taking, concise responses, clarification, tool progress, interruptions, and safe handoffs. |
+| [voice-cost-estimation](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md) | Estimate cost per minute, per call and per month from your own prices, find what drives the bill, and stress-test the numbers. |
+| [voice-data-capture](../plugins/voice-foundations/skills/voice-data-capture/SKILL.md) | Capture phone numbers, emails, names, addresses, dates, amounts and codes by voice: ask, read back, validate in code and confirm before anything is written. Includes a read-back script. |
+| [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) | Investigate voice agent response delay using raw turn events, consistent clocks, component timings, and audio playback evidence; use for latency regressions and benchmark audits. |
+| [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) | Isolate bad codecs, sample rates, buffering, one-way audio, and stale playback after interruption. |
+| [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) | Keep AI phone agents legal and their numbers deliverable: consent, AI disclosure, do-not-call, calling hours, recording consent, STIR/SHAKEN and spam labels. Not legal advice. |
+| [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) | Select and integrate streaming recognition and synthesis, handle transcript revisions and playback, and test task-specific accuracy. |
+| [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) | Choose a practical architecture for a voice AI agent by comparing realtime speech models, STT-LLM-TTS pipelines, transports, and hosting against the user's constraints. |
+| [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) | Design turn ownership, diagnose early endpoints and false interruptions, and coordinate output cancellation with action state. |
 
 Source: original Voice Agent Skills material. License: [MIT](../LICENSE).
 
@@ -142,7 +142,7 @@ Official Cartesia speech API and Managed Agents workflows. Requires Cartesia ser
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
-| [cartesia-api](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-api/SKILL.md) | Integrate Cartesia Sonic TTS, Ink Whisper STT, streaming, voices, SDKs, and Managed Agents pointers. | [Snapshot](../skills/cartesia/cartesia-api/SKILL.md) |
+| [cartesia-api](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-api/SKILL.md) | Integrate Cartesia Sonic TTS, Ink STT, streaming, voices, SDKs, and Managed Agents pointers. | [Snapshot](../skills/cartesia/cartesia-api/SKILL.md) |
 | [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Build, test and improve Cartesia Managed Agents through the Cartesia MCP server: dev-agent workflow, call review, tools, knowledge, phone numbers and going live. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
 | [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Work out what a new voice agent should do and write it up as an agent brief with success checks and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
 | [cartesia-agents-prompting](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-prompting/SKILL.md) | Write or revise a Cartesia voice agent's instructions and introduction for spoken delivery, with a worked example prompt. | [Snapshot](../skills/cartesia/cartesia-agents-prompting/SKILL.md) |
@@ -162,6 +162,8 @@ Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/
 ## OpenAI
 
 Official file-based speech workflows. Included Python scripts need Python/OpenAI SDK and API access.
+
+OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations).
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |

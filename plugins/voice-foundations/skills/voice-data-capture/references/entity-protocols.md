@@ -176,7 +176,7 @@ Retrieved 2026-09-30 by fetching each page. "Shown" is a date printed on the pag
 | --- | --- | --- |
 | [Cole and Fanty, Spoken Letter Recognition (1990)](https://aclanthology.org/H90-1075/) | Fine letter distinctions, E-set and M-N confusions, recording conditions | 1990 |
 | [Crockford Base32](https://www.crockford.com/base32.html) | Excluded letters, decoding rules, check symbol | 2002-11-02 and 2019-03-04 both appear |
-| [NATO phonetic alphabet (Wikipedia)](https://en.wikipedia.org/wiki/NATO_phonetic_alphabet) | Code words, use for codes by telephone. A secondary source: its ICAO list shows Xray, and it says elsewhere that ICAO keeps X-ray | Edited 2026-09-17 |
+| [NATO phonetic alphabet (Wikipedia)](https://en.wikipedia.org/wiki/NATO_phonetic_alphabet) | Code words, use for codes by telephone. A secondary source: its ICAO list shows Xray, and it says NATO changed X-ray to Xray | Edited 2026-09-17 |
 | [Twilio E.164 glossary](https://www.twilio.com/docs/glossary/what-e164) | E.164 rules, regex caveat | none shown |
 | [ITU-T E.164](https://www.itu.int/rec/T-REC-E.164/en) | Recommendation in force (02/26) | Updated 2026-04-30 |
 | [libphonenumber README](https://github.com/google/libphonenumber) | Possible and valid checks | none shown |

@@ -7,11 +7,16 @@ A smaller, useful collection beats a larger collection of overlapping prompts.
 
 1. Fork the repo and create a branch.
 2. Make your change. For a typo or broken link, that's all.
-3. Run `python scripts/verify.py` and `python scripts/test_verify.py`.
+3. Run `python scripts/verify.py`, `python scripts/test_verify.py` and
+   `python scripts/test_check_upstream.py`.
 4. Open a pull request and fill in the checklist. Pull requests from returning
    contributors get an automated Claude review comment on each push; a first pull
    request is reviewed after a maintainer adds the `ai-review` label. A maintainer
    merges.
+
+You do not need to set a version number. A maintainer adds the version and the
+[changelog](CHANGELOG.md) entry when the change is released, as described under
+[Releases](docs/maintenance.md#releases).
 
 By contributing you agree that your original work is released under the repo's
 [MIT license](LICENSE).
@@ -19,8 +24,11 @@ By contributing you agree that your original work is released under the repo's
 ## Add a skill
 
 1. Check the [catalog](docs/catalog.md) for an existing skill that covers the task.
-2. Put the complete skill folder under `skills/<provider>/<name>/`. Keep its
-   `SKILL.md`, required references, scripts, and assets together.
+2. Put the complete skill folder in the right place. A copy of a provider's
+   skill goes under `skills/<provider>/<name>/` with a record in `sources.json`.
+   An original skill goes under `plugins/voice-foundations/skills/<name>/` and
+   is listed in `original_skills` in `sources.json`. Keep its `SKILL.md`,
+   required references, scripts, and assets together.
 3. Provide a precise trigger in the frontmatter description. State prerequisites
    and any tool, service, runtime, or platform dependency.
 4. For upstream material, record the original repository, file path, immutable
@@ -34,8 +42,8 @@ By contributing you agree that your original work is released under the repo's
    beside changing technical claims. Check the provider's current documentation and
    the canonical page, especially for deprecations or contradictory examples. A
    retrieval date is not the provider's publication date.
-7. Update the catalog and relevant README entry. Run `python scripts/verify.py`
-   and `python scripts/test_verify.py`.
+7. Update the catalog and relevant README entry. Run the three checks from the
+   quick start.
 
 ## Add a resource
 

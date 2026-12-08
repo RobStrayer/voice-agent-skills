@@ -34,7 +34,7 @@ These are conceptual boundaries. The [current OpenAI voice guide](https://develo
 describes all three paths. No path guarantees the lowest caller-perceived delay;
 endpointing, streaming, network placement, and playback still affect the result.
 
-Hosting is another decision. A chain can run in a managed runtime, and an
+Hosting is another decision. A cascade can run in a managed runtime, and an
 application you operate can call a hosted speech model. Can your team
 keep enough servers ready for calls, start new calls on the right one, and deploy
 without dropping live calls? Also check where audio and transcripts are processed
@@ -47,10 +47,10 @@ The business requires validated values before a write, callers need human
 escalation, and the team is small. This is a design exercise, not a tested stack
 recommendation.
 
-A chain is a useful candidate if you also need a text checkpoint before every
+A cascade is a useful candidate if you also need a text checkpoint before every
 spoken response or want to retain an existing text agent. A native speech session
 remains a candidate when validated tool arguments satisfy the business checkpoint.
-Checking an action before it runs doesn't mean the whole conversation has to go through a text chain.
+Checking an action before it runs doesn't mean the whole conversation has to go through a text cascade.
 
 Both candidates still need an authorized booking service, a way to establish
 unclear outcomes, and a tested transfer route. Compare them using the same
@@ -98,6 +98,10 @@ When an interruption is accepted, follow it through the system:
 3. Reject late chunks belonging to that response.
 4. Reconcile conversation history with playback evidence.
 5. Keep any external action under its own cancellation or recovery contract.
+
+The figure shows the same five jobs in the order the caller notices them. The
+list is the order to run them in code: a reply that is invalidated first cannot
+refill the queue you are about to clear.
 
 A stopped generator can leave seconds of audio in another buffer. A stopped
 coroutine can't prove that a remote write stopped. Check every boundary
@@ -308,7 +312,7 @@ controller may still be waiting for completion evidence. Its **turn commit** say
 that the application accepted the turn and can release a response. The gap between
 those points includes the waiting policy; a faster text model cannot remove it.
 
-In a chain, **first text** marks when the agent starts producing output. That text
+In a cascade, **first text** marks when the agent starts producing output. That text
 may be too short to speak naturally, so a phrase buffer waits for a usable unit.
 The chart marks that speakable phrase, not the first token.
 The **first synthesis chunk** marks generated audio reaching the next boundary.

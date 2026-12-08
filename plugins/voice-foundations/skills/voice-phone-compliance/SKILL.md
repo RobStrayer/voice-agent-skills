@@ -8,14 +8,14 @@ license: MIT
 
 > **Not legal advice.** Rules differ by country, state, call type and industry, and some points here are unsettled. Confirm the plan with counsel for every place you call, call from, or record. This skill builds safeguards. It does not clear a launch.
 
-An AI phone agent can break calling, recording, disclosure and privacy rules in its first minute. The price is private lawsuits (US federal law allows $500 per violation, and a court may triple it for willful or knowing violations), regulator fines, and numbers labelled "Spam Likely" or blocked. Put the checks in code, in front of the dialer, so a bad list, a missing consent or a stop request cannot reach a call.
+An AI phone agent can break calling, recording, disclosure and privacy rules in its first minute. The price is private lawsuits (US federal law allows $500 per violation, and a court may triple it for willful or knowing violations), regulator fines, and numbers labeled "Spam Likely" or blocked. Put the checks in code, in front of the dialer, so a bad list, a missing consent or a stop request cannot reach a call.
 
 Read these with the skill and keep them together:
 
 - [Legal requirements guide](references/legal-requirements-guide.md): US federal and state law, recording consent, EU, UK and Canada, with sources and open questions.
 - [Numbers, data and call behavior guide](references/numbers-data-and-call-behavior-guide.md): caller ID reputation, HIPAA, PCI, scripts, consent logs, retention, tests.
 
-Both were checked on November 16, 2026 UTC. Open the cited source again before you rely on a claim for a launch. If a rule you need is not in them, say "not checked" and list it for counsel. Do not guess.
+Each guide gives its check dates at the top. The legal guide had its last full check on October 30, 2026 UTC and a narrower re-check on December 7, 2026; the numbers guide was checked on October 30, 2026. Open the cited source again before you rely on a claim for a launch. If a rule you need is not in them, say "not checked" and list it for counsel. Do not guess.
 
 For Twilio-specific steps (`<Pay>`, pausing recordings, SHAKEN/STIR, consent-record patterns) use the [Twilio compliance skill](https://github.com/twilio/ai/blob/main/skills/twilio/twilio-compliance-traffic/SKILL.md). This skill is provider-neutral and cites primary sources. Where they differ, the cited source wins: the Twilio skill says AI voice agents typically count as autodialed, but the FCC treats an AI voice as an artificial voice, which is a separate test. This skill does not cover debt collection, political calls or fundraising. Tell the user to get counsel for those. The Twilio skill has a debt-collection section that this skill did not check.
 
@@ -46,7 +46,7 @@ No tools are required. Ask these in one message before you write dialer or recor
 | Recording or transcribing | Announce at the start of every call. All-party states need consent. Vendors need contracts that bar their own use of the audio | [Recording](references/legal-requirements-guide.md#recording-and-transcripts) |
 | Health information | Signed BAA with every vendor that stores or processes it. No detail in greetings or voicemail | [HIPAA](references/numbers-data-and-call-behavior-guide.md#hipaa) |
 | Card numbers | Digits never reach speech-to-text, the LLM, transcripts, logs or the recording. Collect them only by keypad into a payment provider that captures the tones itself. Pausing the recording is not a substitute | [PCI](references/numbers-data-and-call-behavior-guide.md#pci-payment-cards) |
-| People or numbers in the EU, UK or Canada | Separate rules. EU AI Act Article 50 applies from 2 August 2026. Ask counsel | [Outside the US](references/legal-requirements-guide.md#outside-the-us) |
+| People or numbers in the EU, UK or Canada | Separate rules. EU AI Act Article 50 has applied since 2 August 2026. Ask counsel | [Outside the US](references/legal-requirements-guide.md#outside-the-us) |
 | Numbers flagged or blocked | Check attestation, registration, pacing, consent and call length. Do not rotate or spoof | [Why numbers get flagged](references/numbers-data-and-call-behavior-guide.md#why-numbers-get-flagged) |
 
 ## Build the gates

@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Latest version" src="https://badgen.net/github/tag/RobStrayer/voice-agent-skills?label=version"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
   <img alt="Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=RobStrayer.voice-agent-skills">
@@ -106,7 +107,7 @@ These thirteen skills are original to this repo and work with any provider.
 
 ## Level up
 
-![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](assets/diagrams/learning-path.svg)
+![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-data-capture, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](assets/diagrams/learning-path.svg)
 
 ## Common problems
 
@@ -136,21 +137,24 @@ frameworks, turn detectors, speech models and evaluation tools.
 
 ### Skills by provider
 
-Each provider links to its skills, and the number counts them, with language
-variants counted separately. Providers in **bold** also have skills bundled
-here. Smaller providers are in the index's [A to Z list](docs/more-skills.md#find-your-provider).
+Each provider links to its skills. The number counts them, bundled and linked
+together, with language variants counted separately. Providers in **bold** also
+have skills bundled here. "More" counts providers with one skill each; every
+provider is in the index's [A to Z list](docs/more-skills.md#find-your-provider).
 
-- **Phone and calling:** [Telnyx](docs/more-skills.md#telnyx) 41 · [**Twilio**](docs/more-skills.md#twilio) 22 · [Plivo](docs/more-skills.md#plivo) 9 · [Sinch](docs/more-skills.md#sinch) 6 · [Voximplant](docs/more-skills.md#voximplant) 2 · [SignalWire](docs/more-skills.md#signalwire) 1
-- **Agent platforms:** [**ElevenAgents**](docs/more-skills.md#elevenlabs) 30 · [Bland](docs/more-skills.md#bland-ai) 22 · [Vapi](docs/more-skills.md#vapi) 13 · [Synthflow](docs/more-skills.md#synthflow) 12 · [PolyAI](docs/more-skills.md#polyai) 6 · [Retell](docs/more-skills.md#retell-ai) 2 · [Ultravox](docs/more-skills.md#ultravox) 1
-- **Speech-to-text:** [Deepgram](docs/more-skills.md#deepgram) 39 · [Gladia](docs/more-skills.md#gladia) 6 · [AssemblyAI](docs/more-skills.md#assemblyai) 7
-- **Text-to-speech:** [Inworld](docs/more-skills.md#inworld) 3 · [**Cartesia**](docs/catalog.md#cartesia) 7 · [Fish Audio](docs/more-skills.md#fish-audio) 3 · [Rime](docs/more-skills.md#rime) 1 · [Boson AI](docs/more-skills.md#boson-ai) 1 · [CAMB.AI](docs/more-skills.md#cambai) 1 · [Gradium](docs/more-skills.md#gradium) 1
-- **Frameworks and media:** [**LiveKit Agents**](docs/catalog.md#livekit) 7 · [**Pipecat**](docs/more-skills.md#pipecat) 4 · [jambonz](docs/more-skills.md#jambonz) 3 · [Zero Runtime](docs/more-skills.md#zero-runtime) 3 · [Vision Agents](docs/more-skills.md#vision-agents) 1 · [Agora](docs/more-skills.md#agora) 1 · [Daily](docs/more-skills.md#daily) 1
-- **Testing:** [Coval](docs/more-skills.md#coval) 13 · [Cekura](docs/more-skills.md#cekura) 9 · [Roark](docs/more-skills.md#roark) 10 · [Bluejay](docs/more-skills.md#bluejay) 8
-- **Cloud:** [AWS](docs/more-skills.md#aws) 20 · [Google](docs/more-skills.md#google) 13 · [Azure](docs/more-skills.md#azure) 12
+| Category | Providers and how many skills each has | Total |
+| --- | --- | ---: |
+| **Agent platforms** | [**ElevenLabs**](docs/more-skills.md#elevenlabs)&nbsp;`30` · [Bland](docs/more-skills.md#bland-ai)&nbsp;`22` · [Bolna](docs/more-skills.md#bolna)&nbsp;`17` · [Vapi](docs/more-skills.md#vapi)&nbsp;`13` · [Synthflow](docs/more-skills.md#synthflow)&nbsp;`12` · [PolyAI](docs/more-skills.md#polyai)&nbsp;`6` · [Patter](docs/more-skills.md#patter)&nbsp;`4` · [Smallest AI](docs/more-skills.md#smallest-ai)&nbsp;`4` · [Zoom](docs/more-skills.md#zoom)&nbsp;`3` · [Cognigy](docs/more-skills.md#cognigy)&nbsp;`2` · [Dograh](docs/more-skills.md#dograh)&nbsp;`2` · [Retell](docs/more-skills.md#retell-ai)&nbsp;`2` · [Voximplant](docs/more-skills.md#voximplant)&nbsp;`2` · [6 more](docs/more-skills.md#managed-voice-agent-platforms) | 125 |
+| **Phone and calling** | [Telnyx](docs/more-skills.md#telnyx)&nbsp;`41` · [**Twilio**](docs/more-skills.md#twilio)&nbsp;`22` · [Plivo](docs/more-skills.md#plivo)&nbsp;`9` · [Sinch](docs/more-skills.md#sinch)&nbsp;`6` · [jambonz](docs/more-skills.md#jambonz)&nbsp;`3` · [3 more](docs/more-skills.md#phone-and-calling-platforms) | 84 |
+| **Speech-to-text and text-to-speech** | [Deepgram](docs/more-skills.md#deepgram)&nbsp;`39` · [AssemblyAI](docs/more-skills.md#assemblyai)&nbsp;`7` · [**Cartesia**](docs/catalog.md#cartesia)&nbsp;`7` · [Sarvam AI](docs/more-skills.md#sarvam-ai)&nbsp;`7` · [Gladia](docs/more-skills.md#gladia)&nbsp;`6` · [ai-coustics](docs/more-skills.md#ai-coustics)&nbsp;`4` · [Fish Audio](docs/more-skills.md#fish-audio)&nbsp;`3` · [Inworld](docs/more-skills.md#inworld)&nbsp;`3` · [StepFun](docs/more-skills.md#stepfun)&nbsp;`3` · [iFlytek](docs/more-skills.md#iflytek)&nbsp;`2` · [**OpenAI**](docs/catalog.md#openai)&nbsp;`2` · [OpenRouter](docs/more-skills.md#openrouter)&nbsp;`2` · [Speechify](docs/more-skills.md#speechify)&nbsp;`2` · [Venice AI](docs/more-skills.md#venice-ai)&nbsp;`2` · [8 more](docs/more-skills.md#speech-to-text-and-text-to-speech-apis) | 97 |
+| **Frameworks and media** | [**LiveKit**](docs/catalog.md#livekit)&nbsp;`7` · [**Pipecat**](docs/more-skills.md#pipecat)&nbsp;`4` · [NVIDIA](docs/more-skills.md#nvidia)&nbsp;`3` · [Zero Runtime](docs/more-skills.md#zero-runtime)&nbsp;`3` · [2 more](docs/more-skills.md#frameworks-and-real-time-infrastructure) | 19 |
+| **Testing and monitoring** | [Coval](docs/more-skills.md#coval)&nbsp;`13` · [Roark](docs/more-skills.md#roark)&nbsp;`10` · [Cekura](docs/more-skills.md#cekura)&nbsp;`9` · [Bluejay](docs/more-skills.md#bluejay)&nbsp;`8` · [2 more](docs/more-skills.md#testing-evaluation-and-monitoring) | 42 |
+| **Cloud** | [AWS](docs/more-skills.md#aws)&nbsp;`20` · [Google](docs/more-skills.md#google)&nbsp;`13` · [Azure](docs/more-skills.md#azure)&nbsp;`12` | 45 |
+| **Webhooks and security** | [Hookdeck](docs/more-skills.md#hookdeck)&nbsp;`9` · [1 more](docs/more-skills.md#webhooks-and-security) | 10 |
 
 Cloud includes the speech-to-speech models Nova Sonic, Gemini Live and Azure Voice Live.
 **No official voice-agent skill yet** (checked December 7, 2026): Vonage,
-Bandwidth, Speechmatics, Soniox, OpenAI Realtime and [a few others](docs/more-skills.md#major-providers-without-an-official-skill-yet-checked-dec-7-2026),
+Bandwidth, Speechmatics, Soniox, OpenAI GPT-Live and Realtime, and [a few others](docs/more-skills.md#major-providers-without-an-official-skill-yet),
 which the core skills here cover from the outside.
 
 ## Go deeper
@@ -160,8 +164,11 @@ which the core skills here cover from the outside.
 | [How a voice call really works](docs/walkthrough.md) | One conversation followed from capture to playback, actions, phone routing and tests |
 | [Engineering handbook](docs/handbook.md) | Every work area with its deep guide and skill |
 | [Glossary](docs/glossary.md) | Barge-in, endpointing, SIP, μ-law and every other term, in plain English |
-| [Skill catalog](docs/catalog.md) | All bundled skills with their sources |
+| [Skill catalog](docs/catalog.md) | Every skill in this repo, with its source |
 | [Diagram style](docs/diagram-style.md) | How the figures are made, so you can edit or add one |
+| [Research notes](docs/research.md) | What was searched, what was left out and why |
+| [Maintenance](docs/maintenance.md) | How the collection is reviewed, synced and released |
+| [Changelog](CHANGELOG.md) | What changed in each release |
 
 ## Contributing
 
