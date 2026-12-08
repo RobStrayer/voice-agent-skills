@@ -1,7 +1,7 @@
 {
   "repository": "RobStrayer/voice-agent-skills",
-  "updated_at": "2026-11-16T04:45:00Z",
-  "total_clones": 115,
+  "updated_at": "2026-12-08T00:35:46Z",
+  "total_clones": 324,
   "daily": {
     "2026-11-01": {
       "count": 31,
@@ -58,6 +58,62 @@
     "2026-11-14": {
       "count": 8,
       "uniques": 5
+    },
+    "2026-11-23": {
+      "count": 13,
+      "uniques": 6
+    },
+    "2026-11-24": {
+      "count": 5,
+      "uniques": 5
+    },
+    "2026-11-25": {
+      "count": 9,
+      "uniques": 9
+    },
+    "2026-11-26": {
+      "count": 22,
+      "uniques": 5
+    },
+    "2026-11-27": {
+      "count": 8,
+      "uniques": 5
+    },
+    "2026-11-28": {
+      "count": 9,
+      "uniques": 5
+    },
+    "2026-11-29": {
+      "count": 8,
+      "uniques": 7
+    },
+    "2026-11-30": {
+      "count": 26,
+      "uniques": 16
+    },
+    "2026-12-01": {
+      "count": 23,
+      "uniques": 18
+    },
+    "2026-12-02": {
+      "count": 27,
+      "uniques": 10
+    },
+    "2026-12-03": {
+      "count": 13,
+      "uniques": 10
+    },
+    "2026-12-04": {
+      "count": 20,
+      "uniques": 12
+    },
+    "2026-12-05": {
+      "count": 14,
+      "uniques": 13
+    },
+    "2026-12-06": {
+      "count": 12,
+      "uniques": 9
     }
   }
 }
