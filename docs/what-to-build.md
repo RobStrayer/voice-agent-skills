@@ -33,7 +33,7 @@ reach a person.
 
 ## Every use case, rated
 
-Difficulty and value run from 1 (low) to 5 (high). They are judgements drawn from
+Difficulty and value run from 1 (low) to 5 (high). They are judgments drawn from
 the sources below, not measurements. **Evidence** says how solid the proof is:
 *strong* means independent measurement, *mixed* means anecdotes or conflicting
 claims, and *thin* means vendor claims only; *thin to mixed* sits between the

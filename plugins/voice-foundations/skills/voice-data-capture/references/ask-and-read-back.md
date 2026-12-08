@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Data capture skill](../SKILL.md)
 
-Reviewed **2026-09-30 UTC** using current provider documentation. This is the review date, not a publication date. Provider facts are linked where they appear. Paragraphs marked *Inference* are engineering judgment, not documented provider behavior. Numbers such as retry counts and group sizes are starting defaults to tune on your own calls, not findings. Provider settings change, so check the current page before you rely on one. [Sources](#sources) lists each page and the date it shows.
+Reviewed **2026-09-30 UTC** using current provider documentation. A narrower pass on **2026-12-07 UTC** updated the Twilio keypad row. This is the review date, not a publication date. Provider facts are linked where they appear. Paragraphs marked *Inference* are engineering judgment, not documented provider behavior. Numbers such as retry counts and group sizes are starting defaults to tune on your own calls, not findings. Provider settings change, so check the current page before you rely on one. [Sources](#sources) lists each page and the date it shows.
 
 ## Contents
 

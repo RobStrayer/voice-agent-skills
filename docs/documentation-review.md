@@ -1,8 +1,10 @@
 # Documentation review
 
-Reviewed: **2026-09-30 UTC**.
+[Home](../README.md) / [Research notes](research.md) / Documentation review
 
-Dates on NL guidance mean the page and its cited sources were reviewed on that
+Reviewed: **2026-09-30 UTC**. Rows corrected later carry their own date.
+
+Dates on the guides mean the page and its cited sources were reviewed on that
 date. They do not mean the provider published its documentation that day.
 Provider publication dates were not established for most living documentation
 below; explicit source dates are identified where available. Snapshot commit dates and repository-star observations remain separate.
@@ -17,7 +19,7 @@ changed skills, and cases where current primary sources contradict the index.
 The [October 30 review](reviews/2026-10-30.md) records the October refresh,
 including the two corrections marked in the tables below. The [November 16 review](reviews/2026-11-16.md)
 records the November upstream sync, Hume API shutdown, `gpt-6-luna` cost-model update, California AB 1609 statute verification, and 16 added landscape products.
-The [November 30 review](reviews/2026-11-30.md) records the next upstream sync, three bundled Cartesia Managed Agents skills, nine added linked skills, and the checks added for candidate skills and repeated counts. The [December 7 review](reviews/2026-12-07.md) records the December upstream sync, three more bundled Cartesia skills, a linked index of 390 skills after additions from Zoom, Cognigy, Kore.ai, Speechify and others and the removal of SLNG, the compliance, security and landscape refresh, and the redrawn figures and banner.
+The [November 30 review](reviews/2026-11-30.md) records the next upstream sync, three bundled Cartesia Managed Agents skills, nine added linked skills, and the checks added for candidate skills and repeated counts. The [December 7 review](reviews/2026-12-07.md) records the December upstream sync, three more bundled Cartesia skills, a linked index of 390 skills after additions from Zoom, Cognigy, Kore.ai, Speechify and others and the removal of SLNG, the compliance, security and landscape refresh, and the redrawn figures and banner. The [December 8 review](reviews/2026-12-08.md) records a consistency pass over every page, the provider tables, and the release process.
 
 ## Architecture and runtime sources
 
@@ -45,7 +47,7 @@ engineering guidance, not quotations or guarantees from a provider.
 | ElevenLabs turn controls | [Conversation flow](https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow) | Silence timeout, soft-timeout filler, interruption, and turn eagerness are separate controls. |
 | ElevenLabs tool controls | [Tool interruptions](https://elevenlabs.io/docs/eleven-agents/customization/tools/tool-configuration/tool-interruptions) | Current interruption modes and the deprecated boolean mapping. |
 | Cartesia generated speech | [Contexts and continuations](https://docs.cartesia.ai/use-the-api/tts-websocket/contexts) | Cancelling a context does not stop a request already generating a response. |
-| Cartesia managed agents | [Line](https://docs.cartesia.ai/line/introduction) | Managed speech orchestration has a different ownership boundary from the standalone speech API. |
+| Cartesia managed agents | [Managed Agents](https://docs.cartesia.ai/agents/introduction) | Managed speech orchestration has a different ownership boundary from the standalone speech API. Corrected 2026-12-08: this row pointed at [Line](https://docs.cartesia.ai/line/introduction), whose hosted agents Cartesia stops running on January 1, 2027. |
 
 Context7 library IDs used for these topics: `/websites/developers_openai_api`,
 `/pipecat-ai/docs`, `/websites/livekit_io_agents`, `/livekit/agents`,
@@ -170,8 +172,8 @@ review does not silently refresh those numbers.
 
 ## Illustrated timing and call flow review, 2026-09-30 UTC
 
-The expanded README uses six compact original teaching diagrams and a task-based
-skill directory. The cascade, call tree, conversational score, acoustic signal
+The expanded README used six compact original teaching diagrams and a task-based
+skill directory; the diagrams now live in the [walkthrough](walkthrough.md). The cascade, call tree, conversational score, acoustic signal
 path, and action ledger summarize the dated foundation guides. New provider skill links were
 matched to the original `SKILL.md` URLs already recorded in the catalogs.
 

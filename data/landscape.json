@@ -10149,7 +10149,7 @@
     "subcategory": "open-source framework (voice + video agents, Stream edge)",
     "name": "Stream Agents (formerly Vision Agents)",
     "vendor": "Stream (GetStream)",
-    "status": "active",
+    "status": "renamed",
     "activity_evidence": "GitHub GetStream/Agents (the old GetStream/Vision-Agents address redirects there): README page shows 8.2k stars; releases page read 2026-12-07 lists v0.8.0 as Latest (released 3 Dec) and v0.7.0 on 17 Nov; the last Python-framework release recorded here is v0.6.9 (2026-08-13).",
     "what_it_is": "Open-source (Apache-2.0) Go backend for text, voice and video agents. Agents are defined as a folder plus YAML. The README lists chat and audio client SDKs, backend SDKs in several languages, routing for language models and speech-to-text, connectors, tools and MCP, telephony and spend limits. It can be self-hosted or run as Stream's hosted version.",
     "best_for": "Teams that want a backend for text, voice or video agents with client SDKs for several platforms, and the option to self-host.",
@@ -20580,7 +20580,7 @@
     "also_listed_in": [],
     "name": "Higgs TTS 3 (Boson AI, formerly Higgs Audio v3)",
     "vendor": "Boson AI",
-    "status": "active",
+    "status": "renamed",
     "status_notes": "Boson AI's Hugging Face model card (bosonai/higgs-tts-3-4b, read 2026-12-07) is titled Higgs TTS 3. On 2026-09-30 the repository README named the model Higgs Audio v3 (bosonai/higgs-audio-v3-tts-4b). The rename date was not found.",
     "status_sources": [
       "https://huggingface.co/bosonai/higgs-tts-3-4b"
@@ -33391,7 +33391,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33438,7 +33438,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33486,7 +33486,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [
       {
         "id": "x-salesforce-signs-cresta",
@@ -33542,7 +33542,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33648,7 +33648,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found; publishes official docs-hosted skill on docs.boson.ai.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33744,7 +33744,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33791,7 +33791,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "Publishes whole-platform skill on platform.minimax.io.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33838,7 +33838,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "Publishes official docs-hosted skill at docs.camb.ai.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33857,7 +33857,7 @@
     "activity_evidence": "Official documentation and pricing pages verified active on 2026-11-16 (https://github.com/neuphonic/neutts).",
     "what_it_is": "Small CPU-capable open text-to-speech models (NeuTTS-Air, NeuTTS-Nano and NeuTTS-2E in GGUF) for edge devices, alongside Neuphonic's streaming API.",
     "best_for": "On-device, desktop, mobile or Raspberry Pi voice agents needing Apache-2.0 local TTS weights.",
-    "open_source": "partly",
+    "open_source": "partial",
     "license": "NeuTTS-Air: Apache-2.0; NeuTTS-Nano and NeuTTS-2E: NeuTTS Open License 1.0 (free research use and limited commercial use; a paid license is required for large-revenue commercial deployments)",
     "open_source_notes": "Per the GitHub README table, NeuTTS-Air is Apache-2.0 while NeuTTS-Nano and NeuTTS-2E are under the NeuTTS Open License 1.0 (last updated 2025-12-11); the GitHub API reports the repository license as NOASSERTION. The hosted cloud API is proprietary.",
     "pricing_model": "Free to self-host open weights",
@@ -33885,7 +33885,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -33980,7 +33980,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "None found.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -34028,7 +34028,7 @@
       "https://github.com/voicetestdev/voicetest"
     ],
     "mcp_notes": "Built-in MCP server in voicetest CLI.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },
@@ -34047,7 +34047,7 @@
     "activity_evidence": "Official documentation and pricing pages verified active on 2026-11-16 (https://github.com/superloglabs/skills).",
     "what_it_is": "OpenTelemetry instrumentation conventions and observability tooling for LiveKit Agents session spans, turn metrics and LLM token counters.",
     "best_for": "LiveKit Agents teams standardizing OpenTelemetry traces and voice turn metrics.",
-    "open_source": "partly",
+    "open_source": "partial",
     "license": "Apache-2.0 (skills)",
     "open_source_notes": "Publishes Apache-2.0 OpenTelemetry instrumentation skills for LiveKit Agents.",
     "pricing_model": "Unverified",
@@ -34074,7 +34074,7 @@
     "agent_skills_scope_note": "",
     "mcp_server_urls": [],
     "mcp_notes": "Publishes official skill at superloglabs/skills.",
-    "mcp_vendor_level": true,
+    "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
   },

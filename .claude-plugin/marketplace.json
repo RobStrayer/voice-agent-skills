@@ -9,7 +9,7 @@
     {
       "name": "voice-foundations",
       "source": "./plugins/voice-foundations",
-      "description": "Provider-neutral voice agent skills: stack selection, turn taking, audio, speech pipeline, conversation design, calls, latency, media debugging, evaluation, cost, compliance and security.",
+      "description": "Provider-neutral voice agent skills: stack selection, turn taking, audio, speech pipeline, conversation design, data capture, calls, latency, media debugging, evaluation, cost, compliance and security.",
       "license": "MIT",
       "category": "voice",
       "keywords": ["voice", "voice-agents", "speech", "telephony"]

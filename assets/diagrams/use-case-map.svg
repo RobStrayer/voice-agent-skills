@@ -13,7 +13,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 .eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}.e-listen{fill:var(--listen)}
 .axis{font-size:15px;font-weight:600}.n{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:400;fill:var(--ink2)}
 .axis-title{font-size:14px;font-weight:700;letter-spacing:1.4px;fill:var(--ink2)}
-.item{font-size:15px}.legend{font-size:15px}.note{font-size:15px;fill:var(--ink2)}
+.item{font-size:14.5px}.legend{font-size:15px}.note{font-size:15px;fill:var(--ink2)}
 .dot{fill:var(--think)}.ring{fill:none;stroke:var(--warn);stroke-width:2.5}
 </style>
 <rect class="bg" x="0.5" y="0.5" width="1079" height="669" rx="16"/>
@@ -28,7 +28,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <path class="grid" d="M830.0 150V566"/>
 <path class="grid" d="M176 462H1048"/>
 <rect class="zone-edge" x="177.0" y="255" width="434.0" height="206" rx="4"/>
-<text class="eyebrow e-listen" x="190.0" y="448">START HERE</text>
+<text class="eyebrow e-listen" x="186.0" y="448">START HERE</text>
 <text class="axis" x="285.0" y="136" text-anchor="middle"><tspan class="n">2</tspan> Easy</text>
 <text class="axis" x="503.0" y="136" text-anchor="middle"><tspan class="n">3</tspan> Medium</text>
 <text class="axis" x="721.0" y="136" text-anchor="middle"><tspan class="n">4</tspan> Hard</text>
@@ -39,42 +39,42 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="axis" x="160" y="519.0" text-anchor="end">Low <tspan class="n">2</tspan></text>
 <text class="axis-title" x="176" y="106">DIFFICULTY →</text>
 <text class="axis-title" x="160" y="136" text-anchor="end">VALUE ↑</text>
-<circle class="ring" cx="196.0" cy="509.0" r="5"/>
-<text class="item" x="210.0" y="514.0">Reselling to local firms</text>
-<circle class="dot" cx="196.0" cy="405.0" r="5.5"/>
-<text class="item" x="210.0" y="410.0">Oral exams</text>
-<circle class="dot" cx="414.0" cy="509.0" r="5.5"/>
-<text class="item" x="428.0" y="514.0">Calls made for you</text>
-<circle class="dot" cx="414.0" cy="379.0" r="5.5"/>
-<text class="item" x="428.0" y="384.0">Small-business front desk</text>
-<circle class="dot" cx="414.0" cy="405.0" r="5.5"/>
-<text class="item" x="428.0" y="410.0">Restaurant phones</text>
-<circle class="dot" cx="414.0" cy="431.0" r="5.5"/>
-<text class="item" x="428.0" y="436.0">Speed-to-lead call-backs</text>
-<circle class="dot" cx="414.0" cy="275.0" r="5.5"/>
-<text class="item" x="428.0" y="280.0">AI-led interviews</text>
-<circle class="dot" cx="414.0" cy="301.0" r="5.5"/>
-<text class="item" x="428.0" y="306.0">Language tutoring</text>
-<circle class="dot" cx="414.0" cy="327.0" r="5.5"/>
-<text class="item" x="428.0" y="332.0">Freight check calls</text>
-<circle class="ring" cx="632.0" cy="379.0" r="5"/>
-<text class="item" x="646.0" y="384.0">Companions and toys</text>
-<circle class="dot" cx="632.0" cy="405.0" r="5.5"/>
-<text class="item" x="646.0" y="410.0">Accessibility</text>
-<circle class="dot" cx="632.0" cy="431.0" r="5.5"/>
-<text class="item" x="646.0" y="436.0">Government 311 and 911</text>
-<circle class="dot" cx="632.0" cy="301.0" r="5.5"/>
-<text class="item" x="646.0" y="306.0">Bank and telco service</text>
-<circle class="dot" cx="632.0" cy="197.0" r="5.5"/>
-<text class="item" x="646.0" y="202.0">Healthcare front desk</text>
-<circle class="ring" cx="850.0" cy="509.0" r="5"/>
-<text class="item" x="864.0" y="514.0">Outbound cold calling</text>
-<circle class="ring" cx="850.0" cy="392.0" r="5"/>
-<text class="item" x="864.0" y="397.0">Debt collection</text>
-<circle class="ring" cx="850.0" cy="418.0" r="5"/>
-<text class="item" x="864.0" y="423.0">In-car assistants</text>
-<circle class="ring" cx="850.0" cy="301.0" r="5"/>
-<text class="item" x="864.0" y="306.0">Drive-thru ordering</text>
+<circle class="ring" cx="192.0" cy="509.0" r="5"/>
+<text class="item" x="206.0" y="514.0">Reselling to local firms</text>
+<circle class="dot" cx="192.0" cy="405.0" r="5.5"/>
+<text class="item" x="206.0" y="410.0">Oral exams</text>
+<circle class="dot" cx="410.0" cy="509.0" r="5.5"/>
+<text class="item" x="424.0" y="514.0">Calls made for you</text>
+<circle class="dot" cx="410.0" cy="379.0" r="5.5"/>
+<text class="item" x="424.0" y="384.0">Small-business front desk</text>
+<circle class="dot" cx="410.0" cy="405.0" r="5.5"/>
+<text class="item" x="424.0" y="410.0">Restaurant phones</text>
+<circle class="dot" cx="410.0" cy="431.0" r="5.5"/>
+<text class="item" x="424.0" y="436.0">Speed-to-lead call-backs</text>
+<circle class="dot" cx="410.0" cy="275.0" r="5.5"/>
+<text class="item" x="424.0" y="280.0">AI-led interviews</text>
+<circle class="dot" cx="410.0" cy="301.0" r="5.5"/>
+<text class="item" x="424.0" y="306.0">Language tutoring</text>
+<circle class="dot" cx="410.0" cy="327.0" r="5.5"/>
+<text class="item" x="424.0" y="332.0">Freight check calls</text>
+<circle class="ring" cx="628.0" cy="379.0" r="5"/>
+<text class="item" x="642.0" y="384.0">Companions and toys</text>
+<circle class="dot" cx="628.0" cy="405.0" r="5.5"/>
+<text class="item" x="642.0" y="410.0">Accessibility</text>
+<circle class="dot" cx="628.0" cy="431.0" r="5.5"/>
+<text class="item" x="642.0" y="436.0">Government 311 and 911</text>
+<circle class="dot" cx="628.0" cy="301.0" r="5.5"/>
+<text class="item" x="642.0" y="306.0">Bank and telco service</text>
+<circle class="dot" cx="628.0" cy="197.0" r="5.5"/>
+<text class="item" x="642.0" y="202.0">Healthcare front desk</text>
+<circle class="ring" cx="846.0" cy="509.0" r="5"/>
+<text class="item" x="860.0" y="514.0">Outbound cold calling</text>
+<circle class="ring" cx="846.0" cy="392.0" r="5"/>
+<text class="item" x="860.0" y="397.0">Debt collection</text>
+<circle class="ring" cx="846.0" cy="418.0" r="5"/>
+<text class="item" x="860.0" y="423.0">In-car assistants</text>
+<circle class="ring" cx="846.0" cy="301.0" r="5"/>
+<text class="item" x="860.0" y="306.0">Drive-thru ordering</text>
 <circle class="dot" cx="182" cy="605" r="5.5"/>
 <text class="legend" x="196" y="610">Use case</text>
 <circle class="ring" cx="286" cy="605" r="5"/>

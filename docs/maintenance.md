@@ -1,6 +1,8 @@
 # Maintaining the collection
 
-Reviewed: 2026-12-07 UTC.
+[Home](../README.md) / Maintenance
+
+Reviewed: 2026-12-08 UTC.
 
 Keep source links current, repair stale guidance, and add skills that help with
 real voice engineering work. A review should produce a change only when there is
@@ -43,11 +45,8 @@ the date you fetched a page.
 6. Update the affected page's review date and source metadata in `sources.json`,
    `linked-skills.json`, or `resources.json`, as appropriate. Leave unrelated star
    observations and snapshot dates intact. If an upstream URL moves, update its
-   primary link while retaining the historical commit as evidence. If anything
-   under `plugins/voice-foundations/` changed, bump `version` in both plugin
-   manifests (`.claude-plugin/plugin.json` and `plugin.json` in that folder) and
-   update the Codex `release_notes`; a pinned version keeps existing installs on
-   their cached copy until it changes.
+   primary link while retaining the historical commit as evidence. Then record
+   the change as a new version; see [Releases](#releases).
 7. Read the final diff for accuracy, readable navigation, executable examples,
    private data, and unintended scope changes. Do not run installers, embedded
    telemetry commands, paid model requests, or example calls as part of research.
@@ -61,8 +60,9 @@ against the revised state and event contracts, and keep each figure's alt text
 and `<desc>` in step with the drawing.
 
 Keep the README a front door, not the whole library. It opens with a banner, then
-a "Start here" table, a short "how it works" figure, a "where to start" chart,
-the install steps, the skill finder and the common problems. Longer explanations
+a "Start here" list, a short "how it works" figure, a "where to start" chart,
+the install steps, the skill finder, the "Level up" and common-problems figures,
+the provider tables and a "Go deeper" table of the guides. Longer explanations
 live in guides under `docs/`: the [walkthrough](walkthrough.md) and the
 [handbook](handbook.md) carry the implementation depth, and the skills carry the rest.
 
@@ -83,13 +83,15 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   files did not change is not drift. It also flags renamed, archived or
   relicensed repositories, changed docs-hosted skills, new `SKILL.md` files that
   are not indexed (candidates only, at most five listed per repository so one
-  busy repository cannot hide the rest), pages past their review window (90 days for
-  the landscape page, 180 for the rest) and broken external links. Results go to
-  one standing issue labelled `upstream-drift`, titled "Upstream changes", which
+  busy repository cannot hide the rest), pages whose dated Checked, Reviewed or
+  as-of line near the top is past its review window (90 days for the landscape
+  page, 180 for the rest; a page with no such line is not checked) and broken
+  external links. Results go to
+  one standing issue labeled `upstream-drift`, titled "Upstream changes", which
   the workflow updates in place and closes when nothing is left to report.
 - **Automatic PR review.** A non-draft pull request from the owner, a member, a
-  collaborator or an earlier contributor (GitHub's `author_association`) gets one
-  review comment from Claude. A pull request from anyone else is reviewed only
+  collaborator or an earlier contributor (GitHub's `author_association`) gets a
+  review comment from Claude on each push. A pull request from anyone else is reviewed only
   after a maintainer with write access adds the label `ai-review`; the workflow
   checks the labeler's permission, and a later push does not re-run it (remove
   and re-add the label to review again). This keeps strangers from spending the
@@ -136,6 +138,34 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   to the cost comparison). Edit the data first, then bring the page into line.
   The page generator is not part of this repository.
 
+## Releases
+
+The collection has one version number. It is the `version` in both plugin
+manifests (`plugins/voice-foundations/plugin.json` and
+`plugins/voice-foundations/.claude-plugin/plugin.json`) and the newest section
+of [CHANGELOG.md](../CHANGELOG.md). The verifier fails if the three disagree.
+
+A review that changes what a reader or an installed skill gets ends with a new
+version, in the same pull request as the change:
+
+1. Choose the number. Raise the last part for corrections and routine upstream
+   syncs (1.3.0 to 1.3.1), the middle part when skills, providers, guides or
+   figures are added (1.3.0 to 1.4.0), and the first part only when installed
+   skills are renamed or removed.
+2. Set it in both plugin manifests and update the Codex `release_notes` in
+   `plugin.json`. A pinned version keeps existing installs on their cached copy
+   until it changes, so anything changed under `plugins/voice-foundations/`
+   needs a new version to reach them.
+3. Add a section at the top of `CHANGELOG.md` headed `## vX.Y.Z (YYYY-MM-DD)`.
+   Write it for a reader who has not seen the pull request: what is new, what
+   was corrected, and anything they should do.
+
+When the pull request merges, the `release` workflow tags that commit and
+publishes the changelog section as the GitHub release. It does nothing if the
+version already has a release, so a merge that does not change the version
+publishes nothing. If a release is missing, run the workflow by hand from the
+Actions tab. The README's version badge reads the newest tag.
+
 ## Checks before publication
 
 Run from the repository root:
@@ -151,8 +181,16 @@ The verifier checks snapshot hashes and retained licenses, skill names and local
 Markdown paths, source records, Python syntax, and a bounded set of credential
 patterns. It also checks the numbers that are repeated by hand: headline counts
 in the README, the catalogs, the skill-tier figure and its alt text, the copied
-file count and snapshot links in the notices, and the per-provider and per-task
-counts in the linked index. Its regression check must reject tampered source content. The verify
+file count and snapshot links in the notices, the per-provider and per-task
+counts in the linked index, the README's "Skills by provider" table (every
+provider with two or more skills, with its bundled and linked total), the
+per-category product counts on the landscape page, the counts in the research
+notes, and the version in the changelog and plugin manifests. It compares three
+pages with their data: the landscape's status, open-source and MCP labels per
+category, the resource library's star counts and archived notes, and the cost
+model's references to landscape records. It also checks that every link to a heading,
+such as `more-skills.md#telnyx`, still has a heading to land on. Its regression
+check must reject tampered source content. The verify
 check runs on every pull request and must pass before merging. Review new links
 against the live original sources; a local link check cannot prove that an
 external API or skill still works.

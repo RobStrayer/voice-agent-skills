@@ -200,7 +200,7 @@ def email(value, providers=PROVIDERS):
         flags.append("punctuation (. _ - + ') is said aloud and often dropped by speech-to-text: confirm it.")
     if re.search(r'([a-z])\1', local):
         flags.append('doubled letter: say both letters ("double l" is read differently in different accents).')
-    # ponytail: a string-similarity guess against a short list. Use a typo-domain list if you need more.
+    # A string-similarity guess against a short list. Use a typo-domain list if you need more.
     # Only domains with the same number of parts are compared, so yahoo.co.uk is not "yahoo.com".
     same = [p for p in providers if p.count('.') == domain.count('.')]
     near = difflib.get_close_matches(domain, same, n=1, cutoff=0.8)

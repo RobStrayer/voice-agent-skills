@@ -1,10 +1,12 @@
 # Diagram style
 
+[Home](../README.md) / Diagram style
+
 Every figure in this repo is a hand-written SVG in [`assets/diagrams/`](../assets/diagrams/)
 (or a skill's own `assets/` folder). The SVG is the source: open it in any editor,
 change the text, and save. No build step and no export step.
 
-![Reference figure](../assets/diagrams/voice-agent-anatomy.svg)
+![A caller's audio goes to three stages. Listen: voice activity, turn detection and speech-to-text. Think: language model, tools and conversation state. Speak: text-to-speech, streaming playback and barge-in handling. Reply audio streams back to the caller.](../assets/diagrams/voice-agent-anatomy.svg)
 
 ## Rules that make them work on GitHub
 
@@ -13,7 +15,7 @@ web fonts, no external files, and no hover**. What does work: inline `<style>`,
 CSS custom properties, and `@media (prefers-color-scheme: dark)`.
 
 - **One file, both themes.** Each SVG draws its own rounded background card and
-  switches its colour variables in a dark-mode media query. If a reader's GitHub
+  switches its color variables in a dark-mode media query. If a reader's GitHub
   theme and OS theme disagree, they see a light card on a dark page (or the
   reverse). It is still readable.
 - **System fonts only.** Use GitHub's own stack for text and its monospace stack
@@ -23,7 +25,7 @@ CSS custom properties, and `@media (prefers-color-scheme: dark)`.
   for body copy). Titles are 27 px, card titles 20 px, item names 16 px.
 - **Accessible.** Always add `role="img"`, a `<title>`, and a `<desc>` that says
   what the figure shows in words. Colour never carries meaning alone: every
-  coloured thing also has a text label.
+  colored thing also has a text label.
 - **Honest.** No invented numbers. A figure with timings or prices labels itself
   as illustrative and cites its source in the surrounding Markdown.
 - **No logos.** Providers appear as plain text names.
@@ -31,7 +33,7 @@ CSS custom properties, and `@media (prefers-color-scheme: dark)`.
 ## Colour roles
 
 The three stages of a voice agent each get one hue. Infrastructure is neutral.
-The set passes the colour-vision checks in the `dataviz` validator (all pairs,
+The set passes the color-vision checks in the `dataviz` validator (all pairs,
 both modes).
 
 | Role | Meaning | Light | Dark | Tint light / dark |
@@ -49,7 +51,7 @@ those stages; categories that are not stages (platforms, problem groups, use cas
 take `net`. Use `warn` only for risk. `listen` and `good` are both green, so never
 use them in the same figure.
 
-Surfaces and ink follow GitHub's Primer colours: background `#f6f8fa` / `#0d1117`,
+Surfaces and ink follow GitHub's Primer colors: background `#f6f8fa` / `#0d1117`,
 cards `#ffffff` / `#161b22`, borders `#d0d7de` / `#30363d`, text `#1f2328` / `#e6edf3`,
 secondary text `#59636e` / `#9198a1`.
 
@@ -74,8 +76,8 @@ Copy the structure of [`voice-agent-anatomy.svg`](../assets/diagrams/voice-agent
 
 1. Background card: `<rect class="bg" rx="16">` covering the whole viewBox.
 2. Title (`.h1`) and one-line subtitle (`.sub`) at the top left, 32 px in.
-3. Content cards: `rx="14"`, a 5 px coloured bar on top for a stage, an icon in
-   a tinted circle, a small uppercase eyebrow in the stage colour, a card title in ink.
+3. Content cards: `rx="14"`, a 5 px colored bar on top for a stage, an icon in
+   a tinted circle, a small uppercase eyebrow in the stage color, a card title in ink.
 4. Arrows: 2 px `--ink2` lines with a filled triangle marker. Use a dashed
    `--warn` line for interruptions and other exceptions.
 5. Labels on arrows in the monospace style, 14 px.
@@ -87,5 +89,5 @@ shapes from existing figures.
 ## Checking a figure
 
 Open the SVG in a browser with the OS set to light, then dark. Check that nothing
-overflows a card, that no text is under 14 px, and that each colour has a label.
+overflows a card, that no text is under 14 px, and that each color has a label.
 Figures describe concepts, not any provider's event schema or a benchmark.

@@ -101,7 +101,7 @@ ignore timeouts.
 
 **Why.** Phone audio is narrowband (8 kHz) and adds delay. Hidden sample-rate
 conversions break components built for 16 kHz: in one Pipecat issue a turn
-model's accuracy fell from 98% to 60% on 8 kHz audio. SIP behaviour differs by
+model's accuracy fell from 98% to 60% on 8 kHz audio. SIP behavior differs by
 carrier and region.
 
 **What works.** Set audio formats explicitly from end to end, and test with real
@@ -360,6 +360,7 @@ saved real calls before switching. Read the vendor's deprecation page when a
 tutorial's code won't run, and check a tutorial's date before copying it. The
 skills here record when their sources were last checked.
 
+**Skill:** [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md)
 **Sources:** [Deepgram SDK: overnight breakage](https://github.com/deepgram/deepgram-python-sdk/issues/668) ·
 [Pipecat: resampler regression](https://github.com/pipecat-ai/pipecat/issues/1054)
 
@@ -383,14 +384,14 @@ transfers against real carriers, including call screening and phone menus.
 
 **What happens.** In one deployment about 30% of answered outbound calls were
 voicemail or call-screening bots. Answering-machine detection that starts after
-the call connects adds seconds of delay. Numbers get labelled "Spam Likely".
+the call connects adds seconds of delay. Numbers get labeled "Spam Likely".
 
 **What works.** Start detection before the call connects and hold the first
 line until it decides. Use dedicated, verified numbers and keep volume per
 number modest. Consent and calling-hour rules apply to AI outbound calls: see
 the next item.
 
-**Skills:** [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md)
+**Skill:** [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md)
 **Sources:** [LiveKit: 30% voicemail or screening](https://github.com/livekit/agents/issues/3643) ·
 [LiveKit: detection delay](https://github.com/livekit/agents/issues/5616)
 
@@ -403,10 +404,10 @@ constantly. That mismatch is the risk.
 in 2024 that AI-generated voices count as "artificial" voices, so calls using
 them to mobile phones and homes generally need the person's prior consent, and
 prior written consent for telemarketing. An artificial-voice message must name
-the business at the start. Telemarketing must also honour do-not-call requests
+the business at the start. Telemarketing must also honor do-not-call requests
 and calling hours (8 a.m. to 9 p.m. the called person's time under federal rules;
 some states are stricter, for example Florida ends at 8 p.m. and Texas starts at 9 a.m.). Courts and the FCC are still changing parts of the
-consent rules ([new FCC rules on honouring stop requests](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls)
+consent rules ([new FCC rules on honoring stop requests](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls)
 took effect on November 25, 2026), so check the current state before you dial.
 Wiretap lawsuits over recording and AI transcription are moving fast, and courts are split on whether an AI vendor in the audio path counts as a third-party eavesdropper. In the
 EU, the AI Act's rule that people must be told they're talking to an AI applies from
@@ -421,8 +422,9 @@ voice agent compliant.
 
 ---
 
-**How this page was made.** Researched on September 30, 2026. Problems are
-ranked by judgement, weighing how many builder sources report them, how loudly,
+**How this page was made.** Researched on September 30, 2026; the phone-rules
+item was updated on December 7, 2026. Problems are
+ranked by judgment, weighing how many builder sources report them, how loudly,
 and how first-hand the reports are. The sample is English-language and
 search-ranked, and Reddit, Discord and Slack were largely out of reach, so small
 agencies and no-code users are under-represented. Found something wrong or

@@ -137,9 +137,9 @@ need an equivalent supported workflow. OpenAI script examples assume paths below
 `~/.codex/skills/`; adjust the CLI path to the folder where you actually copied the
 skill. Markdown format compatibility doesn't prove runtime compatibility.
 
-Nine upstream skills use the Agent Skills specification's `compatibility` field;
-Twilio's architect skill also uses a provider-specific `tier` field. The bundled
-Codex skill-creator validator rejects these extra fields, although all 43 headers
+Twelve upstream skills use the Agent Skills specification's `compatibility` field;
+Twilio's architect skill also uses a provider-specific `tier` field. Codex's
+skill-creator validator rejects these extra fields, although all 46 headers
 parse as YAML and their required names/descriptions pass the collection checks.
 Upstream content is preserved. If a host requires a narrower schema, adapt a local
 installation copy and retain the original snapshot and attribution here.

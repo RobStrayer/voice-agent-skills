@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Turn-taking skill](../SKILL.md)
 
-Reviewed against current primary sources on **2026-10-30 UTC**. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
+Reviewed against current primary sources on **2026-10-30 UTC**. A narrower pass on **2026-12-07 UTC** added the Silero VAD v6.3 note. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
 
 ## Contents
 

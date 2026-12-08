@@ -1,0 +1,49 @@
+name: release
+
+# Publishes a GitHub release when a new version reaches main. The version is
+# the newest section of CHANGELOG.md, which verify.py keeps equal to the plugin
+# manifests. Nothing happens if that version already has a release.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - CHANGELOG.md
+      - plugins/voice-foundations/plugin.json
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check the collection before publishing it
+        run: python scripts/verify.py
+      - name: Publish the release if this version has none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="$(python scripts/release_notes.py --version)"
+          tag="v${version}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::notice::${tag} is already published; nothing to do."
+            exit 0
+          fi
+          python scripts/release_notes.py --base "$GITHUB_SERVER_URL/$GH_REPO/blob/$tag/" > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "::notice::Published ${tag}."

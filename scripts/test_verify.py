@@ -3,6 +3,7 @@ import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import release_notes
 from verify import ROOT, verify
 
 
@@ -104,9 +105,8 @@ if __name__ == '__main__':
         tiers.write_text(original_tiers, encoding='utf-8')
         more = copy / 'docs/more-skills.md'
         original_more = more.read_text(encoding='utf-8')
-        row = next(line for line in original_more.splitlines() if line.startswith('| [Vapi](#vapi) | '))
-        stale = row.rsplit(' | ', 1)[0] + ' | 999 |'
-        more.write_text(original_more.replace(row, stale, 1), encoding='utf-8')
+        chip = next(part for part in original_more.split(' · ') if part.startswith('[Vapi](#vapi)&nbsp;`'))
+        more.write_text(original_more.replace(chip, '[Vapi](#vapi)&nbsp;`999`', 1), encoding='utf-8')
         try:
             verify(copy)
         except AssertionError as error:
@@ -114,7 +114,108 @@ if __name__ == '__main__':
             print('PASS: provider table counts that drift from their sections are rejected.')
         else:
             raise AssertionError('Stale provider table count was accepted')
+        more.write_text(original_more.replace('\n### Vapi\n', '\n### Vapi voice\n', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'no heading for' in str(error), error
+            print('PASS: a renamed heading that breaks links to it is rejected.')
+        else:
+            raise AssertionError('A link to a heading that no longer exists was accepted')
         more.write_text(original_more, encoding='utf-8')
+        front = copy / 'README.md'
+        original_front = front.read_text(encoding='utf-8')
+        chip = '[Bolna](docs/more-skills.md#bolna)&nbsp;`'
+        assert chip in original_front, 'README.md no longer lists Bolna; pick another provider for this test'
+        front.write_text(original_front.replace(chip, chip + '9', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'README.md provider count is stale: Bolna' in str(error), error
+            print('PASS: README provider counts that drift from the index are rejected.')
+        else:
+            raise AssertionError('Stale README provider count was accepted')
+        row = next(line for line in original_front.splitlines() if chip in line)
+        dropped = row.replace(row[row.index(chip):].split(' · ', 1)[0] + ' · ', '', 1)
+        front.write_text(original_front.replace(row, dropped, 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'category total is stale' in str(error) or 'leaves out: bolna' in str(error), error
+            print('PASS: a README provider table that drops a provider is rejected.')
+        else:
+            raise AssertionError('README provider table without Bolna was accepted')
+        front.write_text(original_front, encoding='utf-8')
+        guide = copy / 'docs/landscape.md'
+        original_guide = guide.read_text(encoding='utf-8')
+        row = next(line for line in original_guide.splitlines() if line.startswith('| [A. '))
+        guide.write_text(original_guide.replace(row, row.rsplit(' | ', 1)[0] + ' | 999 |', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'category table does not match' in str(error), error
+            print('PASS: landscape category counts that drift from the data are rejected.')
+        else:
+            raise AssertionError('Stale landscape category count was accepted')
+        guide.write_text(original_guide, encoding='utf-8')
+        guide.write_text(original_guide.replace('*(deprecated; closed', '*(closed', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'status label is not one of the six' in str(error), error
+            print('PASS: a landscape status label outside the six documented ones is rejected.')
+        else:
+            raise AssertionError('Unknown landscape status label was accepted')
+        guide.write_text(original_guide.replace('](https://mcp.rime.ai) (vendor-wide) |',
+                                                '](https://mcp.rime.ai) |', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'rows and data/landscape.json disagree' in str(error), error
+            print('PASS: landscape row labels that drift from the data are rejected.')
+        else:
+            raise AssertionError('Landscape row label drift was accepted')
+        guide.write_text(original_guide, encoding='utf-8')
+        costs = copy / 'data/cost_model.json'
+        original_costs = costs.read_text(encoding='utf-8')
+        costs.write_text(original_costs.replace('"entry": "openai-gpt-6"', '"entry": "openai-small-tiers"', 1),
+                         encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'openai-small-tiers has no price row for gpt-6-luna' in str(error), error
+            print('PASS: a cost-model line that points at the wrong landscape record is rejected.')
+        else:
+            raise AssertionError('Cost-model line with the wrong landscape record was accepted')
+        costs.write_text(original_costs, encoding='utf-8')
+        library = copy / 'docs/resources.md'
+        original_library = library.read_text(encoding='utf-8')
+        library.write_text(original_library.replace('| 8,273 |', '| 7,964 |', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'star count for Neywa-Labs/mlx-audio' in str(error), error
+            print('PASS: a resource star count that differs from resources.json is rejected.')
+        else:
+            raise AssertionError('Stale resource star count was accepted')
+        library.write_text(original_library, encoding='utf-8')
+        log = copy / 'CHANGELOG.md'
+        original_log = log.read_text(encoding='utf-8')
+        log.write_text(original_log.replace('\n## v', '\n## v9', 1), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'CHANGELOG.md must start with a section for the plugin version' in str(error), error
+            print('PASS: a changelog whose newest version differs from the plugin version is rejected.')
+        else:
+            raise AssertionError('Changelog and plugin version mismatch was accepted')
+        log.write_text(original_log, encoding='utf-8')
+        version = release_notes.main(copy, ['--version'])
+        notes = release_notes.main(copy)
+        assert original_log.count(notes) == 1 and '\n## v' not in notes and f'## v{version} (' in original_log
+        published = release_notes.main(copy, ['--base', 'https://example.test/blob/v0/'])
+        assert '](docs/' not in published and '](https://example.test/blob/v0/docs/reviews/' in published
+        print('PASS: release notes are the newest changelog section and nothing else, with absolute links.')
         notices = copy / 'THIRD_PARTY_NOTICES.md'
         original_notices = notices.read_text(encoding='utf-8')
         pinned = json.loads((copy / 'sources.json').read_text(encoding='utf-8'))['collections'][0]['sha']

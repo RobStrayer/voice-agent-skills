@@ -154,7 +154,8 @@ Before you show it to anyone, call it and try these:
 Each failure maps to a skill: early cut-offs and barge-in to
 [turn taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md), noise and echo to
 [audio frontends](../plugins/voice-foundations/skills/voice-audio-frontends/SKILL.md), names and
-numbers to [speech pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md),
+numbers to [data capture](../plugins/voice-foundations/skills/voice-data-capture/SKILL.md) and
+[speech pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md),
 made-up answers and missing exits to
 [conversation design](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md).
 When you're ready to automate these checks, use
@@ -203,7 +204,7 @@ numbers with the [cost estimation skill](../plugins/voice-foundations/skills/voi
 
 ## Where next
 
-![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](../assets/diagrams/learning-path.svg)
+![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-data-capture, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](../assets/diagrams/learning-path.svg)
 
 - **Ideas for what to build, and what's hard:** [what to build](what-to-build.md)
 - **Every provider, compared:** [provider landscape](landscape.md)

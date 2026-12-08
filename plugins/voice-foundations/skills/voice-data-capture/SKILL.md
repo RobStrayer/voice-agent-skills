@@ -99,4 +99,4 @@ Run the [test set](references/test-fixtures.md) across the languages and accents
 - [Call reliability](../voice-call-reliability/SKILL.md): transfers and recovery.
 - [Phone compliance](../voice-phone-compliance/SKILL.md) and [agent security](../voice-agent-security/SKILL.md): recording, consent, card data, caller verification.
 
-Sources reviewed 2026-09-30 UTC. Each reference lists its sources, the dates the pages show and what was left out. Open the cited page again before you rely on a provider limit or setting.
+Sources reviewed 2026-09-30 UTC; later, narrower re-checks are dated at the top of each reference. Each reference lists its sources, the dates the pages show and what was left out. Open the cited page again before you rely on a provider limit or setting.
