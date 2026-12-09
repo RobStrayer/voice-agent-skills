@@ -8,3 +8,4 @@ Thumbs.db
 .workflow-handoff.json
 *.log
 node_modules/
+_site/

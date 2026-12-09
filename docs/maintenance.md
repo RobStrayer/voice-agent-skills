@@ -2,7 +2,7 @@
 
 [Home](../README.md) / Maintenance
 
-Reviewed: 2026-12-08 UTC.
+Reviewed: 2026-12-08 UTC. The website section was added on 2026-12-09.
 
 Keep source links current, repair stale guidance, and add skills that help with
 real voice engineering work. A review should produce a change only when there is
@@ -138,6 +138,54 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   to the cost comparison). Edit the data first, then bring the page into line.
   The page generator is not part of this repository.
 
+## The website
+
+The guides are also published at <https://robstrayer.github.io/voice-agent-skills/>,
+so each one is a page of its own that a search engine can index and a post can
+link to. Nothing is written twice. `scripts/build_site.py` renders the README,
+the guides, the changelog, the original skills and their reference guides as
+they are, and [`site/pages.json`](../site/pages.json) lists which files become
+pages, their names in the menu, and the one-line description a search result
+shows.
+
+- **Publishing.** The `pages` workflow builds the site on every pull request
+  and publishes it on every push to `main`. Publishing needs GitHub Pages set
+  to deploy from GitHub Actions (Settings, Pages, Source). Until that is set
+  the workflow still builds the site and says it was not published.
+- **A new guide.** Add it to `site/pages.json`, or to `not_published` there if
+  it is for maintainers only. The build fails until it is in one of the two.
+  Keep its description to 160 characters. A description can use `{products}`,
+  `{resources}`, `{skills}`, `{original}`, `{bundled}`, `{linked}` and
+  `{providers}`; the build fills them from the guides' own headline counts.
+- **Links.** A link to another page becomes a link on the site. A link to
+  anything else in the repo, such as a script, a bundled provider skill or a
+  review record, goes to that file on GitHub. The build fails on a link or an
+  `#anchor` that leads nowhere.
+- **Preview.** Run `pip install -r site/requirements.txt`, then
+  `python scripts/build_site.py` and `python -m http.server -d _site`.
+- **Link previews.** [`site/static/social-card.png`](../site/static/social-card.png)
+  is the image a shared page shows. It is a copy of the repository's social
+  preview (Settings, General, Social preview), so replace both together.
+- **Look.** [`site/static/site.css`](../site/static/site.css) holds the whole
+  design. It follows the reader's light or dark setting and uses the colours in
+  the [diagram style guide](diagram-style.md). Headings use Bricolage Grotesque,
+  kept in `site/static/fonts/` with its license; body text uses the reader's
+  own system font. The site loads nothing from another server.
+- **Page options.** In `site/pages.json`, `"wide": true` gives a table-heavy
+  page the full width. `"filter"` adds one filter box that searches every
+  table on the page, and its value is the prompt in the box; a link can carry
+  a filter, as in `more-skills/?filter=telnyx`. `"layout"` picks a page style:
+  `problems` sets apart the "What happens", "Why" and "What works" parts of
+  each problem, and `glossary` puts each term on its own line. `home.actions`
+  lists the buttons under the banner on the first page.
+- **What the site adds to a guide.** A link beside each heading, a copy button
+  on each code block, "On this page", previous and next links, search across
+  page names and headings, and a filter box above any other table of twelve
+  or more rows. The site leaves out what would repeat these: the
+  `Home / Page` line, an `On this page:` line and a `## Contents` list. Search,
+  filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);
+  every page reads in full without it.
+
 ## Releases
 
 The collection has one version number. It is the `version` in both plugin
@@ -175,6 +223,15 @@ python scripts/verify.py
 python scripts/test_verify.py
 python scripts/test_check_upstream.py
 git diff --check
+```
+
+If a guide, the README or `site/` changed, also build the website. The `pages`
+workflow does this on every pull request:
+
+```sh
+pip install -r site/requirements.txt
+python scripts/build_site.py
+python scripts/test_build_site.py
 ```
 
 The verifier checks snapshot hashes and retained licenses, skill names and local

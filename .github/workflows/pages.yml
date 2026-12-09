@@ -1,0 +1,77 @@
+name: pages
+
+# Builds the website from the Markdown in this repo and publishes it with
+# GitHub Pages. A pull request only builds and checks the site. A push to main
+# also publishes it, if Pages is set to deploy from GitHub Actions
+# (Settings > Pages > Source). Until then the build still runs and says so.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      url: ${{ steps.pages.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the sitemap dates each page by its last commit
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the Markdown renderer
+        run: python -m pip install --require-hashes -r site/requirements.txt
+      - name: See whether GitHub Pages is turned on
+        id: pages
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          url="$(gh api "repos/$GH_REPO/pages" --jq 'select(.build_type == "workflow") | .html_url' 2>/dev/null || true)"
+          if [ -n "$url" ]; then
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::GitHub Pages is not set to deploy from GitHub Actions, so the site was built but not published. Turn it on under Settings > Pages > Source: GitHub Actions, then run this workflow again."
+          fi
+      - name: Build the site and check its links
+        env:
+          SITE_URL: ${{ steps.pages.outputs.url }}
+        run: python scripts/build_site.py --base-url "$SITE_URL"
+      - name: Check the builder rejects broken input
+        run: python scripts/test_build_site.py
+      - name: Hand the site to the publish job
+        if: steps.pages.outputs.url != ''
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site/
+
+  publish:
+    needs: build
+    if: needs.build.outputs.url != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

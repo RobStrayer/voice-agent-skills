@@ -5,6 +5,51 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.4.0 (2026-12-09)
+
+The guides are now also a website, so each one is a page of its own that a
+search engine can index and a post can link to. The skills are the same as in
+v1.3.0.
+
+### New
+
+- **Website.** <https://robstrayer.github.io/voice-agent-skills/> has 43 pages:
+  the README as the overview, twelve guides, this changelog, the 13 original
+  skills and their 16 reference guides. Each page has its own title and
+  description, and every heading keeps the anchor it has on GitHub, so a link
+  such as `landscape/#what-it-costs-per-minute` works.
+- **Built from the same files.** `scripts/build_site.py` renders the Markdown
+  as it is, so there is no second copy to keep in step. Links to things that
+  are not pages, such as scripts, bundled provider skills and review records,
+  go to GitHub. The `pages` workflow builds the site on every pull request and
+  publishes it on every push to `main`. The
+  [maintenance guide](docs/maintenance.md#the-website) says how to add a page.
+- **Each skill page shows how to install that skill**, with the one-line
+  command and a link to the other ways.
+- **Search and filters.** The search box finds any page or heading. The
+  provider landscape, resource library, skill catalog and linked-skills index
+  each have one filter box that hides every row that does not match, so
+  typing a provider or a task narrows 390 linked skills to the few that fit. A
+  link can carry the filter, as in `more-skills/?filter=telnyx`.
+- **Easier to read.** Text keeps a readable line length while tables and
+  figures use the full width. Every page lists its sections, every heading has
+  a link, code blocks have a copy button, and each page ends with the previous
+  and next page. The common problems page sets apart what happens, why, and
+  what works; the glossary puts each term on its own line. The site follows
+  your light or dark setting and loads nothing from another server.
+
+### Checks
+
+- The site build fails on a link to a missing file, page or heading, on a
+  guide that `site/pages.json` does not mention, and on a page description too
+  long for a search result. `scripts/test_build_site.py` checks that it does.
+
+### What to do
+
+- **Maintainers of a fork:** the `pages` workflow publishes only when GitHub
+  Pages is set to deploy from GitHub Actions (Settings, Pages, Source). Until
+  then it builds the site and reports that it was not published.
+
 ## v1.3.0 (2026-12-08)
 
 Three weeks of upkeep since v1.2.0: two upstream syncs, a refresh of the guides

@@ -213,8 +213,12 @@ if __name__ == '__main__':
         version = release_notes.main(copy, ['--version'])
         notes = release_notes.main(copy)
         assert original_log.count(notes) == 1 and '\n## v' not in notes and f'## v{version} (' in original_log
+        newest = original_log.index('\n', original_log.index('\n## v') + 1)
+        log.write_text(original_log[:newest] + '\n\nSee [a guide](docs/usage.md).' + original_log[newest:],
+                       encoding='utf-8')
         published = release_notes.main(copy, ['--base', 'https://example.test/blob/v0/'])
-        assert '](docs/' not in published and '](https://example.test/blob/v0/docs/reviews/' in published
+        assert '](docs/' not in published and '](https://example.test/blob/v0/docs/usage.md)' in published
+        log.write_text(original_log, encoding='utf-8')
         print('PASS: release notes are the newest changelog section and nothing else, with absolute links.')
         notices = copy / 'THIRD_PARTY_NOTICES.md'
         original_notices = notices.read_text(encoding='utf-8')

@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
+  <a href="https://robstrayer.github.io/voice-agent-skills/"><img alt="Website: read the guides" src="https://img.shields.io/badge/website-read%20the%20guides-0b7a53"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Latest version" src="https://badgen.net/github/tag/RobStrayer/voice-agent-skills?label=version"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
@@ -167,7 +168,7 @@ which the core skills here cover from the outside.
 | [Skill catalog](docs/catalog.md) | Every skill in this repo, with its source |
 | [Diagram style](docs/diagram-style.md) | How the figures are made, so you can edit or add one |
 | [Research notes](docs/research.md) | What was searched, what was left out and why |
-| [Maintenance](docs/maintenance.md) | How the collection is reviewed, synced and released |
+| [Maintenance](docs/maintenance.md) | How the collection is reviewed, synced, released and published as a website |
 | [Changelog](CHANGELOG.md) | What changed in each release |
 
 ## Contributing
