@@ -5,6 +5,40 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.4.0 (2026-12-09)
+
+The guides are now also a website, so each one is a page of its own that a
+search engine can index and a post can link to. The skills are the same as in
+v1.3.0.
+
+### New
+
+- **Website.** <https://robstrayer.github.io/voice-agent-skills/> has 43 pages:
+  the README as the overview, twelve guides, this changelog, the 13 original
+  skills and their 16 reference guides. Each page has its own title and
+  description, and every heading keeps the anchor it has on GitHub, so a link
+  such as `landscape/#what-it-costs-per-minute` works.
+- **Built from the same files.** `scripts/build_site.py` renders the Markdown
+  as it is, so there is no second copy to keep in step. Links to things that
+  are not pages, such as scripts, bundled provider skills and review records,
+  go to GitHub. The `pages` workflow builds the site on every pull request and
+  publishes it on every push to `main`. The
+  [maintenance guide](docs/maintenance.md#the-website) says how to add a page.
+- **Each skill page shows how to install that skill**, with the one-line
+  command and a link to the other ways.
+
+### Checks
+
+- The site build fails on a link to a missing file, page or heading, on a
+  guide that `site/pages.json` does not mention, and on a page description too
+  long for a search result. `scripts/test_build_site.py` checks that it does.
+
+### What to do
+
+- **Maintainers of a fork:** the `pages` workflow publishes only when GitHub
+  Pages is set to deploy from GitHub Actions (Settings, Pages, Source). Until
+  then it builds the site and reports that it was not published.
+
 ## v1.3.0 (2026-12-08)
 
 Three weeks of upkeep since v1.2.0: two upstream syncs, a refresh of the guides

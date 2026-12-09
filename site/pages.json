@@ -1,0 +1,120 @@
+{
+  "name": "Voice Agent Skills",
+  "author": "Rob Strayer",
+  "repository": "RobStrayer/voice-agent-skills",
+  "branch": "main",
+  "base_url": "https://robstrayer.github.io/voice-agent-skills/",
+  "google_site_verification": "",
+  "home": {
+    "source": "README.md",
+    "label": "Overview",
+    "title": "Voice Agent Skills: skills, guides and diagrams for building AI voice agents",
+    "description": "Free, open skills, guides and diagrams for building AI voice agents with Claude Code, Codex and other coding agents. MIT licensed."
+  },
+  "groups": [
+    {
+      "label": "Start",
+      "pages": [
+        {
+          "source": "docs/getting-started.md",
+          "label": "Build your first voice agent",
+          "description": "From nothing to a voice agent you can talk to, then a phone number, then something you'd trust with real callers. No voice experience needed."
+        },
+        {
+          "source": "docs/walkthrough.md",
+          "label": "How a voice call works",
+          "description": "One conversation followed from capture to playback, then through actions, phone routing and testing, with the skill that helps at each step."
+        },
+        {
+          "source": "docs/what-to-build.md",
+          "label": "What to build",
+          "description": "Voice agent use cases sorted by how hard they are and how much they're worth, so you can start with one that works."
+        },
+        {
+          "source": "docs/handbook.md",
+          "label": "Engineering handbook",
+          "description": "Follow a call from the first sound at the microphone to a confirmed result: design, listening and responding, actions and phone, operations."
+        }
+      ]
+    },
+    {
+      "label": "Choose",
+      "pages": [
+        {
+          "source": "docs/landscape.md",
+          "label": "Provider landscape",
+          "wide": true,
+          "description": "{products} voice agent products compared in nine categories, with list prices, cost per minute, open-source status and the date each was checked."
+        },
+        {
+          "source": "docs/resources.md",
+          "label": "Resource library",
+          "wide": true,
+          "description": "{resources} open projects for the runtime behind a voice agent: frameworks, turn detectors, speech models, examples and evaluation tools."
+        }
+      ]
+    },
+    {
+      "label": "Fix",
+      "pages": [
+        {
+          "source": "docs/common-problems.md",
+          "label": "Common problems",
+          "description": "The twenty problems voice agent builders hit most, from latency and turn-taking to voicemail and consent, with causes, fixes and sources."
+        },
+        {
+          "source": "docs/glossary.md",
+          "label": "Glossary",
+          "description": "Plain-English definitions of voice AI terms such as VAD, endpointing, barge-in, SIP, WebRTC and speech-to-speech, and why each matters."
+        }
+      ]
+    },
+    {
+      "label": "Skills",
+      "pages": [
+        {
+          "source": "docs/usage.md",
+          "label": "Install the skills",
+          "description": "Install the skills in Claude Code, Codex, Hermes Agent, Cursor or GitHub Copilot: as a plugin, with npx skills add, or by hand."
+        },
+        {
+          "source": "docs/catalog.md",
+          "label": "Skill catalog",
+          "wide": true,
+          "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio, Cartesia and OpenAI."
+        },
+        {
+          "source": "docs/more-skills.md",
+          "label": "More voice skills",
+          "wide": true,
+          "description": "An index of {linked} voice skills from {providers} providers, linked to where each is published and pinned to the version that was checked."
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "pages": [
+        {
+          "source": "docs/research.md",
+          "label": "Research notes",
+          "description": "How the collection was researched: the sources searched, what was included, what was left out and why."
+        },
+        {
+          "source": "CHANGELOG.md",
+          "label": "Changelog",
+          "description": "What changed in each release of Voice Agent Skills, newest first."
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "root": "plugins/voice-foundations/skills",
+    "label": "The original skills"
+  },
+  "not_published": [
+    "docs/diagram-style.md",
+    "docs/documentation-review.md",
+    "docs/maintenance.md",
+    "docs/reviews/*.md"
+  ]
+}
