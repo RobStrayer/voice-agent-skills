@@ -31,6 +31,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from verify import frontmatter_text, slug_of  # noqa: E402
@@ -54,8 +55,10 @@ class Page:
     kind: str = 'guide'    # home, guide, skill or reference
     wide: bool = False     # table-heavy page: wider column, no side table of contents
     skill: str = ''        # for skill and reference pages, the skill's name
+    layout: str = ''       # optional page style from site/pages.json: problems or glossary
+    filter: str = ''       # optional prompt for one filter box that searches every table on the page
     body: str = ''
-    headings: list = field(default_factory=list)
+    headings: list = field(default_factory=list)  # (level, anchor, text) for every h2 and h3
 
 
 def read_counts(root: Path) -> dict:
@@ -108,7 +111,8 @@ def load_pages(root: Path, config: dict) -> tuple:
         for entry in group['pages']:
             url = Path(entry['source']).stem.lower() + '/'
             members.append(Page(entry['source'], url, entry['label'], entry['description'].format(**counts),
-                                entry.get('title', ''), wide=entry.get('wide', False)))
+                                entry.get('title', ''), wide=entry.get('wide', False),
+                                layout=entry.get('layout', ''), filter=entry.get('filter', '')))
         pages += members
         menu.append((group['label'], members))
 
@@ -210,10 +214,15 @@ class Site:
                 token.attrSet('id', f'{slug}-{seen[slug]}' if seen[slug] else slug)
                 seen[slug] += 1
                 plain = ''.join(child.content for child in inline.children if child.type in ('text', 'code_inline'))
+                anchor = token.attrGet('id')
                 if token.tag == 'h1' and not page.title:
                     page.title = plain
-                elif token.tag == 'h2':
-                    page.headings.append((token.attrGet('id'), plain))
+                elif token.tag in ('h2', 'h3'):
+                    page.headings.append((int(token.tag[1]), anchor, plain))
+                    link = Token('html_inline', '', 0)
+                    link.content = (f' <a class="anchor" href="#{anchor}" '
+                                    f'aria-label="Link to this section: {html.escape(plain)}">#</a>')
+                    inline.children.append(link)
             elif token.type == 'html_block':
                 token.content = self.rewrite_html(page, token.content)
             elif token.type == 'inline':
@@ -237,10 +246,60 @@ class Site:
         body = body.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
         # A figure on its own line opens at full size, which is how a phone reader zooms in.
         body = re.sub(r'<p>(<img src="([^"]+)"[^>]*>)</p>', r'<p><a class="figure" href="\2">\1</a></p>', body)
+        if page.layout:
+            # "**What works.** ..." and "**Barge-in.** ..." open with a label the page style sets apart.
+            body = re.sub(r'<p><strong>([^<]{2,60})\.</strong>',
+                          lambda m: (f'<p class="labelled" data-label="{slug_of(m[1])}"><strong>{m[1]}'
+                                     '<span class="visually-hidden">.</span></strong>'), body)
+            # "Skills: ... Sources: ..." is one paragraph in the guide; here each list gets its own line.
+            body = re.sub(r'<p>(<strong>Skills?:</strong>.*?)</p>',
+                          lambda m: '<p class="refs">' + m[1].replace('\n<strong>', '<br>\n<strong>') + '</p>',
+                          body, flags=re.S)
+        # One <section> per "## " heading, so styles and the reading position can follow sections.
+        parts = re.split(r'(?=<h2[ >])', body)
+        if all(part.count('<details') == part.count('</details>') for part in parts):
+            body = parts[0] + ''.join(f'<section>\n{part}</section>\n' for part in parts[1:])
+        # The site lists a page's sections itself, so the list a guide carries for GitHub readers goes.
+        body = re.sub(r'<section>\n<h2 id="contents".*?</section>\n', '', body, count=1, flags=re.S)
+        body = re.sub(r'<p><strong>On this page:</strong>.*?</p>\n', '', body, count=1, flags=re.S)
+        page.headings = [heading for heading in page.headings if heading[1] != 'contents']
+        if page.kind == 'home':
+            body = re.sub(r'(<p><a class="figure".*?</p>\n)', lambda m: m[1] + self.home_actions(page), body, count=1)
         if page.kind == 'skill':
             body = self.skill_intro(page, frontmatter_text(header, 'description')).join(body.split('</h1>', 1)) \
                 if '</h1>' in body else body
         page.body = body
+
+    def home_actions(self, page: Page) -> str:
+        links = []
+        for index, action in enumerate(self.config['home']['actions']):
+            target = action.get('href') or relative_url(page.url, self.by_source[action['source']].url)
+            links.append(f'<a class="button{"" if index else " primary"}" href="{html.escape(target)}">'
+                         f'{html.escape(action["label"])}</a>')
+        return '<p class="actions">' + ''.join(links) + '</p>\n'
+
+    def neighbours(self, page: Page, to) -> str:
+        """Previous and next links, following the menu order of the guides."""
+        order = [member for _, members in self.menu for member in members]
+        if page not in order:
+            return ''
+        index, cells = order.index(page), []
+        for step, word in ((-1, 'Previous'), (1, 'Next')):
+            if 0 <= index + step < len(order):
+                other = order[index + step]
+                name = other.title if other.kind != 'home' else other.label
+                cells.append(f'<a class="{word.lower()}" href="{to(other.url)}"><span>{word}</span>'
+                             f'{html.escape(name)}</a>')
+        return '<nav class="neighbours" aria-label="Previous and next page">' + ''.join(cells) + '</nav>'
+
+    def search_index(self) -> str:
+        """Every page and every heading, for the search box: [page title, heading, address, extra words]."""
+        rows = []
+        for page in self.pages:
+            title = page.title if page.kind != 'home' else page.label
+            rows.append([title, '', page.url, f'{page.label} {page.description}'])
+            rows += [[title, text, f'{page.url}#{anchor}'] for _, anchor, text in page.headings]
+        return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
 
     def skill_intro(self, page: Page, description: str) -> str:
         usage = relative_url(page.url, self.by_source['docs/usage.md'].url)
@@ -295,10 +354,15 @@ class Site:
         name = html.escape(self.config['name'])
         title = page.title if page.kind == 'home' else f"{page.title} | {self.config['name']}"
         verification = self.config.get('google_site_verification')
-        contents = ''
-        if not page.wide and len(page.headings) >= 3:
-            links = ''.join(f'<li><a href="#{anchor}">{html.escape(text)}</a></li>' for anchor, text in page.headings)
+        contents = bar = ''
+        tops = [(anchor, text) for level, anchor, text in page.headings if level == 2]
+        if len(tops) >= 3:
+            links = ''.join(f'<li><a href="#{anchor}">{html.escape(text)}</a></li>' for anchor, text in tops)
             contents = f'<nav class="contents" aria-label="On this page"><h2>On this page</h2><ul>{links}</ul></nav>'
+            bar = (f'<details class="contents-bar"><summary>On this page</summary>'
+                   f'<nav aria-label="On this page"><ul>{links}</ul></nav></details>')
+        layout = f' layout-{page.layout}' if page.layout else ''
+        page_filter = f' data-filter="{html.escape(page.filter)}"' if page.filter else ''
         source = f"{self.repo_url}/blob/{self.config['branch']}/{quote(page.source)}"
         heading = f'<h1 class="visually-hidden">{name}</h1>\n' if page.kind == 'home' else ''
         return f'''<!doctype html>
@@ -320,15 +384,22 @@ class Site:
 <meta name="twitter:card" content="summary_large_image">
 {f'<meta name="google-site-verification" content="{html.escape(verification)}">' if verification else ''}
 <link rel="icon" href="{to('static/favicon.svg')}" type="image/svg+xml">
+<link rel="preload" href="{to('static/fonts/bricolage-grotesque-latin-wght.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{to('static/site.css')}?v={style}">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{to('static/site.js')}?v={style}" defer></script>
 {f'<script type="application/ld+json">{self.structured_data(page, url)}</script>' if found else ''}
 </head>
-<body class="{page.kind}{' wide' if page.wide else ''}">
+<body class="{page.kind}{' wide' if page.wide else ''}{layout}"{page_filter}>
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
 <a class="brand" href="{to('')}">
 <svg viewBox="0 0 66 24" width="66" height="24" aria-hidden="true"><g class="listen"><rect x="0" y="9" width="3" height="6" rx="1.5"/><rect x="6" y="4" width="3" height="16" rx="1.5"/><rect x="12" y="7" width="3" height="10" rx="1.5"/><rect x="18" y="10" width="3" height="4" rx="1.5"/></g><g class="think"><circle cx="27.5" cy="12" r="1.8"/><circle cx="33" cy="12" r="1.8"/><circle cx="38.5" cy="12" r="1.8"/></g><g class="speak"><rect x="45" y="10" width="3" height="4" rx="1.5"/><rect x="51" y="6" width="3" height="12" rx="1.5"/><rect x="57" y="2" width="3" height="20" rx="1.5"/><rect x="63" y="8" width="3" height="8" rx="1.5"/></g></svg>
 <span>{name}</span></a>
+<form class="search" role="search" data-root="{to('')}" data-index="{to('static/search.json')}?v={style}">
+<input type="search" name="q" placeholder="Search pages and headings" aria-label="Search pages and headings" autocomplete="off" spellcheck="false">
+<ul class="results" hidden></ul>
+</form>
 <nav class="top-links" aria-label="Project">
 <a class="menu-link" href="#menu">Menu</a>
 <a href="{to(self.by_source['docs/usage.md'].url)}">Install</a>
@@ -337,10 +408,12 @@ class Site:
 </header>
 <div class="layout">
 <main id="content">
+{bar}
 <article>
 {heading}{page.body}
 </article>
 {contents}
+{self.neighbours(page, to) if found else ''}
 <footer>
 <p>{name} is free and MIT licensed. <a href="{to(self.by_source['docs/usage.md'].url)}">Install the skills</a>, or <a href="{self.repo_url}">star the repo on GitHub</a> so others can find it.</p>
 {f'<p>This page is built from <a href="{source}"><code>{html.escape(page.source)}</code></a>. Found a mistake? <a href="{self.repo_url}/issues/new">Open an issue</a>.</p>' if found else ''}
@@ -359,12 +432,12 @@ class Site:
     def build(self, out: Path) -> None:
         if out.exists():
             shutil.rmtree(out)
-        (out / 'static').mkdir(parents=True)
         for page in self.pages:
             self.render(page)
-        for item in (self.root / 'site/static').iterdir():
-            shutil.copy(item, out / 'static' / item.name)
-        style = hashlib.sha256((self.root / 'site/static/site.css').read_bytes()).hexdigest()[:8]
+        shutil.copytree(self.root / 'site/static', out / 'static')
+        (out / 'static/search.json').write_text(self.search_index(), encoding='utf-8')
+        style = hashlib.sha256(b''.join(
+            (out / 'static' / name).read_bytes() for name in ('site.css', 'site.js', 'search.json'))).hexdigest()[:8]
         manifest = json.loads((self.root / 'plugins/voice-foundations/plugin.json').read_text(encoding='utf-8'))
         for page in self.pages:
             target = out / page.url / 'index.html'

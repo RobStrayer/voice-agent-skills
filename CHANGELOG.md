@@ -26,6 +26,17 @@ v1.3.0.
   [maintenance guide](docs/maintenance.md#the-website) says how to add a page.
 - **Each skill page shows how to install that skill**, with the one-line
   command and a link to the other ways.
+- **Search and filters.** The search box finds any page or heading. The
+  provider landscape, resource library, skill catalog and linked-skills index
+  each have one filter box that hides every row that does not match, so
+  typing a provider or a task narrows 390 linked skills to the few that fit. A
+  link can carry the filter, as in `more-skills/?filter=telnyx`.
+- **Easier to read.** Text keeps a readable line length while tables and
+  figures use the full width. Every page lists its sections, every heading has
+  a link, code blocks have a copy button, and each page ends with the previous
+  and next page. The common problems page sets apart what happens, why, and
+  what works; the glossary puts each term on its own line. The site follows
+  your light or dark setting and loads nothing from another server.
 
 ### Checks
 

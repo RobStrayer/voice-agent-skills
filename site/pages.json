@@ -9,7 +9,21 @@
     "source": "README.md",
     "label": "Overview",
     "title": "Voice Agent Skills: skills, guides and diagrams for building AI voice agents",
-    "description": "Free, open skills, guides and diagrams for building AI voice agents with Claude Code, Codex and other coding agents. MIT licensed."
+    "description": "Free, open skills, guides and diagrams for building AI voice agents with Claude Code, Codex and other coding agents. MIT licensed.",
+    "actions": [
+      {
+        "label": "Install the skills",
+        "source": "docs/usage.md"
+      },
+      {
+        "label": "Build your first voice agent",
+        "source": "docs/getting-started.md"
+      },
+      {
+        "label": "View on GitHub",
+        "href": "https://github.com/RobStrayer/voice-agent-skills"
+      }
+    ]
   },
   "groups": [
     {
@@ -44,12 +58,14 @@
           "source": "docs/landscape.md",
           "label": "Provider landscape",
           "wide": true,
+          "filter": "Filter the products by name or feature",
           "description": "{products} voice agent products compared in nine categories, with list prices, cost per minute, open-source status and the date each was checked."
         },
         {
           "source": "docs/resources.md",
           "label": "Resource library",
           "wide": true,
+          "filter": "Filter the projects by name or topic",
           "description": "{resources} open projects for the runtime behind a voice agent: frameworks, turn detectors, speech models, examples and evaluation tools."
         }
       ]
@@ -60,12 +76,14 @@
         {
           "source": "docs/common-problems.md",
           "label": "Common problems",
-          "description": "The twenty problems voice agent builders hit most, from latency and turn-taking to voicemail and consent, with causes, fixes and sources."
+          "description": "The twenty problems voice agent builders hit most, from latency and turn-taking to voicemail and consent, with causes, fixes and sources.",
+          "layout": "problems"
         },
         {
           "source": "docs/glossary.md",
           "label": "Glossary",
-          "description": "Plain-English definitions of voice AI terms such as VAD, endpointing, barge-in, SIP, WebRTC and speech-to-speech, and why each matters."
+          "description": "Plain-English definitions of voice AI terms such as VAD, endpointing, barge-in, SIP, WebRTC and speech-to-speech, and why each matters.",
+          "layout": "glossary"
         }
       ]
     },
@@ -81,12 +99,14 @@
           "source": "docs/catalog.md",
           "label": "Skill catalog",
           "wide": true,
+          "filter": "Filter the skills by name or provider",
           "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio, Cartesia and OpenAI."
         },
         {
           "source": "docs/more-skills.md",
           "label": "More voice skills",
           "wide": true,
+          "filter": "Filter the skills by provider or task",
           "description": "An index of {linked} voice skills from {providers} providers, linked to where each is published and pinned to the version that was checked."
         }
       ]

@@ -48,6 +48,21 @@ if __name__ == '__main__':
         assert 'noindex' in missing and 'href="https://example.test/docs/landscape/"' in missing
         print(f"PASS: the repo builds into {result['pages']} pages with titles, canonical links and a sitemap.")
 
+        problems = (out / 'common-problems/index.html').read_text(encoding='utf-8')
+        reference = (out / 'skills/voice-turn-taking/turn-taking-guide/index.html').read_text(encoding='utf-8')
+        index = json.loads((out / 'static/search.json').read_text(encoding='utf-8'))
+        assert ['Provider landscape', 'What it costs per minute', 'landscape/#what-it-costs-per-minute'] in index
+        assert '<p class="actions"><a class="button primary" href="usage/">' in home
+        assert '<a class="anchor" href="#what-it-costs-per-minute"' in landscape, 'each section heading carries a link'
+        assert 'data-filter="' in landscape and '<nav class="neighbours"' in landscape
+        assert 'On this page:</strong>' not in landscape and 'id="contents"' not in reference, \
+            'the site lists sections itself, so a guide\'s own list is left out'
+        assert 'href="#contents"' not in reference
+        assert problems.count('data-label="what-happens"') == 20 and problems.count('<p class="refs">') == 20
+        assert (out / 'static/site.js').is_file() and (out / 'static/fonts/OFL.txt').is_file()
+        assert 'https://fonts.' not in home and '<script src="http' not in home, 'pages load nothing from another server'
+        print(f'PASS: search index of {len(index)} entries, section links, filters and page layouts are built.')
+
         guide = copy / 'docs/getting-started.md'
         original = guide.read_text(encoding='utf-8')
         guide.write_text(original + '\n[A file that is not there](no-such-file.md)\n', encoding='utf-8')

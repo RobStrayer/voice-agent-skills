@@ -166,6 +166,25 @@ shows.
 - **Link previews.** [`site/static/social-card.png`](../site/static/social-card.png)
   is the image a shared page shows. It is a copy of the repository's social
   preview (Settings, General, Social preview), so replace both together.
+- **Look.** [`site/static/site.css`](../site/static/site.css) holds the whole
+  design. It follows the reader's light or dark setting and uses the colours in
+  the [diagram style guide](diagram-style.md). Headings use Bricolage Grotesque,
+  kept in `site/static/fonts/` with its license; body text uses the reader's
+  own system font. The site loads nothing from another server.
+- **Page options.** In `site/pages.json`, `"wide": true` gives a table-heavy
+  page the full width. `"filter"` adds one filter box that searches every
+  table on the page, and its value is the prompt in the box; a link can carry
+  a filter, as in `more-skills/?filter=telnyx`. `"layout"` picks a page style:
+  `problems` sets apart the "What happens", "Why" and "What works" parts of
+  each problem, and `glossary` puts each term on its own line. `home.actions`
+  lists the buttons under the banner on the first page.
+- **What the site adds to a guide.** A link beside each heading, a copy button
+  on each code block, "On this page", previous and next links, search across
+  page names and headings, and a filter box above any other table of twelve
+  or more rows. The site leaves out what would repeat these: the
+  `Home / Page` line, an `On this page:` line and a `## Contents` list. Search,
+  filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);
+  every page reads in full without it.
 
 ## Releases
 
