@@ -9,10 +9,9 @@ A smaller, useful collection beats a larger collection of overlapping prompts.
 2. Make your change. For a typo or broken link, that's all.
 3. Run `python scripts/verify.py`, `python scripts/test_verify.py` and
    `python scripts/test_check_upstream.py`.
-4. Open a pull request and fill in the checklist. Pull requests from returning
-   contributors get an automated Claude review comment on each push; a first pull
-   request is reviewed after a maintainer adds the `ai-review` label. A maintainer
-   merges.
+4. Open a pull request and fill in the checklist. The repository checks
+   and site build run automatically. A maintainer can request an optional
+   Claude review from the Actions tab. A maintainer merges.
 
 You do not need to set a version number. A maintainer adds the version and the
 [changelog](CHANGELOG.md) entry when the change is released, as described under

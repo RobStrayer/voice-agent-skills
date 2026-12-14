@@ -89,19 +89,14 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   external links. Results go to
   one standing issue labeled `upstream-drift`, titled "Upstream changes", which
   the workflow updates in place and closes when nothing is left to report.
-- **Automatic PR review.** A non-draft pull request from the owner, a member, a
-  collaborator or an earlier contributor (GitHub's `author_association`) gets a
-  review comment from Claude on each push. A pull request from anyone else is reviewed only
-  after a maintainer with write access adds the label `ai-review`; the workflow
-  checks the labeler's permission, and a later push does not re-run it (remove
-  and re-add the label to review again). This keeps strangers from spending the
-  API budget. The review checks new links against the rules above, reads scripts
-  and `SKILL.md` files for exfiltration, telemetry, remote installers and
-  disabled TLS, and looks for broken index formatting. It ends with a verdict
-  line. Claude has no shell, reads only a saved copy of the pull request and the
-  base checkout, and returns text; a fixed step posts it. It cannot approve,
-  merge, push or run the pull request's code. The verifier still runs
-  separately and must pass.
+- **Manual PR review.** A maintainer or administrator can open **Actions →
+  pr-review → Run workflow**, choose the default branch and enter an open
+  pull request number. This is an optional paid Claude review. Opening a PR,
+  pushing commits or applying a label never requests one. The workflow skips
+  review if the API key is absent. It reads the default branch and a saved
+  copy of the diff and posts a comment on the selected PR. Claude has no
+  shell and cannot approve, merge or push. Verification and the site build
+  continue to run automatically on pull requests.
 - **What a maintainer decides.** Whether to merge pull requests from outside
   contributors, whether a candidate skill belongs in the collection, and every
   reply to a person. The review comment is input, not a decision.

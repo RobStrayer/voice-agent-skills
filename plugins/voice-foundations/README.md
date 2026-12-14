@@ -24,7 +24,7 @@ platforms like Vapi or Retell to frameworks like LiveKit Agents or Pipecat.
 
 ## Install
 
-In Claude Code, add the marketplace once, then install the plugin:
+In Claude Code, add this GitHub repository as a custom source and install the plugin.
 
 ```text
 /plugin marketplace add RobStrayer/voice-agent-skills
@@ -34,7 +34,7 @@ In Claude Code, add the marketplace once, then install the plugin:
 On Claude Code 2.1.275 or later, one line does both:
 `/plugin install voice-foundations --marketplace RobStrayer/voice-agent-skills`.
 
-In Codex CLI, add the marketplace and the plugin, then start a new session:
+In Codex CLI, add the same GitHub repository and the plugin, then start a new session.
 
 ```bash
 codex plugin marketplace add RobStrayer/voice-agent-skills

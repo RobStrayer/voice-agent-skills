@@ -7,12 +7,16 @@ A skill is a folder with a `SKILL.md` file (plus any `references/`, `assets/` or
 installed skill and loads the full instructions when a task matches. Install the
 **whole folder**, not just `SKILL.md`.
 
-![Three skill tiers — 13 original voice-foundations skills, 41 bundled vendor snapshots, and 391 linked ecosystem skills — connect to Claude Code and Codex plugin marketplaces or open skill folders in Hermes Agent, Cursor, GitHub Copilot, Windsurf and Gemini CLI.](../assets/diagrams/skill-architecture.svg)
+![Three skill tiers — 13 original voice-foundations skills, 41 bundled vendor snapshots, and 391 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
+
+The commands below add **this GitHub repository** as a custom plugin source.
+They work independently of listings in the [Claude directory](https://claude.ai/plugins)
+and the [ChatGPT and Codex directory](https://chatgpt.com/plugins). Run Codex CLI
+commands in a terminal. They do not install anything into a ChatGPT chat.
 
 ## Claude Code: plugin marketplace
 
-This repo is a Claude Code plugin marketplace. Add it once, then install the
-bundles you want:
+Add the repository once, then choose from seven bundles.
 
 ```text
 /plugin marketplace add RobStrayer/voice-agent-skills
@@ -59,7 +63,7 @@ marketplace under `/plugin` → Marketplaces
 
 ## Codex: plugin marketplace
 
-The repo is also a Codex plugin marketplace with the `voice-foundations` plugin:
+The Codex CLI catalog contains `voice-foundations`, with the 13 original skills.
 
 ```bash
 codex plugin marketplace add RobStrayer/voice-agent-skills

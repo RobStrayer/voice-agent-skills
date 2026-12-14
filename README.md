@@ -49,7 +49,10 @@ walks your coding agent through the choice with you.
 A skill is a folder with a `SKILL.md` file that tells a coding agent how to do one
 job well. Install them in whichever way suits your tools.
 
-**Claude Code plugin marketplace**
+The commands below install directly from this GitHub repository. You can
+skip the public plugin directories.
+
+**Claude Code**
 
 ```text
 /plugin marketplace add RobStrayer/voice-agent-skills
@@ -59,7 +62,7 @@ job well. Install them in whichever way suits your tools.
 Provider plugins are also available: `voice-livekit`, `voice-pipecat`,
 `voice-elevenlabs`, `voice-twilio`, `voice-cartesia` and `voice-openai-speech`.
 
-**Codex plugin marketplace**
+**Codex CLI**
 
 ```bash
 codex plugin marketplace add RobStrayer/voice-agent-skills

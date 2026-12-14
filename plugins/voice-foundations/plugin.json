@@ -32,7 +32,7 @@
           "Estimate cost",
           "Review compliance and security"
         ],
-        "websiteURL": "https://github.com/RobStrayer/voice-agent-skills",
+        "websiteURL": "https://robstrayer.github.io/voice-agent-skills/",
         "supportURL": "https://github.com/RobStrayer/voice-agent-skills/issues",
         "defaultPrompt": [
           "Why does my voice agent keep interrupting callers?",
@@ -45,7 +45,7 @@
         "logo": "./assets/logo.svg"
       },
       "publication": {
-        "release_notes": "Version 1.5.0 adds eight LiveKit and Cartesia skills to the provider bundles, updates the linked index and adds website search for individual skills. The thirteen foundation skills are unchanged."
+        "release_notes": "Version 1.5.0 clarifies GitHub installation and links to the searchable guides. The plugin includes the same thirteen provider-neutral skills."
       }
     }
   }

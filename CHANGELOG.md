@@ -12,6 +12,8 @@ what a review could not check.
 - **Check before merging a PolyAI branch.** The current ADK instructions say a merge into `main` goes directly to live callers. Review the branch first.
 - **Follow the evidence from a failed call.** The [handbook](docs/handbook.md#04-operate-and-verify) shows how to distinguish a scoring mistake from a booking failure.
 - **Provider updates.** The [linked index](docs/more-skills.md) adds Telnyx migration planning and Google CXAS intent routing, follows Bluejay’s renamed setup guide and drops a Bolna placeholder. The weekly check now flags empty, placeholder and HTML responses for review.
+- **Install from GitHub.** The installation diagram now distinguishes this repository’s plugin catalogs from public directory listings.
+- **Maintainers.** Use Actions → pr-review → Run workflow to request an optional Claude review. Verification and site builds still run automatically.
 
 See the [December 14 review](docs/reviews/2026-12-14.md) for sources and test limits.
 
