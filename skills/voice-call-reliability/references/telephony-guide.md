@@ -121,7 +121,7 @@ For answering machine detection:
 Warm-handoff sequence:
 
 1. Keep the caller leg while reaching the human.
-2. Confirm destination and acceptance; pass authorized context.
+2. Confirm the right person has accepted the transfer. Share only the call details they need and are authorized to receive.
 3. Connect the parties, then retire the bot leg when the contract permits.
 
 Assign the speaker during each transition.

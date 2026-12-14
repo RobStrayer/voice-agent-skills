@@ -2,12 +2,14 @@
   "name": "voice-foundations",
   "displayName": "Voice Agent Skills",
   "version": "1.5.0",
-  "description": "Thirteen provider-neutral skills for building, debugging and reviewing AI voice agents: stack selection, turn taking, conversation design, speech pipeline, audio frontends, latency, media debugging, call reliability, data capture, evaluation, cost, phone compliance and security.",
+  "description": "Design and debug voice agents with 13 guides on interruptions, call audio, latency, transfers, testing and cost.",
   "author": {
     "name": "Rob Strayer",
     "url": "https://github.com/RobStrayer"
   },
   "homepage": "https://github.com/RobStrayer/voice-agent-skills",
+  "documentationUrl": "https://robstrayer.github.io/voice-agent-skills/",
+  "supportUrl": "https://github.com/RobStrayer/voice-agent-skills/issues",
   "repository": "https://github.com/RobStrayer/voice-agent-skills",
   "license": "MIT",
   "keywords": [
