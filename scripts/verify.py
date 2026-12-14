@@ -216,6 +216,7 @@ def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_
     tiers = f'{provider_total} bundled vendor snapshot'
     figure = (root / 'assets/diagrams/skill-architecture.svg').read_text(encoding='utf-8')
     assert (tiers in figure and f'{linked_total} linked skills' in figure
+            and f'{repo_linked} GitHub repo skills + {docs_linked} vendor docs skills' in figure
             and f'· {provider_total} SKILLS' in figure and f'· {linked_total} SKILLS' in figure), (
         'assets/diagrams/skill-architecture.svg counts do not match the indexes'
     )

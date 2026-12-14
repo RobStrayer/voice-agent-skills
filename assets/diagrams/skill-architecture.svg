@@ -60,7 +60,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <g class="ico s-net" transform="translate(436 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
 <text class="eyebrow net" x="66" y="470">LAYER 3 · 391 SKILLS</text>
 <text class="h2" x="66" y="494">Linked index</text>
-<text class="desc" x="66" y="517">358 GitHub repo skills + 32 vendor docs skills</text>
+<text class="desc" x="66" y="517">360 GitHub repo skills + 31 vendor docs skills</text>
 <text class="desc" x="66" y="538">64 providers; install upstream after checking the pin.</text>
 <text class="mono" x="66" y="560">docs/more-skills.md + linked-skills.json</text>
 

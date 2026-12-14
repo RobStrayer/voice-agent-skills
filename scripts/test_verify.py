@@ -94,7 +94,8 @@ if __name__ == '__main__':
         lsvg.write_bytes(orig_lsvg)
         tiers = copy / 'assets/diagrams/skill-architecture.svg'
         original_tiers = tiers.read_text(encoding='utf-8')
-        tiers.write_text(original_tiers.replace(' linked skills', ' linked skill entries', 1), encoding='utf-8')
+        # A correct headline can hide stale subtotals inside the drawing.
+        tiers.write_text(original_tiers.replace(' GitHub repo skills', '0 GitHub repo skills', 1), encoding='utf-8')
         try:
             verify(copy)
         except AssertionError as error:
