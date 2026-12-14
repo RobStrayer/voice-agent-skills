@@ -19,7 +19,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/livekit/"],
-      "description": "Dated copy of LiveKit's official agent skills (github.com/livekit/agent-skills): build, debug, test, simulate and operate LiveKit agents.",
+      "description": "Dated copy of LiveKit's official agent skills (github.com/livekit/agent-skills): build, debug, simulate, evaluate and improve LiveKit agents.",
       "license": "MIT",
       "category": "voice"
     },
@@ -55,7 +55,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/cartesia/"],
-      "description": "Dated copy of Cartesia's official skills (github.com/cartesia-ai/skills): speech API, and Managed Agents build, intake, prompting, tools, knowledge bases and multilingual setup.",
+      "description": "Dated copy of Cartesia's official skills (github.com/cartesia-ai/skills): speech API, and Managed Agents build, intake, prompting, tools, knowledge bases, languages, migration, testing, metrics and webhooks.",
       "license": "MIT",
       "category": "voice"
     },

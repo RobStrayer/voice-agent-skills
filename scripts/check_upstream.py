@@ -254,11 +254,24 @@ def check_candidates(data, drifted, client):
     return candidates, errors
 
 
+def unusable_doc(body):
+    """Catch empty stubs and HTML error pages served as successful Markdown downloads."""
+    text = body.decode('utf-8-sig', errors='replace').strip()
+    # Some providers serve plain Markdown without front matter.
+    text = re.sub(r'\A---\r?\n.*?^---(?:\r?\n|$)', '', text, count=1, flags=re.S | re.M)
+    text = re.sub(r'<!--.*?-->', '', text, flags=re.S).strip()
+    if not text or re.match(r'<(?:!doctype\s+html|html|head|body)\b', text, re.I):
+        return True
+    return bool(re.match(r'placeholder\.?(?:\s*$|\s*\n---(?:\s|$))', text, re.I))
+
+
 def check_docs(data, client):
     docs = data['linked']['docs_hosted_skills']
     results = []
     for item, (status, digest, body) in zip(docs, fetch_hashes(client, [d['url'] for d in docs])):
-        if status == 200 and digest != item['sha256']:
+        if status == 200 and unusable_doc(body):
+            results.append({'item': item, 'state': 'empty, placeholder or HTML response (review manually)'})
+        elif status == 200 and digest != item['sha256']:
             results.append({'item': item, 'state': 'changed', 'sha256': digest, 'bytes': len(body)})
         elif status in (404, 410):
             results.append({'item': item, 'state': 'removed'})
@@ -518,6 +531,7 @@ def apply(data, findings, root, now):
     for change in findings['docs']:
         if change['state'] == 'changed':
             change['item'].update(sha256=change['sha256'], bytes=change['bytes'], retrieved_at=now)
+            change['item'].pop('http_last_modified', None)  # belonged to the previous response
             linked['checked_at_utc'] = now
             printed.append(f"docs-hosted {change['item']['name']}: hash refreshed; review purpose and concerns")
     save(data, root)

@@ -124,6 +124,20 @@ def test_changed_hash_is_detected():
     assert 'compare/' + OLD + '...' + NEW in cu.report(findings, FAKE_TODAY)
 
 
+def test_successful_placeholder_or_html_cannot_replace_a_doc():
+    for body in (b'', b'---\n---\n', b'<!DOCTYPE html><html>Sign in</html>',
+                 b'<!-- sign-in page --><html>Log in</html>', b'<body>Sign in</body>',
+                 b'---\r\nname: hosted\r\n---\r\n\r\nplaceholder\r\n\r\n---\r\n> Docs'):
+        files, data = urls(), fixture()
+        files['https://example.com/skill.md'] = (200, body)
+        findings = run(Fake(files=files), data)
+        assert 'review manually' in cu.report(findings, FAKE_TODAY)
+        with tempfile.TemporaryDirectory() as directory:
+            cu.apply(data, findings, Path(directory), 'NOW')
+        assert data['linked']['docs_hosted_skills'] == fixture()['linked']['docs_hosted_skills']
+    assert not cu.unusable_doc(b'# Speech API\nSend audio to the streaming endpoint.')
+
+
 def test_404_means_removed():
     files = urls()
     del files[f'{cu.RAW}/acme/vendored/{NEW}/demo/SKILL.md']

@@ -11,8 +11,13 @@
     button.className = 'copy';
     button.textContent = 'Copy';
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ''));
-      button.textContent = 'Copied';
+      try {
+        await navigator.clipboard.writeText(code.innerText.replace(/\n$/, ''));
+        button.textContent = 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        button.textContent = 'Copy manually';
+      }
       setTimeout(() => { button.textContent = 'Copy'; }, 1600);
     });
     const holder = document.createElement('div');
@@ -55,7 +60,8 @@
           const links = [...table.wrap.querySelectorAll('tbody a')];
           if (links.length && links.every((link) => link.getAttribute('href').startsWith('#'))) continue;
           for (const row of table.wrap.querySelectorAll('tbody tr')) {
-            const text = `${title} ${group ? group.name : ''} ${row.textContent}`.toLowerCase();
+            const names = [...row.querySelectorAll('[data-skill]')].map((a) => a.dataset.skill);
+            const text = [title, group?.name, row.textContent, ...names].join(' ').toLowerCase();
             const entry = { row, text };
             entries.push(entry);
             for (const holder of [whole, group, table, ...folds.filter(({ fold }) => fold.contains(row))]) {
@@ -103,7 +109,10 @@
         if (active) address.searchParams.set('filter', input.value); else address.searchParams.delete('filter');
         history.replaceState(null, '', address);
       };
-      input.addEventListener('input', apply);
+      input.addEventListener('input', () => {
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        apply();
+      });
       // A link can carry the filter, as in more-skills/?filter=telnyx.
       const asked = new URLSearchParams(location.search).get('filter');
       if (asked) { input.value = asked; apply(); }
@@ -158,28 +167,55 @@
   const bar = document.querySelector('.contents-bar');
   if (bar) bar.addEventListener('click', (event) => { if (event.target.closest('a')) bar.open = false; });
 
-  // Search over page titles and headings. The index loads the first time the box is used.
+  // An optional skill can be inside a closed disclosure or off-screen in a wide table.
+  const revealSkill = () => {
+    const target = document.querySelector('a[data-skill]:target');
+    if (!target) return;
+    const fold = target.closest('details');
+    if (fold) fold.open = true;
+    target.scrollIntoView({ block: 'center', inline: 'nearest' });
+  };
+  window.addEventListener('hashchange', revealSkill);
+  window.addEventListener('load', revealSkill);
+
+  // Search guides, headings and individual skills. Load the index on demand.
   const form = document.querySelector('.search');
   if (!form) return;
   const input = form.querySelector('input');
   const list = form.querySelector('.results');
+  const status = form.querySelector('[role="status"]');
   let index = null;
-  const load = async () => {
-    if (!index) index = fetch(form.dataset.index).then((response) => response.json()).catch(() => []);
+  let revision = 0;
+  const load = () => {
+    if (!index) index = fetch(form.dataset.index).then((response) => {
+      if (!response.ok) throw new Error('Search index unavailable');
+      return response.json();
+    }).catch(() => { index = null; return null; });
     return index;
   };
-  const close = () => { list.hidden = true; list.replaceChildren(); };
+  const close = () => {
+    revision++;
+    list.hidden = true;
+    list.replaceChildren();
+    status.textContent = '';
+  };
   const search = async () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const request = ++revision;
+    const query = input.value.trim().toLowerCase();
+    const words = query.split(/\s+/).filter(Boolean);
     if (!words.length) { close(); return; }
+    list.replaceChildren();
+    list.hidden = true;
     const entries = await load();
+    if (request !== revision) return;
     const scored = [];
-    for (const [title, heading, url, extra] of entries) {
+    for (const [title, heading, url, extra] of entries || []) {
       const name = (heading || title).toLowerCase();
       const all = `${name} ${title.toLowerCase()} ${(extra || '').toLowerCase()}`;
       if (!words.every((word) => all.includes(word))) continue;
       // A match in the name itself comes first, then pages before headings, then shorter names.
-      const score = (words.every((word) => name.includes(word)) ? 0 : 4) + (heading ? 2 : 0) + name.length / 1000;
+      const score = name === query ? -1 :
+        (words.every((word) => name.includes(word)) ? 0 : 4) + (heading ? 2 : 0) + name.length / 1000;
       scored.push([score, title, heading, url]);
     }
     scored.sort((a, b) => a[0] - b[0]);
@@ -198,20 +234,37 @@
       item.append(link);
       return item;
     }));
-    if (!scored.length) {
+    if (scored.length) {
+      status.textContent = `Showing ${list.children.length} of ${scored.length} results.`;
+    } else {
       const item = document.createElement('li');
       item.className = 'none';
-      item.textContent = 'No page or heading matches. Try fewer words.';
+      item.textContent = entries ? 'No matches. Try fewer words.' : 'Search could not load. Try again.';
+      status.textContent = item.textContent;
       list.append(item);
     }
     list.hidden = false;
   };
   input.addEventListener('focus', load, { once: true });
+  input.addEventListener('click', () => { if (list.hidden && input.value) search(); });
   input.addEventListener('input', search);
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !form.contains(event.relatedTarget)) close();
+  });
+  list.addEventListener('click', (event) => {
+    if (event.target.closest('a')) list.hidden = true;
+  });
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (list.hidden && input.value.trim()) {
+      // Enter can arrive before the first download. A new edit or Escape cancels it.
+      const pending = search();
+      const submitted = revision;
+      await pending;
+      if (submitted !== revision) return;
+    }
     const first = list.querySelector('a');
-    if (first) window.location.href = first.href;
+    if (first) first.click();
   });
   form.addEventListener('keydown', (event) => {
     const items = [...list.querySelectorAll('a')];
@@ -223,6 +276,7 @@
       event.preventDefault();
       if (at <= 0) input.focus(); else items[at - 1].focus();
     } else if (event.key === 'Escape') {
+      event.preventDefault();
       close();
       input.focus();
     }

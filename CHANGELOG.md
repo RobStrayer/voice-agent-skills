@@ -5,6 +5,16 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.5.0 (2026-12-14)
+
+- **Find a skill by name.** Search the [website](https://robstrayer.github.io/voice-agent-skills/) for a provider, task or skill name. Results open the matching catalog entry, including optional skills inside closed sections.
+- **Test and improve agents.** The [LiveKit bundle](docs/catalog.md#livekit) adds evaluation writing, result review and scheduled improvements. The [Cartesia bundle](docs/catalog.md#cartesia) adds testing, metrics, tool endpoints, event webhooks and migration from ElevenLabs. Update the provider plugins to get the new files. The 13 foundation skills are unchanged.
+- **Check before merging a PolyAI branch.** The current ADK instructions say a merge into `main` goes directly to live callers. Review the branch first.
+- **Follow the evidence from a failed call.** The [handbook](docs/handbook.md#04-operate-and-verify) shows how to distinguish a scoring mistake from a booking failure.
+- **Provider updates.** The [linked index](docs/more-skills.md) adds Telnyx migration planning and Google CXAS intent routing, follows Bluejay’s renamed setup guide and drops a Bolna placeholder. The weekly check now flags empty, placeholder and HTML responses for review.
+
+See the [December 14 review](docs/reviews/2026-12-14.md) for sources and test limits.
+
 ## v1.4.0 (2026-12-09)
 
 The guides are now also a website, so each one is a page of its own that a

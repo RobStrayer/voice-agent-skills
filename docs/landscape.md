@@ -742,7 +742,7 @@ like conversation.
 
 | Product | What it is | Price (headline) | Open source | MCP server |
 | --- | --- | --- | --- | --- |
-| [PlayHT / PlayAI](https://docs.play.ht/reference/api-getting-started) *(shut down; Meta acquisition reported July 13, 2025)* | Former text-to-speech API and voice agent platform. The service is shut down. | None (service shut down) | No | None found |
+| [PlayHT / PlayAI](https://web.archive.org/web/20260106201747id_/https://play.ht/) *(shut down, archive checked December 14, 2026)* | Former text-to-speech API and voice agent platform. The service is shut down. | None (service shut down) | No | None found |
 | [LMNT](https://docs.lmnt.com/) *(shut down; site notice appeared between Aug 3 and Sep 1, 2026)* | Former speech generation API. Its website and docs now show only a shutdown message. | None (service shut down) | No | None found |
 | [Hume Octave](https://dev.hume.ai/docs/text-to-speech-tts/overview) *(shut down Nov 13, 2026)* | Former text-to-speech API built on Hume's Octave model. Hume's notice set the end of access at November 13, 2026, and its text-to-speech docs address now shows only the Audio Decisions page. | None (service shut down) | No | None found |
 

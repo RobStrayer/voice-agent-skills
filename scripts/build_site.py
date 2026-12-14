@@ -59,6 +59,7 @@ class Page:
     filter: str = ''       # optional prompt for one filter box that searches every table on the page
     body: str = ''
     headings: list = field(default_factory=list)  # (level, anchor, text) for every h2 and h3
+    skill_links: list = field(default_factory=list)  # (source label, name, anchor, task)
 
 
 def read_counts(root: Path) -> dict:
@@ -153,6 +154,45 @@ def relative_url(from_url: str, to_path: str) -> str:
     return result
 
 
+def catalog_entries(root: Path, source: str, tokens: list) -> dict:
+    """Key the search data by the original link, even when the table only says 'Python'."""
+    if source == 'docs/more-skills.md':
+        linked = json.loads((root / 'linked-skills.json').read_text(encoding='utf-8'))
+        return {item['url']: (item['provider'], item['name'], kind, item['purpose'])
+                for kind, items in [('linked', linked['skills']), ('docs', linked['docs_hosted_skills'])]
+                for item in items}
+    if source == 'docs/catalog.md':
+        # Provider tables have three cells: source, task, local snapshot.
+        entries, cells, provider = {}, [], ''
+        for index, token in enumerate(tokens):
+            if token.type == 'heading_open' and token.tag == 'h2':
+                provider = tokens[index + 1].content
+            elif token.type == 'tr_open':
+                cells = []
+            elif token.type == 'td_open':
+                cells.append(tokens[index + 1])
+            elif token.type == 'tr_close' and len(cells) == 3:
+                name, task, snapshot = cells
+                if not any(c.type == 'link_open' and c.attrGet('href').startswith('../skills/')
+                           for c in snapshot.children):
+                    continue
+                link = next((c for c in name.children if c.type == 'link_open'), None)
+                if not link:
+                    raise BuildError(f'{source}: no original link for {name.content}')
+                href = link.attrGet('href')
+                entries[href] = (provider, href.split('/')[-2], 'bundled', task.content)
+        return entries
+    return {}
+
+
+def mark_skill(page: Page, link: Token, entry: tuple) -> None:
+    provider, name, kind, task = entry
+    anchor = slug_of(f'skill-{kind}-{provider}-{name}')
+    link.attrSet('id', anchor)
+    link.attrSet('data-skill', name)
+    page.skill_links.append((f'{provider} · {kind}', name, anchor, task))
+
+
 class Site:
     def __init__(self, root: Path, config: dict, base_url: str):
         self.root, self.config = root, config
@@ -207,6 +247,7 @@ class Site:
             text = re.sub(r'^\[Home\]\([^)\n]*\) / .*\n\n', '', text, count=1, flags=re.M)
         tokens = self.markdown.parse(text)
         seen = Counter()
+        entries = catalog_entries(self.root, page.source, tokens)
         for index, token in enumerate(tokens):
             if token.type == 'heading_open':
                 inline = tokens[index + 1]
@@ -228,12 +269,17 @@ class Site:
             elif token.type == 'inline':
                 for child in token.children:
                     if child.type == 'link_open':
-                        child.attrSet('href', self.resolve(page, child.attrGet('href')))
+                        href = child.attrGet('href')
+                        if href in entries:
+                            mark_skill(page, child, entries.pop(href))
+                        child.attrSet('href', self.resolve(page, href))
                     elif child.type == 'image':
                         child.attrSet('src', self.resolve(page, child.attrGet('src'), image=True))
                         child.attrSet('loading', 'lazy')
                     elif child.type == 'html_inline':
                         child.content = self.rewrite_html(page, child.content)
+        if entries:
+            raise BuildError(f'{page.source}: missing skill link {next(iter(entries))}')
         if not page.title:
             raise BuildError(f'{page.source}: no "# " heading and no title in site/pages.json')
         if page.kind == 'reference':
@@ -293,12 +339,14 @@ class Site:
         return '<nav class="neighbours" aria-label="Previous and next page">' + ''.join(cells) + '</nav>'
 
     def search_index(self) -> str:
-        """Every page and every heading, for the search box: [page title, heading, address, extra words]."""
+        """Search rows use [source, display name, address, optional search terms]."""
         rows = []
         for page in self.pages:
             title = page.title if page.kind != 'home' else page.label
             rows.append([title, '', page.url, f'{page.label} {page.description}'])
             rows += [[title, text, f'{page.url}#{anchor}'] for _, anchor, text in page.headings]
+            rows += [[label, name, f'{page.url}#{anchor}', task]
+                     for label, name, anchor, task in page.skill_links]
         return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
 
     def skill_intro(self, page: Page, description: str) -> str:
@@ -397,8 +445,10 @@ class Site:
 <svg viewBox="0 0 66 24" width="66" height="24" aria-hidden="true"><g class="listen"><rect x="0" y="9" width="3" height="6" rx="1.5"/><rect x="6" y="4" width="3" height="16" rx="1.5"/><rect x="12" y="7" width="3" height="10" rx="1.5"/><rect x="18" y="10" width="3" height="4" rx="1.5"/></g><g class="think"><circle cx="27.5" cy="12" r="1.8"/><circle cx="33" cy="12" r="1.8"/><circle cx="38.5" cy="12" r="1.8"/></g><g class="speak"><rect x="45" y="10" width="3" height="4" rx="1.5"/><rect x="51" y="6" width="3" height="12" rx="1.5"/><rect x="57" y="2" width="3" height="20" rx="1.5"/><rect x="63" y="8" width="3" height="8" rx="1.5"/></g></svg>
 <span>{name}</span></a>
 <form class="search" role="search" data-root="{to('')}" data-index="{to('static/search.json')}?v={style}">
-<input type="search" name="q" placeholder="Search pages and headings" aria-label="Search pages and headings" autocomplete="off" spellcheck="false">
-<ul class="results" hidden></ul>
+<input type="search" name="q" placeholder="Search guides and skills" aria-label="Search guides and skills" aria-controls="search-results" aria-describedby="search-help" autocomplete="off" spellcheck="false">
+<span id="search-help" class="visually-hidden">Use the arrow keys to browse results and Escape to close.</span>
+<span class="visually-hidden" role="status"></span>
+<ul class="results" id="search-results" hidden></ul>
 </form>
 <nav class="top-links" aria-label="Project">
 <a class="menu-link" href="#menu">Menu</a>

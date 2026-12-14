@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-tools
-description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build and test the agent itself with the cartesia-agents skill.
+description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -18,7 +18,7 @@ Suggest a tool whenever the agent has to read from or write to anything outside 
 - **Change something:** book or move an appointment, create a ticket, update a record, log the outcome of the call.
 - **Make a decision that matters.** The models fast enough for voice are not the strongest reasoners, and their answers vary from call to call. When a decision has real consequences, such as eligibility, pricing, approving a refund, or where to route a caller, suggest to the user that the agent collect the facts and send them to an endpoint where a deterministic rule, a larger model, or a decision service decides, and that the agent relay the result. If the user agrees, the instructions say which facts to gather, when to call the tool, and to follow its answer.
 
-If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool, and explain why. The user decides whether to, and builds or chooses the endpoint; this skill defines the tool that calls it.
+If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool, and explain why. The user decides whether to, and builds or chooses the endpoint; this skill defines the tool that calls it. The cartesia-agents-endpoints skill covers building the endpoint.
 
 ## Pick the kind of tool
 
@@ -87,7 +87,7 @@ When the model calls a webhook tool, Cartesia sends an HTTPS request and gives t
 - **A fixed value** that is the same on every request, such as an API version or account ID. Set `constant_value`. The model never sees or changes it.
 - **A dynamic variable** that is already known: passed in when the call started, such as a customer ID on an outbound call, or saved from an earlier tool's response (see Responses). Set `dynamic_variable` to its name. If it has no value when the tool runs, Cartesia doesn't send the request and tells the model the tool failed.
 
-Leave the model only what the caller says. Every value it fills in is one it can get wrong, so anything already known should be a fixed value or a dynamic variable.
+Leave the model only what the caller says. Every value it fills in is one it can get wrong, so anything already known should be a fixed value or a dynamic variable. List only the parameters the model fills in under `required`: a tool that marks a fixed value or dynamic variable as required is rejected.
 
 **Credentials.** The MCP cannot send them. Create the tool without `authentication` or secret headers, then have the user add the bearer token, basic auth, or API key header at [play.cartesia.ai/tools](https://play.cartesia.ai/tools). Never put a credential in a plain header value. When updating a tool that has credentials, send the secret objects back as `get_agent_tool` returned them to keep them.
 
@@ -136,14 +136,14 @@ Echo services are public third-party sites outside the user's control, and anyth
 - Tell whoever makes the test call that what they say may be sent to the echo service, and to give made-up details rather than their own.
 - Attach a mock tool only to a dev agent, never to an agent that takes real calls.
 
-When the real endpoint is ready, create the real tool, attach it to the dev agent, detach the mock, and test again.
+For a mock that answers like the real endpoint, with a case per path, see the cartesia-agents-endpoints skill. When the real endpoint is ready, create the real tool, attach it to the dev agent, detach the mock, and test again.
 
 ## Test a tool
 
 The MCP cannot call a tool on its own; test it on a call.
 
 1. For a webhook tool, ask the user to check the endpoint works with a direct request first, so a call does not fail on something unrelated to the agent.
-2. Run a test call on the dev agent (see the cartesia-agents skill). Use a browser test for client tools only through the user's app, and a phone call for transfers.
+2. Run a test call on the dev agent (see the cartesia-agents-testing skill). Use a browser test for client tools only through the user's app, and a phone call for transfers.
 3. Ask the caller to try the normal case, a value the tool cannot find, and a request the tool should not be used for.
 4. Read `get_agent_call_logs` for the request and the error, then `get_agent_call` for what the model did with the result.
 

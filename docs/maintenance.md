@@ -107,9 +107,10 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   reply to a person. The review comment is input, not a decision.
 - **Mechanical update pull requests.** `python scripts/check_upstream.py --out
   report.md --apply` re-copies changed vendored files, re-pins a linked
-  repository whose manifests changed and refreshes docs-hosted hashes. It never
-  edits prose, so read the `purpose` and `concerns` text of each changed entry
-  it lists. Only changes to hashes, pins and dates in the JSON records may merge
+  repository whose manifests changed and refreshes docs-hosted hashes. Empty
+  files, placeholder pages and HTML responses require manual review and keep
+  their previous hashes. Read the `purpose` and `concerns` text of each changed
+  entry it lists. Only changes to hashes, pins and dates in the JSON records may merge
   without reading, with `verify` green. `--apply` does not update prose: after
   a vendored re-copy, bring the snapshot links in `docs/catalog.md` and
   `THIRD_PARTY_NOTICES.md` and any changed skill description into line; the
@@ -180,7 +181,7 @@ shows.
   lists the buttons under the banner on the first page.
 - **What the site adds to a guide.** A link beside each heading, a copy button
   on each code block, "On this page", previous and next links, search across
-  page names and headings, and a filter box above any other table of twelve
+  page names, headings and individual skills, and a filter box above any other table of twelve
   or more rows. The site leaves out what would repeat these: the
   `Home / Page` line, an `On this page:` line and a `## Contents` list. Search,
   filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);

@@ -119,6 +119,27 @@ a successful text simulation each prove only part of it.
 
 ![Four testing layers drawn as a ladder, cheapest at the bottom and most realistic at the top: logic checks with no audio on every edit, in milliseconds; replay of recorded audio on every pull request, in seconds; simulated calls with many turns before merge, in minutes; and real phone calls as canary and live checks. Report results by caller group, not as one average.](../assets/diagrams/evaluation-layers.svg)
 
+### When a booking looks like a failed call
+
+A caller accepts Tuesday at ten. The evaluator marks the call as a failure
+because the caller never heard the time. Should the agent try booking again?
+
+![A fictional booking saves once. The agent generates a full confirmation, but the call ends after the caller hears “You’re booked.” The appointment exists and the read-back is incomplete.](../assets/diagrams/booking-evidence.svg)
+
+Check the booking record first. In this case the write succeeded, so another
+attempt could create a duplicate. The generated reply includes the time, but
+the caller-side playback ends before it. Score the booking and the read-back
+separately. If all you have is generated text, mark delivery **unknown**.
+
+Turn that distinction into a regression test. Use a fake calendar, end playback
+after two words, then reconnect the same caller in the test. Expect one saved
+appointment and a fresh read-back of the existing time. Run it again with full
+playback. Only the delivery result should change.
+
+For production scoring, see the [LiveKit evaluation skills](catalog.md#livekit)
+and [Cartesia metrics](catalog.md#cartesia). For the case where the booking
+service never replies, see [transactions and handoffs](../plugins/voice-foundations/skills/voice-conversation-design/references/transactions-and-handoffs.md).
+
 <details>
 <summary>See the trust boundaries in a live voice call</summary>
 

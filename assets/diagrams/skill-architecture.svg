@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="1080" height="616" role="img" aria-labelledby="t d">
 <title id="t">How the three skill layers reach your coding agent</title>
-<desc id="d">Two columns joined by two arrows. Left, three layers of skills. Layer 1: 13 original, provider-neutral foundation skills written in this repo, in plugins/voice-foundations/skills/. Layer 2: 33 bundled vendor snapshot skills for LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia and OpenAI, dated copies pinned to upstream commits, in skills/. Layer 3: an index of 390 linked skills from 64 providers, in docs/more-skills.md and linked-skills.json, installed from their original repos after checking the pin. Right, two ways to reach your coding agent. Plugin marketplaces for Claude Code and OpenAI Codex, with the commands to add them. Open skill folders and the npx skills command for Hermes, Cursor, GitHub Copilot, Gemini CLI and Windsurf, or copy a whole skill folder into the agent's skills directory.</desc>
+<desc id="d">Two columns joined by two arrows. Left, three layers of skills. Layer 1: 13 original, provider-neutral foundation skills written in this repo, in plugins/voice-foundations/skills/. Layer 2: 41 bundled vendor snapshot skills for LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia and OpenAI, dated copies pinned to upstream commits, in skills/. Layer 3: an index of 391 linked skills from 64 providers, in docs/more-skills.md and linked-skills.json, installed from their original repos after checking the pin. Right, two ways to reach your coding agent. Plugin marketplaces for Claude Code and OpenAI Codex, with the commands to add them. Open skill folders and the npx skills command for Hermes, Cursor, GitHub Copilot, Gemini CLI and Windsurf, or copy a whole skill folder into the agent's skills directory.</desc>
 <style>
 svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2}
 @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d}}
@@ -48,7 +48,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="net" x="48" y="296" width="438" height="5" clip-path="url(#c2)"/>
 <circle class="t-net" cx="448" cy="336" r="22"/>
 <g class="ico s-net" transform="translate(436 324)"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></g>
-<text class="eyebrow net" x="66" y="326">LAYER 2 · 33 SKILLS</text>
+<text class="eyebrow net" x="66" y="326">LAYER 2 · 41 SKILLS</text>
 <text class="h2" x="66" y="350">Bundled provider snapshots</text>
 <text class="desc" x="66" y="373">LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia, OpenAI</text>
 <text class="desc" x="66" y="394">Dated copies pinned to exact upstream commits.</text>
@@ -58,7 +58,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="net" x="48" y="440" width="438" height="5" clip-path="url(#c3)"/>
 <circle class="t-net" cx="448" cy="480" r="22"/>
 <g class="ico s-net" transform="translate(436 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
-<text class="eyebrow net" x="66" y="470">LAYER 3 · 390 SKILLS</text>
+<text class="eyebrow net" x="66" y="470">LAYER 3 · 391 SKILLS</text>
 <text class="h2" x="66" y="494">Linked index</text>
 <text class="desc" x="66" y="517">358 GitHub repo skills + 32 vendor docs skills</text>
 <text class="desc" x="66" y="538">64 providers; install upstream after checking the pin.</text>
