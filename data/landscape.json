@@ -18444,7 +18444,7 @@
     "name": "PlayHT / PlayAI (Play.ht, Play AI)",
     "vendor": "PlayAI (Play.ht)",
     "status": "shut-down",
-    "status_notes": "Acquisition: TechCrunch (2025-07-13), citing Bloomberg, reports Meta confirmed it acquired Play AI and that the 'entire PlayAI team' would join Meta; terms were not disclosed. Shutdown: the company's own homepages carry the banner 'We have shut down the service. Thank you for being part of our journey.' in archived captures of play.ht (2026-01-06) and play.ai (2026-01-11); archived captures of play.ht dated 2025-08-01, 2025-10-01 and 2025-12-01 and of play.ai dated 2025-12-31 show no banner. Groq's deprecation table lists playai-tts and playai-tts-arabic with shutdown date 12/31/25 (Groq emailed users 2025-12-23). Cartesia (a competitor) stated on X on 2025-07-29 that Play AI's API was already offline and the full platform would sunset on December 31st; this is a competitor statement, not a PlayHT notice. jambonz 11.0.0 (2026-07-08) lists PlayHT among speech vendors deprecated and removed. All 13 repositories in the GitHub org playht are archived (their pushed_at dates run up to 2026-06-11; the content of those pushes was not inspected). Observed 2026-09-30 through Google Public DNS: play.ht and play.ai have no A record, api.play.ht is a CNAME to an AWS load-balancer hostname that returns NXDOMAIN, while docs.play.ht still serves the old quickstart. Not found: a PlayHT-authored announcement that states the 2025-12-31 date or the late-July-2025 API outage; those two dates rest on the Cartesia post, the Groq table and user reports (Reddit, July 2025).",
+    "status_notes": "Acquisition: TechCrunch (2025-07-13), citing Bloomberg, reports Meta confirmed it acquired Play AI and that the 'entire PlayAI team' would join Meta; terms were not disclosed. Shutdown: the company's own homepages carry the banner 'We have shut down the service. Thank you for being part of our journey.' in archived captures of play.ht (2026-01-06) and play.ai (2026-01-11); archived captures of play.ht dated 2025-08-01, 2025-10-01 and 2025-12-01 and of play.ai dated 2025-12-31 show no banner. Groq's deprecation table lists playai-tts and playai-tts-arabic with shutdown date 12/31/25 (Groq emailed users 2025-12-23). Cartesia (a competitor) stated on X on 2025-07-29 that Play AI's API was already offline and the full platform would sunset on December 31st; this is a competitor statement, not a PlayHT notice. jambonz 11.0.0 (2026-07-08) lists PlayHT among speech vendors deprecated and removed. All 13 repositories in the GitHub org playht are archived (their pushed_at dates run up to 2026-06-11; the content of those pushes was not inspected). Observed 2026-09-30 through Google Public DNS: play.ht and play.ai have no A record, api.play.ht is a CNAME to an AWS load-balancer hostname that returns NXDOMAIN, while docs.play.ht still served the old quickstart at that time. Not found: a PlayHT-authored announcement that states the 2025-12-31 date or the late-July-2025 API outage; those two dates rest on the Cartesia post, the Groq table and user reports (Reddit, July 2025).",
     "status_sources": [
       "https://techcrunch.com/2025/07/13/meta-acquires-voice-startup-play-ai/",
       "https://console.groq.com/docs/deprecations",
@@ -18483,11 +18483,11 @@
         "url": "https://console.groq.com/docs/deprecations"
       },
       {
-        "text": "docs.play.ht still serves its quickstart (marked updated about a year ago) with no shutdown banner in the page text, so the docs site is not evidence that the API works.",
-        "url": "https://docs.play.ht/reference/api-getting-started"
+        "text": "The quickstart was still visible in September. It returned HTTP 401 in the December 14 link check. See the archived service notice instead.",
+        "url": "https://web.archive.org/web/20260106201747id_/https://play.ht/"
       }
     ],
-    "docs_url": "https://docs.play.ht/reference/api-getting-started",
+    "docs_url": "https://web.archive.org/web/20260106201747id_/https://play.ht/",
     "sources": [
       "https://techcrunch.com/2025/07/13/meta-acquires-voice-startup-play-ai/",
       "https://console.groq.com/docs/deprecations",
@@ -18496,7 +18496,6 @@
       "https://docs.jambonz.org/changelog",
       "https://api.github.com/orgs/playht/repos",
       "https://dns.google/resolve?name=api.play.ht&type=A",
-      "https://docs.play.ht/reference/api-getting-started",
       "https://x.com/cartesia/status/1950306702223348061",
       "https://www.reddit.com/r/instructionaldesign/comments/1lzzkgo/playht_down/",
       "https://inworld.ai/resources/migrate-from-playht",

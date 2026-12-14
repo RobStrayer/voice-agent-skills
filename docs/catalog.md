@@ -2,11 +2,11 @@
 
 [Home](../README.md) / Skill catalog
 
-**46 skills in this repo** · **13 original foundations** · **33 provider skills**
+**54 skills in this repo** · **13 original foundations** · **41 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
-Reviewed: **2026-12-07 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
+Reviewed: **2026-12-14 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
 
 ## Choose your starting point
 
@@ -23,7 +23,7 @@ Reviewed: **2026-12-07 UTC**. [More upstream skills](more-skills.md) cover addit
 | Stay legal on the phone, or fix spam-labeled numbers | [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Review security before launch | [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) |
 
-**Provider skills:** [LiveKit](#livekit)&nbsp;`7` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`7` · [OpenAI](#openai)&nbsp;`2`
+**Provider skills:** [LiveKit](#livekit)&nbsp;`10` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`12` · [OpenAI](#openai)&nbsp;`2`
 
 ## Foundations
 
@@ -50,6 +50,10 @@ Source: original Voice Agent Skills material. License: [MIT](../LICENSE).
 
 ## LiveKit
 
+For a single failure, start with `reviewing-livekit-eval-results`. Use `writing-livekit-evals` to change how a session is scored. Both use the LiveKit API MCP server and can involve private session data. The [Agent Evals guide](https://docs.livekit.io/testing/evals/) explains how scoring works.
+
+**Before scheduling improvements**, agree on access, a simulation budget and a reporting destination. The improvement skill can read production sessions, save evaluation drafts and open pull requests. Keep merge and deploy access out of the scheduled job.
+
 Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed. The refreshed instructions set `LK_SOURCE=skills` on agent-run CLI commands, or `X-LiveKit-Source: skills` on direct Cloud API calls, to report skill attribution to LiveKit. They say not to add that attribution to user scripts, CI or documentation. See the [upstream explanation](https://github.com/livekit/agent-skills/blob/main/skills/reading-livekit-docs/SKILL.md#running-lk-commands).
 
 | Skill and original source | What it helps with | Bundled copy |
@@ -61,11 +65,14 @@ Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed.
 | [running-livekit-simulations](https://github.com/livekit/agent-skills/blob/main/skills/running-livekit-simulations/SKILL.md) | Run simulation scenarios and investigate their outcomes. | [Snapshot](../skills/livekit/running-livekit-simulations/SKILL.md) |
 | [testing-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/testing-livekit-agents/SKILL.md) | Write turn-level regression tests using the project test suite. | [Snapshot](../skills/livekit/testing-livekit-agents/SKILL.md) |
 | [writing-livekit-scenarios](https://github.com/livekit/agent-skills/blob/main/skills/writing-livekit-scenarios/SKILL.md) | Author and maintain agent simulation scenarios. | [Snapshot](../skills/livekit/writing-livekit-scenarios/SKILL.md) |
+| [improving-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/improving-livekit-agents/SKILL.md) | Plan a supervised first run, set a simulation budget and schedule follow-up fixes as pull requests for human review. | [Snapshot](../skills/livekit/improving-livekit-agents/SKILL.md) |
+| [reviewing-livekit-eval-results](https://github.com/livekit/agent-skills/blob/main/skills/reviewing-livekit-eval-results/SKILL.md) | Triage failed production evaluations, check the evidence behind a verdict and compare sessions after a fix. | [Snapshot](../skills/livekit/reviewing-livekit-eval-results/SKILL.md) |
+| [writing-livekit-evals](https://github.com/livekit/agent-skills/blob/main/skills/writing-livekit-evals/SKILL.md) | Write criteria and labels for production sessions and check how the scores compare with human judgments. | [Snapshot](../skills/livekit/writing-livekit-evals/SKILL.md) |
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/ea4ab0e7231e63215fd4cca4a8c8696c8a1a7235). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
+Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/bebe6dd9a07427726b2d006768356f85f3d2690c). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -89,7 +96,7 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/2a0bc1b03965fc70e6ae1990ccb877da4e2187fe). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
+Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -111,7 +118,7 @@ Selected official voice skills. Requires appropriate Twilio API/MCP access; opti
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [twilio/ai](https://github.com/twilio/ai/tree/main). [Recorded snapshot](https://github.com/twilio/ai/tree/8aba46fb65dc8d9a20f4b301a68352064b4159a5). License: MIT. Source repository stars: 34 (dated snapshot; applies to the source collection).
+Current source: [twilio/ai](https://github.com/twilio/ai/tree/main). [Recorded snapshot](https://github.com/twilio/ai/tree/3f16737b0ed86830773655a4889748bc4994f17f). License: MIT. Source repository stars: 34 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -138,22 +145,29 @@ Current source: [pipecat-ai/skills](https://github.com/pipecat-ai/skills/tree/ma
 
 ## Cartesia
 
-Official Cartesia speech API and Managed Agents workflows. Requires Cartesia service access. Cartesia removed `cartesia-line` upstream on November 3, 2026 ahead of its Line SDK hosted-agent sunset, added three skills for Cartesia Managed Agents on November 24, 2026, added two more for agent tools and knowledge bases on December 1, 2026, and added one for multilingual agents on December 7, 2026. The agents skills work through the hosted Cartesia MCP server, where a configuration change goes live at once, calls ring real people and phone numbers cost money; they tell the agent to make changes on a separate dev agent and to confirm with the user first. Tools and knowledge documents are shared between agents, so editing one changes every agent that uses it, with no version to roll back to.
+Use `cartesia-api` for speech in your own application. For a hosted Managed Agent, start in Playground or connect the Cartesia MCP server. The [event webhook](https://docs.cartesia.ai/agents/webhooks) delivers call events. A webhook tool calls an endpoint during a conversation and uses its reply.
+
+Test on a separate development agent. Tools and knowledge documents can be shared with live agents, so check who uses them before editing. Get approval before sending call data to a new endpoint, dialing, buying a number or changing live traffic.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
 | [cartesia-api](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-api/SKILL.md) | Integrate Cartesia Sonic TTS, Ink STT, streaming, voices, SDKs, and Managed Agents pointers. | [Snapshot](../skills/cartesia/cartesia-api/SKILL.md) |
-| [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Build, test and improve Cartesia Managed Agents through the Cartesia MCP server: dev-agent workflow, call review, tools, knowledge, phone numbers and going live. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
-| [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Work out what a new voice agent should do and write it up as an agent brief with success checks and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
+| [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Preview a hosted agent, configure its tools and knowledge, and plan a move from the Line SDK. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
+| [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Agree on goals, call flow and test cases for a new or migrated agent before configuring it. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
 | [cartesia-agents-prompting](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-prompting/SKILL.md) | Write or revise a Cartesia voice agent's instructions and introduction for spoken delivery, with a worked example prompt. | [Snapshot](../skills/cartesia/cartesia-agents-prompting/SKILL.md) |
 | [cartesia-agents-tools](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-tools/SKILL.md) | Add, change and debug the tools a Cartesia Managed Agent calls: system tools, webhook tools and client tools, their execution settings, mock endpoints and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-tools/SKILL.md) |
 | [cartesia-agents-knowledge-base](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-knowledge-base/SKILL.md) | Create, organize, edit and test the knowledge base documents a Cartesia Managed Agent searches during calls. | [Snapshot](../skills/cartesia/cartesia-agents-knowledge-base/SKILL.md) |
 | [cartesia-agents-multilingual](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-multilingual/SKILL.md) | Set up the languages a Cartesia Managed Agent speaks, a voice for each, how callers switch, and tests for each language. | [Snapshot](../skills/cartesia/cartesia-agents-multilingual/SKILL.md) |
+| [cartesia-agents-endpoints](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-endpoints/SKILL.md) | Build and test the HTTPS endpoint a webhook tool calls during a conversation. | [Snapshot](../skills/cartesia/cartesia-agents-endpoints/SKILL.md) |
+| [cartesia-agents-metrics](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-metrics/SKILL.md) | Define a metric, check its verdicts on sample calls and compare agent versions. | [Snapshot](../skills/cartesia/cartesia-agents-metrics/SKILL.md) |
+| [cartesia-agents-migrate-from-elevenlabs](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-migrate-from-elevenlabs/SKILL.md) | Map an ElevenLabs export to a development agent and identify features that need redesign before switching numbers. | [Snapshot](../skills/cartesia/cartesia-agents-migrate-from-elevenlabs/SKILL.md) |
+| [cartesia-agents-testing](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-testing/SKILL.md) | Reproduce a call on a development agent, test a change, then plan promotion or rollback. | [Snapshot](../skills/cartesia/cartesia-agents-testing/SKILL.md) |
+| [cartesia-agents-webhooks](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-webhooks/SKILL.md) | Handle call events and supply caller context at the start of a call. Check delivery and signatures. | [Snapshot](../skills/cartesia/cartesia-agents-webhooks/SKILL.md) |
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/4f507e36e42b9e56c3867df874e6d6e05761793b). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/fc04c7946e0f113d4a41b5395ea6ce7405846be4). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>
 

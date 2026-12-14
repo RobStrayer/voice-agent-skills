@@ -17,7 +17,7 @@ a booking line, a browser assistant, or anything else people talk to. It has pla
 guides for beginners, diagrams that show how the parts fit, and **skills** your
 coding agent (Claude Code, Codex, Hermes Agent, Cursor and others) can load to do the work properly.
 
-**13 original skills · 33 bundled provider skills · 390 linked skills from 64 providers and authors · 43 runtime resources**
+**13 original skills · 41 bundled provider skills · 391 linked skills from 64 providers and authors · 43 runtime resources**
 
 ## Start here
 
@@ -49,7 +49,10 @@ walks your coding agent through the choice with you.
 A skill is a folder with a `SKILL.md` file that tells a coding agent how to do one
 job well. Install them in whichever way suits your tools.
 
-**Claude Code plugin marketplace**
+The commands below install directly from this GitHub repository. You can
+skip the public plugin directories.
+
+**Claude Code**
 
 ```text
 /plugin marketplace add RobStrayer/voice-agent-skills
@@ -59,7 +62,7 @@ job well. Install them in whichever way suits your tools.
 Provider plugins are also available: `voice-livekit`, `voice-pipecat`,
 `voice-elevenlabs`, `voice-twilio`, `voice-cartesia` and `voice-openai-speech`.
 
-**Codex plugin marketplace**
+**Codex CLI**
 
 ```bash
 codex plugin marketplace add RobStrayer/voice-agent-skills
@@ -123,14 +126,14 @@ maintained original:
 
 | Collection | What's in it |
 | --- | --- |
-| [LiveKit](https://github.com/livekit/agent-skills) | Build, debug, test, simulate and operate LiveKit agents |
+| [LiveKit](https://github.com/livekit/agent-skills) | Build, debug and simulate agents, score production sessions and review fixes |
 | [Pipecat](https://github.com/pipecat-ai/skills) | Start and deploy Pipecat projects, talk to agents through MCP |
 | [ElevenLabs](https://github.com/elevenlabs/skills) | Conversational agents, Realtime voice models, Speech Engine, speech-to-text, text-to-speech, dubbing, voice changing and isolation |
 | [Twilio](https://github.com/twilio/ai) | Voice architecture, ConversationRelay, TwiML, outbound calls, conferences, recordings |
-| [Cartesia](https://github.com/cartesia-ai/skills) | Sonic speech synthesis, Ink Whisper STT, voice cloning and localization; building, briefing and prompting Cartesia Managed Agents, with their tools, knowledge bases and languages |
+| [Cartesia](https://github.com/cartesia-ai/skills) | Speech APIs, Managed Agents, ElevenLabs migration, testing, metrics, tool endpoints and event webhooks |
 | [OpenAI](https://github.com/openai/skills) | Speech generation and transcription from files (not a realtime agent runtime) |
 
-The [linked skills index](docs/more-skills.md) points to 390 more skills from
+The [linked skills index](docs/more-skills.md) points to 391 more skills from
 64 providers and other authors. Most come from the provider itself; community and
 third-party ones are marked. Every entry is pinned to a commit or file hash and
 was checked against it. The [resource library](docs/resources.md) lists
@@ -141,16 +144,16 @@ frameworks, turn detectors, speech models and evaluation tools.
 Each provider links to its skills. The number counts them, bundled and linked
 together, with language variants counted separately. Providers in **bold** also
 have skills bundled here. "More" counts providers with one skill each; every
-provider is in the index's [A to Z list](docs/more-skills.md#find-your-provider).
+linked provider is in the [A to Z list](docs/more-skills.md#find-your-provider).
 
 | Category | Providers and how many skills each has | Total |
 | --- | --- | ---: |
-| **Agent platforms** | [**ElevenLabs**](docs/more-skills.md#elevenlabs)&nbsp;`30` · [Bland](docs/more-skills.md#bland-ai)&nbsp;`22` · [Bolna](docs/more-skills.md#bolna)&nbsp;`17` · [Vapi](docs/more-skills.md#vapi)&nbsp;`13` · [Synthflow](docs/more-skills.md#synthflow)&nbsp;`12` · [PolyAI](docs/more-skills.md#polyai)&nbsp;`6` · [Patter](docs/more-skills.md#patter)&nbsp;`4` · [Smallest AI](docs/more-skills.md#smallest-ai)&nbsp;`4` · [Zoom](docs/more-skills.md#zoom)&nbsp;`3` · [Cognigy](docs/more-skills.md#cognigy)&nbsp;`2` · [Dograh](docs/more-skills.md#dograh)&nbsp;`2` · [Retell](docs/more-skills.md#retell-ai)&nbsp;`2` · [Voximplant](docs/more-skills.md#voximplant)&nbsp;`2` · [6 more](docs/more-skills.md#managed-voice-agent-platforms) | 125 |
-| **Phone and calling** | [Telnyx](docs/more-skills.md#telnyx)&nbsp;`41` · [**Twilio**](docs/more-skills.md#twilio)&nbsp;`22` · [Plivo](docs/more-skills.md#plivo)&nbsp;`9` · [Sinch](docs/more-skills.md#sinch)&nbsp;`6` · [jambonz](docs/more-skills.md#jambonz)&nbsp;`3` · [3 more](docs/more-skills.md#phone-and-calling-platforms) | 84 |
-| **Speech-to-text and text-to-speech** | [Deepgram](docs/more-skills.md#deepgram)&nbsp;`39` · [AssemblyAI](docs/more-skills.md#assemblyai)&nbsp;`7` · [**Cartesia**](docs/catalog.md#cartesia)&nbsp;`7` · [Sarvam AI](docs/more-skills.md#sarvam-ai)&nbsp;`7` · [Gladia](docs/more-skills.md#gladia)&nbsp;`6` · [ai-coustics](docs/more-skills.md#ai-coustics)&nbsp;`4` · [Fish Audio](docs/more-skills.md#fish-audio)&nbsp;`3` · [Inworld](docs/more-skills.md#inworld)&nbsp;`3` · [StepFun](docs/more-skills.md#stepfun)&nbsp;`3` · [iFlytek](docs/more-skills.md#iflytek)&nbsp;`2` · [**OpenAI**](docs/catalog.md#openai)&nbsp;`2` · [OpenRouter](docs/more-skills.md#openrouter)&nbsp;`2` · [Speechify](docs/more-skills.md#speechify)&nbsp;`2` · [Venice AI](docs/more-skills.md#venice-ai)&nbsp;`2` · [8 more](docs/more-skills.md#speech-to-text-and-text-to-speech-apis) | 97 |
-| **Frameworks and media** | [**LiveKit**](docs/catalog.md#livekit)&nbsp;`7` · [**Pipecat**](docs/more-skills.md#pipecat)&nbsp;`4` · [NVIDIA](docs/more-skills.md#nvidia)&nbsp;`3` · [Zero Runtime](docs/more-skills.md#zero-runtime)&nbsp;`3` · [2 more](docs/more-skills.md#frameworks-and-real-time-infrastructure) | 19 |
+| **Agent platforms** | [**ElevenLabs**](docs/more-skills.md#elevenlabs)&nbsp;`30` · [Bland](docs/more-skills.md#bland-ai)&nbsp;`22` · [Bolna](docs/more-skills.md#bolna)&nbsp;`16` · [Vapi](docs/more-skills.md#vapi)&nbsp;`13` · [Synthflow](docs/more-skills.md#synthflow)&nbsp;`12` · [PolyAI](docs/more-skills.md#polyai)&nbsp;`6` · [Patter](docs/more-skills.md#patter)&nbsp;`4` · [Smallest AI](docs/more-skills.md#smallest-ai)&nbsp;`4` · [Zoom](docs/more-skills.md#zoom)&nbsp;`3` · [Cognigy](docs/more-skills.md#cognigy)&nbsp;`2` · [Dograh](docs/more-skills.md#dograh)&nbsp;`2` · [Retell](docs/more-skills.md#retell-ai)&nbsp;`2` · [Voximplant](docs/more-skills.md#voximplant)&nbsp;`2` · [6 more](docs/more-skills.md#managed-voice-agent-platforms) | 124 |
+| **Phone and calling** | [Telnyx](docs/more-skills.md#telnyx)&nbsp;`42` · [**Twilio**](docs/more-skills.md#twilio)&nbsp;`22` · [Plivo](docs/more-skills.md#plivo)&nbsp;`9` · [Sinch](docs/more-skills.md#sinch)&nbsp;`6` · [jambonz](docs/more-skills.md#jambonz)&nbsp;`3` · [3 more](docs/more-skills.md#phone-and-calling-platforms) | 85 |
+| **Speech-to-text and text-to-speech** | [Deepgram](docs/more-skills.md#deepgram)&nbsp;`39` · [**Cartesia**](docs/catalog.md#cartesia)&nbsp;`12` · [AssemblyAI](docs/more-skills.md#assemblyai)&nbsp;`7` · [Sarvam AI](docs/more-skills.md#sarvam-ai)&nbsp;`7` · [Gladia](docs/more-skills.md#gladia)&nbsp;`6` · [ai-coustics](docs/more-skills.md#ai-coustics)&nbsp;`4` · [Fish Audio](docs/more-skills.md#fish-audio)&nbsp;`3` · [Inworld](docs/more-skills.md#inworld)&nbsp;`3` · [StepFun](docs/more-skills.md#stepfun)&nbsp;`3` · [iFlytek](docs/more-skills.md#iflytek)&nbsp;`2` · [**OpenAI**](docs/catalog.md#openai)&nbsp;`2` · [OpenRouter](docs/more-skills.md#openrouter)&nbsp;`2` · [Speechify](docs/more-skills.md#speechify)&nbsp;`2` · [Venice AI](docs/more-skills.md#venice-ai)&nbsp;`2` · [8 more](docs/more-skills.md#speech-to-text-and-text-to-speech-apis) | 102 |
+| **Frameworks and media** | [**LiveKit**](docs/catalog.md#livekit)&nbsp;`10` · [**Pipecat**](docs/more-skills.md#pipecat)&nbsp;`4` · [NVIDIA](docs/more-skills.md#nvidia)&nbsp;`3` · [Zero Runtime](docs/more-skills.md#zero-runtime)&nbsp;`3` · [2 more](docs/more-skills.md#frameworks-and-real-time-infrastructure) | 22 |
 | **Testing and monitoring** | [Coval](docs/more-skills.md#coval)&nbsp;`13` · [Roark](docs/more-skills.md#roark)&nbsp;`10` · [Cekura](docs/more-skills.md#cekura)&nbsp;`9` · [Bluejay](docs/more-skills.md#bluejay)&nbsp;`8` · [2 more](docs/more-skills.md#testing-evaluation-and-monitoring) | 42 |
-| **Cloud** | [AWS](docs/more-skills.md#aws)&nbsp;`20` · [Google](docs/more-skills.md#google)&nbsp;`13` · [Azure](docs/more-skills.md#azure)&nbsp;`12` | 45 |
+| **Cloud** | [AWS](docs/more-skills.md#aws)&nbsp;`20` · [Google](docs/more-skills.md#google)&nbsp;`14` · [Azure](docs/more-skills.md#azure)&nbsp;`12` | 46 |
 | **Webhooks and security** | [Hookdeck](docs/more-skills.md#hookdeck)&nbsp;`9` · [1 more](docs/more-skills.md#webhooks-and-security) | 10 |
 
 Cloud includes the speech-to-speech models Nova Sonic, Gemini Live and Azure Voice Live.

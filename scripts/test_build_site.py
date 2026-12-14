@@ -52,6 +52,20 @@ if __name__ == '__main__':
         reference = (out / 'skills/voice-turn-taking/turn-taking-guide/index.html').read_text(encoding='utf-8')
         index = json.loads((out / 'static/search.json').read_text(encoding='utf-8'))
         assert ['Provider landscape', 'What it costs per minute', 'landscape/#what-it-costs-per-minute'] in index
+        entries = [row for row in index if row[2].startswith(('catalog/#skill-', 'more-skills/#skill-'))]
+        sources = json.loads((copy / 'sources.json').read_text(encoding='utf-8'))
+        linked = json.loads((copy / 'linked-skills.json').read_text(encoding='utf-8'))
+        bundled = sum(group.get('vendored_skill_count', 0) for group in sources['collections'])
+        assert len(entries) == bundled + len(linked['skills']) + len(linked['docs_hosted_skills'])
+        assert len({row[2] for row in entries}) == len(entries), 'skill search addresses must be unique'
+        catalogs = {name: (out / name / 'index.html').read_text(encoding='utf-8')
+                    for name in ('catalog', 'more-skills')}
+        for _, name, address, _ in entries:
+            page, anchor = address.split('/#')
+            assert catalogs[page].count(f'id="{anchor}"') == 1, name
+        assert any(name == 'telnyx-migration' and 'calling' in task for _, name, _, task in entries)
+        assert any(name == 'cartesia-agents-testing' and 'rollback' in task for _, name, _, task in entries)
+        print(f'PASS: {len(entries)} provider skills have distinct search results and matching anchors.')
         assert '<p class="actions"><a class="button primary" href="usage/">' in home
         assert '<a class="anchor" href="#what-it-costs-per-minute"' in landscape, 'each section heading carries a link'
         assert 'data-filter="' in landscape and '<nav class="neighbours"' in landscape

@@ -89,27 +89,23 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   external links. Results go to
   one standing issue labeled `upstream-drift`, titled "Upstream changes", which
   the workflow updates in place and closes when nothing is left to report.
-- **Automatic PR review.** A non-draft pull request from the owner, a member, a
-  collaborator or an earlier contributor (GitHub's `author_association`) gets a
-  review comment from Claude on each push. A pull request from anyone else is reviewed only
-  after a maintainer with write access adds the label `ai-review`; the workflow
-  checks the labeler's permission, and a later push does not re-run it (remove
-  and re-add the label to review again). This keeps strangers from spending the
-  API budget. The review checks new links against the rules above, reads scripts
-  and `SKILL.md` files for exfiltration, telemetry, remote installers and
-  disabled TLS, and looks for broken index formatting. It ends with a verdict
-  line. Claude has no shell, reads only a saved copy of the pull request and the
-  base checkout, and returns text; a fixed step posts it. It cannot approve,
-  merge, push or run the pull request's code. The verifier still runs
-  separately and must pass.
+- **Manual PR review.** A maintainer or administrator can open **Actions →
+  pr-review → Run workflow**, choose the default branch and enter an open
+  pull request number. This is an optional paid Claude review. Opening a PR,
+  pushing commits or applying a label never requests one. The workflow skips
+  review if the API key is absent. It reads the default branch and a saved
+  copy of the diff and posts a comment on the selected PR. Claude has no
+  shell and cannot approve, merge or push. Verification and the site build
+  continue to run automatically on pull requests.
 - **What a maintainer decides.** Whether to merge pull requests from outside
   contributors, whether a candidate skill belongs in the collection, and every
   reply to a person. The review comment is input, not a decision.
 - **Mechanical update pull requests.** `python scripts/check_upstream.py --out
   report.md --apply` re-copies changed vendored files, re-pins a linked
-  repository whose manifests changed and refreshes docs-hosted hashes. It never
-  edits prose, so read the `purpose` and `concerns` text of each changed entry
-  it lists. Only changes to hashes, pins and dates in the JSON records may merge
+  repository whose manifests changed and refreshes docs-hosted hashes. Empty
+  files, placeholder pages and HTML responses require manual review and keep
+  their previous hashes. Read the `purpose` and `concerns` text of each changed
+  entry it lists. Only changes to hashes, pins and dates in the JSON records may merge
   without reading, with `verify` green. `--apply` does not update prose: after
   a vendored re-copy, bring the snapshot links in `docs/catalog.md` and
   `THIRD_PARTY_NOTICES.md` and any changed skill description into line; the
@@ -180,7 +176,7 @@ shows.
   lists the buttons under the banner on the first page.
 - **What the site adds to a guide.** A link beside each heading, a copy button
   on each code block, "On this page", previous and next links, search across
-  page names and headings, and a filter box above any other table of twelve
+  page names, headings and individual skills, and a filter box above any other table of twelve
   or more rows. The site leaves out what would repeat these: the
   `Home / Page` line, an `On this page:` line and a `## Contents` list. Search,
   filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);
