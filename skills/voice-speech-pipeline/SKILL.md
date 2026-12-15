@@ -6,6 +6,8 @@ license: MIT
 
 # Voice speech pipeline
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Use the [speech pipeline guide](references/speech-pipeline-guide.md) when choosing
 STT/TTS components or diagnosing incorrect words, unstable transcripts, delayed
 speech, or poor pronunciation. It includes decision criteria, streaming contracts,

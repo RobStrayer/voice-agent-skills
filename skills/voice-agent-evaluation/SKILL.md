@@ -6,6 +6,8 @@ license: MIT
 
 # Voice agent evaluation
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Define the behavior being evaluated and a clear passing outcome. Inspect the
 actual engine, transport, turn policy, tool permissions, and state lifecycle.
 Read the implementation and existing tests. Use the existing harness before adding

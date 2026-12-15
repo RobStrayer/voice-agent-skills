@@ -6,9 +6,11 @@ license: MIT
 
 # Voice turn taking
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Read [the turn-taking guide](references/turn-taking-guide.md) before changing detection or interruption behavior. It covers completion signals, streaming transcripts, response state, a worked booking correction, tuning, instrumentation, and current integration requirements.
 
-Establish the actual media path, languages, installed SDK/model versions, and who commits turns. Resolve the relevant library through Context7 and check its current primary documentation. Keep documented provider behavior separate from application policy and assumptions.
+Establish the actual media path, languages, installed SDK/model versions, and who commits turns. Check the primary documentation for the installed version. Use supplied sources unless the user requests a public lookup. Keep documented provider behavior separate from application policy and assumptions.
 
 Trace one failed interaction before tuning: speech activity, transcript revisions, completion decision, user-turn commit, generated output, played output, interruption decision, and tool outcome. Use one clock or explicit causal events. Preserve missing observations as unknown.
 

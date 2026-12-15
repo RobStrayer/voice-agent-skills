@@ -6,6 +6,8 @@ license: MIT
 
 # Voice agent security
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 A caller brings a microphone, a caller ID they can fake, and unlimited patience. Treat the caller's number, what they say about who they are, and how their voice sounds as claims, never as proof. Treat the model as an untrusted client of your backend: it can be talked into actions nobody intended, so identity, permissions, spend limits, and confirmation belong in code the model cannot change.
 
 For mechanisms, provider facts, and citations read [the security guide](references/security-guide.md). For spoken attacks to run before launch read [the red-team scripts](references/red-team-scripts.md). Keep both with the skill when installing it. The guide maps the main threats to the OWASP Top 10 for LLM Applications (2026 edition).

@@ -6,6 +6,8 @@ license: MIT
 
 # Voice phone compliance
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 > **Not legal advice.** Rules differ by country, state, call type and industry, and some points here are unsettled. Confirm the plan with counsel for every place you call, call from, or record. This skill builds safeguards. It does not clear a launch.
 
 An AI phone agent can break calling, recording, disclosure and privacy rules in its first minute. The price is private lawsuits (US federal law allows $500 per violation, and a court may triple it for willful or knowing violations), regulator fines, and numbers labeled "Spam Likely" or blocked. Put the checks in code, in front of the dialer, so a bad list, a missing consent or a stop request cannot reach a call.

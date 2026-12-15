@@ -6,6 +6,8 @@ license: MIT
 
 # Voice data capture
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 A speech model writes a guess, and a language model will treat that guess as fact. Phone audio is narrow, callers have accents and noise, and they speak numbers in fragments. Illustrative failures, not measured ones: "five five" comes back as "nine", "never took it" comes back as "took it", and the wrong value lands in your CRM. This skill's answer is a pipeline: the model proposes a value, code normalizes and checks it, the caller confirms it, and only then does anything write.
 
 Read these with the skill and keep them together:

@@ -6,6 +6,8 @@ license: MIT
 
 # Voice call reliability
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Treat call control, media delivery, conversation, and committed business actions as separate states. A connected call, a completed callback, or a finished worker is not proof that the caller achieved their task.
 
 For call-path faults and handoffs, read [the telephony guide](references/telephony-guide.md), covering legs, codecs, DTMF, transfers, event handling, and cleanup. For service readiness or fleet incidents, read [production operations](references/production-operations-guide.md), covering admission, capacity, draining, observability, cost, and recovery. Read both when the incident crosses those boundaries. Keep these references with the skill when installing it.

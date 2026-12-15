@@ -6,6 +6,8 @@ license: MIT
 
 # Voice media debugging
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Reviewed: **2026-09-30 UTC**. Original engineering guidance; provider-specific
 contracts are linked below. Confirm the application's installed SDK and current
 transport documentation before changing its audio path.

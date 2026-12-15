@@ -6,6 +6,8 @@ license: MIT
 
 # Voice cost estimation
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Build a cost model the user can check line by line. Never quote a price from memory:
 voice pricing changes often. Read each price from the provider's current pricing
 page and record the URL and the date you read it.

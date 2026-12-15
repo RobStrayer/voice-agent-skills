@@ -6,6 +6,8 @@ license: MIT
 
 # Voice latency audit
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Reproduce the reported delay or locate a conversation that demonstrates it. Trace
 capture, transport, turn detection, speech recognition, model response, tools,
 synthesis, delivery, decoding, and playback. Read the affected code and every caller

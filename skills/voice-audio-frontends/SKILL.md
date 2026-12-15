@@ -6,6 +6,8 @@ license: MIT
 
 # Voice audio frontends
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Reviewed: **2026-11-16 UTC**. Use the [audio frontend engineering guide](references/audio-frontends-guide.md) for processing mechanisms, placement diagrams, deployment limits, source contracts, and paired-test metrics. Read the relevant sections before recommending settings.
 
 Preserve speech information while addressing a specific interference source. Confirm the application's SDK/API version and target device; configuration examples from a different browser, native SDK, or phone transport are not interchangeable.

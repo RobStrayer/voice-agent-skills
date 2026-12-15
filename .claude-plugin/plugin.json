@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/RobStrayer/voice-agent-skills",
   "documentationUrl": "https://robstrayer.github.io/voice-agent-skills/",
+  "privacyPolicyUrl": "https://github.com/RobStrayer/voice-agent-skills/blob/codex/claude-directory/PRIVACY.md",
   "supportUrl": "https://github.com/RobStrayer/voice-agent-skills/issues",
   "repository": "https://github.com/RobStrayer/voice-agent-skills",
   "license": "MIT",

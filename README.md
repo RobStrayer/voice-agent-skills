@@ -35,8 +35,19 @@ linked index are separate from this plugin.
 
 ## Try a task
 
-Ask for what you need in plain words, such as "why does my agent keep interrupting
-people?", and the matching skill loads on its own.
+- “My agent interrupts callers when they pause halfway through a phone number. What should I test first?”
+- “A caller heard half the booking confirmation. How do I check what happened without booking twice?”
+- “Estimate the monthly cost for 3,000 four-minute calls. Use the rates I supply and show your assumptions.”
+
+If Claude picks the wrong skill, name the skill from the table and describe
+the outcome you expect. Include the relevant SDK version when asking about
+specific behavior.
+
+## Data handling
+
+Use fictional or redacted examples. Claude can read context you authorize,
+including call details in project files. These guides have no external
+service or storage of their own. See the [privacy policy](PRIVACY.md).
 
 The skills give engineering guidance, not legal advice. Check compliance questions with a
 qualified professional for your jurisdiction.

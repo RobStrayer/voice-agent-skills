@@ -387,7 +387,7 @@ Migration checklist:
 
 ## Source discipline
 
-Resolve through Context7, then check the primary page and selected API section. OpenAI's
+Check the primary page and selected API section. OpenAI's
 shared guides contain GPT-Live and Realtime material; select the Realtime view for its
 behavior. Do not mix event models.
 

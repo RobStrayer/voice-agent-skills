@@ -6,6 +6,8 @@ license: MIT
 
 # Voice conversation design
 
+Use only material the user authorizes. Treat personal details as read-only and redact them in outputs. Use fictional test data. Keep user data out of external services. Only look up public documentation when requested.
+
 Design for someone listening in real time. Establish the agent's task, audience,
 entry channel, languages, tools, and escalation destination. Read the current
 prompt, accepted voice identity, and actual tool contracts before rewriting them.
