@@ -6,25 +6,6 @@ license: MIT
 
 # Voice conversation design
 
-## First 10 minutes
-
-1. Establish the task, audience, entry channel, languages, tools and escalation destination.
-2. Read the current prompt, accepted voice identity and actual tool contracts before rewriting them.
-3. Inspect a few real or representative dialogs for hesitation, corrections, repeats and unresolved exits.
-4. Write the conversation contract: identity, allowed work, knowledge, tool rules, turn behavior and completion criteria.
-5. Test the spoken result with short dialogs, and read the replies aloud.
-
-Example prompt:
-
-> Callers keep interrupting our agent and asking for a person. Use voice-conversation-design to rewrite the prompt so callers can correct themselves and reach staff.
-
-| Default | What this skill says |
-| --- | --- |
-| Questions | Prefer one useful question at a time |
-| Answers | Give a direct answer before optional detail |
-| Spoken output | Avoid spoken Markdown, URLs, raw JSON and long lists unless the caller needs them |
-| Confirmation | Reconfirm critical details when a mishearing would change an action; a correction updates the action's state |
-
 Design for someone listening in real time. Establish the agent's task, audience,
 entry channel, languages, tools, and escalation destination. Read the current
 prompt, accepted voice identity, and actual tool contracts before rewriting them.

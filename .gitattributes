@@ -1,5 +1,3 @@
-# eol=lf keeps every checkout, including Windows with core.autocrlf=true, byte-identical
-# to the committed files, so the sha256 checks against sources.json pass everywhere.
 * text=auto eol=lf
 *.png binary
 *.jpg binary

@@ -20,15 +20,15 @@ Then draw the responsibilities: who carries audio, decides whose turn it is,
 executes an action, and recovers an interrupted session? A speech model choice
 answers only part of that design.
 
-![Cascade passes text between recognition, a language model and synthesis. Speech-to-speech uses one realtime model. Delegated passes work from a speech interface to an existing text workflow.](../assets/diagrams/speech-architectures.svg)
+![Three ways to build the voice loop: a cascade of speech-to-text, a language model and text-to-speech; one speech-to-speech model; and a hybrid with a speech model in front of an existing text workflow.](../assets/diagrams/speech-architectures.svg)
 
 ### Three speech paths worth comparing
 
 | Starting point | Why you might choose it | What to prove |
 | :--- | :--- | :--- |
-| **Cascade** (speech-to-text → text agent → text-to-speech) | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
-| **Speech-to-speech** session | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
-| **Delegated** (spoken interface with delegated backend work) | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
+| **Speech-to-text → text agent → text-to-speech** | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
+| **Speech-to-speech session** | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
+| **Spoken interface with delegated backend work** | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
 
 These are conceptual boundaries. The [current OpenAI voice guide](https://developers.openai.com/api/docs/guides/voice-agents)
 describes all three paths. No path guarantees the lowest caller-perceived delay;
@@ -80,7 +80,7 @@ likely speech. Silence endpointing waits for a gap. End-of-turn prediction estim
 completion. A “final” transcript from the speech service means only that the service won't change those words.
 Your application still needs to decide when to respond.
 
-![The agent waits through an unfinished pause and replies when the caller finishes. A correction triggers five interruption steps, from invalidating the reply ID to trimming history to what was heard.](../assets/diagrams/turn-taking.svg)
+![A call timeline where the agent waits through a pause, replies at the end of the turn, then stops mid-sentence when the caller barges in, with five steps for handling the interruption.](../assets/diagrams/turn-taking.svg)
 
 Let one part of your code decide when the caller has finished and when the agent may answer.
 Everything else only gives it hints. Otherwise, two policies can trigger two
@@ -93,16 +93,15 @@ who need more time to formulate a response.
 
 When an interruption is accepted, follow it through the system:
 
-1. Invalidate the reply ID, so late chunks of that reply are dropped.
-2. Stop playback and flush queued audio.
-3. Close the speech stream.
-4. Cancel the reply.
-5. Trim history to what was heard, using ConversationRelay's `utteranceUntilInterrupt` when available.
+1. Invalidate the old response and cancel obsolete generation where supported.
+2. Stop active playback and clear its queued audio.
+3. Reject late chunks belonging to that response.
+4. Reconcile conversation history with playback evidence.
+5. Keep any external action under its own cancellation or recovery contract.
 
-The figure shows the same five steps in this order: invalidating the reply ID
-first means a late chunk cannot refill the queue you are about to clear. Track
-any pending action separately; stopping the speech does not cancel a booking,
-payment or transfer.
+The figure shows the same five jobs in the order the caller notices them. The
+list is the order to run them in code: a reply that is invalidated first cannot
+refill the queue you are about to clear.
 
 A stopped generator can leave seconds of audio in another buffer. A stopped
 coroutine can't prove that a remote write stopped. Check every boundary
@@ -128,7 +127,7 @@ attenuates interference. **Speaker isolation** favors a selected or primary spea
 A **noise gate** changes level below a threshold and can remove quiet syllables.
 Gain control cannot recover a word that an earlier processor deleted.
 
-![Caller speech, echo, background noise and other voices enter the microphone. A playback reference feeds echo cancellation before noise suppression, voice activity detection and speech-to-text.](../assets/diagrams/echo-and-noise.svg)
+![Four sounds reach the microphone (caller, echo, background noise, other talkers) and pass through echo cancellation, noise suppression, voice activity detection and speech-to-text, with notes on where each runs.](../assets/diagrams/echo-and-noise.svg)
 
 Place processing where its inputs exist. A browser capture path may see both the
 microphone and playback; a remote agent server usually receives audio after device
@@ -216,7 +215,7 @@ Consider this synthetic case. The caller authorizes Friday at two. The booking
 service commits the request, but its response is lost. While the agent is speaking,
 the caller says, “Actually, make it Monday.”
 
-![A caller changes Friday to Monday after dispatch. Hold Monday’s intent and check Friday, then handle a committed, not committed or unknown outcome.](../assets/diagrams/action-outcomes.svg)
+![When a caller changes their mind while an action is in flight, the agent stops talking, checks what happened to the first action, then branches on committed, not committed or unknown.](../assets/diagrams/action-outcomes.svg)
 
 Stopping the old speech is useful. The application must also discover what happened
 to Friday. Keep the original action, its arguments, and its idempotency key if the service
@@ -263,7 +262,7 @@ which legs and controls remain available under the chosen carrier's contract.
 
 ### Draw a call tree before writing the happy path
 
-![An intent router branches to question, action or person. Each branch has its usual outcome, recovery and named exit.](../assets/diagrams/call-flow-tree.svg)
+![An intent router sends each call down a question, action or person branch, each with a happy-path outcome, a dashed recovery outcome and a named exit.](../assets/diagrams/call-flow-tree.svg)
 
 For an appointment service, begin with what the caller needs: a service question,
 a booking, or a person. A question can return to the conversation after an answer.
@@ -298,14 +297,12 @@ cover event authentication, duplicate delivery, draining, overload, and incident
 
 ## Measure the conversation the caller received
 
-![Illustrative phone reply budget with 80 ms on each phone leg and 500 ms to confirm the turn end. Playback starts at 1,460 ms and useful words arrive at 1,520 ms after the caller stops.](../assets/diagrams/latency-budget.svg)
+![An illustrative timeline of one reply: the caller stops speaking at 0 ms, the turn is committed at 260 ms, the first phrase is ready at 720 ms, the first audio chunk at 900 ms, it reaches the device at 950 ms, playback starts at 1,060 ms and useful words are heard at 1,120 ms.](../assets/diagrams/latency-budget.svg)
 
 **Synthetic trace, not a benchmark or target.** On one assumed shared clock:
-speech ends at 0 ms; an illustrative 80 ms phone uplink and a 500 ms end-of-turn wait
-(LiveKit's default minimum delay) put turn commit at 580 ms; the first speakable phrase is
-ready at 1,040 ms; the first synthesis chunk at 1,220 ms; it is handed to the carrier at
-1,270 ms; it reaches the device at 1,350 ms after an illustrative 80 ms downlink; the first
-playback sound at 1,460 ms; useful words at 1,520 ms. The latter two are deliberately
+speech ends at 0 ms; turn commit is 260 ms; the first speakable phrase is ready at
+720 ms; the first synthesis chunk at 900 ms; its arrival at 950 ms; the first
+playback sound at 1,060 ms; useful speech at 1,120 ms. The latter two are deliberately
 different: hearing something is not necessarily hearing a useful answer.
 
 ### Read one turn from left to right

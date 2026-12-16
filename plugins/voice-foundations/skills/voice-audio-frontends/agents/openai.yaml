@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Audio Frontends"
-  short_description: "Fix echo, noise and gain"
-  default_prompt: "Find why this agent hears itself or background noise, and show me the capture settings to change first."

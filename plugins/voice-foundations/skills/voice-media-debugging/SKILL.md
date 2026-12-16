@@ -6,26 +6,6 @@ license: MIT
 
 # Voice media debugging
 
-## First 10 minutes
-
-1. Draw both directions of the audio path, including conversion and buffering.
-2. Record the negotiated format and the observed bytes, framing and queue depth at each boundary.
-3. Check the format before tuning timing, using the byte counts for 20 ms of audio below.
-4. Match the symptom to the table under "Work from the symptom", and change one boundary at a time.
-5. Rerun the same fixture and report the failing boundary, the smallest correction and the before and after result.
-
-Example prompt:
-
-> The agent sounds chipmunk-fast on phone calls but fine in the browser. Use voice-media-debugging to find the boundary where the audio changes.
-
-| Encoding (20 ms, no headers) | Expected bytes |
-| --- | ---: |
-| 24 kHz, mono, signed 16-bit PCM | 960 |
-| 48 kHz, stereo, signed 16-bit PCM | 3,840 |
-| 8 kHz, mono, 8-bit G.711 mu-law | 160 |
-
-Twilio bidirectional Media Streams send base64-encoded raw 8 kHz mono mu-law, without file headers.
-
 Reviewed: **2026-09-30 UTC**. Original engineering guidance; provider-specific
 contracts are linked below. Confirm the application's installed SDK and current
 transport documentation before changing its audio path.
@@ -37,9 +17,10 @@ prompt, and voice fixed while isolating transport or playback faults.
 
 Draw both directions, including conversion and buffering:
 
-![Inbound runs from microphone or phone through capture, transport, decoding and resampling to the model. Outbound runs through encoding, resampling, transport and playback.](assets/media-path.svg)
-
-Inbound: microphone or phone → capture → transport → decoder/resampler → model. Outbound: model → encoder/resampler → transport → playback → speaker or phone.
+```text
+microphone / phone -> capture -> transport -> decoder / resampler -> model
+speaker / phone   <- playback <- transport <- encoder / resampler <- model
+```
 
 For each boundary record the negotiated contract and the observed values:
 
@@ -137,12 +118,6 @@ For **Twilio bidirectional Media Streams**, outbound audio is base64-encoded raw
 8 kHz mono mu-law, without file headers. A returned `mark` can follow playback or
 a `clear`, so correlate it with the clear timeline. Do not reuse that schema for
 ConversationRelay or another carrier. [Twilio message contract](https://www.twilio.com/docs/voice/media-streams/websocket-messages).
-
-In **Pipecat**, `TwilioFrameSerializer` needs the `stream_sid` from the `start` message. To end
-the phone leg when the pipeline ends (`auto_hang_up`, on by default) it also needs `call_sid`,
-`account_sid` and either `auth_token` or an API key pair; without them the PSTN call can stay
-up after the bot stops. Input and output default to 8000 Hz; `twilio_sample_rate` and
-`sample_rate` are deprecated ([Pipecat Twilio serializer](https://docs.pipecat.ai/server/services/serializers/twilio)).
 
 ## Stop the right work on interruption
 

@@ -88,8 +88,8 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   as-of line near the top is past its review window (90 days for the landscape
   page, 180 for the rest; a page with no such line is not checked) and broken
   external links. Results go to
-  the workflow run's job summary (Actions → upstream → the run), every week,
-  clean or not. The workflow opens no issues.
+  one standing issue labeled `upstream-drift`, titled "Upstream changes", which
+  the workflow updates in place and closes when nothing is left to report.
 - **Manual PR review.** A maintainer or administrator can open **Actions →
   pr-review → Run workflow**, choose the default branch and enter an open
   pull request number. This is an optional paid Claude review. Opening a PR,
@@ -183,12 +183,6 @@ shows.
   filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);
   every page reads in full without it.
 
-## Review dates and maintainer files
-
-- **Review dates.** Each reference guide states when it was last reviewed near its top. When the weekly upstream run or a review changes a guide's facts, update that line in the same pull request; a guide more than 90 days past its date is due for a review. Dates inside SKILL.md bodies are part of the skill text and change only when that text is reviewed.
-- **Maintainer files.** These are records for maintainers, not guides for readers, and are not published on the website: [documentation review](documentation-review.md), the dated [reviews](reviews/) (one file per review day), [diagram style](diagram-style.md) and this page. [research.md](research.md) is published because guides cite it.
-- **Legal citations.** eCFR, Federal Register and some state statute sites block automated link checks (403, 429 or a redirect to a bot check), so the weekly link check accepts them without proving them. Once a quarter, open every legal link in `voice-phone-compliance` and `voice-agent-security` by hand and record the date in that quarter's review file. A timeout from one network is not proof a link is dead; recheck from another before you change it.
-
 ## Releases
 
 The collection has one version number. It is the `version` in both plugin
@@ -203,14 +197,13 @@ version, in the same pull request as the change:
    syncs (1.3.0 to 1.3.1), the middle part when skills, providers, guides or
    figures are added (1.3.0 to 1.4.0), and the first part only when installed
    skills are renamed or removed.
-2. Set it in both plugin manifests, in the `version` of each provider entry in
-   `.claude-plugin/marketplace.json`, and update the Codex `release_notes` in
+2. Set it in both plugin manifests and update the Codex `release_notes` in
    `plugin.json`. A pinned version keeps existing installs on their cached copy
    until it changes, so anything changed under `plugins/voice-foundations/`
    needs a new version to reach them.
-3. Badges are left as they are unless the maintainer asks for a change
-   (Robert, December 15, 2026). The verifier no longer requires the version
-   badge or its README line to match the release.
+3. Update the title and visible version in [the badge](../assets/badges/version.svg).
+   Match the README badge's alt text and `?v=X.Y.Z` to the new version so
+   GitHub loads a fresh image. The verifier checks all four values.
 4. Add a section at the top of `CHANGELOG.md` headed `## vX.Y.Z (YYYY-MM-DD)`.
    Write it for a reader who has not seen the pull request: what is new, what
    was corrected, and anything they should do.
@@ -220,8 +213,6 @@ publishes the changelog section as the GitHub release. It does nothing if the
 version already has a release, so a merge that does not change the version
 publishes nothing. If a release is missing, run the workflow by hand from the
 Actions tab. The README's version badge opens the latest published release.
-
-Release tags are lightweight tags made by the release workflow on the merge commit. A badge or docs-only commit that lands after a tag is not part of that release; the next release picks it up.
 
 ## Checks before publication
 

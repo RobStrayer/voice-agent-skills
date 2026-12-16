@@ -11,7 +11,7 @@ Most fixes below are what builders say worked for them, not controlled
 measurements. Where a number was measured with a published method, the text
 says so.
 
-![Twenty ranked voice agent problems with first fixes, grouped by conversation, actions and the phone, choosing a stack, and running it.](../assets/diagrams/common-problems.svg)
+![The twenty problems builders hit most, in four groups with a one-line fix each. The conversation: knowing when the caller is done, caller trust, names and numbers, interruptions, echo and noise, languages. Actions and the phone: phone plumbing, tool calls, guardrails, handoffs, voicemail and spam labels, consent. Choosing: platform, cost, one model or a pipeline. Running it: latency, reliability, observability, testing, changing APIs.](../assets/diagrams/common-problems.svg)
 
 ## Find your problem
 
@@ -47,10 +47,10 @@ like 3. In one vendor-forum thread, staff broke a 5.2-second turn into about
 1 second of model and speech time and about 4 seconds of waiting for the caller
 to finish, which the dashboard left out.
 
-**Why.** A reply crosses many network and service hops. The wait for the end of
+**Why.** A reply crosses at least ten network hops. The wait for the end of
 the caller's turn is often the biggest part and is often missing from platform
-numbers. Distance adds more, and the phone leg adds carrier and transcoding
-delay on top of what you measured in the browser; measure both paths.
+numbers. Distance adds more, and the phone leg can roughly double what you
+measured in the browser.
 
 **What works.** Run your agent server and its speech and model services in the
 same region as your phone provider's nearest data centre. Keep speech
@@ -99,7 +99,7 @@ blocker. Then the phone behaves differently from the browser demo: calls that
 never connect, a greeting followed by silence, choppy audio, transfers that
 ignore timeouts.
 
-**Why.** Most phone audio is sampled at 8 kHz (G.711, about a 300–3,400 Hz band; some SIP trunks carry wideband) and adds delay. Hidden sample-rate
+**Why.** Phone audio is narrowband (8 kHz) and adds delay. Hidden sample-rate
 conversions break components built for 16 kHz: in one Pipecat issue a turn
 model's accuracy fell from 98% to 60% on 8 kHz audio. SIP behavior differs by
 carrier and region.
@@ -252,9 +252,7 @@ background voices or the agent's own echo. Several thresholds interact, and
 state can be left half-finished after a cut-off.
 
 **What works.** Trigger barge-in from the transcript rather than raw voice
-activity, or use the framework's interruption classifier (LiveKit's adaptive interruption
-handling, ConversationRelay's `interruptSensitivity`). Waiting for words costs a few hundred
-milliseconds of the agent talking over the caller, so measure how long the agent takes to stop. Require a minimum number of words or duration before stopping. Make
+activity. Require a minimum number of words or duration before stopping. Make
 transactions safe to interrupt so a booking doesn't fire after the caller
 changed their mind.
 
@@ -388,15 +386,9 @@ transfers against real carriers, including call screening and phone menus.
 voicemail or call-screening bots. Answering-machine detection that starts after
 the call connects adds seconds of delay. Numbers get labeled "Spam Likely".
 
-**What works.** Use asynchronous answering-machine detection, so the call
-connects at once and the agent can greet right away while detection runs; act on
-the result when it arrives. Synchronous detection, Twilio's default, holds the
-call until it decides, for up to the machine detection timeout (30 seconds by
-default), and the person who answered hears silence. Keep the opening short and
-neutral until the result is in. To leave a voicemail, wait for the end of the
-greeting (Twilio's `DetectMessageEnd`) before speaking. See
-[Twilio AMD](https://www.twilio.com/docs/voice/answering-machine-detection). Use
-dedicated, verified numbers and keep volume per number modest. Consent and calling-hour rules apply to AI outbound calls: see
+**What works.** Start detection before the call connects and hold the first
+line until it decides. Use dedicated, verified numbers and keep volume per
+number modest. Consent and calling-hour rules apply to AI outbound calls: see
 the next item.
 
 **Skill:** [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md)

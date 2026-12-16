@@ -6,25 +6,6 @@ license: MIT
 
 # Voice audio frontends
 
-## First 10 minutes
-
-1. Draw capture through to the VAD or model input, and agent output through to device playback.
-2. List every processing stage and its owner: device, browser, native SDK, model filters, carrier or trunk, agent side.
-3. Name the interference: echo, noise, level, competing voices or reflections. A denoiser does not prove echo is controlled.
-4. Set a reversible baseline with a short authorized fixture, and change one processing stage at a time.
-5. Compare bypass and candidate processing on the same source, and report deleted words, not only echo reduction.
-
-Example prompt:
-
-> The agent hears itself and answers its own greeting on speakerphone. Use voice-audio-frontends to find which stage should cancel the echo.
-
-| Default | What this skill says |
-| --- | --- |
-| Echo cancellation | AEC commonly needs a synchronized render reference; the agent's TTS bytes are not automatically the caller's reference |
-| Stacked filters | Avoid stacking enhanced frontend and agent filters while keeping the required capture AEC |
-| Resampling | Use stateful resampling with continuous timestamps |
-| Success measure | Suppressing all samples is a failed preservation result, even if echo energy falls |
-
 Reviewed: **2026-11-16 UTC**. Use the [audio frontend engineering guide](references/audio-frontends-guide.md) for processing mechanisms, placement diagrams, deployment limits, source contracts, and paired-test metrics. Read the relevant sections before recommending settings.
 
 Preserve speech information while addressing a specific interference source. Confirm the application's SDK/API version and target device; configuration examples from a different browser, native SDK, or phone transport are not interchangeable.

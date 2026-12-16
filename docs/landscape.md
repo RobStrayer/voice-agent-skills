@@ -4,11 +4,11 @@
 
 This page compares 212 voice agent products in nine categories, from managed
 platforms and speech models to phone carriers and testing tools. Rows added or
-updated on October 30, November 16, December 7 or December 15, 2026 are as of those dates; the rest are as of September 30, 2026,
-unless a row gives another date. Of the 199 rows with a recorded price date, 138 are still as of September 30, 2026. Prices and products change often, so follow the
+updated on October 30, November 16 or December 7, 2026 are as of those dates; the rest are as of September 30, 2026,
+unless a row gives another date. Prices and products change often, so follow the
 links before you rely on a number.
 
-![Nine provider categories show transport and turn handling, a Cascade or Speech-to-speech loop, and managed platforms, frameworks and testing across the stack.](../assets/diagrams/provider-landscape.svg)
+![The voice agent stack by category: a caller reaches telephony and transport, then turn detection and audio cleanup, then either a cascade of streaming speech-to-text, a language model and text-to-speech, or a single speech-to-speech model. Orchestration frameworks wire the pieces together, managed platforms bundle them, and testing tools watch the whole thing.](../assets/diagrams/provider-landscape.svg)
 
 **On this page:** [How to choose](#how-to-choose) ·
 [What it costs per minute](#what-it-costs-per-minute) ·
@@ -77,8 +77,8 @@ silence billing, minimum billing increments and recording are not modeled.
 
 | Approach | Typical range per minute, at list prices | What it leaves out |
 | --- | --- | --- |
-| Managed platform | $0.05 to $0.44 pay-as-you-go for the platforms tabled below that have a price on a live page (vendor-published; what each figure includes differs) | Telephony on some, the language model on some, concurrency add-ons, HIPAA and SLA tiers |
-| Assembled cascade | $0.017 to $0.116, mid stack about $0.050 (estimate; the low figure is about $0.020 with AssemblyAI's voice-agent speech-to-text model) | Your engineering and operations time, language model growth as history is re-sent, recording, free tiers and volume discounts, and self-hosted compute in the low case |
+| Managed platform | $0.05 to $0.31 pay-as-you-go for the platforms tabled below that have a price on a live page (vendor-published; what each figure includes differs) | Telephony on some, the language model on some, concurrency add-ons, HIPAA and SLA tiers |
+| Assembled cascade | $0.018 to $0.132, mid stack about $0.055 (estimate; the low figure is about $0.021 with AssemblyAI's voice-agent speech-to-text model) | Your engineering and operations time, language model growth as history is re-sent, recording, free tiers and volume discounts, and self-hosted compute in the low case |
 | Speech-to-speech API | $0.02 to $0.096 for the audio alone (estimate, a floor) | Telephony, backend model and tool calls, re-billed context and any platform markup |
 
 ### Managed platforms
@@ -90,22 +90,21 @@ what each one covers.
 | --- | --- | --- |
 | [Mistral Voice Agents API](http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing) *(status unverified; price no longer on the live pricing page on December 7, 2026)* | Last seen in an archive copy dated November 1, 2026, and not a current price: $0.04/min with Mistral Small 4; $0.08/min with larger models | Voice-agent engine and language model; telephony billed separately |
 | [Telnyx AI Assistants](https://telnyx.com/pricing/voice-ai-agents) | $0.0596/min (vendor example: voice engine $0.05 + telephony $0.0032 + language model $0.0064, local inbound US) | Voice engine (orchestration, speech-to-text, text-to-speech), telephony, and a language model on Telnyx-hosted models |
-| [Telnyx Conversation Relay](https://telnyx.com/pricing/voice-ai) | $0.05/min voice engine | Speech-to-text and text-to-speech on Telnyx; you run the language model over a WebSocket. Telephony is billed separately (checked December 15, 2026) |
 | [Deepgram Voice Agent API](https://deepgram.com/pricing) | $0.050 (bring your own LLM and TTS) to $0.163 (Advanced tier) per minute on Pay As You Go; Standard $0.075 | Speech-to-text and orchestration, plus the language model and text-to-speech depending on tier; telephony not listed |
 | [Twilio ConversationRelay](https://www.twilio.com/en-us/products/conversational-ai/pricing) | $0.07/min + $0.0085/min inbound US local voice = $0.0785/min before your language model and hosting | Relay with speech-to-text and text-to-speech (itemization not published); voice billed separately; the language model and app hosting are yours |
 | [Vapi](https://vapi.ai/pricing) | $0.05/min hosting fee; vendor calculator example (Deepgram + OpenAI + ElevenLabs, Vapi telephony/SIP) $0.082-$0.129/min | Hosting fee plus pass-through speech-to-text, language model and text-to-speech; PSTN carrier not included in the example |
 | [ElevenAgents](https://elevenlabs.io/pricing/agents) | $0.080/min beyond plan-included minutes | Agent platform minutes; the language model (passed through) and telephony (at cost) are extra |
 | [Bland AI](https://www.bland.ai/pricing) | $0.14/min (Start) or $0.12/min (Build, plus $299/month) | Language model, speech-to-text and text-to-speech included; telephony billed separately |
-| [Retell AI](https://www.retellai.com/pricing) | $0.07-$0.44/min vendor-stated range | Voice infrastructure, text-to-speech and language model; telephony $0.015/min extra on Retell numbers |
+| [Retell AI](https://www.retellai.com/pricing) | $0.07-$0.31/min vendor-stated range | Voice infrastructure, text-to-speech and language model; telephony $0.015/min extra on Retell numbers |
 | [Bolna](https://www.bolna.ai/pricing) | From 6.00 cents/min (standard volume-based rate); pilot packs about 4.2-4.6 cents/min | Platform rate; the recorded entry does not itemize what it includes (bring-your-own keys supported, credits billed on tokens) |
 | [Dasha](https://dasha.ai/pricing) | Growth plan from $0.08/min (the button reads Contact Us) | Platform; VoIP and language model tokens extra |
 | [AssemblyAI Voice Agent API (launched April 29, 2026)](https://www.assemblyai.com/changelog) | $4.50/hr all-in = $0.075/min (derived: $4.50 / 60) | Speech understanding, language model reasoning and voice generation on AssemblyAI's own models; telephony not stated. Deprecated October 28, 2026 and retires February 1, 2027; it runs until then for existing customers, and AssemblyAI's [model reference](https://www.assemblyai.com/llms/models.md) says not to recommend it for new builds |
 | [PolyAI](https://poly.ai/pricing) | Pay as you go from 9.5c/min; Essentials, Plus and Scale plans of $49, $199 and $299/month include minutes, then 30c, 25c and 20c/min | The 9.5c is platform 5c, Dialog-RSN-1 3c and standard voice 1.5c, per the page; telephony not stated; Enterprise rates are not published |
 
-**Range.** Among the thirteen platforms in this table, pay-as-you-go figures on live pages run from
+**Range.** Among the twelve platforms in this table, pay-as-you-go figures on live pages run from
 $0.05/min (Deepgram Voice Agent API with your own language model and
-text-to-speech) to $0.44/min (the top of Retell AI's
-stated range, checked December 15, 2026). Prepaid packs can go lower: Bolna's pilot packs work out to about
+text-to-speech) to $0.31/min (the top of Retell AI's
+stated range). Prepaid packs can go lower: Bolna's pilot packs work out to about
 4.2-4.6 cents/min. Mistral Voice Agents API's $0.04/min with Mistral Small 4 is left
 out of that range because it is no longer on Mistral's live pricing page. Some base or connectivity fees in section A are lower (Millis AI
 $0.02/min, Voximplant $0.004/min) but cover less. The lowest figure that already
@@ -125,29 +124,27 @@ Each cell shows the per-minute cost and the product it comes from.
 | Line item | Low | Mid | High |
 | --- | --- | --- | --- |
 | Speech-to-text | $0.005: [AssemblyAI-STT-3.7-Realtime](https://www.assemblyai.com/pricing) | $0.0077: [Deepgram Nova-3 monolingual streaming, regular price](https://deepgram.com/pricing) | $0.01667: [Azure Speech real-time standard](https://azure.microsoft.com/en-us/pricing/details/speech/) |
-| Language model | $0.00039: [OpenAI gpt-6-luna](https://developers.openai.com/api/docs/pricing) | $0.00388: [OpenAI gpt-6.1-terra](https://developers.openai.com/api/docs/pricing) | $0.031: [OpenAI gpt-6.3-astra](https://developers.openai.com/api/docs/pricing) |
+| Language model | $0.0011: [gpt-oss-120b on GroqCloud](https://console.groq.com/docs/models) | $0.00039: [OpenAI gpt-6-luna](https://developers.openai.com/api/docs/pricing) | $0.03875: [OpenAI gpt-6-astra](https://developers.openai.com/api/docs/pricing) |
 | Text-to-speech | $0.009: [Deepgram Aura-1 (Pay As You Go)](https://deepgram.com/pricing) | $0.024: [ElevenLabs Flash v2.5 / Turbo row](https://elevenlabs.io/pricing/api) | $0.048: [ElevenLabs Eleven v4, list price](https://elevenlabs.io/pricing/api) |
-| Telephony | $0.0028: [Plivo Zentrunk SIP trunk, inbound US local](https://www.plivo.com/sip-trunking/pricing/us/) | $0.0045: [Twilio Elastic SIP Trunking origination, US local](https://www.twilio.com/en-us/sip-trunking/pricing/us) | $0.010: [Twilio Elastic SIP Trunking termination, US 48 states](https://www.twilio.com/en-us/sip-trunking/pricing/us) |
+| Telephony | $0.0032: [Telnyx SIP trunk, inbound US local](https://telnyx.com/pricing/elastic-sip) | $0.0129: [Twilio inbound US local $0.0085 + Media Streams $0.0044](https://www.twilio.com/en-us/voice/pricing/us) | $0.0184: [Twilio outbound US local $0.014 + Media Streams $0.0044](https://www.twilio.com/en-us/voice/pricing/us) |
 | Runtime | not priced (self-hosted compute is not counted) | $0.01: [LiveKit Cloud agent session, beyond included minutes](https://livekit.com/pricing) | $0.01: [LiveKit Cloud agent session](https://livekit.com/pricing) |
-| **Total per minute (estimate)** | **$0.017** | **$0.050** | **$0.116** |
+| **Total per minute (estimate)** | **$0.018** | **$0.055** | **$0.132** |
 
 Arithmetic: language model = 3,000 x input price per token + 175 x output price
 per token; text-to-speech = 600 characters x price per character; speech-to-text
 = hourly price / 60; telephony lines are the per-minute carrier rates as
 displayed. Low uses low-priced streaming components from vendors tabled in this
-study, not the cheapest listed for every line, and no runtime charge. Mid uses
-common list-price components with LiveKit Cloud's $0.01/min agent session fee as
-the runtime, and a Twilio Elastic SIP trunk into LiveKit (Media Streams is for a
-WebSocket runtime such as Pipecat; do not mix the two). High uses higher-priced
-components: Azure real-time speech-to-text, OpenAI gpt-6.3-astra, ElevenLabs
-Eleven v4 at list price and Twilio Elastic SIP Trunking termination. Deepgram Nova-3's promotional price
+study, not the cheapest listed for every line, and no runtime charge. Mid uses common list-price components with LiveKit
+Cloud's $0.01/min agent session fee as the runtime. High uses higher-priced
+components: Azure real-time speech-to-text, OpenAI gpt-6-astra, ElevenLabs
+Eleven v4 at list price and Twilio outbound. Deepgram Nova-3's promotional price
 is left out on purpose. The ElevenLabs v4 promotion seen on September 30 has
 ended, and the [pricing page](https://elevenlabs.io/pricing/api) now shows only
 the list price.
 
-Language model lines rise in price from Low to High (gpt-6-luna, gpt-6.1-terra, gpt-6.3-astra). The Mid text-to-speech line prices the Flash v2.5 / Turbo row of ElevenLabs's API pricing page; its models page now presents Eleven v4 Turbo (about 100 ms) as the real-time model. OpenAI's [pricing page](https://developers.openai.com/api/docs/pricing) leads with gpt-6.3-astra ($8 / $40); gpt-6-astra remains on its [model page](https://developers.openai.com/api/docs/models/gpt-6-astra) at $10 / $50. The mid telephony line is a SIP trunk, not Media Streams: a LiveKit Cloud agent that takes PSTN calls through Twilio Elastic SIP Trunking pays the origination rate, not Programmable Voice plus a WebSocket stream.
+The mid language model line now uses OpenAI's `gpt-6-luna` ($0.10 input / $0.50 output per 1M tokens), the replacement named on OpenAI's [deprecations page](https://developers.openai.com/api/docs/deprecations) for `gpt-4.1-mini-2025-04-14` ahead of its January 14, 2027 shutdown.
 
-Two Low lines changed on December 7, 2026. The speech-to-text line moved from AssemblyAI Universal-Streaming English ($0.15/hr, $0.0025/min), which is no longer on AssemblyAI's pricing page and is deprecated, to AssemblyAI-STT-3.7-Realtime ($0.30/hr), which AssemblyAI lists as generally available with no retirement date. AssemblyAI's [model reference](https://www.assemblyai.com/llms/models.md) says that model is not a voice agent model and names AssemblyAI-STT-3.7-Realtime-Agent ($0.45/hr, $0.0075/min) as its voice-agent default; with the Agent model the Low total would be about $0.020. The December 15, 2026 update moved the Low language model to gpt-6-luna, the Mid language model to gpt-6.1-terra, the High language model to gpt-6.3-astra, and the telephony lines to SIP trunks (Plivo Zentrunk inbound for Low; Twilio Elastic SIP Trunking for Mid and High). Twilio's Elastic SIP Trunking page (current as of October 2026) lists origination local at $0.0045/min and toll-free at $0.0180/min.
+Two Low lines changed on December 7, 2026. The speech-to-text line moved from AssemblyAI Universal-Streaming English ($0.15/hr, $0.0025/min), which is no longer on AssemblyAI's pricing page and is deprecated, to AssemblyAI-STT-3.7-Realtime ($0.30/hr), which AssemblyAI lists as generally available with no retirement date. AssemblyAI's [model reference](https://www.assemblyai.com/llms/models.md) says that model is not a voice agent model and names AssemblyAI-STT-3.7-Realtime-Agent ($0.45/hr, $0.0075/min) as its voice-agent default; with the Agent model the Low total would be about $0.021. The Groq line rose because GroqCloud's gpt-oss-120b is now $0.33 input and $0.71 output per 1M tokens, up from $0.15 and $0.60 on September 30; the pages do not say when it changed.
 
 ### Speech-to-speech APIs
 
@@ -167,7 +164,7 @@ Audio-token or per-minute pricing.
 
 **Range.** $0.02 to $0.096 per minute for the audio itself; the $0.02 low end is
 PolyAI's connected-minute price, which leaves out its text tokens. These leave out
-telephony (add about $0.0028 to $0.010/min from the SIP trunk lines above),
+telephony (add about $0.0032 to $0.0184/min from the carrier lines above),
 backend model and tool calls, and conversation context: OpenAI and Google both
 state that the conversation is re-billed on each turn, so long sessions cost
 more per minute than the floor. The derived rows assume both sides speak for the
@@ -177,8 +174,8 @@ so none is derived.
 
 **Why real bills run higher.** The language model reads the conversation again
 on every turn. If the cascade above re-sent ten times as many input tokens
-(output unchanged), its three language model lines would go from $0.00039,
-$0.00388 and $0.031 to $0.00309, $0.0309 and $0.247 per minute (estimate).
+(output unchanged), its three language model lines would go from $0.0011,
+$0.00039 and $0.03875 to $0.0100, $0.00309 and $0.30875 per minute (estimate).
 Telephony, recording, concurrency, minimum billing increments and add-ons come
 on top. Builders report the same gap between headline price and invoice in
 [Cost: headline price versus the invoice](common-problems.md#5-cost-headline-price-versus-the-invoice).
@@ -462,7 +459,7 @@ confirmed on a vendor page, the bullet says what was scheduled.
 
 ### Upcoming dates
 
-Dates to plan around, sorted by day. Rows dated before December 15, 2026 have passed; they stay listed so you can check that each change landed before you rely on the old name.
+Dates to plan around, sorted by day. All were still ahead on December 7, 2026.
 
 | Date | What changes | Source |
 | --- | --- | --- |
@@ -530,7 +527,7 @@ enterprise contact center suites.
 | Product | What it is | Price (headline) | Open source | MCP server |
 | --- | --- | --- | --- | --- |
 | [Vapi](https://docs.vapi.ai/quickstart/introduction) | Hosted platform where you pick the speech, language model and phone providers for each agent. | [$0.05/min hosting fee; provider costs extra](https://vapi.ai/pricing) | No | [Official, hosted](https://github.com/VapiAI/mcp-server) |
-| [Retell AI](https://docs.retellai.com/general/introduction) | Hosted platform for voice and chat agents, with built-in phone numbers, tools and call analytics. | [$0.07-$0.44/min; telephony $0.015/min on Retell numbers](https://www.retellai.com/pricing) | No | [Official, hosted](https://docs.retellai.com/get-started/mcp-server) |
+| [Retell AI](https://docs.retellai.com/general/introduction) | Hosted platform for voice and chat agents, with built-in phone numbers, tools and call analytics. | [$0.07-$0.31/min; telephony $0.015/min on Retell numbers](https://www.retellai.com/pricing) | No | [Official, hosted](https://docs.retellai.com/get-started/mcp-server) |
 | [Bland AI](https://docs.bland.ai/welcome-to-bland) | Hosted platform with one per-minute rate that covers the language model, speech-to-text and text-to-speech. | [$0.14/min Start, $0.12/min Build; telephony extra](https://www.bland.ai/pricing) | No | [Official, hosted](https://docs.bland.ai/integrations/mcp/overview) |
 | [Synthflow](https://docs.synthflow.ai/getting-started) | Hosted phone agent platform with an agent editor, an API and contact center links, sold on annual contracts. | [Sales only; annual enterprise agreements, no published price](https://synthflow.ai/pricing) | No | [Official, hosted](https://docs.synthflow.ai/mcp-server) |
 | [ElevenAgents (ElevenLabs Agents)](https://elevenlabs.io/docs/eleven-agents/overview) | ElevenLabs' hosted platform for voice, chat and text agents, built on its own speech models; Realtime models added Oct 19, 2026 (section B). | [Plans $0 to $990/month; extra minutes $0.080/min](https://elevenlabs.io/pricing/agents) | No | [Official, hosted](https://elevenlabs.io/mcp) |
@@ -656,8 +653,6 @@ still talking.
 | [Rev AI streaming speech-to-text](https://docs.rev.ai/api/streaming/) | Rev AI speech-to-text API with streaming over a WebSocket, plus the Reverb model. | [Reverb $0.20/hour (English); $0.30/hour foreign language](https://www.rev.ai/pricing) | No | Not checked |
 | [Sarvam Saaras](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview) | Speech-to-text for 22 Indian languages plus English, with streaming and batch endpoints. | [30.00 INR/hour for real-time, streaming and batch](https://www.sarvam.ai/api-pricing) | No | Not checked |
 
-**Also priced but not tabled (December 15, 2026).** Google lists `gemini-transcribe-live-1`, a streaming speech-to-text model on the Live API that takes 8 kHz or 16 kHz PCM, at $2.50 per 1M audio input tokens and $15 per 1M text output tokens, which Google estimates at about $0.0038 plus $0.0026, or about $0.0064 a minute ([pricing](https://ai.google.dev/gemini-api/docs/pricing)). Telnyx bundles speech-to-text and text-to-speech into its $0.05/min Conversation Relay voice engine rather than selling them per stage ([Telnyx](https://telnyx.com/pricing/voice-ai)), so it appears with the managed platforms above, not in the stage tables.
-
 ### Cloud provider speech-to-text
 
 | Product | What it is | Price (headline) | Open source | MCP server |
@@ -775,7 +770,7 @@ agent.
 
 | Product | What it is | Price (headline) | Open source | MCP server |
 | --- | --- | --- | --- | --- |
-| [Twilio Elastic SIP Trunking](https://www.twilio.com/docs/sip-trunking) | Twilio SIP trunking that connects a PBX, SBC or SIP app to the phone network. | [US termination $0.0100/min (48 states); origination local $0.0045/min](https://www.twilio.com/en-us/sip-trunking/pricing/us) | No | [Docs only](https://www.twilio.com/docs/ai/mcp) |
+| [Twilio Elastic SIP Trunking](https://www.twilio.com/docs/sip-trunking) | Twilio SIP trunking that connects a PBX, SBC or SIP app to the phone network. | [US termination $0.0100/min (48 states); origination local $0.0034/min](https://www.twilio.com/en-us/sip-trunking/pricing/us) | No | [Docs only](https://www.twilio.com/docs/ai/mcp) |
 | [Telnyx SIP Trunking (Elastic SIP)](https://developers.telnyx.com/docs/voice/sip-trunking/get-started) | SIP trunks on Telnyx's network, with per-minute rates, inbound channels and numbers. | [Outbound local from $0.005/min; inbound local from $0.0032/min](https://telnyx.com/pricing/elastic-sip) | No | [Official, hosted](https://developers.telnyx.com/docs/development/mcp/remote-mcp) |
 | [Plivo Zentrunk (SIP Trunking)](https://plivo.com/docs/sip-trunking/concepts/technical-specifications) | Plivo cloud SIP trunking that connects a PBX or SIP-based agent platform to the phone network. | [US outbound local from $0.0046/min; inbound local $0.0028/min](https://www.plivo.com/sip-trunking/pricing/us/) | No | [Docs only](https://www.plivo.com/docs/faq/developer-tools/mcp-server) |
 | [Bandwidth SIP Trunking](https://dev.bandwidth.com/docs/voice/sip-trunking/sip-getting-started) | SIP trunking on Bandwidth's own network, with pricing by quote. | [Sales only](https://www.bandwidth.com/pricing/) | No | [Official, local](https://github.com/Bandwidth/mcp-server) |
@@ -882,10 +877,10 @@ inference hosts, priced per million tokens and not per minute.
 
 | Product | What it is | Price (headline) | Open source | MCP server |
 | --- | --- | --- | --- | --- |
-| [OpenAI GPT-6 family](https://developers.openai.com/api/docs/models) | OpenAI's GPT-6 text models; gpt-6-luna is the lowest-priced tier. | [gpt-6-luna $0.10 in / $0.50 out; gpt-6.2-sol $2.00 / $10.00; gpt-6.3-astra $8.00 / $40.00 per 1M tokens](https://developers.openai.com/api/docs/pricing) | No | [Docs only](https://developers.openai.com/learn/docs-mcp) |
-| [OpenAI earlier small tiers](https://developers.openai.com/api/docs/models) | Older and smaller OpenAI text models that voice platforms still list; gpt-5 and gpt-5-nano shut down Dec 11, 2026 (Past table on the deprecations page). | [gpt-4.1-mini $0.40 / $1.60 per 1M tokens (shuts down Jan 14, 2027); gpt-5-nano $0.05 / $0.40 was the prior headline](https://developers.openai.com/api/docs/pricing) | No | [Docs only](https://developers.openai.com/learn/docs-mcp) |
+| [OpenAI GPT-6 family](https://developers.openai.com/api/docs/models) | OpenAI's GPT-6 text models; gpt-6-luna is the lowest-priced tier. | [gpt-6-luna $0.10 in / $0.50 out; gpt-6.1-sol $2.00 / $10.00 per 1M tokens](https://developers.openai.com/api/docs/pricing) | No | [Docs only](https://developers.openai.com/learn/docs-mcp) |
+| [OpenAI earlier small tiers](https://developers.openai.com/api/docs/models) | Older and smaller OpenAI text models that voice platforms still list; several snapshots shut down between Dec 11, 2026 and Apr 1, 2027 (see upcoming dates). | [gpt-5-nano $0.05 in / $0.40 out; gpt-4.1-mini $0.40 / $1.60 per 1M tokens](https://developers.openai.com/api/docs/pricing) | No | [Docs only](https://developers.openai.com/learn/docs-mcp) |
 | [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | Anthropic's lowest-priced current Claude model, launched Oct 7, 2026. Thinking is on by default, sampling parameters must be omitted, and the same text counts as about 30% more tokens than on Haiku 4.5, which is still listed as Active ($1 / $5). | [$0.10 / MTok input, $0.50 / MTok output for prompts up to 100,000 tokens; $0.50 / $2.50 above](https://platform.claude.com/docs/en/about-claude/pricing) | No | None found |
-| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) | Anthropic's mid-tier Claude model; Opus 5.5 and Fable 5.2 prices are given for reference. | [Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10](https://platform.claude.com/docs/en/about-claude/pricing) | No | None found |
+| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-claude/models/overview) | Anthropic's mid-tier Claude model; Opus 5.5 and Fable 5.1 prices are given for reference. | [Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10](https://platform.claude.com/docs/en/about-claude/pricing) | No | None found |
 | [Gemini Flash-Lite](https://ai.google.dev/gemini-api/docs/models) | Google's low-cost Gemini 3 models for high-volume tasks, with a long context window. | [gemini-3.5-flash-lite $0.30 input / $2.50 output per 1M tokens](https://ai.google.dev/gemini-api/docs/pricing) | No | [Docs only](https://developers.google.com/knowledge/mcp) (vendor-wide) |
 | [Gemini 3.x Flash and Pro](https://ai.google.dev/gemini-api/docs/models) | Google's larger Gemini 3 Flash models, plus a Preview Pro model; Flash prices step up Jan 1, 2027. 3.7 Flash and 3.5 Flash were deprecated on Oct 8, 2026. | [gemini-3.8-flash $0.75 in / $3.75 out per 1M tokens through Dec 31, 2026](https://ai.google.dev/gemini-api/docs/pricing) | No | [Docs only](https://developers.google.com/knowledge/mcp) (vendor-wide) |
 | [Grok text models](https://docs.x.ai/developers/models) | xAI's Grok text models on an OpenAI-compatible API. | [grok-4.3 $1.25 input / $2.50 output per 1M tokens](https://docs.x.ai/developers/pricing) | No | [Docs only](https://docs.x.ai/developers/docs-mcp) |

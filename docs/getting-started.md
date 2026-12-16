@@ -14,7 +14,7 @@ experience needed. If a word is new, check the [glossary](glossary.md).
 
 ## How a voice agent works
 
-![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](../assets/diagrams/voice-agent-anatomy.svg)
+![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](../assets/diagrams/voice-agent-anatomy.svg)
 
 Every voice agent does three jobs, over and over, many times a minute:
 
@@ -31,7 +31,7 @@ mumble, change their minds and interrupt.
 
 ## Pick a starting path
 
-![Cascade passes text between recognition, a language model and synthesis. Speech-to-speech uses one realtime model. Delegated passes work from a speech interface to an existing text workflow.](../assets/diagrams/speech-architectures.svg)
+![Three ways to build the voice loop: a cascade of speech-to-text, a language model and text-to-speech; a single speech-to-speech model; and a hybrid with a speech model in front of an existing text workflow.](../assets/diagrams/speech-architectures.svg)
 
 There are three common ways in. None is "the best"; they trade speed of setup
 against control.
@@ -40,9 +40,7 @@ against control.
 | --- | --- | --- | --- |
 | **Managed platform** (Vapi, Retell, ElevenAgents, Bland and others) | You want a working phone agent fast, or you don't want to run servers | Minutes to an hour, often without code | A per-minute platform fee, and less control over each stage |
 | **Open-source framework** (LiveKit Agents, Pipecat) | You're a developer who wants to pick every component, self-host, or tune latency and cost | An hour or two with a quickstart | You run and scale the agent yourself (or pay for their cloud) |
-| **Speech-to-speech API** (OpenAI Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
-
-The times are rough guesses for a developer following each vendor's quickstart, not measurements.
+| **Speech-to-speech API** (OpenAI GPT-Live or Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
 
 Not sure? Start with a managed platform to learn what a good call feels like.
 Move to a framework when you hit a wall on cost, control or latency. Both
@@ -79,13 +77,12 @@ this page links to them instead of copying commands.
 Using a coding agent? Install the vendor skills first so it follows current APIs:
 `voice-livekit` or `voice-pipecat` from this repo's [marketplace](usage.md), or
 straight from [LiveKit](https://github.com/livekit/agent-skills) and
-[Pipecat](https://github.com/pipecat-ai/skills). For the other paths, `voice-elevenlabs`
-and `voice-cartesia` cover managed agents, `voice-twilio` covers phone numbers and
-TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog](catalog.md)).
+[Pipecat](https://github.com/pipecat-ai/skills).
 
 **Speech-to-speech API**
 
 1. Read the provider guide:
+   [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) ·
    [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime) ·
    [OpenAI voice agents](https://developers.openai.com/api/docs/guides/voice-agents) ·
    [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api).
@@ -93,13 +90,9 @@ TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog
    your server issues. Never put a real key in front-end code. The
    [security skill](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) covers this.
 
-[OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) is a
-Delegated design: it listens and speaks at once but leaves reasoning and tools to
-a backend you choose, so use it when an existing text workflow should do that work.
-
 ## Put it on a phone number
 
-![A phone call reaches a provider and takes one of three media routes: provider speech with text over WebSocket, raw audio over WebSocket, or SIP and RTP. Call control uses a separate API and webhook path.](../assets/diagrams/phone-call-path.svg)
+![How a phone call reaches your agent: the phone network, a telephony provider, then one of three routes with more or less control, plus a separate call-control path.](../assets/diagrams/phone-call-path.svg)
 
 - **Managed platforms** sell or import phone numbers directly. Click, pick a
   number, attach your agent.
@@ -110,7 +103,7 @@ a backend you choose, so use it when an existing text workflow should do that wo
   With [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay),
   Twilio handles speech and your code only sees text.
 
-Phone audio is usually sampled at 8 kHz (about a 300–3,400 Hz band), so recognition that worked in the browser can
+Phone audio is usually narrowband (8 kHz), so recognition that worked in the browser can
 get worse on a real call. Test on real phone calls early.
 
 Calling people (outbound) is where most legal rules bite: consent, AI disclosure,
@@ -171,7 +164,7 @@ When you're ready to automate these checks, use
 
 ## What good feels like
 
-![Illustrative phone reply budget with 80 ms on each phone leg and 500 ms to confirm the turn end. Playback starts at 1,460 ms and useful words arrive at 1,520 ms after the caller stops.](../assets/diagrams/latency-budget.svg)
+![An illustrative timeline of one reply: the caller stops talking at 0 ms, the turn is committed at 260 ms, the first phrase is ready at 720 ms, playback starts at 1,060 ms and useful words are heard at 1,120 ms.](../assets/diagrams/latency-budget.svg)
 
 Speed is the thing people notice first. Some reference points:
 
@@ -204,16 +197,14 @@ covers the waiting.
 Expect roughly $0.05 to $0.14 a minute on a managed platform, before the phone
 line. That is what one independent test measured from five platforms' own billing
 on short test calls, with the carrier leg left out
-([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). The low end is per
-billed minute: a platform that bills whole minutes charged 60 seconds for a call of about
-44 seconds, closer to $0.07 a minute of talk. Advertised
+([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). Advertised
 prices usually cover one layer, and speech, the model, the voice and the phone
 line can be billed separately. Before you promise anyone a price, run your own
 numbers with the [cost estimation skill](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md).
 
 ## Where next
 
-![Four levels with the skills for each: make a talking demo, give it a task, own the speech pipeline and run real calls.](../assets/diagrams/learning-path.svg)
+![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-data-capture, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](../assets/diagrams/learning-path.svg)
 
 - **Ideas for what to build, and what's hard:** [what to build](what-to-build.md)
 - **Every provider, compared:** [provider landscape](landscape.md)

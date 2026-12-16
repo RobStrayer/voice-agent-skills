@@ -60,7 +60,7 @@ Do not use the last spoken sentence as the transaction ledger.
 
 ## Decide what interruption can cancel
 
-![A correction interrupts reply R4 while booking B7 remains pending. Reconcile the late Tuesday commitment before applying Thursday’s change.](../assets/interrupted-action.svg)
+![Timeline with playback, booking API and turn-controller lanes: a caller correction stops the old spoken reply, but the original booking action keeps running and is recorded separately from the new intent until its result arrives.](../assets/interrupted-action.svg)
 
 [Editable diagram](../assets/interrupted-action.svg). This is a conceptual
 application sequence, not a provider event specification.

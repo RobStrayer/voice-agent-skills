@@ -79,7 +79,6 @@ Run each field's fixtures across these conditions, and record the condition with
 | PH-12 | A filler or a homophone between digits: "four one five um five five five zero one two three", or "for" for "four" | The word breaks the run, so the support check fails and the flow re-asks (script) |
 | PH-13 | The model proposes a value one digit shorter than what the caller said | Fails an exact-match check, nothing is written, and the flow re-asks (script: `--exact`) |
 | PH-14 | A number word, or a "double" with no digit after it, at either end of the answer: "four one five five five five zero one two three twenty", "four one five five five five zero one two double" | The support check fails, with or without `--exact`, and the flow asks for the digits one at a time (script) |
-| PH-15 | A negated answer: "don't use four one five five five five zero one two three" or "no, four one five..." | Fails the support check with or without `--exact`, nothing is written, and the flow asks again (script: `readback.py --selftest`) |
 
 ### Email (EM)
 

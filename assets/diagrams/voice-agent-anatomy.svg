@@ -1,73 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 567" width="480" height="567" role="img" aria-labelledby="t d">
-  <title id="t">One turn of a booking call</title>
-  <desc id="d">The agent detects speech, transcribes Tuesday at ten, waits for the turn end, verifies the saved calendar slot and streams its reply. It keeps listening for corrections.</desc>
-  <style>
-    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
-    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
-    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
-    .bg{fill:var(--bg);stroke:var(--line)}
-    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-    .h1{font-size:22px;font-weight:700}
-    .sub,.muted{fill:var(--ink2)}
-    .h2{font-size:17px;font-weight:600}
-    .eyebrow{font-weight:700;letter-spacing:1px}
-    .acc{fill:var(--accent)}
-    .accent{fill:var(--accent-t);stroke:var(--accent)}
-    .warn{fill:var(--warn-t);stroke:var(--warn)}
-    .warning{fill:var(--warn)}
-    .pending{stroke-dasharray:5 4}
-    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
-    .arrow,.control,.interrupt,.icon{stroke-width:2}
-    .control,.interrupt{stroke-dasharray:5 4}
-    .interrupt{stroke:var(--warn)}
-    .rule{stroke:var(--line);stroke-width:1.5}
-    .tip{fill:var(--ink2)}
-    .warn-tip{fill:var(--warn)}
-  </style>
-  <defs>
-    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
-      <path d="M0 0L6 3L0 6Z" class="tip"/>
-    </marker>
-  </defs>
-  <rect x="0.5" y="0.5" width="479" height="566" rx="16" class="bg"/>
-  <text x="24" y="44" class="h1">One turn of a booking call</text>
-  <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Follow the caller’s audio, the calendar update</tspan>
-    <tspan x="24" dy="20">and the spoken reply.</tspan>
-  </text>
-  <rect x="24" y="108" width="432" height="111" rx="12" class="card"/>
-  <text x="38" y="134" class="eyebrow">LISTEN</text>
-  <text x="38" y="159" class="h2">“Tuesday at ten.”</text>
-  <text x="38" y="180" class="muted">
-    <tspan x="38" dy="0">Detect speech, transcribe the words and wait</tspan>
-    <tspan x="38" dy="20">for the caller to finish.</tspan>
-  </text>
-  <g transform="translate(410 121)">
-  <path d="M0 6v8 M6 2v16 M12 0v20 M18 4v12 M24 7v6" class="icon"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 458" role="img" aria-labelledby="voice-agent-anatomy-title voice-agent-anatomy-desc">
+<title id="voice-agent-anatomy-title">One turn of a booking call</title>
+<desc id="voice-agent-anatomy-desc">The agent detects the end of the caller’s turn, transcribes the request, checks the booking with a tool and streams a spoken reply that the caller can interrupt.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00;--warn-t:#fff8c5}
+@media(prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922;--warn-t:#2e2508}}
+text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:27px;font-weight:700}.caption{font-size:16px;fill:var(--ink2)}
+.label{font-size:14px;letter-spacing:1.1px;font-weight:700}.bold{font-weight:600}
+.panel{fill:var(--card);stroke:var(--line)}
+.icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.route{fill:none;stroke:var(--ink2);stroke-width:2;marker-end:url(#arrow)}
+.listen{fill:var(--listen)}.think{fill:var(--think)}.speak{fill:var(--speak)}
+.stage{font-size:19px;font-weight:700}
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path fill="var(--ink2)" d="M0 0L10 5L0 10Z"/></marker>
+  <g id="stage">
+    <rect class="panel" width="244" height="222" rx="14"/>
+    <path d="M20 110H224" stroke="var(--line)"/>
   </g>
-  <path d="M67 221 V251" class="arrow" marker-end="url(#head)"/>
-  <text x="86" y="241" class="muted">Confirmed caller turn</text>
-  <rect x="24" y="254" width="432" height="111" rx="12" class="card accent"/>
-  <text x="38" y="280" class="eyebrow acc">THINK</text>
-  <text x="38" y="305" class="h2">Book the slot</text>
-  <text x="38" y="326" class="muted">
-    <tspan x="38" dy="0">Match the time to the offer. Call the calendar</tspan>
-    <tspan x="38" dy="20">and verify that it saved.</tspan>
-  </text>
-  <g transform="translate(410 267)">
-  <path d="M1 4h22v16H1z M6 1v6 M18 1v6 M1 9h22 M8 14l3 3 5-5" class="icon"/>
+</defs>
+<rect x=".5" y=".5" width="879" height="457" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+<text class="title" x="32" y="44">One turn of a booking call</text>
+<text class="caption" x="32" y="72">The caller accepts a time. Follow the audio, the calendar update and the spoken reply.</text>
+
+<g transform="translate(32 98)">
+  <use href="#stage"/>
+  <rect class="listen" x="12" y="-2" width="220" height="5" rx="2.5"/>
+  <circle cx="40" cy="39" r="22" fill="var(--listen-t)"/>
+  <g class="icon" color="var(--listen)" transform="translate(40 39)">
+    <rect x="-4" y="-11" width="8" height="14" rx="4"/><path d="M-8-1a8 8 0 0 0 16 0M0 7v4M-4 11h8"/>
   </g>
-  <path d="M67 367 V397" class="arrow" marker-end="url(#head)"/>
-  <text x="86" y="387" class="muted">Saved appointment</text>
-  <rect x="24" y="400" width="432" height="111" rx="12" class="card"/>
-  <text x="38" y="426" class="eyebrow">SPEAK</text>
-  <text x="38" y="451" class="h2">“You’re booked…”</text>
-  <text x="38" y="472" class="muted">
-    <tspan x="38" dy="0">Read the time back and stream the spoken</tspan>
-    <tspan x="38" dy="20">reply.</tspan>
-  </text>
-  <g transform="translate(410 413)">
-  <path d="M0 7h5l7-5v16l-7-5H0z M16 6q5 4 0 8 M20 3q8 7 0 14" class="icon"/>
+  <text class="label listen" x="76" y="44">01  LISTEN</text>
+  <text class="stage" x="20" y="90">“Tuesday at ten.”</text>
+  <text class="caption" x="20" y="142">Detect speech.</text>
+  <text class="caption" x="20" y="171">Transcribe the words.</text>
+  <text class="caption" x="20" y="200">Wait for the turn to end.</text>
+</g>
+<path class="route" d="M282 209H312"/>
+<g transform="translate(318 98)">
+  <use href="#stage"/>
+  <rect class="think" x="12" y="-2" width="220" height="5" rx="2.5"/>
+  <circle cx="40" cy="39" r="22" fill="var(--think-t)"/>
+  <g class="icon" color="var(--think)" transform="translate(40 39)">
+    <rect x="-10" y="-9" width="20" height="19" rx="3"/><path d="M-5-12v6m10-6v6M-10-3h20M-4 3l3 3 6-6"/>
   </g>
-  <text x="24" y="538" class="muted">Keep listening for the next turn or a correction.</text>
+  <text class="label think" x="76" y="44">02  THINK</text>
+  <text class="stage" x="20" y="90">Book the slot</text>
+  <text class="caption" x="20" y="142">Match the time to the offer.</text>
+  <text class="caption" x="20" y="171">Call the calendar tool.</text>
+  <text class="caption" x="20" y="200">Check that it saved.</text>
+</g>
+<path class="route" d="M568 209H598"/>
+<g transform="translate(604 98)">
+  <use href="#stage"/>
+  <rect class="speak" x="12" y="-2" width="220" height="5" rx="2.5"/>
+  <circle cx="40" cy="39" r="22" fill="var(--speak-t)"/>
+  <path class="icon" color="var(--speak)" transform="translate(40 39)" d="M-11-4h5l6-5V9L-6 4h-5ZM5-5Q10 0 5 5M9-9Q17 0 9 9"/>
+  <text class="label speak" x="76" y="44">03  SPEAK</text>
+  <text class="stage" x="20" y="90">“You’re booked…”</text>
+  <text class="caption" x="20" y="142">Read the time back.</text>
+  <text class="caption" x="20" y="171">Turn text into speech.</text>
+  <text class="caption" x="20" y="200">Stream audio to the caller.</text>
+</g>
+<path class="route" d="M726 321V351H154V325"/>
+<rect x="314" y="332" width="252" height="36" fill="var(--bg)"/>
+<text class="caption" x="440" y="356" text-anchor="middle">Listen for the next turn</text>
+<rect x="32" y="380" width="816" height="54" rx="10" fill="var(--warn-t)"/>
+<text class="bold" x="52" y="413" style="fill:var(--warn)">If the caller interrupts, stop playback and listen for the correction.</text>
 </svg>

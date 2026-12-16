@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Call Reliability"
-  short_description: "Fix dropped, silent and failed calls"
-  default_prompt: "Trace why these calls dropped or went silent and give me the retry and fallback rule for each failure."

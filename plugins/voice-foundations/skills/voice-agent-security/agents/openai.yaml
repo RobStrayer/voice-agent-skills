@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Agent Security"
-  short_description: "Lock down tokens, webhooks and tools"
-  default_prompt: "Review this voice agent for leaked keys, unsigned webhooks and tools a caller could abuse, starting with the riskiest."

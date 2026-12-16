@@ -9,11 +9,3 @@ Thumbs.db
 *.log
 node_modules/
 _site/
-
-# Call data stays out of git: exports, recordings and transcripts
-exports/
-recordings/
-transcripts/
-*.wav
-*.mp3
-*.ulaw

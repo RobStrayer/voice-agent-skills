@@ -6,25 +6,6 @@ license: MIT
 
 # Voice speech pipeline
 
-## First 10 minutes
-
-1. Establish the input channel, languages, acoustic conditions, required entities, output voice and player or carrier format.
-2. Find the first boundary where the evidence diverges, from captured audio to playback; not every wrong answer is a recognition error.
-3. Sort transcript events into provisional, final for a segment, and evidence for turn completion.
-4. Write down the speech output contract: streaming or complete text, phrase boundaries, pronunciation, codec and rate, cancellation.
-5. Compare candidates on representative task audio, change the demonstrated cause, and rerun the same case.
-
-Example prompt:
-
-> Callers' order numbers come back wrong in the transcript. Use voice-speech-pipeline to find where the digits change and what to test.
-
-| Default | What this skill says |
-| --- | --- |
-| Voice | Keep an accepted voice or persona unless the user asks to reconsider it |
-| Phone output | Ask the TTS provider for the call's own format when offered (for example ElevenLabs `ulaw_8000`) |
-| AssemblyAI | Set `speech_model` explicitly; the model page recommends `assemblyai-stt-3-7-realtime-agent` for voice agents |
-| Language support | A language claim needs the exact model, mode, region and voice |
-
 Use the [speech pipeline guide](references/speech-pipeline-guide.md) when choosing
 STT/TTS components or diagnosing incorrect words, unstable transcripts, delayed
 speech, or poor pronunciation. It includes decision criteria, streaming contracts,

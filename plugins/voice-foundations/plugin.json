@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "voice-foundations",
-  "version": "1.6.0",
+  "version": "1.5.1",
   "description": "Thirteen provider-neutral skills for building, debugging and reviewing AI voice agents: stack selection, turn taking, conversation design, speech pipeline, audio frontends, latency, media debugging, call reliability, data capture, evaluation, cost, phone compliance and security.",
   "author": {
     "name": "Rob Strayer",
@@ -45,7 +45,7 @@
         "logo": "./assets/logo.svg"
       },
       "publication": {
-        "release_notes": "Version 1.6.0 fixes the December 15 review findings: a pre-dial compliance gate, safer read-back of spoken numbers, per-call billing in the cost estimator, a booking starter and quickstart, SIP and transfer notes, corrected prices, and an errata page for the provider copies."
+        "release_notes": "Version 1.5.1 reorganizes the README and website, clarifies the stack decision chart and links each troubleshooting topic directly. The thirteen installed skills are unchanged."
       }
     }
   }

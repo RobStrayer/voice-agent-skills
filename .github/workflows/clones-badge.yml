@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: badges
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.gate.outputs.run == 'true'
         with:
@@ -102,10 +102,6 @@ jobs:
           PY
       - name: Commit and push updated badge data
         if: steps.gate.outputs.run == 'true'
-        env:
-          # The push credential is exposed to this step only; checkout no longer keeps it.
-          PUSH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           if git diff --quiet -- clones.json clones-history.json clones.svg; then
             echo "No clone count changes."
@@ -115,7 +111,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add clones.json clones-history.json clones.svg
           git commit -m "Update cumulative clone count"
-          auth=$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)
-          echo "::add-mask::$auth"
-          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" \
-            push "https://github.com/$GITHUB_REPOSITORY.git" HEAD:badges
+          git push origin HEAD:badges

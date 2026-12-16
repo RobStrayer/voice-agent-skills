@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Cost Estimation"
-  short_description: "Price a minute and a month of calls"
-  default_prompt: "Estimate the per-minute and monthly cost of this voice stack with the bundled estimator."

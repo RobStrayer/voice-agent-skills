@@ -1,98 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 855" width="480" height="855" role="img" aria-labelledby="t d">
-  <title id="t">Listen, commit, respond, yield</title>
-  <desc id="d">Listening moves to Candidate end when speech stops. If speech resumes, return to Listening. A committed turn moves to Responding, which returns to Listening when the reply ends. An eligible interruption moves to Yielding. When the caller interrupts: 1 Invalidate the reply ID (drop late chunks); 2 Stop playback and flush queued audio; 3 Close the speech stream; 4 Cancel the reply; 5 Trim history to what was heard. Use ConversationRelay’s utteranceUntilInterrupt when available. Return to Listening when output stops. After a false alarm, resume only if the response is still valid and playback recovery is safe. A separate action ledger persists independently.</desc>
-  <style>
-    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
-    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
-    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
-    .bg{fill:var(--bg);stroke:var(--line)}
-    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-    .h1{font-size:22px;font-weight:700}
-    .sub,.muted{fill:var(--ink2)}
-    .h2{font-size:17px;font-weight:600}
-    .eyebrow{font-weight:700;letter-spacing:1px}
-    .acc{fill:var(--accent)}
-    .accent{fill:var(--accent-t);stroke:var(--accent)}
-    .warn{fill:var(--warn-t);stroke:var(--warn)}
-    .warning{fill:var(--warn)}
-    .pending{stroke-dasharray:5 4}
-    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
-    .arrow,.control,.interrupt,.icon{stroke-width:2}
-    .control,.interrupt{stroke-dasharray:5 4}
-    .interrupt{stroke:var(--warn)}
-    .rule{stroke:var(--line);stroke-width:1.5}
-    .tip{fill:var(--ink2)}
-    .warn-tip{fill:var(--warn)}
-  </style>
-  <defs>
-    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
-      <path d="M0 0L6 3L0 6Z" class="tip"/>
-    </marker>
-    <marker id="warn-head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
-      <path d="M0 0L6 3L0 6Z" class="warn-tip"/>
-    </marker>
-  </defs>
-  <rect x="0.5" y="0.5" width="479" height="854" rx="16" class="bg"/>
-  <text x="24" y="44" class="h1">Listen, commit, respond, yield</text>
-  <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">One turn controller commits</tspan>
-    <tspan x="24" dy="20">turns and releases output.</tspan>
-  </text>
-  <rect x="63" y="108" width="169" height="48" rx="24.0" class="state"/>
-  <text x="147.5" y="137" class="h2" text-anchor="middle">Listening</text>
-  <rect x="63" y="209" width="169" height="48" rx="24.0" class="state"/>
-  <text x="147.5" y="238" class="h2" text-anchor="middle">Candidate end</text>
-  <rect x="63" y="310" width="169" height="48" rx="24.0" class="state accent"/>
-  <text x="147.5" y="339" class="h2" text-anchor="middle">Responding</text>
-  <rect x="63" y="411" width="169" height="48" rx="24.0" class="state"/>
-  <text x="147.5" y="440" class="h2" text-anchor="middle">Yielding</text>
-  <path d="M147 158 V204" class="arrow" marker-end="url(#head)"/>
-  <text x="163" y="185" class="muted">Speech stops</text>
-  <path d="M147 259 V305" class="arrow" marker-end="url(#head)"/>
-  <text x="163" y="286" class="muted">Turn committed</text>
-  <path d="M147 360 V406" class="interrupt" marker-end="url(#warn-head)"/>
-  <text x="163" y="387" class="warning">Eligible interruption</text>
-  <path d="M234 233 H267 V127 H237" class="arrow" marker-end="url(#head)"/>
-  <text x="275" y="189" class="muted">Caller resumes</text>
-  <path d="M234 334 H340 V144 H237" class="arrow" marker-end="url(#head)"/>
-  <text x="348" y="289" class="muted">
-    <tspan x="348" dy="0">Reply</tspan>
-    <tspan x="348" dy="20">finishes</tspan>
-  </text>
-  <path d="M61 435 H26 V132 H58" class="arrow" marker-end="url(#head)"/>
-  <text x="38" y="378" class="muted">
-    <tspan x="38" dy="0">Output</tspan>
-    <tspan x="38" dy="20">stopped</tspan>
-  </text>
-  <path d="M234 437 H418 V350 H237" class="control" marker-end="url(#head)"/>
-  <text x="408" y="411" class="muted" text-anchor="end">
-    <tspan x="408" dy="0">False alarm;</tspan>
-    <tspan x="408" dy="20">safe to resume</tspan>
-  </text>
-  <rect x="24" y="477" width="432" height="253" rx="12" class="card warn"/>
-  <text x="38" y="505" class="h2 warning">Yielding steps</text>
-  <text x="48" y="533" class="warning" text-anchor="middle">1</text>
-  <text x="69" y="533">Invalidate the reply ID (drop late chunks)</text>
-  <text x="48" y="565" class="warning" text-anchor="middle">2</text>
-  <text x="69" y="565">Stop playback and flush queued audio</text>
-  <text x="48" y="597" class="warning" text-anchor="middle">3</text>
-  <text x="69" y="597">Close the speech stream</text>
-  <text x="48" y="629" class="warning" text-anchor="middle">4</text>
-  <text x="69" y="629">Cancel the reply</text>
-  <text x="48" y="661" class="warning" text-anchor="middle">5</text>
-  <text x="69" y="661">Trim history to what was heard</text>
-  <path d="M48 537 V550" class="interrupt" marker-end="url(#warn-head)"/>
-  <path d="M48 569 V582" class="interrupt" marker-end="url(#warn-head)"/>
-  <path d="M48 601 V614" class="interrupt" marker-end="url(#warn-head)"/>
-  <path d="M48 633 V646" class="interrupt" marker-end="url(#warn-head)"/>
-  <text x="69" y="691" class="muted">
-    <tspan x="69" dy="0">Use ConversationRelay’s</tspan>
-    <tspan x="69" dy="20">utteranceUntilInterrupt when available.</tspan>
-  </text>
-  <rect x="24" y="742" width="432" height="89" rx="12" class="card"/>
-  <text x="38" y="771" class="h2">Separate action ledger</text>
-  <text x="38" y="792" class="muted">
-    <tspan x="38" dy="0">Persist pending and committed tool outcomes</tspan>
-    <tspan x="38" dy="20">independently of the controller state.</tspan>
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 624" width="1080" height="624" role="img" aria-labelledby="t d">
+<title id="t">Listen, commit, respond, yield</title>
+<desc id="d">A state diagram of one turn controller with four states, and a separate action ledger below it. Listening captures input, even while work is pending. When speech stops it moves to CandidateEnd, which holds a possible end of turn and waits for evidence. If the caller resumes, it returns to Listening. When the turn is committed it moves to Responding, which generates and plays output. When the response finishes it returns to Listening. An eligible interruption moves Responding to Yielding, which invalidates the old response and stops its output. When the output has stopped, Yielding returns to Listening. If the interruption was a false alarm and it is safe to resume, Yielding returns to Responding; that path needs a response that is still valid and safe output recovery. The action ledger is separate: pending and committed tool actions persist independently and can be pending in any state, so stopped speech does not undo an action.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--listen:#0b7a53;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00;--warn-t:#fff8c5}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--listen:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922;--warn-t:#2e2508}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line)}.band{fill:var(--net-t);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}.sub{font-size:16px;fill:var(--ink2)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}.h2{font-size:20px;font-weight:700}
+.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.lbl{font-weight:700;fill:var(--ink)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}.dash{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:6 5}.ah{fill:var(--ink2)}.ahw{fill:var(--warn)}
+.listen{fill:var(--listen)}.think{fill:var(--think)}.speak{fill:var(--speak)}.warn{fill:var(--warn)}.net{fill:var(--net)}
+.t-listen{fill:var(--listen-t)}.t-think{fill:var(--think-t)}.t-speak{fill:var(--speak-t)}.t-warn{fill:var(--warn-t)}.t-net{fill:var(--net-t)}
+.s-listen{stroke:var(--listen)}.s-think{stroke:var(--think)}.s-speak{stroke:var(--speak)}.s-warn{stroke:var(--warn)}.s-net{stroke:var(--net)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dot{fill:var(--ink)}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahw"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="623" rx="16"/>
+<text class="h1" x="32" y="50">Listen, commit, respond, yield</text>
+<text class="sub" x="32" y="78">One controller commits the caller’s turn and releases the assistant’s output.</text>
+
+<!-- the controller: four states -->
+<rect class="band" x="32" y="108" width="1016" height="368" rx="14"/>
+<text class="eyebrow net" x="48" y="134">TURN CONTROLLER</text>
+
+<!-- transitions first, so the state cards sit on top of the line ends -->
+<circle class="dot" cx="64" cy="220" r="6"/><path class="flow" d="M72 220H94" marker-end="url(#a)"/><text class="mono" x="64" y="244" text-anchor="middle">start</text>
+<path class="flow" d="M304 202H454" marker-end="url(#a)"/><text class="mono" x="380" y="192" text-anchor="middle">speech stops</text>
+<path class="flow" d="M456 238H306" marker-end="url(#a)"/><text class="mono" x="380" y="260" text-anchor="middle">caller resumes</text>
+<path class="flow" d="M664 220H814" marker-end="url(#a)"/><text class="mono lbl" x="740" y="210" text-anchor="middle">turn committed</text>
+<path class="flow" d="M920 168V154Q920 146 912 146H208Q200 146 200 154V166" marker-end="url(#a)"/><text class="mono" x="560" y="137" text-anchor="middle">response finishes</text>
+<path class="flow" d="M968 272V420Q968 428 960 428H666" marker-end="url(#a)"/><text class="mono" x="813" y="450" text-anchor="middle">eligible interruption</text>
+<path class="dash" d="M664 380H872Q880 380 880 372V274" marker-end="url(#aw)"/><text class="mono" x="768" y="352" text-anchor="middle">false alarm,</text><text class="mono" x="768" y="370" text-anchor="middle">safe to resume</text>
+<path class="flow" d="M456 404H208Q200 404 200 396V274" marker-end="url(#a)"/><text class="mono" x="332" y="396" text-anchor="middle">output stopped</text>
+
+<!-- Listening -->
+<rect class="card" x="96" y="168" width="208" height="104" rx="12"/><rect class="listen" x="96" y="168" width="208" height="5" rx="2.5"/>
+<circle class="t-listen" cx="128" cy="202" r="16"/><g class="ico s-listen" transform="translate(118 192) scale(.85)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="h2" x="154" y="209">Listening</text>
+<text class="desc" x="112" y="240">Capture input, even</text><text class="desc" x="112" y="258">while work is pending</text>
+
+<!-- CandidateEnd -->
+<rect class="card" x="456" y="168" width="208" height="104" rx="12"/><rect class="think" x="456" y="168" width="208" height="5" rx="2.5"/>
+<circle class="t-think" cx="488" cy="202" r="16"/><g class="ico s-think" transform="translate(478 192) scale(.85)"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></g>
+<text class="h2" x="514" y="209">CandidateEnd</text>
+<text class="desc" x="472" y="240">Hold a possible end,</text><text class="desc" x="472" y="258">wait for evidence</text>
+
+<!-- Responding -->
+<rect class="card" x="816" y="168" width="208" height="104" rx="12"/><rect class="speak" x="816" y="168" width="208" height="5" rx="2.5"/>
+<circle class="t-speak" cx="848" cy="202" r="16"/><g class="ico s-speak" transform="translate(838 192) scale(.85)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="h2" x="874" y="209">Responding</text>
+<text class="desc" x="832" y="240">Generate and play</text><text class="desc" x="832" y="258">output (can overlap)</text>
+
+<!-- Yielding -->
+<rect class="card" x="456" y="352" width="208" height="104" rx="12"/><rect class="warn" x="456" y="352" width="208" height="5" rx="2.5"/>
+<circle class="t-warn" cx="488" cy="386" r="16"/><g class="ico s-warn" transform="translate(478 376) scale(.85)"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></g>
+<text class="h2" x="514" y="393">Yielding</text>
+<text class="desc" x="472" y="424">Invalidate the old</text><text class="desc" x="472" y="442">response, stop output</text>
+
+<!-- the ledger: outside the controller -->
+<rect class="card" x="32" y="500" width="1016" height="76" rx="14"/><rect class="net" x="32" y="500" width="1016" height="5" rx="2.5"/>
+<circle class="t-net" cx="70" cy="540" r="22"/><g class="ico s-net" transform="translate(58 528)"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></g>
+<text class="eyebrow net" x="104" y="530">SEPARATE ACTION LEDGER</text>
+<text class="h2" x="104" y="556">Stopped speech does not undo an action.</text>
+<text class="desc" x="600" y="531">Pending and committed tool actions</text><text class="desc" x="600" y="551">persist independently, in any state.</text>
+
+<text class="desc" x="32" y="606">Dashed: resume only if the response is still valid and output recovery is safe. Conceptual model; provider APIs differ.</text>
 </svg>

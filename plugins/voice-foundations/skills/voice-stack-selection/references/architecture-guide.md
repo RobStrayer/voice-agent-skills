@@ -71,7 +71,7 @@ not require operating its runtime yourself.
 
 ### Choose the speech architecture
 
-![Cascade passes text between recognition, a language model and synthesis. Speech-to-speech uses one realtime model. Delegated passes work from a speech interface to an existing text workflow.](../assets/speech-architectures.svg)
+![A speech chain separates recognition, text reasoning, and synthesis; speech-to-speech uses one audio session; a delegated conversational layer calls an existing backend workflow.](../assets/speech-architectures.svg)
 
 [Editable comparison](../assets/speech-architectures.svg). These are architectural boundaries, not model-version or performance claims.
 
@@ -93,9 +93,9 @@ migration plan or another text-to-speech provider (engineering judgment).
 
 | Task requirement | Candidate to test | Boundary to verify |
 | --- | --- | --- |
-| Conversational timing and prosody; no text checkpoint before every answer | Speech-to-speech | Application controls, timing, and playback |
-| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | Cascade | Recognition, text-agent, and synthesis contracts |
-| Keep an existing backend workflow | Delegated | Availability and integration; replacement is not automatic |
+| Conversational timing and prosody; no text checkpoint before every answer | Native speech-to-speech | Application controls, timing, and playback |
+| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A speech chain | Recognition, text-agent, and synthesis contracts |
+| Keep an existing backend workflow | A delegated conversational layer | Availability and integration; replacement is not automatic |
 
 No speech architecture guarantees lower latency. Streaming, endpointing, model behavior,
 and playback affect the result; native speech-to-speech still needs application controls.
@@ -142,7 +142,7 @@ not establish a deployment plan.
 
 ## Draw media and control paths
 
-![Call control has call-state evidence, the audio path has played-audio evidence and the action service uses the authoritative committed record.](../assets/voice-system-map.svg)
+![Three owners, each with its own evidence: call control (call state), the audio path (played audio) and business actions (committed record).](../assets/voice-system-map.svg)
 
 [Editable diagram](../assets/voice-system-map.svg). Arrows show logical
 responsibilities; output still traverses the deployment's actual media transport.
@@ -153,11 +153,12 @@ OpenAI recommends WebRTC for browser/mobile clients and WebSocket for server-to-
 [Realtime WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime),
 [Realtime WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime)
 
-![Browser media reaches Realtime over WebRTC. The backend handles authenticated setup, exchanges sideband events with the same session and authorizes tools against business records.](../assets/realtime-sideband.svg)
-
-The browser exchanges WebRTC media with the Realtime session and sends authenticated setup to the backend, which exchanges sideband events with the same session and runs authorized tools against business records.
-
-[Editable diagram](../assets/realtime-sideband.svg).
+```text
+Browser microphone/speaker <== WebRTC media ==> Realtime session
+Browser ---- authenticated setup ----> Application backend
+Application backend <== sideband events ==> same session
+Application backend ---- authorized tools ----> Business records
+```
 
 Realtime documents incoming SIP: configure the trunk, receive the incoming-call webhook,
 accept/reject in the application, and attach a control WebSocket using the call ID.
@@ -168,11 +169,11 @@ and answers tool calls.
 
 An audio bridge has two connections:
 
-![Phone network and application relay exchange provider media. The relay exchanges a model stream with the speech service and connects to tools and durable state.](../assets/phone-relay.svg)
-
-Phone network ↔ application relay (provider media), application relay ↔ speech service (model stream), and application relay → tools and durable state.
-
-[Editable diagram](../assets/phone-relay.svg).
+```text
+Phone network <== provider media ==> Application relay <== model stream ==> Speech service
+                                         |
+                                  tools and durable state
+```
 
 | Path | Use when | Required ownership |
 | --- | --- | --- |

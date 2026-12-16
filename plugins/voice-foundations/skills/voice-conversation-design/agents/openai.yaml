@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Conversation Design"
-  short_description: "Design prompts, confirmations and handoffs"
-  default_prompt: "Rewrite this agent prompt so callers can interrupt, correct themselves and reach a person."

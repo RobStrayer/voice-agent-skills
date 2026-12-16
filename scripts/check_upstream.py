@@ -22,7 +22,6 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from urllib.parse import quote
 from concurrent.futures import ThreadPoolExecutor
@@ -66,24 +65,6 @@ def compare(repo, old, new):
     return f'[{old[:7]}...{new[:7]}](https://github.com/{repo}/compare/{old}...{new})'
 
 
-class SafeRedirect(urllib.request.HTTPRedirectHandler):
-    '''Follow https redirects only, and never carry the token to another host.'''
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        old, new = urllib.parse.urlsplit(req.full_url), urllib.parse.urlsplit(newurl)
-        if new.scheme != 'https':
-            raise urllib.error.HTTPError(newurl, code, f'refused redirect to {new.scheme or "no"} scheme', headers, fp)
-        follow = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if follow is not None and new.hostname != old.hostname:
-            for name in [key for key in follow.headers if key.lower() == 'authorization']:
-                del follow.headers[name]
-            follow.unredirected_hdrs.pop('Authorization', None)
-        return follow
-
-
-OPENER = urllib.request.build_opener(SafeRedirect)
-
-
 class Client:
     """The only code that touches the network; tests replace it."""
 
@@ -100,7 +81,7 @@ class Client:
         for attempt in range(3):
             try:
                 request = urllib.request.Request(url, data=body, headers=headers)
-                with OPENER.open(request, timeout=30) as response:
+                with urllib.request.urlopen(request, timeout=30) as response:
                     data = response.read(max_bytes + 1)
                     if len(data) > max_bytes:
                         print(f'Response from {url} is larger than {max_bytes} bytes; skipped', file=sys.stderr)
@@ -189,7 +170,7 @@ def check_vendored(data, infos, client):
                                         for f in files])
         result = {'repo': collection['repo'], 'old': collection['sha'], 'new': info['head'],
                   'changed': [], 'removed': [], 'errors': [], 'unchanged': 0}
-        for item, (status, digest, body) in zip(files, fetched, strict=False):
+        for item, (status, digest, body) in zip(files, fetched):
             if status == 200 and digest == item['sha256']:
                 result['unchanged'] += 1
             elif status == 200:
@@ -214,7 +195,7 @@ def check_linked(data, infos, client):
         result = {'repo': source['repo'], 'old': source['head'], 'new': info['head'],
                   'committed': info['committed'], 'changed': [], 'removed': [], 'errors': [],
                   'unchanged': 0, 'hashes': {}}
-        for skill, (status, digest, _) in zip(skills, fetched, strict=False):
+        for skill, (status, digest, _) in zip(skills, fetched):
             if status == 200:
                 result['hashes'][skill['name']] = digest
             if status == 200 and digest == skill['verified_manifest_sha256']:
@@ -287,7 +268,7 @@ def unusable_doc(body):
 def check_docs(data, client):
     docs = data['linked']['docs_hosted_skills']
     results = []
-    for item, (status, digest, body) in zip(docs, fetch_hashes(client, [d['url'] for d in docs]), strict=False):
+    for item, (status, digest, body) in zip(docs, fetch_hashes(client, [d['url'] for d in docs])):
         if status == 200 and unusable_doc(body):
             results.append({'item': item, 'state': 'empty, placeholder or HTML response (review manually)'})
         elif status == 200 and digest != item['sha256']:
@@ -560,7 +541,7 @@ def apply(data, findings, root, now):
 def load(root):
     root = Path(root)
     data = {'pages': {p.name: p.read_text(encoding='utf-8') for p in (root / 'docs').glob('*.md')}}
-    for key, name in zip(('sources', 'linked', 'resources'), FILES, strict=False):
+    for key, name in zip(('sources', 'linked', 'resources'), FILES):
         data[key] = json.loads((root / name).read_text(encoding='utf-8'))
     return data
 

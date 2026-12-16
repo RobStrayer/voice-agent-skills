@@ -1,69 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 655" width="480" height="655" role="img" aria-labelledby="t d">
-  <title id="t">Three speech architectures</title>
-  <desc id="d">Cascade uses speech-to-text, a text model and text-to-speech. Speech-to-speech handles audio and reasoning in one realtime model. Delegated sends requests from a speech interface to an existing backend workflow and returns the results for playback.</desc>
-  <style>
-    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
-    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
-    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
-    .bg{fill:var(--bg);stroke:var(--line)}
-    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-    .h1{font-size:22px;font-weight:700}
-    .sub,.muted{fill:var(--ink2)}
-    .h2{font-size:17px;font-weight:600}
-    .eyebrow{font-weight:700;letter-spacing:1px}
-    .acc{fill:var(--accent)}
-    .accent{fill:var(--accent-t);stroke:var(--accent)}
-    .warn{fill:var(--warn-t);stroke:var(--warn)}
-    .warning{fill:var(--warn)}
-    .pending{stroke-dasharray:5 4}
-    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
-    .arrow,.control,.interrupt,.icon{stroke-width:2}
-    .control,.interrupt{stroke-dasharray:5 4}
-    .interrupt{stroke:var(--warn)}
-    .rule{stroke:var(--line);stroke-width:1.5}
-    .tip{fill:var(--ink2)}
-    .warn-tip{fill:var(--warn)}
-  </style>
-  <defs>
-    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
-      <path d="M0 0L6 3L0 6Z" class="tip"/>
-    </marker>
-  </defs>
-  <rect x="0.5" y="0.5" width="479" height="654" rx="16" class="bg"/>
-  <text x="24" y="44" class="h1">Three speech architectures</text>
-  <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Follow the audio and see where each design puts</tspan>
-    <tspan x="24" dy="20">the reasoning.</tspan>
-  </text>
-  <rect x="24" y="108" width="432" height="149" rx="12" class="card"/>
-  <text x="38" y="137" class="h2">Cascade</text>
-  <text x="38" y="158" class="muted">
-    <tspan x="38" dy="0">Caller audio → speech-to-text → language model</tspan>
-    <tspan x="38" dy="20">→ text-to-speech → reply audio</tspan>
-    <tspan x="38" dy="20">Choose each component and inspect the</tspan>
-    <tspan x="38" dy="20">intermediate text. The text model receives</tspan>
-    <tspan x="38" dy="20">words; wire and tune each stage.</tspan>
-  </text>
-  <rect x="24" y="269" width="432" height="129" rx="12" class="card"/>
-  <text x="38" y="298" class="h2">Speech-to-speech</text>
-  <text x="38" y="319" class="muted">
-    <tspan x="38" dy="0">Caller audio → realtime model → reply audio</tspan>
-    <tspan x="38" dy="20">One session hears tone and pace, reasons and</tspan>
-    <tspan x="38" dy="20">speaks. OpenAI Realtime or Gemini Live.</tspan>
-    <tspan x="38" dy="20">Stage-level controls and transcripts vary.</tspan>
-  </text>
-  <rect x="24" y="410" width="432" height="169" rx="12" class="card accent"/>
-  <text x="38" y="439" class="h2">Delegated</text>
-  <text x="38" y="460" class="muted">
-    <tspan x="38" dy="0">Caller audio ↔ speech interface ↔ text</tspan>
-    <tspan x="38" dy="20">workflow</tspan>
-    <tspan x="38" dy="20">The speech interface sends work out and speaks</tspan>
-    <tspan x="38" dy="20">the result. Reuse existing reasoning and</tspan>
-    <tspan x="38" dy="20">tools. Plan for stalled or failed backend</tspan>
-    <tspan x="38" dy="20">work.</tspan>
-  </text>
-  <text x="24" y="606" class="muted">
-    <tspan x="24" dy="0">Design transport, permissions and durable records</tspan>
-    <tspan x="24" dy="20">separately.</tspan>
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 552" width="1080" height="552" role="img" aria-labelledby="t d">
+<title id="t">Where does the conversation happen?</title>
+<desc id="d">Three common speech paths, one per row. Chained: audio goes into speech-to-text (listen), the text goes to a text agent that reasons and uses tools (think), and its text goes to text-to-speech (speak), which produces audio. Text is available between the stages. Speech-to-speech: audio goes into one speech model session that does all three jobs, listening, thinking and speaking, and audio comes out. Delegated: audio goes both ways through a spoken interface that listens and speaks; it sends work to a backend workflow, which holds the existing reasoning and tools, and receives results back. The figure does not rank latency or specify transport, permissions or durable records.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--listen-x:#0e8659;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--listen-x:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}.sub{font-size:16px;fill:var(--ink2)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}.h2{font-size:20px;font-weight:700}
+.name{font-size:16px;font-weight:600}.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}.dashn{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 5}.ah{fill:var(--ink2)}
+.listen{fill:var(--listen)}.think{fill:var(--think)}.speak{fill:var(--speak)}
+.eyebrow.listen{fill:var(--listen-x)}
+.s-listen{stroke:var(--listen)}.s-speak{stroke:var(--speak)}
+.t-listen{fill:var(--listen-t)}.t-think{fill:var(--think-t)}.t-speak{fill:var(--speak-t)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule{stroke:var(--line);stroke-width:1}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="551" rx="16"/>
+<text class="h1" x="32" y="50">Where does the conversation happen?</text>
+<text class="sub" x="32" y="78">Three common speech paths. The path changes; your application still owns turns, actions and records.</text>
+
+<!-- row 1: chained, text between the stages -->
+<text class="h2" x="56" y="158">Chained</text>
+<text class="desc" x="56" y="182">Inspect or reuse the text</text><text class="desc" x="56" y="200">between stages</text>
+<path class="flow" d="M286 164H332" marker-end="url(#a)"/><text class="mono" x="310" y="154" text-anchor="middle">audio</text>
+<rect class="card" x="334" y="116" width="176" height="96" rx="12"/><rect class="listen" x="334" y="116" width="176" height="5" rx="2.5"/>
+<circle class="t-listen" cx="366" cy="148" r="16"/><g class="ico s-listen" transform="translate(356 138) scale(.85)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="eyebrow listen" x="392" y="153">LISTEN</text>
+<text class="name" x="350" y="178">Speech-to-text</text><text class="desc" x="350" y="198">recognition</text>
+<path class="flow" d="M510 164H564" marker-end="url(#a)"/><text class="mono" x="537" y="154" text-anchor="middle">text</text>
+<rect class="card" x="566" y="116" width="176" height="96" rx="12"/><rect class="think" x="566" y="116" width="176" height="5" rx="2.5"/>
+<circle class="t-think" cx="598" cy="148" r="16"/><path class="think" transform="translate(588 138) scale(.85)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
+<text class="eyebrow think" x="624" y="153">THINK</text>
+<text class="name" x="582" y="178">Text agent</text><text class="desc" x="582" y="198">reasoning + tools</text>
+<path class="flow" d="M742 164H796" marker-end="url(#a)"/><text class="mono" x="769" y="154" text-anchor="middle">text</text>
+<rect class="card" x="798" y="116" width="176" height="96" rx="12"/><rect class="speak" x="798" y="116" width="176" height="5" rx="2.5"/>
+<circle class="t-speak" cx="830" cy="148" r="16"/><g class="ico s-speak" transform="translate(820 138) scale(.85)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="eyebrow speak" x="856" y="153">SPEAK</text>
+<text class="name" x="814" y="178">Text-to-speech</text><text class="desc" x="814" y="198">synthesis</text>
+<path class="flow" d="M974 164H1020" marker-end="url(#a)"/><text class="mono" x="998" y="154" text-anchor="middle">audio</text>
+<path class="rule" d="M56 232H1024"/>
+
+<!-- row 2: one session does all three jobs -->
+<text class="h2" x="56" y="294">Speech-to-speech</text>
+<text class="desc" x="56" y="318">No text step before</text><text class="desc" x="56" y="336">each answer</text>
+<path class="flow" d="M286 300H332" marker-end="url(#a)"/><text class="mono" x="310" y="290" text-anchor="middle">audio</text>
+<rect class="card" x="334" y="252" width="640" height="96" rx="12"/>
+<rect class="listen" x="334" y="252" width="210" height="5" rx="2.5"/><rect class="think" x="548" y="252" width="212" height="5" rx="2.5"/><rect class="speak" x="764" y="252" width="210" height="5" rx="2.5"/>
+<circle class="t-listen" cx="366" cy="284" r="16"/><g class="ico s-listen" transform="translate(356 274) scale(.85)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="eyebrow listen" x="392" y="289">LISTEN</text>
+<circle class="t-think" cx="580" cy="284" r="16"/><path class="think" transform="translate(570 274) scale(.85)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
+<text class="eyebrow think" x="606" y="289">THINK</text>
+<circle class="t-speak" cx="796" cy="284" r="16"/><g class="ico s-speak" transform="translate(786 274) scale(.85)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="eyebrow speak" x="822" y="289">SPEAK</text>
+<text class="name" x="350" y="314">One speech model session</text><text class="desc" x="350" y="334">Audio interpretation, reasoning, tools and speech</text>
+<path class="flow" d="M974 300H1020" marker-end="url(#a)"/><text class="mono" x="998" y="290" text-anchor="middle">audio</text>
+<path class="rule" d="M56 368H1024"/>
+
+<!-- row 3: a spoken interface delegates work -->
+<text class="h2" x="56" y="430">Delegated</text>
+<text class="desc" x="56" y="454">Keep your existing</text><text class="desc" x="56" y="472">backend workflow</text>
+<path class="flow" d="M286 416H332" marker-end="url(#a)"/><text class="mono" x="310" y="406" text-anchor="middle">audio</text>
+<path class="flow" d="M332 450H288" marker-end="url(#a)"/><text class="mono" x="310" y="470" text-anchor="middle">audio</text>
+<rect class="card" x="334" y="388" width="264" height="96" rx="12"/>
+<rect class="listen" x="334" y="388" width="132" height="5" rx="2.5"/><rect class="speak" x="470" y="388" width="128" height="5" rx="2.5"/>
+<circle class="t-listen" cx="366" cy="420" r="16"/><g class="ico s-listen" transform="translate(356 410) scale(.85)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+<text class="eyebrow listen" x="392" y="425">LISTEN</text>
+<circle class="t-speak" cx="486" cy="420" r="16"/><g class="ico s-speak" transform="translate(476 410) scale(.85)"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g>
+<text class="eyebrow speak" x="512" y="425">SPEAK</text>
+<text class="name" x="350" y="450">Spoken interface</text><text class="desc" x="350" y="470">Continuous conversation</text>
+<path class="flow" d="M598 416H692" marker-end="url(#a)"/><text class="mono" x="645" y="406" text-anchor="middle">work</text>
+<path class="dashn" d="M692 450H600" marker-end="url(#a)"/><text class="mono" x="645" y="470" text-anchor="middle">result</text>
+<rect class="card" x="694" y="388" width="280" height="96" rx="12"/><rect class="think" x="694" y="388" width="280" height="5" rx="2.5"/>
+<circle class="t-think" cx="726" cy="420" r="16"/><path class="think" transform="translate(716 410) scale(.85)" d="M12 2.5l2 7.5 7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/>
+<text class="eyebrow think" x="752" y="425">THINK</text>
+<text class="name" x="710" y="450">Backend workflow</text><text class="desc" x="710" y="470">Your existing reasoning and tools</text>
+
+<text class="desc" x="32" y="522">Conceptual paths, not a latency ranking. Transport, permissions and durable records need separate design.</text>
 </svg>

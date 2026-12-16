@@ -289,17 +289,17 @@
     "license": "proprietary",
     "open_source_notes": "Hosted service; no public core source found. GitHub org retellai publishes Apache-2.0 TypeScript and Python SDKs, an MIT n8n node and custom-LLM demo repos; retell-client-js-sdk shows no license in the GitHub API (null).",
     "pricing_model": "Pay-as-you-go per-minute components (voice infrastructure + TTS + LLM + telephony) paid from prepaid credits; Enterprise custom.",
-    "headline_price": "$0.07-$0.44/min for AI voice agents (pay-as-you-go, $10 free credits); components: Retell Voice Infra $0.055/min + TTS from $0.015/min + LLM per model; telephony $0.015/min on Retell-provided Twilio/Telnyx numbers; Enterprise custom.",
+    "headline_price": "$0.07-$0.31/min for AI voice agents (pay-as-you-go, $10 free credits); components: Retell Voice Infra $0.055/min + TTS from $0.015/min + LLM per model; telephony $0.015/min on Retell-provided Twilio/Telnyx numbers; Enterprise custom.",
     "pricing_gated": false,
     "pricing_details": [
       {
         "item": "AI voice agents, all-in range",
-        "price": "$0.07-$0.44 / min",
+        "price": "$0.07-$0.31 / min",
         "price_usd": null,
         "unit": "per minute",
         "conditions": "Pay as you go; $10 in free credits; range depends on LLM and voice choice; billed to the nearest second including silence and hold",
         "url": "https://www.retellai.com/pricing",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Retell Voice Infra",
@@ -21056,7 +21056,7 @@
     "license": "proprietary",
     "open_source_notes": "Hosted commercial service; terms not opened.",
     "pricing_model": "per-minute origination and termination rates plus monthly number fees; no contracts, no channel limits (as shown); committed-use discounts for higher volume",
-    "headline_price": "US termination from $0.0011/min (toll-free destinations); US 48 states termination $0.0100/min; origination local $0.0045/min, toll-free $0.0180/min; local number $1.15/mo; call concurrency included (page: pricing current as of August 2026)",
+    "headline_price": "US termination from $0.0011/min (toll-free destinations); US 48 states termination $0.0100/min; origination local $0.0034/min, toll-free $0.0130/min; local number $1.15/mo; call concurrency included (page: pricing current as of August 2026)",
     "pricing_gated": false,
     "pricing_details": [
       {
@@ -21066,7 +21066,7 @@
         "unit": "per minute",
         "conditions": "outbound; detailed network pricing table",
         "url": "https://www.twilio.com/en-us/sip-trunking/pricing/us",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Termination: United States - Toll Free",
@@ -21088,21 +21088,21 @@
       },
       {
         "item": "Origination: local",
-        "price": "$0.0045 / min",
-        "price_usd": 0.0045,
+        "price": "$0.0034 / min",
+        "price_usd": 0.0034,
         "unit": "per minute",
         "conditions": "inbound from PSTN",
         "url": "https://www.twilio.com/en-us/sip-trunking/pricing/us",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Origination: toll-free",
-        "price": "$0.0180 / min",
-        "price_usd": 0.018,
+        "price": "$0.0130 / min",
+        "price_usd": 0.013,
         "unit": "per minute",
         "conditions": "inbound from PSTN",
         "url": "https://www.twilio.com/en-us/sip-trunking/pricing/us",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Local number",
@@ -22524,7 +22524,7 @@
         "unit": "per minute",
         "conditions": "",
         "url": "https://www.plivo.com/sip-trunking/pricing/us/",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Toll-free numbers: outbound (United States 800)",
@@ -30712,13 +30712,13 @@
     "pricing_seen": "2026-09-30",
     "id": "openai-gpt-6",
     "subcategory": "closed-weight LLM API (GPT-6 family)",
-    "name": "OpenAI GPT-6 family (gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, gpt-6.3-astra)",
+    "name": "OpenAI GPT-6 family (gpt-6-luna, gpt-6.1-terra, gpt-6.1-sol, gpt-6-astra)",
     "vendor": "OpenAI",
     "activity_evidence": "OpenAI's pricing page (opened 2026-09-30) lists gpt-6-astra, gpt-6.1-sol and gpt-6-luna in its Standard table and carries a note dated July 30, 2026 (Priority processing renamed Fast mode); the deprecations page has an entry dated 2026-09-11; model pages give knowledge cutoffs of Apr 30, 2026 (gpt-6.1-sol) and May 18, 2026 (gpt-6-luna).",
     "what_it_is": "OpenAI's GPT-6 text-generation models as listed on its models page: text and image input, text output, 1,050,000-token context window, served over the Responses and Chat Completions APIs; gpt-6-luna has the lowest per-token price of the GPT-6 tiers on the pricing page.",
-    "best_for": "Teams already on OpenAI that want a low-cost tier (gpt-6-luna), a mid tier (gpt-6.1-terra or gpt-6.2-sol) or the top tier (gpt-6.3-astra) as the LLM step of a cascaded STT, LLM, TTS voice agent.",
+    "best_for": "Teams already on OpenAI that want a low-cost tier (gpt-6-luna) or a mid tier (gpt-6.1-sol) as the LLM step of a cascaded STT, LLM, TTS voice agent.",
     "pricing_model": "per-token (input, cached input, cache writes, output) per 1M tokens; Batch and Flex at 50% of Standard; Fast mode at 2x",
-    "headline_price": "gpt-6-luna $0.10 input / $0.01 cached input / $0.50 output per 1M tokens; gpt-6.1-terra $1.00 / $0.05 / $5.00; gpt-6.2-sol $2.00 / $0.10 / $10.00; gpt-6.3-astra $8.00 / $0.40 / $40.00 (Standard, short context; checked 2026-12-15). Earlier rows for gpt-6.1-sol and gpt-6-astra are kept as dated observations.",
+    "headline_price": "gpt-6-luna $0.10 input / $0.01 cached input / $0.50 output per 1M tokens; gpt-6.1-sol $2.00 / $0.10 / $10.00; gpt-6-astra $10.00 / $1.00 / $50.00 (Standard, prompts up to 272K tokens)",
     "pricing_details": [
       {
         "item": "gpt-6-luna, Standard",
@@ -30727,7 +30727,7 @@
         "unit": "per 1M tokens",
         "conditions": "Standard processing; short context",
         "url": "https://developers.openai.com/api/docs/pricing",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "gpt-6.1-terra, Standard",
@@ -30736,16 +30736,7 @@
         "unit": "per 1M tokens",
         "conditions": "Standard processing; short context; released 2026-10-26",
         "url": "https://developers.openai.com/api/docs/pricing",
-        "seen": "2026-12-15"
-      },
-      {
-        "item": "gpt-6.2-sol, Standard",
-        "price": "$2.00 input / $0.10 cached input / $2.50 30m cache writes / $10.00 output",
-        "price_usd": null,
-        "unit": "per 1M tokens",
-        "conditions": "Standard processing; short context",
-        "url": "https://developers.openai.com/api/docs/pricing",
-        "seen": "2026-12-15"
+        "seen": "2026-10-30"
       },
       {
         "item": "gpt-6.1-sol, Standard",
@@ -30755,15 +30746,6 @@
         "conditions": "Standard processing; short context",
         "url": "https://developers.openai.com/api/docs/pricing",
         "seen": "2026-09-30"
-      },
-      {
-        "item": "gpt-6.3-astra, Standard",
-        "price": "$8.00 input / $0.40 cached input / $10.00 30m cache writes / $40.00 output",
-        "price_usd": null,
-        "unit": "per 1M tokens",
-        "conditions": "Standard processing; short context (up to 272,000 input tokens); first row of the pricing table",
-        "url": "https://developers.openai.com/api/docs/pricing",
-        "seen": "2026-12-15"
       },
       {
         "item": "gpt-6-astra, Standard",
@@ -31409,13 +31391,13 @@
     "pricing_seen": "2026-09-30",
     "id": "anthropic-claude-sonnet-5-5",
     "subcategory": "closed-weight LLM API (mid tier, reference)",
-    "name": "Claude Sonnet 5.5 (claude-sonnet-5-5), with Opus 5.5 and Fable 5.2 prices for reference",
+    "name": "Claude Sonnet 5.5 (claude-sonnet-5-5), with Opus 5.5 and Fable 5.1 prices for reference",
     "vendor": "Anthropic",
     "activity_evidence": "Model deprecations page (opened 2026-09-30) contains a notice dated 2026-09-30 and lists claude-sonnet-5-5 as Active.",
     "what_it_is": "Anthropic's Claude Sonnet 5.5: adaptive thinking, 1M-token context window and 128K max output; priced between Haiku 4.5 and Opus 5.5 on Anthropic's pricing table.",
     "best_for": "Voice agents that need stronger reasoning or tool use than a small tier and can absorb a higher per-minute LLM cost.",
     "pricing_model": "per-token (input, output) per million tokens (MTok); prompt-cache multipliers; Batch API 50% discount",
-    "headline_price": "Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10 / MTok; Opus 5.5 $4 / $20; Fable 5.2 $8 / $40",
+    "headline_price": "Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10 / MTok; Opus 5.5 $4 / $20; Fable 5.1 $10 / $50",
     "pricing_details": [
       {
         "item": "Claude Sonnet 5.5 base tokens",
@@ -31454,13 +31436,13 @@
         "seen": "2026-09-30"
       },
       {
-        "item": "Claude Fable 5.2 base tokens (reference)",
-        "price": "$8 / MTok input, $40 / MTok output",
+        "item": "Claude Fable 5.1 base tokens (reference)",
+        "price": "$10 input / $50 output; cache hit $0.25",
         "price_usd": null,
         "unit": "per MTok",
         "conditions": "Claude API, standard; 'Slower' latency rating",
         "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "seen": "2026-12-15"
+        "seen": "2026-09-30"
       },
       {
         "item": "Retell platform rate card, 'Claude 5 Sonnet' (Retell's name)",

@@ -25,7 +25,7 @@ and the recovery before committing to a provider.
 | **Conversation and accessibility** | Useful questions, narrow repairs, confirmations, and supported alternatives to speech | [Skill and checklist](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md) |
 | **Cost** | Per-minute cost from phone, speech, model and server prices, with stress cases | [Skill and estimator](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md) |
 
-![Call control has call-state evidence, the audio path has played-audio evidence and the action service uses the authoritative committed record.](../plugins/voice-foundations/skills/voice-stack-selection/assets/voice-system-map.svg)
+![Audio, call control, and business actions have separate owners and evidence.](../plugins/voice-foundations/skills/voice-stack-selection/assets/voice-system-map.svg)
 
 
 **Leave with:** a stack choice, who owns each part, and what would make you change
@@ -43,13 +43,13 @@ turn decisions, recognition, and playback influence one another.
 | **Recognition** | Interim revisions, critical fields, language variation, and transcript finality | [Guide](../plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md) · [Skill](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) |
 | **Synthesis and playback** | Phrase boundaries, pronunciation, queued audio, final flushes, and stale speech | [Guide](../plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md) · [Skill](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) |
 
-![The controller moves between Listening, Candidate end, Responding and Yielding. Yielding follows five interruption steps. The action ledger is independent.](../plugins/voice-foundations/skills/voice-turn-taking/assets/turn-controller.svg)
+![Turn commitment moves from listening to a candidate end before responding. An eligible interruption yields old output; business actions keep a separate lifetime.](../plugins/voice-foundations/skills/voice-turn-taking/assets/turn-controller.svg)
 
 
 <details>
 <summary>See where the echo reference belongs</summary>
 
-![The device uses a timed copy of playback to cancel speaker echo in the microphone signal. Optional server enhancement does not automatically receive the reference.](../plugins/voice-foundations/skills/voice-audio-frontends/assets/echo-processing.svg)
+![The rendering endpoint feeds its playback reference into capture processing. Optional server enhancement does not automatically receive that reference.](../plugins/voice-foundations/skills/voice-audio-frontends/assets/echo-processing.svg)
 
 [Walk through the noisy-laptop example →](../plugins/voice-foundations/skills/voice-audio-frontends/references/audio-frontends-guide.md)
 
@@ -58,7 +58,7 @@ turn decisions, recognition, and playback influence one another.
 <details>
 <summary>See how streaming chunks and barge-in cancellation fit together</summary>
 
-![Recognition, generation, synthesis and playback overlap. On interruption, invalidate the reply ID, stop playback and flush queued audio, close the speech stream, cancel the reply and trim history to what was heard. Check dispatched actions separately.](../assets/diagrams/streaming-pipeline.svg)
+![Four stages overlap going forward: speech-to-text sends words while the caller is still talking, the language model streams its reply in short phrases, speech synthesis starts on the first phrase, and small chunks of audio play as they arrive. When the caller interrupts, three things are cancelled together, in order: flush the queued audio, close the speech synthesis stream, cancel the model's reply. Actions already sent to another system keep running, so check their status separately.](../assets/diagrams/streaming-pipeline.svg)
 
 [Open the speech pipeline engineering guide →](../plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md)
 
@@ -80,13 +80,13 @@ accepted request, and a completed business action are different evidence.
 | **Telephony and call control** | Signaling versus media, codecs, DTMF, transfers, webhook evidence, and cleanup | [Guide](../plugins/voice-foundations/skills/voice-call-reliability/references/telephony-guide.md) · [Skill](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) |
 | **Phone rules** | Consent, AI disclosure, do-not-call lists, calling hours, recording consent, caller ID and spam labels | [Legal guide](../plugins/voice-foundations/skills/voice-phone-compliance/references/legal-requirements-guide.md) · [Skill](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 
-![A correction interrupts reply R4 while booking B7 remains pending. Reconcile the late Tuesday commitment before applying Thursday’s change.](../plugins/voice-foundations/skills/voice-conversation-design/assets/interrupted-action.svg)
+![A caller correction stops old playback while the first booking action remains pending. Its eventual result must be reconciled before acting on the corrected request.](../plugins/voice-foundations/skills/voice-conversation-design/assets/interrupted-action.svg)
 
 
 <details>
 <summary>See a handoff that preserves the caller on failure</summary>
 
-![A warm transfer keeps the caller connected while a human accepts, connects and is verified. Once both legs are live, only the bot retires. If any step fails, keep the caller and offer a fallback.](../plugins/voice-foundations/skills/voice-call-reliability/assets/recoverable-handoff.svg)
+![A recoverable handoff verifies acceptance and connected parties before retiring only the bot. Unconfirmed outcomes return to a supported fallback.](../plugins/voice-foundations/skills/voice-call-reliability/assets/recoverable-handoff.svg)
 
 [Compare transfer choices and failure paths →](../plugins/voice-foundations/skills/voice-call-reliability/references/telephony-guide.md)
 
@@ -115,16 +115,16 @@ a successful text simulation each prove only part of it.
 | Does the session recover? | Failed starts, disconnects, transfers, pending actions, and cleanup |
 | What changed under load? | Comparable traffic, resource use, failure counts, and latency distributions |
 
-![Illustrative phone reply budget with 80 ms on each phone leg and 500 ms to confirm the turn end. Playback starts at 1,460 ms and useful words arrive at 1,520 ms after the caller stops.](../assets/diagrams/latency-budget.svg)
+![An illustrative timeline of one reply: the turn is committed at 260 ms, the first phrase is ready at 720 ms, playback starts at 1,060 ms and useful words are heard at 1,120 ms.](../assets/diagrams/latency-budget.svg)
 
-![Logic checks on every edit, audio replays on pull requests, simulations before merge and real phone calls for canary and live checks. Report results by caller group.](../assets/diagrams/evaluation-layers.svg)
+![Four testing layers drawn as a ladder, cheapest at the bottom and most realistic at the top: logic checks with no audio on every edit, in milliseconds; replay of recorded audio on every pull request, in seconds; simulated calls with many turns before merge, in minutes; and real phone calls as canary and live checks. Report results by caller group, not as one average.](../assets/diagrams/evaluation-layers.svg)
 
 ### When a booking looks like a failed call
 
 A caller accepts Tuesday at ten. The evaluator marks the call as a failure
 because the caller never heard the time. Should the agent try booking again?
 
-![The calendar saved Tuesday at 10:00 AM. The agent generated a full confirmation, but the caller heard only “You’re booked.” Keep the booking and flag the incomplete read-back.](../assets/diagrams/booking-evidence.svg)
+![A fictional booking saves once. The agent generates a full confirmation, but the call ends after the caller hears “You’re booked.” The appointment exists and the read-back is incomplete.](../assets/diagrams/booking-evidence.svg)
 
 Check the booking record first. In this case the write succeeded, so another
 attempt could create a duplicate. The generated reply includes the time, but
@@ -143,7 +143,7 @@ service never replies, see [transactions and handoffs](../plugins/voice-foundati
 <details>
 <summary>See the trust boundaries in a live voice call</summary>
 
-![Caller speech, caller ID, keypad digits and fetched data are untrusted. The model proposes an action. Server code checks identity, limits and confirmation and redacts logs.](../assets/diagrams/voice-trust-boundaries.svg)
+![Two zones split by a trust boundary. Everything from the caller side is untrusted: speech and background audio, caller ID and keypad digits, and documents and webhook data. All of it flows into the model, which can only propose an action. Below the boundary, trusted server code decides, with four checks: verified identity, allowlists and spending caps, explicit confirmation, and redaction in logs.](../assets/diagrams/voice-trust-boundaries.svg)
 
 [Open the voice agent security guide →](../plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md)
 

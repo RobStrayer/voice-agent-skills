@@ -30,11 +30,6 @@
       "label": "Start",
       "pages": [
         {
-          "source": "docs/quickstart.md",
-          "label": "Quickstart",
-          "description": "Install the skills, run an offline booking flow in a few minutes, then have your coding agent build a real voice agent."
-        },
-        {
           "source": "docs/getting-started.md",
           "label": "Build your first voice agent",
           "description": "From nothing to a voice agent you can talk to, then a phone number, then something you'd trust with real callers. No voice experience needed."
@@ -106,11 +101,6 @@
           "wide": true,
           "filter": "Filter the skills by name or provider",
           "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio, Cartesia and OpenAI."
-        },
-        {
-          "source": "docs/errata.md",
-          "label": "Provider skill errata",
-          "description": "Fixes for the dated provider skill copies: model shutdowns, protocol errors, and security and compliance gaps, each with the vendor source."
         },
         {
           "source": "docs/more-skills.md",

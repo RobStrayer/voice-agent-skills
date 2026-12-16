@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Media Debugging"
-  short_description: "Fix garbled, one-way or choppy audio"
-  default_prompt: "Find why this call has garbled or one-way audio, checking codec, sample rate and framing."

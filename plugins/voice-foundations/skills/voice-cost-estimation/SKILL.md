@@ -53,21 +53,15 @@ Copy [`references/example-assumptions.json`](references/example-assumptions.json
 replace every price with a current one, and run:
 
 ```bash
-python3 scripts/estimate.py my-assumptions.json
+python scripts/estimate.py my-assumptions.json
 ```
 
 The script prints each component's share of the cost per call, then the cost per
-call, per minute and per month. Run `python3 scripts/estimate.py --selftest` to check
+call, per minute and per month. Run `python scripts/estimate.py --selftest` to check
 the math. Units it understands: `per_call_minute` (set `"round_up": true` for
 per-minute telephony billing), `per_caller_audio_minute`, `per_agent_speech_minute`,
 `per_tts_character`, `per_llm_input_token`, `per_llm_cached_input_token`,
 `per_llm_output_token`, `per_call` and `per_month`.
-
-Carriers round each call up to the next minute, so rounding the average call
-undercounts the bill: five 10-second calls and five 70-second calls average 40
-seconds but bill 15 minutes. Add `"call_lengths_seconds"` to the profile (a sample
-of real call lengths) and the script counts started minutes per call. Without it,
-the script rounds the average up and prints a note.
 
 ## 4. Stress the model
 

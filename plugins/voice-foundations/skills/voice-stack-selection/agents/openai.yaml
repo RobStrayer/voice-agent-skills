@@ -1,4 +1,0 @@
-interface:
-  display_name: "Voice Stack Selection"
-  short_description: "Pick a platform, framework or API"
-  default_prompt: "Recommend a voice agent stack for this use case and explain what each choice gives up."

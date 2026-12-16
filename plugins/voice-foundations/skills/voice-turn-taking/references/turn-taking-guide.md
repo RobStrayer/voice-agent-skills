@@ -57,14 +57,14 @@ Preserve pauses after unfinished phrases, spelled identifiers, numbers, self-cor
 
 Give one component authority to commit user turns and release assistant responses. Other detectors supply evidence. Two independent committers can produce duplicate replies or stack their waits.
 
-![The controller moves between Listening, Candidate end, Responding and Yielding. Yielding follows five interruption steps. The action ledger is independent.](../assets/turn-controller.svg)
+![State diagram of one turn controller: Listening, CandidateEnd, Responding and Yielding, with the transitions between them. A separate action ledger keeps tool actions independent of these states.](../assets/turn-controller.svg)
 
 [Editable diagram](../assets/turn-controller.svg). One controller owns turn commitment; tool actions keep an independent lifetime.
 
 | State | Responsibility |
 | --- | --- |
 | Listening | Capture input, including while work is pending |
-| Candidate end | Hold a possible boundary while EOT and required transcript evidence arrive |
+| CandidateEnd | Hold a possible boundary while EOT and required transcript evidence arrive |
 | Responding | Generate and play output; these can overlap |
 | Yielding | Invalidate the old response and stop its output |
 
@@ -89,16 +89,12 @@ False interruption recovery requires evidence that the original response is stil
 
 ### Stop each kind of work explicitly
 
-Steps in the order the figures show, once an interruption is accepted:
-
-| Step | Required behavior |
+| Boundary | Required behavior |
 | --- | --- |
-| 1. Invalidate the reply ID | Mark the reply obsolete so late output is dropped by response ID and cannot refill the queue |
-| 2. Stop playback and flush queued audio | Stop active and scheduled audio, clear queued old speech, and record the transport result and played offset |
-| 3. Close the speech stream | End the synthesis stream for that reply so no more audio is produced |
-| 4. Cancel the reply | Cancel obsolete LLM/TTS work where supported |
-| 5. Trim history to what was heard | Keep the spoken portion supported by playback evidence (ConversationRelay's `utteranceUntilInterrupt` when available); qualify unknown alignment |
-| Tool execution (separate) | Track whether work was dispatched, cancelled, committed, failed, or remains unknown |
+| Generation | Cancel obsolete LLM/TTS work where supported; reject late output by response ID |
+| Playback | Clear queued old speech and stop active/scheduled audio; record the transport result |
+| Conversation history | Retain the spoken portion supported by playback evidence; qualify unknown alignment |
+| Tool execution | Track whether work was dispatched, cancelled, committed, failed, or remains unknown |
 
 Cancellation of a coroutine cannot roll back an external booking. Reconcile the operation using an API-supported idempotency key or an application operation ledger before retrying. Keep an eventual tool result even when its original spoken response was interrupted.
 
@@ -115,15 +111,28 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 0 ms | Tuesday turn committed; operation B7 dispatched | Mark B7 pending, not booked |
 | 250 ms | Response R4 begins: "Working on Tuesday..." | Track actual playback separately from generated text |
 | 800 ms | Caller says "Thursday instead" | Preserve audio; evaluate interruption eligibility |
-| 900 ms | Correction accepted | Invalidate R4's reply ID so late R4 chunks are dropped; stop playback and flush its queue; close the speech stream; cancel R4 |
+| 900 ms | Correction accepted | Invalidate R4; request generation cancellation and playback stop |
 | 1,100 ms | Output reports stop at its played offset | Repair R4 history using that evidence |
-| 1,200 ms | Late R4 audio arrives | Already dropped by the invalidated reply ID; do not place it in the new response's queue |
+| 1,200 ms | Late R4 audio arrives | Drop it; do not place it in the new response's queue |
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 
-![The controller dispatches booking B7 and plays R4. A correction triggers five interruption steps and a played-offset report. The controller keeps B7 pending until Tuesday commits, then reports the result.](../assets/interruption-sequence.svg)
-
-[Editable diagram](../assets/interruption-sequence.svg).
+~~~mermaid
+sequenceDiagram
+    participant C as Caller
+    participant S as Turn controller
+    participant P as Playback
+    participant T as Booking API
+    S->>T: Dispatch authorized B7
+    S->>P: Play R4
+    C->>S: Thursday instead
+    S->>S: Accept correction, invalidate R4
+    S->>P: Stop and clear R4
+    P-->>S: Played offset and stop result
+    S->>S: Repair history, retain B7 pending
+    T-->>S: B7 committed Tuesday
+    S-->>C: Report result, follow change workflow
+~~~
 
 The caller gets the floor while action reconciliation continues. No Thursday booking is dispatched merely because Tuesday's speech stopped. A new response may acknowledge the correction before B7 settles, provided it does not imply cancellation succeeded.
 
@@ -192,9 +201,9 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Input and version requirements |
 | --- | --- |
-| LiveKit audio turn detector | Multimodal model (`v1` on LiveKit Inference, `v1-mini` local on CPU) that hears the audio and reads the agent's last message; no transcript required. With it, endpointing defaults drop from `min_delay` 0.5 s / `max_delay` 3.0 s to 0.3 s / 2.5 s; if no prediction arrives within about a second the turn is committed and `v1` falls back to `v1-mini` ([turn detector](https://docs.livekit.io/agents/logic/turns/turn-detector/), checked December 15, 2026) |
+| LiveKit audio turn detector | Python Agents 1.6.1+ or Node 1.4.7+, VAD, and minimum VAD silence duration of at least 250 ms; no transcript required |
 | LiveKit text turn detector | Transcript-driven, open weights; deprecated and slated for removal in Agents 2.0, a staging-only beta since 2.0.0b1 (published October 12, 2026) |
-| Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence. Phone audio arrives at 8 kHz: resample with one stateful resampler per stream (not per chunk), and tune thresholds on real 8 kHz calls, not on wideband recordings |
+| Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence |
 | Silero VAD | 8/16 kHz probabilities; current direct ONNX wrapper uses 256/512-sample chunks respectively |
 | Provider-native detection | Selected session/model's controls and event contract |
 
@@ -205,8 +214,6 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 | Smart Turn | Re-evaluate after resumed speech; check the installed analyzer's model artifact. Pipeline commitment may also wait for STT. |
 | Silero | Buffer/resample correctly, isolate state per stream, and supply completion/interruption policy. |
 | Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. |
-
-**Preemptive generation (LiveKit).** LiveKit Agents starts the language model before the end of turn is confirmed, and it is on by default; text-to-speech waits for the confirmed turn unless you turn on `preemptive_tts`. It cuts perceived latency but spends tokens on turns the caller then extends. Configure it through the session's turn handling options (`turn_handling` on `AgentSession` in Python, `turnHandling` in Node), and measure response latency and discarded generations with it on and off ([turn handling options](https://docs.livekit.io/reference/agents/turn-handling-options/)).
 
 Sources: [LiveKit audio and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
 
