@@ -1,7 +1,9 @@
 """Regression check: reject source tampering, long descriptions, mirror links, and accidental secrets."""
 import json
+import os
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import release_notes
@@ -142,6 +144,45 @@ def check_trigger_cases(copy):
     else:
         raise AssertionError('Skill without trigger cases was accepted')
     triggers.write_text(original_triggers, encoding='utf-8')
+
+
+
+def check_windows_checkout_keeps_vendored_bytes():
+    """A Windows checkout (core.autocrlf=true or core.eol=crlf) must keep every file hashed in
+    sources.json byte-identical to its git blob, so verify's sha256 check passes there too."""
+    if not (ROOT / '.git').exists() or shutil.which('git') is None:
+        print('SKIP: not a git checkout; cannot test Windows line-ending checkout.')
+        return
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull)
+    paths = sorted(tracked_files(ROOT))
+    with TemporaryDirectory() as directory:
+        for label, settings in (('core.autocrlf=true', ['core.autocrlf=true']),
+                                ('core.eol=crlf', ['core.autocrlf=false', 'core.eol=crlf'])):
+            clone = Path(directory) / label.split('.')[1].split('=')[0]
+            command = ['git']
+            for setting in settings:
+                command += ['-c', setting]
+            subprocess.run(command + ['clone', '-q', '--no-local', str(ROOT), str(clone)],
+                           check=True, env=env, capture_output=True)
+            # Test the files as they are in this working tree, including uncommitted .gitattributes.
+            shutil.copytree(ROOT, clone, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns('.git', '__pycache__'))
+            # Fresh checkout under those settings: drop the files so git writes them again.
+            for path in paths:
+                (clone / path).unlink()
+            subprocess.run(['git', '-C', str(clone)] + command[1:] + ['checkout', '-q', 'HEAD', '--', '.'],
+                           check=True, env=env, capture_output=True)
+            changed = [path for path in paths
+                       if (clone / path).read_bytes() != subprocess.run(
+                           ['git', '-C', str(clone), 'cat-file', 'blob', 'HEAD:' + path],
+                           check=True, env=env, capture_output=True).stdout]
+            assert not changed, (f'{label} checkout changed {len(changed)} hashed files '
+                                 f'(CRLF conversion?): {changed[:3]}')
+            result = subprocess.run([os.sys.executable, 'scripts/verify.py'], cwd=clone, env=env,
+                                    capture_output=True, text=True)
+            assert result.returncode == 0, (label, result.stderr[-500:])
+            print(f'PASS: a {label} checkout keeps all {len(paths)} hashed files identical and verify passes.')
 
 
 if __name__ == '__main__':
@@ -418,3 +459,4 @@ if __name__ == '__main__':
         check_trigger_cases(copy)
         check_plugin_link_cases(copy)
         check_frontmatter_yaml_cases(copy)
+        check_windows_checkout_keeps_vendored_bytes()
