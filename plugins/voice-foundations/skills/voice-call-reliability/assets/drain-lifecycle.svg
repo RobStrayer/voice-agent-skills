@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 715" width="480" height="715" role="img" aria-labelledby="t d">
+  <title id="t">Drain a voice worker safely</title>
+  <desc id="d">Start in Ready. Admit verified new sessions to enter Serving. Stop new assignments to enter Draining. Go to Stopped once active sessions end and outcomes reconcile. Deadline, crash, or dependency failure moves to Recovery; controlled closure and reconciliation take it to Stopped. Stopped ends the lifecycle.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+    <marker id="warn-head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="warn-tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="714" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">Drain a voice worker safely</text>
+  <text x="24" y="68" class="sub">
+    <tspan x="24" dy="0">Lifecycle of a worker that may still own live</tspan>
+    <tspan x="24" dy="20">calls.</tspan>
+  </text>
+  <text x="254" y="125" class="muted">Start</text>
+  <path d="M240 117 V138" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="142" width="432" height="48" rx="24.0" class="state"/>
+  <text x="240.0" y="171" class="h2" text-anchor="middle">Ready</text>
+  <path d="M67 192 V222" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="212" class="muted">Admit verified new sessions</text>
+  <rect x="24" y="225" width="432" height="48" rx="24.0" class="state"/>
+  <text x="240.0" y="254" class="h2" text-anchor="middle">Serving</text>
+  <path d="M67 275 V305" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="295" class="muted">Stop new assignments</text>
+  <rect x="24" y="308" width="432" height="48" rx="24.0" class="state accent"/>
+  <text x="240.0" y="337" class="h2" text-anchor="middle">Draining</text>
+  <path d="M146 358 V420 H68 V645 H86" class="arrow" marker-end="url(#head)"/>
+  <text x="80" y="440" class="muted">
+    <tspan x="80" dy="0">Active sessions</tspan>
+    <tspan x="80" dy="20">end and outcomes</tspan>
+    <tspan x="80" dy="20">reconcile</tspan>
+  </text>
+  <path d="M334 358 V437" class="interrupt" marker-end="url(#warn-head)"/>
+  <text x="321" y="389" class="warning" text-anchor="end">
+    <tspan x="321" dy="0">Deadline, crash, or</tspan>
+    <tspan x="321" dy="20">dependency failure</tspan>
+  </text>
+  <rect x="250" y="442" width="206" height="48" rx="24.0" class="state warn"/>
+  <text x="353.0" y="471" class="h2" text-anchor="middle">Recovery</text>
+  <path d="M353 492 V587 H274 V616" class="arrow" marker-end="url(#head)"/>
+  <text x="338" y="523" class="muted" text-anchor="end">
+    <tspan x="338" dy="0">Controlled closure</tspan>
+    <tspan x="338" dy="20">and reconciliation</tspan>
+  </text>
+  <rect x="92" y="621" width="296" height="48" rx="24.0" class="state"/>
+  <text x="240.0" y="650" class="h2" text-anchor="middle">Stopped</text>
+  <path d="M240 671 V691" class="arrow" marker-end="url(#head)"/>
+  <text x="254" y="686" class="muted">End</text>
+</svg>

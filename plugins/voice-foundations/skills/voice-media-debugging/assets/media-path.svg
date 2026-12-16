@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 828" width="480" height="828" role="img" aria-labelledby="t d">
+  <title id="t">Trace both directions of audio</title>
+  <desc id="d">Inbound begins at the microphone or phone, then capture, transport, decoder and resampler, and model. Outbound begins at the model, then encoder and resampler, transport, playback, and speaker or phone.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="827" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">Trace both directions of audio</text>
+  <text x="24" y="68" class="sub">Check conversion and buffering at each boundary.</text>
+  <text x="24" y="103" class="eyebrow">INBOUND</text>
+  <rect x="24" y="116" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="145" class="h2">Microphone or phone</text>
+  <path d="M67 166 V181" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="184" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="213" class="h2">Capture</text>
+  <path d="M67 234 V249" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="252" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="281" class="h2">Transport</text>
+  <path d="M67 302 V317" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="320" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="349" class="h2">Decoder / resampler</text>
+  <path d="M67 370 V385" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="388" width="432" height="48" rx="12" class="card accent"/>
+  <text x="38" y="417" class="h2">Model</text>
+  <text x="24" y="467" class="eyebrow">OUTBOUND</text>
+  <rect x="24" y="480" width="432" height="48" rx="12" class="card accent"/>
+  <text x="38" y="509" class="h2">Model</text>
+  <path d="M67 530 V545" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="548" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="577" class="h2">Encoder / resampler</text>
+  <path d="M67 598 V613" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="616" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="645" class="h2">Transport</text>
+  <path d="M67 666 V681" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="684" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="713" class="h2">Playback</text>
+  <path d="M67 734 V749" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="752" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="781" class="h2">Speaker or phone</text>
+</svg>

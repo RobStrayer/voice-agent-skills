@@ -17,10 +17,9 @@ prompt, and voice fixed while isolating transport or playback faults.
 
 Draw both directions, including conversion and buffering:
 
-```text
-microphone / phone -> capture -> transport -> decoder / resampler -> model
-speaker / phone   <- playback <- transport <- encoder / resampler <- model
-```
+![Inbound runs from microphone or phone through capture, transport, decoding and resampling to the model. Outbound runs through encoding, resampling, transport and playback.](assets/media-path.svg)
+
+Inbound: microphone or phone → capture → transport → decoder/resampler → model. Outbound: model → encoder/resampler → transport → playback → speaker or phone.
 
 For each boundary record the negotiated contract and the observed values:
 

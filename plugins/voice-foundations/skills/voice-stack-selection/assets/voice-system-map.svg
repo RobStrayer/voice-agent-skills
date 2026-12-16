@@ -1,64 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 566" width="1080" height="566" role="img" aria-labelledby="t d">
-<title id="t">One conversation, several owners</title>
-<desc id="d">Three paths, each with its own owner and its own evidence. Call control, at the top: a call controller routes, transfers and ends calls, sends control to the media transport and receives call state back. Its evidence is call state. Audio path, in the middle: capture feeds transport, which feeds the voice runtime, which feeds playback. Its evidence is played audio. Business actions, at the bottom: the voice runtime sends an action to the action service, which authorizes and reconciles it, commits to business records, and returns a result to the runtime. Its evidence is the committed record.</desc>
-<style>
-svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--listen:#0b7a53;--think:#4a3aa7;--speak:#b3441a}
-@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--listen:#2fb784;--think:#a29af0;--speak:#ec7a45}}
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
-.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line)}
-.h1{font-size:27px;font-weight:700}.sub{font-size:16px;fill:var(--ink2)}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
-.name{font-size:16px;font-weight:600}.desc{font-size:15px;fill:var(--ink2)}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
-.flow{fill:none;stroke:var(--ink2);stroke-width:2}.dashn{fill:none;stroke:var(--ink2);stroke-width:2;stroke-dasharray:6 5}.ah{fill:var(--ink2)}
-.listen{fill:var(--listen)}.think{fill:var(--think)}.speak{fill:var(--speak)}.net{fill:var(--net)}
-.band{fill:var(--net-t);stroke:var(--line)}
-</style>
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
-</defs>
-<rect class="bg" x="0.5" y="0.5" width="1079" height="565" rx="16"/>
-<text class="h1" x="32" y="50">One conversation, several owners</text>
-<text class="sub" x="32" y="78">Audio, call control and business actions each have their own owner and their own evidence.</text>
-
-<!-- lane: call control -->
-<rect class="band" x="32" y="110" width="1016" height="116" rx="14"/>
-<text class="eyebrow net" x="48" y="142">CALL</text><text class="eyebrow net" x="48" y="160">CONTROL</text>
-<text class="desc" x="48" y="182">Evidence</text><text class="name" x="48" y="202">Call state</text>
-<rect class="card" x="432" y="124" width="176" height="88" rx="12"/><rect class="net" x="432" y="124" width="176" height="5" rx="2.5"/>
-<text class="name" x="448" y="158">Call controller</text><text class="desc" x="448" y="181">Route, transfer,</text><text class="desc" x="448" y="199">end calls</text>
-
-<!-- lane: audio path -->
-<rect class="band" x="32" y="254" width="1016" height="116" rx="14"/>
-<text class="eyebrow net" x="48" y="286">AUDIO</text><text class="eyebrow net" x="48" y="304">PATH</text>
-<text class="desc" x="48" y="326">Evidence</text><text class="name" x="48" y="346">Played audio</text>
-<rect class="card" x="216" y="268" width="176" height="88" rx="12"/><rect class="listen" x="216" y="268" width="176" height="5" rx="2.5"/>
-<text class="name" x="232" y="302">Capture</text><text class="desc" x="232" y="325">Device audio</text><text class="desc" x="232" y="343">processing</text>
-<path class="flow" d="M394 312H430" marker-end="url(#a)"/>
-<rect class="card" x="432" y="268" width="176" height="88" rx="12"/><rect class="net" x="432" y="268" width="176" height="5" rx="2.5"/>
-<text class="name" x="448" y="302">Transport</text><text class="desc" x="448" y="325">Codec and</text><text class="desc" x="448" y="343">media path</text>
-<path class="flow" d="M610 312H646" marker-end="url(#a)"/>
-<rect class="card" x="648" y="268" width="176" height="88" rx="12"/><rect class="think" x="648" y="268" width="176" height="5" rx="2.5"/>
-<text class="name" x="664" y="302">Voice runtime</text><text class="desc" x="664" y="325">Turns, model,</text><text class="desc" x="664" y="343">tools</text>
-<path class="flow" d="M826 312H862" marker-end="url(#a)"/>
-<rect class="card" x="864" y="268" width="176" height="88" rx="12"/><rect class="speak" x="864" y="268" width="176" height="5" rx="2.5"/>
-<text class="name" x="880" y="302">Playback</text><text class="desc" x="880" y="325">Queue and</text><text class="desc" x="880" y="343">device</text>
-
-<!-- lane: business actions -->
-<rect class="band" x="32" y="398" width="1016" height="116" rx="14"/>
-<text class="eyebrow net" x="48" y="430">BUSINESS</text><text class="eyebrow net" x="48" y="448">ACTIONS</text>
-<text class="desc" x="48" y="470">Evidence</text><text class="name" x="48" y="490">Committed record</text>
-<rect class="card" x="648" y="412" width="176" height="88" rx="12"/><rect class="think" x="648" y="412" width="176" height="5" rx="2.5"/>
-<text class="name" x="664" y="446">Action service</text><text class="desc" x="664" y="469">Authorize and</text><text class="desc" x="664" y="487">reconcile</text>
-<path class="flow" d="M826 456H862" marker-end="url(#a)"/>
-<rect class="card" x="864" y="412" width="176" height="88" rx="12"/><rect class="net" x="864" y="412" width="176" height="5" rx="2.5"/>
-<text class="name" x="880" y="446">Business records</text><text class="desc" x="880" y="469">Authoritative</text><text class="desc" x="880" y="487">outcome</text>
-
-<!-- links between lanes -->
-<path class="flow" d="M506 214V266" marker-end="url(#a)"/><text class="mono" x="494" y="244" text-anchor="end">control</text>
-<path class="dashn" d="M534 266V214" marker-end="url(#a)"/><text class="mono" x="546" y="244">call state</text>
-<path class="flow" d="M722 358V410" marker-end="url(#a)"/><text class="mono" x="710" y="388" text-anchor="end">action</text>
-<path class="dashn" d="M750 410V358" marker-end="url(#a)"/><text class="mono" x="762" y="388">result</text>
-
-<text class="desc" x="32" y="542">Logical paths: output also travels through the media transport. Played speech and committed actions are different evidence.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 727" width="480" height="727" role="img" aria-labelledby="t d">
+  <title id="t">One call, several owners</title>
+  <desc id="d">Call control manages routing and receives call state. Audio runs from capture through transport and voice runtime to playback; playback provides played-audio evidence. The runtime proposes a business action to the action service, which authorizes it, commits to business records and returns its result. The authoritative committed record is business evidence.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="726" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">One call, several owners</text>
+  <text x="24" y="68" class="sub">
+    <tspan x="24" dy="0">Draw the audio, call control and business paths</tspan>
+    <tspan x="24" dy="20">separately.</tspan>
+  </text>
+  <text x="24" y="123" class="eyebrow">CALL CONTROL</text>
+  <rect x="24" y="136" width="432" height="89" rx="12" class="card"/>
+  <text x="38" y="165" class="h2">Call controller ↔ media transport</text>
+  <text x="38" y="186" class="muted">
+    <tspan x="38" dy="0">Send route, transfer and end requests. Receive</tspan>
+    <tspan x="38" dy="20">call state as evidence.</tspan>
+  </text>
+  <text x="24" y="258" class="eyebrow">AUDIO PATH</text>
+  <rect x="24" y="271" width="432" height="109" rx="12" class="card accent"/>
+  <text x="38" y="300" class="h2">
+    <tspan x="38" dy="0">Capture → transport → voice runtime</tspan>
+    <tspan x="38" dy="20">→ playback</tspan>
+  </text>
+  <text x="38" y="341" class="muted">
+    <tspan x="38" dy="0">Follow codec, queue and device boundaries.</tspan>
+    <tspan x="38" dy="20">Evidence: played audio.</tspan>
+  </text>
+  <text x="24" y="413" class="eyebrow">BUSINESS ACTIONS</text>
+  <rect x="24" y="426" width="432" height="109" rx="12" class="card"/>
+  <text x="38" y="455" class="h2">Voice runtime ↔ action service</text>
+  <text x="38" y="476" class="muted">
+    <tspan x="38" dy="0">The runtime proposes work. The service</tspan>
+    <tspan x="38" dy="20">authorizes and reconciles it, then returns the</tspan>
+    <tspan x="38" dy="20">result.</tspan>
+  </text>
+  <path d="M67 549 V579" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="569" class="muted">Commit</text>
+  <rect x="24" y="582" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="611" class="h2">Business records</text>
+  <text x="38" y="632" class="muted">Evidence: the authoritative committed record.</text>
+  <text x="24" y="678" class="muted">
+    <tspan x="24" dy="0">These are logical paths. Output also traverses</tspan>
+    <tspan x="24" dy="20">the deployed media transport.</tspan>
+  </text>
 </svg>

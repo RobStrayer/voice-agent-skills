@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 952" width="480" height="952" role="img" aria-labelledby="t d">
+  <title id="t">A correction during booking</title>
+  <desc id="d">The controller dispatches authorized B7 and plays R4. The caller says Thursday instead; the controller accepts the correction. When the caller interrupts: 1 Invalidate the reply ID (drop late chunks); 2 Stop playback and flush queued audio; 3 Close the speech stream; 4 Cancel the reply; 5 Trim history to what was heard. Use ConversationRelay’s utteranceUntilInterrupt when available. Playback reports the played offset and stop result. B7 stays pending until the booking API reports Tuesday committed. The controller reports the result to the caller, then follows the authorized change workflow.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+    <marker id="warn-head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="warn-tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="951" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">A correction during booking</text>
+  <text x="24" y="68" class="sub">
+    <tspan x="24" dy="0">Caller, turn controller, playback and booking</tspan>
+    <tspan x="24" dy="20">API.</tspan>
+  </text>
+  <text x="75" y="124" text-anchor="middle">Caller</text>
+  <text x="183" y="124" text-anchor="middle">
+    <tspan x="183" dy="0">Turn</tspan>
+    <tspan x="183" dy="17">controller</tspan>
+  </text>
+  <text x="293" y="124" text-anchor="middle">Playback</text>
+  <text x="403" y="124" text-anchor="middle">Booking API</text>
+  <path d="M75 152 V206" class="rule"/>
+  <path d="M183 152 V206" class="rule"/>
+  <path d="M293 152 V206" class="rule"/>
+  <path d="M403 152 V206" class="rule"/>
+  <path d="M183 164 H398" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="174" width="432" height="29" rx="8" class="card"/>
+  <text x="240" y="193" text-anchor="middle">Dispatch authorized booking B7</text>
+  <path d="M75 206 V260" class="rule"/>
+  <path d="M183 206 V260" class="rule"/>
+  <path d="M293 206 V260" class="rule"/>
+  <path d="M403 206 V260" class="rule"/>
+  <path d="M183 218 H288" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="228" width="432" height="29" rx="8" class="card"/>
+  <text x="240" y="247" text-anchor="middle">Play R4: “Working on Tuesday…”</text>
+  <path d="M75 260 V314" class="rule"/>
+  <path d="M183 260 V314" class="rule"/>
+  <path d="M293 260 V314" class="rule"/>
+  <path d="M403 260 V314" class="rule"/>
+  <path d="M75 272 H178" class="interrupt" marker-end="url(#warn-head)"/>
+  <rect x="24" y="282" width="432" height="29" rx="8" class="card warn"/>
+  <text x="240" y="301" text-anchor="middle">“Thursday instead”</text>
+  <path d="M75 314 V368" class="rule"/>
+  <path d="M183 314 V368" class="rule"/>
+  <path d="M293 314 V368" class="rule"/>
+  <path d="M403 314 V368" class="rule"/>
+  <path d="M183 322 h22 v10 H187" class="interrupt" marker-end="url(#warn-head)"/>
+  <rect x="24" y="336" width="432" height="29" rx="8" class="card warn"/>
+  <text x="240" y="355" text-anchor="middle">Accept correction</text>
+  <rect x="24" y="379" width="432" height="285" rx="12" class="card warn"/>
+  <text x="38" y="407" class="h2 warning">When the caller interrupts</text>
+  <text x="48" y="435" class="warning" text-anchor="middle">1</text>
+  <text x="69" y="435">Invalidate the reply ID (drop late chunks)</text>
+  <text x="48" y="467" class="warning" text-anchor="middle">2</text>
+  <text x="69" y="467">Stop playback and flush queued audio</text>
+  <text x="69" y="486" class="muted">
+    <tspan x="69" dy="0">Playback returns played offset and stop</tspan>
+    <tspan x="69" dy="20">result.</tspan>
+  </text>
+  <text x="48" y="531" class="warning" text-anchor="middle">3</text>
+  <text x="69" y="531">Close the speech stream</text>
+  <text x="48" y="563" class="warning" text-anchor="middle">4</text>
+  <text x="69" y="563">Cancel the reply</text>
+  <text x="48" y="595" class="warning" text-anchor="middle">5</text>
+  <text x="69" y="595">Trim history to what was heard</text>
+  <path d="M48 439 V452" class="interrupt" marker-end="url(#warn-head)"/>
+  <path d="M48 471 V516" class="interrupt" marker-end="url(#warn-head)"/>
+  <path d="M48 535 V548" class="interrupt" marker-end="url(#warn-head)"/>
+  <path d="M48 567 V580" class="interrupt" marker-end="url(#warn-head)"/>
+  <text x="69" y="625" class="muted">
+    <tspan x="69" dy="0">Use ConversationRelay’s</tspan>
+    <tspan x="69" dy="20">utteranceUntilInterrupt when available.</tspan>
+  </text>
+  <rect x="24" y="676" width="432" height="89" rx="12" class="card pending"/>
+  <text x="38" y="705" class="h2">Action ledger</text>
+  <text x="38" y="726" class="muted">
+    <tspan x="38" dy="0">Keep B7 pending and record Thursday</tspan>
+    <tspan x="38" dy="20">separately.</tspan>
+  </text>
+  <text x="75" y="793" text-anchor="middle">Caller</text>
+  <text x="183" y="793" text-anchor="middle">
+    <tspan x="183" dy="0">Turn</tspan>
+    <tspan x="183" dy="17">controller</tspan>
+  </text>
+  <text x="293" y="793" text-anchor="middle">Playback</text>
+  <text x="403" y="793" text-anchor="middle">Booking API</text>
+  <path d="M75 821 V875" class="rule"/>
+  <path d="M183 821 V875" class="rule"/>
+  <path d="M293 821 V875" class="rule"/>
+  <path d="M403 821 V875" class="rule"/>
+  <path d="M403 833 H188" class="control" marker-end="url(#head)"/>
+  <rect x="24" y="843" width="432" height="29" rx="8" class="card"/>
+  <text x="240" y="862" text-anchor="middle">B7 reports Tuesday committed</text>
+  <path d="M75 875 V929" class="rule"/>
+  <path d="M183 875 V929" class="rule"/>
+  <path d="M293 875 V929" class="rule"/>
+  <path d="M403 875 V929" class="rule"/>
+  <path d="M183 887 H80" class="control" marker-end="url(#head)"/>
+  <rect x="24" y="897" width="432" height="29" rx="8" class="card"/>
+  <text x="240" y="916" text-anchor="middle">Report result; follow change workflow</text>
+</svg>

@@ -45,19 +45,15 @@ The [Microsoft Audio Stack DSP reference](https://learn.microsoft.com/en-us/azur
 
 A browser or native capture SDK can see device input and playback. An agent server typically receives encoded or decoded capture after device processing. A phone endpoint may already apply undocumented processing before the carrier delivers media. Treat those upstream effects as unknown until measured or documented.
 
-![Echo cancellation runs on the caller's device, which holds the playback reference. Optional server enhancement does not automatically receive that reference.](../assets/echo-processing.svg)
+![The device uses a timed copy of playback to cancel speaker echo in the microphone signal. Optional server enhancement does not automatically receive the reference.](../assets/echo-processing.svg)
 
 [Editable diagram](../assets/echo-processing.svg). Endpoint capture uses its own render reference. The server enhancement stage is optional.
 
 Capture processing can include AEC, suppression, and AGC, depending on the device. The server enhancement is optional, and its input is already capture-processed when those features are enabled. The AEC reference belongs to the rendering endpoint; the arrow does not imply that a remote server automatically receives it.
 
-```mermaid
-flowchart LR
-    P[Phone capture and endpoint processing] --> N[Carrier codec and media transport]
-    N --> D[Server decode]
-    D --> E[Optional speech enhancement]
-    E --> V[VAD and speech model]
-```
+![Phone capture and endpoint processing feed carrier codec and media transport, server decode, optional speech enhancement, then voice activity detection and the speech model.](../assets/audio-chain.svg)
+
+[Editable diagram](../assets/audio-chain.svg).
 
 For a phone call, investigate echo at the caller's endpoint and the actual carrier/media path. The agent's generated TTS file alone lacks the caller's playback timing, speaker behavior, and capture clock. A noise filter on received media cannot substitute for a working endpoint echo-reference path.
 

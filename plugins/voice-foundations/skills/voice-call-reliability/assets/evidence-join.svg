@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 759" width="480" height="759" role="img" aria-labelledby="t d">
+  <title id="t">Correlate evidence across a call</title>
+  <desc id="d">Carrier and media evidence, worker/model/playback evidence, authoritative tool and transfer outcomes, and version/route/deployment metadata feed a correlation record. It produces redacted traces and an incident timeline, plus bounded aggregate outcomes and service-level indicators.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="758" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">
+    <tspan x="24" dy="0">Correlate evidence across a</tspan>
+    <tspan x="24" dy="26">call</tspan>
+  </text>
+  <text x="24" y="94" class="sub">
+    <tspan x="24" dy="0">Join four sources to make two kinds of</tspan>
+    <tspan x="24" dy="20">observability output.</tspan>
+  </text>
+  <text x="24" y="149" class="eyebrow">EVIDENCE SOURCES</text>
+  <rect x="24" y="162" width="394" height="48" rx="12" class="card"/>
+  <text x="38" y="191" class="h2">Carrier and media evidence</text>
+  <path d="M420 186 H442" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="222" width="394" height="68" rx="12" class="card"/>
+  <text x="38" y="251" class="h2">
+    <tspan x="38" dy="0">Worker, model, and playback</tspan>
+    <tspan x="38" dy="20">evidence</tspan>
+  </text>
+  <path d="M420 266 H442" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="302" width="394" height="68" rx="12" class="card"/>
+  <text x="38" y="331" class="h2">
+    <tspan x="38" dy="0">Authoritative tool and transfer</tspan>
+    <tspan x="38" dy="20">outcomes</tspan>
+  </text>
+  <path d="M420 346 H442" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="382" width="394" height="68" rx="12" class="card"/>
+  <text x="38" y="411" class="h2">
+    <tspan x="38" dy="0">Version, route, and deployment</tspan>
+    <tspan x="38" dy="20">metadata</tspan>
+  </text>
+  <path d="M420 426 H442" class="arrow" marker-end="url(#head)"/>
+  <path d="M442 186 V471 H243 V491" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="496" width="432" height="48" rx="12" class="card accent"/>
+  <text x="38" y="525" class="h2">Correlation record</text>
+  <path d="M232 546 V567 H74 V582" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="587" width="394" height="68" rx="12" class="card"/>
+  <text x="38" y="616" class="h2">
+    <tspan x="38" dy="0">Redacted traces and incident</tspan>
+    <tspan x="38" dy="20">timeline</tspan>
+  </text>
+  <path d="M246 546 V567 H442 V691 H422" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="667" width="394" height="68" rx="12" class="card"/>
+  <text x="38" y="696" class="h2">
+    <tspan x="38" dy="0">Bounded aggregate outcomes and</tspan>
+    <tspan x="38" dy="20">SLIs</tspan>
+  </text>
+</svg>

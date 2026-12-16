@@ -1,104 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 556" width="1080" height="556" role="img" aria-labelledby="t d">
-<title id="t">Echo is removed where the sound is played</title>
-<desc id="d">Two panels. On the caller's device, the microphone feeds capture processing, which does echo cancellation, noise suppression and gain. The device's playback audio goes to the speaker and, as a timed copy called the echo reference, into capture processing. Sound from the speaker also leaks back into the microphone through the room. Processed audio crosses the network to the agent server, where optional enhancement feeds voice activity detection and the speech model. The echo reference is not sent to the server automatically, so a server-side filter cannot replace echo cancellation on the device.</desc>
-<style>
-svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--listen:#0b7a53;--listen-t:#dff3ea;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00;--warn-t:#fff8c5}
-@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--listen:#2fb784;--listen-t:#12301f;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922;--warn-t:#2e2508}}
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
-.bg{fill:var(--bg);stroke:var(--line)}.card{fill:var(--card);stroke:var(--line)}
-.h1{font-size:27px;font-weight:700}.sub{font-size:16px;fill:var(--ink2)}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}.h2{font-size:20px;font-weight:700}
-.name{font-size:16px;font-weight:600}.desc{font-size:15px;fill:var(--ink2)}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
-.lbl{font-weight:700;fill:var(--ink)}
-.flow{fill:none;stroke:var(--ink2);stroke-width:2}.ref{fill:none;stroke:var(--speak);stroke-width:3}
-.dash{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:6 5}
-.ah{fill:var(--ink2)}.ahw{fill:var(--warn)}.ahs{fill:var(--speak)}
-.net{fill:var(--net)}.t-net{fill:var(--net-t)}.s-net{stroke:var(--net)}
-.n-listen{fill:var(--listen-t);stroke:var(--listen);stroke-width:1.5}.n-speak{fill:var(--speak-t);stroke:var(--speak);stroke-width:1.5}
-.opt{stroke-dasharray:6 4}
-.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tag{fill:var(--card);stroke:var(--line)}.tagw{fill:var(--warn-t);stroke:var(--warn)}.tags{fill:var(--card);stroke:var(--speak);stroke-width:1.5}
-.x{fill:none;stroke:var(--warn);stroke-width:2;stroke-linecap:round}
-</style>
-<defs>
-<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
-<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahw"/></marker>
-<marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahs"/></marker>
-</defs>
-<rect class="bg" x="0.5" y="0.5" width="1079" height="555" rx="16"/>
-<text class="h1" x="32" y="50">Echo is removed where the sound is played</text>
-<text class="sub" x="32" y="78">The device keeps a copy of what it plays and uses it to remove echo. The server does not receive that copy automatically.</text>
-
-<!-- panel: caller's device -->
-<rect class="card" x="32" y="112" width="536" height="392" rx="14"/>
-<circle class="t-net" cx="70" cy="158" r="22"/>
-<g class="ico s-net" transform="translate(58 146)"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g>
-<text class="eyebrow net" x="104" y="152">CALLER'S DEVICE</text>
-<text class="h2" x="104" y="175">Holds the reference</text>
-<path d="M52 200H548" stroke="var(--line)"/>
-
-<!-- panel: agent server -->
-<rect class="card" x="728" y="112" width="320" height="392" rx="14"/>
-<circle class="t-net" cx="766" cy="158" r="22"/>
-<g class="ico s-net" transform="translate(754 146)"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></g>
-<text class="eyebrow net" x="800" y="152">AGENT SERVER</text>
-<text class="h2" x="800" y="175">No reference by default</text>
-<path d="M748 200H1028" stroke="var(--line)"/>
-
-<!-- device, top row: what is captured -->
-<rect class="n-listen" x="56" y="224" width="184" height="88" rx="12"/>
-<text class="name" x="72" y="254">Microphone</text>
-<text class="desc" x="72" y="276">Hears the caller</text>
-<text class="desc" x="72" y="294">and the echo</text>
-
-<rect class="n-listen" x="320" y="224" width="224" height="88" rx="12"/>
-<text class="name" x="336" y="254">Capture processing</text>
-<text class="desc" x="336" y="276">Echo cancellation (AEC),</text>
-<text class="desc" x="336" y="294">noise suppression, gain</text>
-
-<!-- device, bottom row: what is played -->
-<rect class="n-speak" x="56" y="392" width="184" height="88" rx="12"/>
-<text class="name" x="72" y="422">Speaker</text>
-<text class="desc" x="72" y="444">Plays the agent's</text>
-<text class="desc" x="72" y="462">voice into the room</text>
-
-<rect class="n-speak" x="320" y="392" width="224" height="88" rx="12"/>
-<text class="name" x="336" y="422">Playback audio</text>
-<text class="desc" x="336" y="444">A timed copy of what</text>
-<text class="desc" x="336" y="462">is being played</text>
-
-<!-- server nodes -->
-<rect class="n-listen opt" x="752" y="224" width="272" height="88" rx="12"/>
-<text class="name" x="768" y="254">Server enhancement</text>
-<rect class="tag" x="926" y="238" width="86" height="22" rx="11"/><text class="mono" x="969" y="254" text-anchor="middle">optional</text>
-<text class="desc" x="768" y="276">Typically gets audio the</text>
-<text class="desc" x="768" y="294">device already processed</text>
-
-<rect class="n-listen" x="752" y="392" width="272" height="88" rx="12"/>
-<text class="name" x="768" y="422">VAD + speech model</text>
-<text class="desc" x="768" y="444">Quiet words must survive</text>
-<text class="desc" x="768" y="462">the earlier stages</text>
-
-<!-- flows -->
-<path class="flow" d="M240 268H318" marker-end="url(#a)"/><text class="mono" x="279" y="258" text-anchor="middle">samples</text>
-<path class="flow" d="M544 268H750" marker-end="url(#a)"/><text class="mono" x="648" y="258" text-anchor="middle">processed audio</text>
-<path class="flow" d="M888 312V390" marker-end="url(#a)"/>
-<path class="flow" d="M320 436H242" marker-end="url(#a)"/><text class="mono" x="281" y="426" text-anchor="middle">play</text>
-
-<!-- the reference: copy of playback audio into capture processing -->
-<path class="ref" d="M432 392V314" marker-end="url(#as)"/>
-<rect class="tags" x="362" y="339" width="140" height="26" rx="13"/><text class="mono lbl" x="432" y="357" text-anchor="middle">echo reference</text>
-
-<!-- the problem: sound leaks from speaker back into the microphone -->
-<path class="dash" d="M148 392V314" marker-end="url(#aw)"/>
-<rect class="tagw" x="66" y="339" width="164" height="26" rx="13"/><text class="mono lbl" x="148" y="357" text-anchor="middle">echo via the room</text>
-
-<!-- the gap: the reference is not sent to the server automatically -->
-<path class="dash" d="M544 436H634"/>
-<circle cx="656" cy="436" r="11" fill="var(--card)" stroke="var(--warn)" stroke-width="2"/><path class="x" d="M651.5 431.5l9 9M660.5 431.5l-9 9"/>
-<text class="mono lbl" x="648" y="472" text-anchor="middle">not sent</text>
-<text class="mono lbl" x="648" y="490" text-anchor="middle">automatically</text>
-
-<text class="desc" x="32" y="534">Conceptual model of one signal path. Devices, browsers and providers differ in what they process.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 808" width="480" height="808" role="img" aria-labelledby="t d">
+  <title id="t">Cancel echo at the caller’s device</title>
+  <desc id="d">Playback audio drives the speaker and supplies the timed reference to capture processing on the device. The room carries speaker echo back to the microphone, which feeds capture processing. Processed audio reaches optional server enhancement and then VAD and the speech model. The server does not receive the device reference automatically.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="807" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">
+    <tspan x="24" dy="0">Cancel echo at the caller’s</tspan>
+    <tspan x="24" dy="26">device</tspan>
+  </text>
+  <text x="24" y="94" class="sub">
+    <tspan x="24" dy="0">The device can use a timed copy of what it is</tspan>
+    <tspan x="24" dy="20">playing.</tspan>
+  </text>
+  <text x="24" y="149" class="eyebrow">CALLER’S DEVICE</text>
+  <rect x="24" y="162" width="432" height="69" rx="12" class="card accent"/>
+  <text x="38" y="191" class="h2">Playback audio</text>
+  <text x="38" y="212" class="muted">Timed render signal</text>
+  <path d="M100 233 V260" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="252" class="muted">Plays</text>
+  <rect x="24" y="266" width="220" height="69" rx="12" class="card"/>
+  <text x="38" y="295" class="h2">Speaker</text>
+  <text x="38" y="316" class="muted">Audio in the room</text>
+  <path d="M100 337 V364" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="356" class="muted">Room echo</text>
+  <rect x="24" y="370" width="220" height="69" rx="12" class="card"/>
+  <text x="38" y="399" class="h2">Microphone</text>
+  <text x="38" y="420" class="muted">Speech and room sound</text>
+  <path d="M100 441 V468" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="460" class="muted">Samples</text>
+  <path d="M375 233 V469" class="arrow" marker-end="url(#head)"/>
+  <text x="358" y="346" class="acc" text-anchor="end">
+    <tspan x="358" dy="0">Timed</tspan>
+    <tspan x="358" dy="20">echo</tspan>
+    <tspan x="358" dy="20">reference</tspan>
+  </text>
+  <rect x="24" y="474" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="503" class="h2">Capture processing</text>
+  <text x="38" y="524" class="muted">Echo cancellation, noise suppression and gain</text>
+  <path d="M67 545 V575" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="565" class="muted">Processed audio across network</text>
+  <text x="24" y="593" class="eyebrow">AGENT SERVER</text>
+  <rect x="24" y="606" width="432" height="89" rx="12" class="card pending"/>
+  <text x="38" y="635" class="h2">Server enhancement</text>
+  <text x="38" y="656" class="muted">
+    <tspan x="38" dy="0">Optional stage; the endpoint’s echo reference</tspan>
+    <tspan x="38" dy="20">is not automatically available.</tspan>
+  </text>
+  <path d="M67 697 V712" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="715" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="744" class="h2">VAD and speech model</text>
+  <text x="38" y="765" class="muted">Check that quiet words survive processing.</text>
 </svg>

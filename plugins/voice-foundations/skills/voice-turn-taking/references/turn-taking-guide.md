@@ -57,7 +57,7 @@ Preserve pauses after unfinished phrases, spelled identifiers, numbers, self-cor
 
 Give one component authority to commit user turns and release assistant responses. Other detectors supply evidence. Two independent committers can produce duplicate replies or stack their waits.
 
-![State diagram of one turn controller: Listening, CandidateEnd, Responding and Yielding, with the transitions between them. A separate action ledger keeps tool actions independent of these states.](../assets/turn-controller.svg)
+![The controller moves between Listening, Candidate end, Responding and Yielding. Yielding follows five interruption steps. The action ledger is independent.](../assets/turn-controller.svg)
 
 [Editable diagram](../assets/turn-controller.svg). One controller owns turn commitment; tool actions keep an independent lifetime.
 
@@ -117,22 +117,9 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 
-~~~mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as Turn controller
-    participant P as Playback
-    participant T as Booking API
-    S->>T: Dispatch authorized B7
-    S->>P: Play R4
-    C->>S: Thursday instead
-    S->>S: Accept correction, invalidate R4
-    S->>P: Stop and clear R4
-    P-->>S: Played offset and stop result
-    S->>S: Repair history, retain B7 pending
-    T-->>S: B7 committed Tuesday
-    S-->>C: Report result, follow change workflow
-~~~
+![The controller dispatches booking B7 and plays R4. A correction triggers five interruption steps and a played-offset report. The controller keeps B7 pending until Tuesday commits, then reports the result.](../assets/interruption-sequence.svg)
+
+[Editable diagram](../assets/interruption-sequence.svg).
 
 The caller gets the floor while action reconciliation continues. No Thursday booking is dispatched merely because Tuesday's speech stopped. A new response may acknowledge the correction before B7 settles, provided it does not imply cancellation succeeded.
 
