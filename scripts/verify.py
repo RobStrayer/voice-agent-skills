@@ -430,15 +430,8 @@ def check_release(root: Path) -> None:
             assert plugin.get('version') == version, (
                 f"{plugin['name']} in .claude-plugin/marketplace.json must carry version {version}")
 
-    # GitHub can cache a tag lookup across releases. Change the image URL with each version.
-    readme = (root / 'README.md').read_text(encoding='utf-8')
-    badge = ElementTree.parse(root / 'assets/badges/version.svg')
-    assert (badge.findtext('{*}title') == f'Version v{version}'
-            and [label.text for label in badge.iterfind('.//{*}text')] == ['version', f'v{version}']), (
-        'assets/badges/version.svg must show the plugin version')
-    assert (f'<a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest">'
-            f'<img alt="Version v{version}" src="assets/badges/version.svg?v={version}"></a>') in readme, (
-        'README.md must link the version badge to the latest release and refresh its image URL')
+    # The version badge and its README line are left to the maintainer (Robert, Dec 15, 2026),
+    # so the release check no longer requires them to match the plugin version.
 
 
 def verify(root=ROOT):

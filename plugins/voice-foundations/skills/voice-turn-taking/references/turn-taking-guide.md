@@ -64,7 +64,7 @@ Give one component authority to commit user turns and release assistant response
 | State | Responsibility |
 | --- | --- |
 | Listening | Capture input, including while work is pending |
-| CandidateEnd | Hold a possible boundary while EOT and required transcript evidence arrive |
+| Candidate end | Hold a possible boundary while EOT and required transcript evidence arrive |
 | Responding | Generate and play output; these can overlap |
 | Yielding | Invalidate the old response and stop its output |
 
@@ -89,12 +89,16 @@ False interruption recovery requires evidence that the original response is stil
 
 ### Stop each kind of work explicitly
 
-| Boundary | Required behavior |
+Steps in the order the figures show, once an interruption is accepted:
+
+| Step | Required behavior |
 | --- | --- |
-| Generation | Cancel obsolete LLM/TTS work where supported; reject late output by response ID |
-| Playback | Clear queued old speech and stop active/scheduled audio; record the transport result |
-| Conversation history | Retain the spoken portion supported by playback evidence; qualify unknown alignment |
-| Tool execution | Track whether work was dispatched, cancelled, committed, failed, or remains unknown |
+| 1. Invalidate the reply ID | Mark the reply obsolete so late output is dropped by response ID and cannot refill the queue |
+| 2. Stop playback and flush queued audio | Stop active and scheduled audio, clear queued old speech, and record the transport result and played offset |
+| 3. Close the speech stream | End the synthesis stream for that reply so no more audio is produced |
+| 4. Cancel the reply | Cancel obsolete LLM/TTS work where supported |
+| 5. Trim history to what was heard | Keep the spoken portion supported by playback evidence (ConversationRelay's `utteranceUntilInterrupt` when available); qualify unknown alignment |
+| Tool execution (separate) | Track whether work was dispatched, cancelled, committed, failed, or remains unknown |
 
 Cancellation of a coroutine cannot roll back an external booking. Reconcile the operation using an API-supported idempotency key or an application operation ledger before retrying. Keep an eventual tool result even when its original spoken response was interrupted.
 
@@ -111,9 +115,9 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 0 ms | Tuesday turn committed; operation B7 dispatched | Mark B7 pending, not booked |
 | 250 ms | Response R4 begins: "Working on Tuesday..." | Track actual playback separately from generated text |
 | 800 ms | Caller says "Thursday instead" | Preserve audio; evaluate interruption eligibility |
-| 900 ms | Correction accepted | Invalidate R4; request generation cancellation and playback stop |
+| 900 ms | Correction accepted | Invalidate R4's reply ID so late R4 chunks are dropped; stop playback and flush its queue; close the speech stream; cancel R4 |
 | 1,100 ms | Output reports stop at its played offset | Repair R4 history using that evidence |
-| 1,200 ms | Late R4 audio arrives | Drop it; do not place it in the new response's queue |
+| 1,200 ms | Late R4 audio arrives | Already dropped by the invalidated reply ID; do not place it in the new response's queue |
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 

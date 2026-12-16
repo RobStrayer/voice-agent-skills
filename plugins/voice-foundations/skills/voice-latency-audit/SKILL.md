@@ -6,6 +6,25 @@ license: MIT
 
 # Voice latency audit
 
+## First 10 minutes
+
+1. Reproduce the reported delay, or find a conversation that shows it.
+2. Write down the start, end, clock and evidence source of every duration, using the metric table below.
+3. Put one turn on a timeline, keeping separate clocks apart and overlapping stages separate.
+4. Find the largest avoidable delay, and check the other explanations listed under "Find and verify the correction".
+5. Change one demonstrated cause, then compare the same workload before and after, including false cutoffs.
+
+Example prompt:
+
+> Use voice-latency-audit on this trace. Where did the 2.4 seconds before the agent's first word go, and which stage should I fix first?
+
+| Default | What this skill says |
+| --- | --- |
+| Headline metric | Audible response latency: end of user speech in captured audio to the first audible agent response |
+| Phone calls | Measure from a recording made at the caller's end; runtime metrics miss both carrier legs |
+| LiveKit preemptive generation | On for the language model; `preemptive_tts` off, so record whether it was on |
+| Percentiles | Never add component medians or percentiles to get an end-to-end percentile |
+
 Reproduce the reported delay or locate a conversation that demonstrates it. Trace
 capture, transport, turn detection, speech recognition, model response, tools,
 synthesis, delivery, decoding, and playback. Read the affected code and every caller

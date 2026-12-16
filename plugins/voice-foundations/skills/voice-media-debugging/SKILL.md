@@ -6,6 +6,26 @@ license: MIT
 
 # Voice media debugging
 
+## First 10 minutes
+
+1. Draw both directions of the audio path, including conversion and buffering.
+2. Record the negotiated format and the observed bytes, framing and queue depth at each boundary.
+3. Check the format before tuning timing, using the byte counts for 20 ms of audio below.
+4. Match the symptom to the table under "Work from the symptom", and change one boundary at a time.
+5. Rerun the same fixture and report the failing boundary, the smallest correction and the before and after result.
+
+Example prompt:
+
+> The agent sounds chipmunk-fast on phone calls but fine in the browser. Use voice-media-debugging to find the boundary where the audio changes.
+
+| Encoding (20 ms, no headers) | Expected bytes |
+| --- | ---: |
+| 24 kHz, mono, signed 16-bit PCM | 960 |
+| 48 kHz, stereo, signed 16-bit PCM | 3,840 |
+| 8 kHz, mono, 8-bit G.711 mu-law | 160 |
+
+Twilio bidirectional Media Streams send base64-encoded raw 8 kHz mono mu-law, without file headers.
+
 Reviewed: **2026-09-30 UTC**. Original engineering guidance; provider-specific
 contracts are linked below. Confirm the application's installed SDK and current
 transport documentation before changing its audio path.

@@ -6,6 +6,25 @@ license: MIT
 
 # Voice call reliability
 
+## First 10 minutes
+
+1. Record channel, direction, carrier or trunk, media transport, provider and SDK versions, region and time window.
+2. Draw the call-control and media paths, and name who accepts the call, starts the agent, owns playback, requests transfers and ends each leg.
+3. Rebuild one complete attempt from raw events and status queries, keeping unknown states explicit.
+4. For silence or distortion, check direction, codecs, sample rates, framing and received audio before changing the model.
+5. Build a fixture that reproduces the failure, change the demonstrated cause, and test the affected leg and business state.
+
+Example prompt:
+
+> Some callers hear silence after the agent answers. Use voice-call-reliability to trace one of these calls and tell me which leg to check first.
+
+| Default | What this skill says |
+| --- | --- |
+| Proof of success | A connected call, completed callback or finished worker is not proof the caller finished the task |
+| Webhooks | Verify webhook authentication before accepting effects; a valid signature does not prove freshness |
+| Uncertain writes | Reconcile disconnects and uncertain writes before retrying; do not submit again automatically |
+| Handoffs | Keep or safely recover the caller leg until the transfer's success condition is proven |
+
 Treat call control, media delivery, conversation, and committed business actions as separate states. A connected call, a completed callback, or a finished worker is not proof that the caller achieved their task.
 
 For call-path faults and handoffs, read [the telephony guide](references/telephony-guide.md), covering legs, codecs, DTMF, transfers, event handling, and cleanup. For service readiness or fleet incidents, read [production operations](references/production-operations-guide.md), covering admission, capacity, draining, observability, cost, and recovery. Read both when the incident crosses those boundaries. Keep these references with the skill when installing it.

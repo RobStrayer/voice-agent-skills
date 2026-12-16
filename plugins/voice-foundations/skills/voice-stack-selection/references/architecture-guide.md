@@ -93,9 +93,9 @@ migration plan or another text-to-speech provider (engineering judgment).
 
 | Task requirement | Candidate to test | Boundary to verify |
 | --- | --- | --- |
-| Conversational timing and prosody; no text checkpoint before every answer | Native speech-to-speech | Application controls, timing, and playback |
-| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A speech chain | Recognition, text-agent, and synthesis contracts |
-| Keep an existing backend workflow | A delegated conversational layer | Availability and integration; replacement is not automatic |
+| Conversational timing and prosody; no text checkpoint before every answer | Speech-to-speech | Application controls, timing, and playback |
+| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | Cascade | Recognition, text-agent, and synthesis contracts |
+| Keep an existing backend workflow | Delegated | Availability and integration; replacement is not automatic |
 
 No speech architecture guarantees lower latency. Streaming, endpointing, model behavior,
 and playback affect the result; native speech-to-speech still needs application controls.

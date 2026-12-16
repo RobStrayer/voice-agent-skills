@@ -208,9 +208,9 @@ version, in the same pull request as the change:
    `plugin.json`. A pinned version keeps existing installs on their cached copy
    until it changes, so anything changed under `plugins/voice-foundations/`
    needs a new version to reach them.
-3. Update the title and visible version in [the badge](../assets/badges/version.svg).
-   Match the README badge's alt text and `?v=X.Y.Z` to the new version so
-   GitHub loads a fresh image. The verifier checks all four values.
+3. Badges are left as they are unless the maintainer asks for a change
+   (Robert, December 15, 2026). The verifier no longer requires the version
+   badge or its README line to match the release.
 4. Add a section at the top of `CHANGELOG.md` headed `## vX.Y.Z (YYYY-MM-DD)`.
    Write it for a reader who has not seen the pull request: what is new, what
    was corrected, and anything they should do.

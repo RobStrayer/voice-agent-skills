@@ -99,7 +99,7 @@ blocker. Then the phone behaves differently from the browser demo: calls that
 never connect, a greeting followed by silence, choppy audio, transfers that
 ignore timeouts.
 
-**Why.** Most phone audio is narrowband (8 kHz G.711; some trunks and WebRTC legs carry wideband) and adds delay. Hidden sample-rate
+**Why.** Most phone audio is sampled at 8 kHz (G.711, about a 300–3,400 Hz band; some SIP trunks carry wideband) and adds delay. Hidden sample-rate
 conversions break components built for 16 kHz: in one Pipecat issue a turn
 model's accuracy fell from 98% to 60% on 8 kHz audio. SIP behavior differs by
 carrier and region.

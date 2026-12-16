@@ -40,7 +40,7 @@ against control.
 | --- | --- | --- | --- |
 | **Managed platform** (Vapi, Retell, ElevenAgents, Bland and others) | You want a working phone agent fast, or you don't want to run servers | Minutes to an hour, often without code | A per-minute platform fee, and less control over each stage |
 | **Open-source framework** (LiveKit Agents, Pipecat) | You're a developer who wants to pick every component, self-host, or tune latency and cost | An hour or two with a quickstart | You run and scale the agent yourself (or pay for their cloud) |
-| **Speech-to-speech API** (OpenAI GPT-Live or Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
+| **Speech-to-speech API** (OpenAI Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
 
 The times are rough guesses for a developer following each vendor's quickstart, not measurements.
 
@@ -86,13 +86,16 @@ TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog
 **Speech-to-speech API**
 
 1. Read the provider guide:
-   [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) ·
    [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime) ·
    [OpenAI voice agents](https://developers.openai.com/api/docs/guides/voice-agents) ·
    [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api).
 2. Keep your API key on a server. Browsers connect with a short-lived token that
    your server issues. Never put a real key in front-end code. The
    [security skill](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) covers this.
+
+[OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) is a
+Delegated design: it listens and speaks at once but leaves reasoning and tools to
+a backend you choose, so use it when an existing text workflow should do that work.
 
 ## Put it on a phone number
 
@@ -107,7 +110,7 @@ TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog
   With [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay),
   Twilio handles speech and your code only sees text.
 
-Phone audio is usually narrowband (8 kHz), so recognition that worked in the browser can
+Phone audio is usually sampled at 8 kHz (about a 300–3,400 Hz band), so recognition that worked in the browser can
 get worse on a real call. Test on real phone calls early.
 
 Calling people (outbound) is where most legal rules bite: consent, AI disclosure,

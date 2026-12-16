@@ -6,6 +6,25 @@ license: MIT
 
 # Voice agent evaluation
 
+## First 10 minutes
+
+1. Define the behavior being evaluated and a clear passing outcome.
+2. Inspect the engine, transport, turn policy, tool permissions and state lifecycle, and use the existing test harness.
+3. Pick the evidence layer from the table under "Choose the evidence layer" that matches the claim.
+4. Start with normal task completion and the demonstrated regression, and write the expected result before running it.
+5. Use exact assertions for tools, arguments, authorization and state; keep semantic judgments for language properties.
+
+Example prompt:
+
+> Use voice-agent-evaluation to build a regression set for this booking agent from these call transcripts, and tell me what each case proves.
+
+| Default | What this skill says |
+| --- | --- |
+| Starting cases | The [booking starter](https://github.com/RobStrayer/voice-agent-skills/blob/main/examples/README.md) selftests: offered slots only, read-back before write, negation, interrupted read-back |
+| Tool results | A mocked tool verifies how the agent uses the result; a separate integration check establishes the real tool |
+| Judges | Record a judge's model, version, rubric and input; a judge score does not prove a booking or payment took effect |
+| Interrupted tools | LiveKit does not cancel running tool work on interruption by default |
+
 For a runnable starting point, see the offline [booking starter](https://github.com/RobStrayer/voice-agent-skills/blob/main/examples/README.md): its selftest cases (offered slots only, read-back before write, negation, interrupted read-back) are the first regression tests most booking agents need.
 
 Define the behavior being evaluated and a clear passing outcome. Inspect the
