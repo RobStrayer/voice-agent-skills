@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Phone Compliance"
+  short_description: "Check consent, calling hours and disclosures"
+  default_prompt: "Check this outbound campaign for consent, calling hours and disclosure before the first dial."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Data Capture"
+  short_description: "Capture phone numbers, emails and codes"
+  default_prompt: "Make this agent read back phone numbers and emails safely, and give me test cases that catch mistakes."

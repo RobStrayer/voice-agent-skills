@@ -16,6 +16,8 @@ SENSITIVE = [re.compile(pattern) for pattern in (
     r'gh[pousr]_[A-Za-z0-9]{20,}',
     r'github_pat_[A-Za-z0-9_]{30,}',
     r'sk-[A-Za-z0-9_-]{24,}',
+    r'\bsk_[a-f0-9]{48}\b',  # ElevenLabs API key
+    r'\bSK[a-f0-9]{32}\b',  # Twilio API key SID
     r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
     r'(?:C:[/\\]Users[/\\]|/Users/)[A-Za-z0-9][^/\\\s]*[/\\]',
 )]
@@ -484,7 +486,9 @@ def verify(root=ROOT):
             if not path.is_relative_to(originals_dir):
                 for member in path.parent.rglob('*'):
                     if member.is_file():
-                        assert member.relative_to(ROOT).as_posix() in tracked, member
+                        assert member.relative_to(ROOT).as_posix() in tracked, (
+                            f'{member.relative_to(ROOT).as_posix()}: file in a vendored folder is not tracked by git; '
+                            'git add it or remove it')
         assert len(skills) == sources['skill_count'], 'Skill count mismatch'
         assert len(tracked) == sources['copied_file_count'], 'Copied count mismatch'
         for warning in check_errata(ROOT, tracked):

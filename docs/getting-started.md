@@ -42,6 +42,8 @@ against control.
 | **Open-source framework** (LiveKit Agents, Pipecat) | You're a developer who wants to pick every component, self-host, or tune latency and cost | An hour or two with a quickstart | You run and scale the agent yourself (or pay for their cloud) |
 | **Speech-to-speech API** (OpenAI GPT-Live or Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
 
+The times are rough guesses for a developer following each vendor's quickstart, not measurements.
+
 Not sure? Start with a managed platform to learn what a good call feels like.
 Move to a framework when you hit a wall on cost, control or latency. Both
 frameworks can also use a speech-to-speech model inside them, so this isn't a
@@ -77,7 +79,9 @@ this page links to them instead of copying commands.
 Using a coding agent? Install the vendor skills first so it follows current APIs:
 `voice-livekit` or `voice-pipecat` from this repo's [marketplace](usage.md), or
 straight from [LiveKit](https://github.com/livekit/agent-skills) and
-[Pipecat](https://github.com/pipecat-ai/skills).
+[Pipecat](https://github.com/pipecat-ai/skills). For the other paths, `voice-elevenlabs`
+and `voice-cartesia` cover managed agents, `voice-twilio` covers phone numbers and
+TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog](catalog.md)).
 
 **Speech-to-speech API**
 
@@ -197,7 +201,9 @@ covers the waiting.
 Expect roughly $0.05 to $0.14 a minute on a managed platform, before the phone
 line. That is what one independent test measured from five platforms' own billing
 on short test calls, with the carrier leg left out
-([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). Advertised
+([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). The low end is per
+billed minute: a platform that bills whole minutes charged 60 seconds for a call of about
+44 seconds, closer to $0.07 a minute of talk. Advertised
 prices usually cover one layer, and speech, the model, the voice and the phone
 line can be billed separately. Before you promise anyone a price, run your own
 numbers with the [cost estimation skill](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md).

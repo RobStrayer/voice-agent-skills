@@ -134,7 +134,7 @@ Twilio's progress callback event `completed` is not identical to a `CallStatus` 
 For answering machine detection:
 
 - Test human, machine, relevant fax, and unknown outcomes against actual greetings.
-- Define conversation behavior while synchronous/asynchronous classification is unresolved.
+- Define conversation behavior while synchronous/asynchronous classification is unresolved. On Twilio, detection is synchronous by default and waits up to 30 seconds (`MachineDetectionTimeout`); asynchronous detection (`AsyncAmd`) lets the call proceed and posts the result to a callback; `DetectMessageEnd` waits for the greeting to end before reporting a machine, so a voicemail message starts after the beep; and an async-AMD call can use only one of the four Media Streams forks for the detector ([Twilio AMD](https://www.twilio.com/docs/voice/answering-machine-detection)).
 - Keep a late detection result separate from an earlier guess.
 - Record false-human and false-machine outcomes separately from connection.
 

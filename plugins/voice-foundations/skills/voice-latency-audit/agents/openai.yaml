@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Latency Audit"
+  short_description: "Find where the delay goes"
+  default_prompt: "Read this trace and show me where the time before the agent speaks goes, stage by stage."

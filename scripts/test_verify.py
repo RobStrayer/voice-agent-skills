@@ -353,6 +353,15 @@ if __name__ == '__main__':
             print('PASS: accidental credential patterns are rejected without printing values.')
         else:
             raise AssertionError('Credential pattern was accepted')
+        for sample in ('sk_' + 'a1' * 24, 'SK' + 'f0' * 16):
+            (copy / 'accidental-secret.txt').write_text('key = ' + sample, encoding='utf-8')
+            try:
+                verify(copy)
+            except AssertionError as error:
+                assert 'Credential or private-path pattern' in str(error) and sample not in str(error), error
+            else:
+                raise AssertionError('Provider key pattern was accepted: ' + sample[:3])
+        print('PASS: ElevenLabs and Twilio API key patterns are rejected too.')
 
         (copy / 'accidental-secret.txt').unlink()
         check_errata_cases(copy)

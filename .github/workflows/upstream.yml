@@ -59,9 +59,9 @@ jobs:
             --retry-wait-time 3
             --timeout 20
             --accept '200..=299,403,405,429'
-            --exclude '^https?://([a-z0-9-]+\.)*(pnas\.org|sec\.gov|ftc\.gov|healthwatchrotherham\.org\.uk|gartner\.com|bloomberg\.com|news\.ycombinator\.com|googlesource\.com|tcss\.legis\.texas\.gov)(/|$)'
+            --exclude '^https?://([a-z0-9-]+\.)*(pnas\.org|sec\.gov|ftc\.gov|healthwatchrotherham\.org\.uk|gartner\.com|bloomberg\.com|news\.ycombinator\.com|googlesource\.com|tcss\.legis\.texas\.gov|ecfr\.gov|federalregister\.gov|unblock\.federalregister\.gov)(/|$)'
             --exclude '^https://github\.com/RobStrayer/voice-agent-skills/issues'
-            './*.md' './docs/**/*.md'
+            './*.md' './docs/**/*.md' './plugins/**/*.md'
           fail: false
           jobSummary: false
           output: handoff/lychee-out.md

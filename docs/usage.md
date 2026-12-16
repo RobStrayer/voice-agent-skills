@@ -70,11 +70,14 @@ codex plugin marketplace add RobStrayer/voice-agent-skills
 codex plugin add voice-foundations@voice-agent-skills
 ```
 
-Start a new Codex session after installing. To update later, run
-`codex plugin marketplace upgrade voice-agent-skills` and start a new session
-([Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)). Then check
-that `codex plugin list` shows the new version; if not, run the `codex plugin add`
-command above again. For the provider skills in Codex, use `npx skills` below.
+Start a new Codex session after installing. To update later:
+
+1. Run `codex plugin marketplace upgrade voice-agent-skills`
+   ([Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)).
+2. Run `codex plugin list` and check the version against the
+   [latest release](https://github.com/RobStrayer/voice-agent-skills/releases/latest).
+3. If it still shows the old version, run the `codex plugin add` command above again.
+4. Start a new session. For the provider skills in Codex, use `npx skills` below.
 
 ## Any agent: `npx skills`
 
@@ -164,9 +167,10 @@ need an equivalent supported workflow. OpenAI script examples assume paths below
 `~/.codex/skills/`; adjust the CLI path to the folder where you actually copied the
 skill. Markdown format compatibility doesn't prove runtime compatibility.
 
-Twelve upstream skills use the Agent Skills specification's `compatibility` field;
-Twilio's architect skill also uses a provider-specific `tier` field. Codex's
-skill-creator validator rejects these extra fields, although all 46 headers
+Seventeen upstream skills (10 Cartesia, 7 ElevenLabs) use the Agent Skills specification's `compatibility` field;
+Twilio's architect skill also uses a provider-specific `tier` field, and the ElevenLabs agents
+skill's `metadata` holds a nested object rather than string values. Codex's
+skill-creator validator rejects these extra fields, although all 41 headers
 parse as YAML and their required names/descriptions pass the collection checks.
 Upstream content is preserved. If a host requires a narrower schema, adapt a local
 installation copy and retain the original snapshot and attribution here.

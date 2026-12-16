@@ -77,6 +77,10 @@ boundaries prove they are adjacent, disjoint spans of the same turn. Never add
 component medians or percentiles to produce an end-to-end percentile. Label a
 component-sum estimate and show which delivery stages it omits.
 
+Record whether speculative work was on. LiveKit's preemptive generation (on by default for
+the language model; `preemptive_tts` off) starts a reply before the turn is confirmed, so
+compare latency and wasted generations with it on and off before crediting another change.
+
 ## Reconcile records and comparison groups
 
 Inventory the retained date range, event schema, nested timing fields, alternate

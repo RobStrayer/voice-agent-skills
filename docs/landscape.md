@@ -4,8 +4,8 @@
 
 This page compares 212 voice agent products in nine categories, from managed
 platforms and speech models to phone carriers and testing tools. Rows added or
-updated on October 30, November 16 or December 7, 2026 are as of those dates; the rest are as of September 30, 2026,
-unless a row gives another date. Prices and products change often, so follow the
+updated on October 30, November 16, December 7 or December 15, 2026 are as of those dates; the rest are as of September 30, 2026,
+unless a row gives another date. Of the 199 rows with a recorded price date, 138 are still as of September 30, 2026. Prices and products change often, so follow the
 links before you rely on a number.
 
 ![The voice agent stack by category: a caller reaches telephony and transport, then turn detection and audio cleanup, then either a cascade of streaming speech-to-text, a language model and text-to-speech, or a single speech-to-speech model. Orchestration frameworks wire the pieces together, managed platforms bundle them, and testing tools watch the whole thing.](../assets/diagrams/provider-landscape.svg)
@@ -90,6 +90,7 @@ what each one covers.
 | --- | --- | --- |
 | [Mistral Voice Agents API](http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing) *(status unverified; price no longer on the live pricing page on December 7, 2026)* | Last seen in an archive copy dated November 1, 2026, and not a current price: $0.04/min with Mistral Small 4; $0.08/min with larger models | Voice-agent engine and language model; telephony billed separately |
 | [Telnyx AI Assistants](https://telnyx.com/pricing/voice-ai-agents) | $0.0596/min (vendor example: voice engine $0.05 + telephony $0.0032 + language model $0.0064, local inbound US) | Voice engine (orchestration, speech-to-text, text-to-speech), telephony, and a language model on Telnyx-hosted models |
+| [Telnyx Conversation Relay](https://telnyx.com/pricing/voice-ai) | $0.05/min voice engine | Speech-to-text and text-to-speech on Telnyx; you run the language model over a WebSocket. Telephony is billed separately (checked December 15, 2026) |
 | [Deepgram Voice Agent API](https://deepgram.com/pricing) | $0.050 (bring your own LLM and TTS) to $0.163 (Advanced tier) per minute on Pay As You Go; Standard $0.075 | Speech-to-text and orchestration, plus the language model and text-to-speech depending on tier; telephony not listed |
 | [Twilio ConversationRelay](https://www.twilio.com/en-us/products/conversational-ai/pricing) | $0.07/min + $0.0085/min inbound US local voice = $0.0785/min before your language model and hosting | Relay with speech-to-text and text-to-speech (itemization not published); voice billed separately; the language model and app hosting are yours |
 | [Vapi](https://vapi.ai/pricing) | $0.05/min hosting fee; vendor calculator example (Deepgram + OpenAI + ElevenLabs, Vapi telephony/SIP) $0.082-$0.129/min | Hosting fee plus pass-through speech-to-text, language model and text-to-speech; PSTN carrier not included in the example |
@@ -101,7 +102,7 @@ what each one covers.
 | [AssemblyAI Voice Agent API (launched April 29, 2026)](https://www.assemblyai.com/changelog) | $4.50/hr all-in = $0.075/min (derived: $4.50 / 60) | Speech understanding, language model reasoning and voice generation on AssemblyAI's own models; telephony not stated. Deprecated October 28, 2026 and retires February 1, 2027; it runs until then for existing customers, and AssemblyAI's [model reference](https://www.assemblyai.com/llms/models.md) says not to recommend it for new builds |
 | [PolyAI](https://poly.ai/pricing) | Pay as you go from 9.5c/min; Essentials, Plus and Scale plans of $49, $199 and $299/month include minutes, then 30c, 25c and 20c/min | The 9.5c is platform 5c, Dialog-RSN-1 3c and standard voice 1.5c, per the page; telephony not stated; Enterprise rates are not published |
 
-**Range.** Among the twelve platforms in this table, pay-as-you-go figures on live pages run from
+**Range.** Among the thirteen platforms in this table, pay-as-you-go figures on live pages run from
 $0.05/min (Deepgram Voice Agent API with your own language model and
 text-to-speech) to $0.44/min (the top of Retell AI's
 stated range, checked December 15, 2026). Prepaid packs can go lower: Bolna's pilot packs work out to about
@@ -461,7 +462,7 @@ confirmed on a vendor page, the bullet says what was scheduled.
 
 ### Upcoming dates
 
-Dates to plan around, sorted by day. All were still ahead on December 7, 2026.
+Dates to plan around, sorted by day. Rows dated before December 15, 2026 have passed; they stay listed so you can check that each change landed before you rely on the old name.
 
 | Date | What changes | Source |
 | --- | --- | --- |
@@ -654,6 +655,8 @@ still talking.
 | [Meta Muse Voice Transcribe](https://dev.meta.ai/docs/speech-to-text) | Hosted speech-to-text on Meta's Model API: a WebSocket endpoint for live audio and an upload endpoint for recordings, 25 languages with code-switching, speaker labels and turn detection. It returns turn-level, not word-level, timestamps. | [$3.00 per 1,000 minutes ($0.18/hour)](https://dev.meta.ai/models/muse-voice-transcribe/) | No | Not checked |
 | [Rev AI streaming speech-to-text](https://docs.rev.ai/api/streaming/) | Rev AI speech-to-text API with streaming over a WebSocket, plus the Reverb model. | [Reverb $0.20/hour (English); $0.30/hour foreign language](https://www.rev.ai/pricing) | No | Not checked |
 | [Sarvam Saaras](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview) | Speech-to-text for 22 Indian languages plus English, with streaming and batch endpoints. | [30.00 INR/hour for real-time, streaming and batch](https://www.sarvam.ai/api-pricing) | No | Not checked |
+
+**Also priced but not tabled (December 15, 2026).** Google lists `gemini-transcribe-live-1`, a streaming speech-to-text model on the Live API that takes 8 kHz or 16 kHz PCM, at $2.50 per 1M audio input tokens and $15 per 1M text output tokens, which Google estimates at about $0.0038 plus $0.0026, or about $0.0064 a minute ([pricing](https://ai.google.dev/gemini-api/docs/pricing)). Telnyx bundles speech-to-text and text-to-speech into its $0.05/min Conversation Relay voice engine rather than selling them per stage ([Telnyx](https://telnyx.com/pricing/voice-ai)), so it appears with the managed platforms above, not in the stage tables.
 
 ### Cloud provider speech-to-text
 

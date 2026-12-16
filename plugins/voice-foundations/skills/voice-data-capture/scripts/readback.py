@@ -378,16 +378,18 @@ def selftest():
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--stdin', action='store_true',
+                    help='read the value from the first line of standard input, so real caller data stays out of shell history')
     sub = ap.add_subparsers(dest='cmd')
     for name in ('phone', 'code', 'email'):
         s = sub.add_parser(name)
-        s.add_argument('value')
+        s.add_argument('value', nargs='?', default='')
         s.add_argument('--json', action='store_true')
         if name == 'phone':
             s.add_argument('--cc', default='', help='country calling code, such as 44')
     sub.add_parser('heard').add_argument('text')
     s = sub.add_parser('support')
-    s.add_argument('value')
+    s.add_argument('value', help="the value to check; with --stdin, give '-' here")
     s.add_argument('text')
     s.add_argument('--assume', default='', help='digits your code added, such as a country code')
     s.add_argument('--exact', action='store_true', help='the answer must hold only these digits')
@@ -397,6 +399,10 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.stdin and a.cmd in ('phone', 'code', 'email', 'support'):
+        a.value = sys.stdin.readline().strip()
+    elif a.cmd in ('phone', 'code', 'email') and not a.value:
+        ap.error('give a value, or pass --stdin and pipe it in')
     try:
         if a.cmd in ('phone', 'code', 'email'):
             r = phone(a.value, a.cc) if a.cmd == 'phone' else {'code': code, 'email': email}[a.cmd](a.value)

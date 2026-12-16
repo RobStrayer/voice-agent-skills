@@ -119,6 +119,12 @@ For **Twilio bidirectional Media Streams**, outbound audio is base64-encoded raw
 a `clear`, so correlate it with the clear timeline. Do not reuse that schema for
 ConversationRelay or another carrier. [Twilio message contract](https://www.twilio.com/docs/voice/media-streams/websocket-messages).
 
+In **Pipecat**, `TwilioFrameSerializer` needs the `stream_sid` from the `start` message. To end
+the phone leg when the pipeline ends (`auto_hang_up`, on by default) it also needs `call_sid`,
+`account_sid` and either `auth_token` or an API key pair; without them the PSTN call can stay
+up after the bot stops. Input and output default to 8000 Hz; `twilio_sample_rate` and
+`sample_rate` are deprecated ([Pipecat Twilio serializer](https://docs.pipecat.ai/server/services/serializers/twilio)).
+
 ## Stop the right work on interruption
 
 Trace generation, network delivery, queued chunks, and active playback separately.

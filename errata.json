@@ -314,6 +314,41 @@
         "skills/elevenlabs/realtime/SKILL.md"
       ],
       "models": []
+    },
+    {
+      "anchor": "openai-scripts-speaker-audio-output-paths-file-size-and-retry-waits",
+      "files": [
+        "skills/openai/transcribe/scripts/transcribe_diarize.py",
+        "skills/openai/speech/scripts/text_to_speech.py"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-latency-figures-and-large-skill-files",
+      "files": [
+        "skills/elevenlabs/text-to-speech/SKILL.md",
+        "skills/elevenlabs/text-to-speech/references/streaming.md",
+        "skills/elevenlabs/agents/references/agent-configuration.md",
+        "skills/elevenlabs/agents/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-examples-use-your-own-test-numbers",
+      "files": [
+        "skills/twilio/twilio-voice-outbound-calls/SKILL.md",
+        "skills/twilio/twilio-call-recordings/SKILL.md",
+        "skills/twilio/twilio-voice-twiml/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "cartesia-migration-keep-the-export-private",
+      "files": [
+        "skills/cartesia/cartesia-agents-migrate-from-elevenlabs/SKILL.md",
+        "skills/cartesia/cartesia-agents-migrate-from-elevenlabs/references/export.md"
+      ],
+      "models": []
     }
   ]
 }

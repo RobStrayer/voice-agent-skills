@@ -183,6 +183,12 @@ shows.
   filters and copy buttons come from [`site/static/site.js`](../site/static/site.js);
   every page reads in full without it.
 
+## Review dates and maintainer files
+
+- **Review dates.** Each reference guide states when it was last reviewed near its top. When the weekly upstream run or a review changes a guide's facts, update that line in the same pull request; a guide more than 90 days past its date is due for a review. Dates inside SKILL.md bodies are part of the skill text and change only when that text is reviewed.
+- **Maintainer files.** These are records for maintainers, not guides for readers, and are not published on the website: [documentation review](documentation-review.md), the dated [reviews](reviews/) (one file per review day), [diagram style](diagram-style.md) and this page. [research.md](research.md) is published because guides cite it.
+- **Legal citations.** eCFR, Federal Register and some state statute sites block automated link checks (403, 429 or a redirect to a bot check), so the weekly link check accepts them without proving them. Once a quarter, open every legal link in `voice-phone-compliance` and `voice-agent-security` by hand and record the date in that quarter's review file. A timeout from one network is not proof a link is dead; recheck from another before you change it.
+
 ## Releases
 
 The collection has one version number. It is the `version` in both plugin
@@ -214,6 +220,8 @@ publishes the changelog section as the GitHub release. It does nothing if the
 version already has a release, so a merge that does not change the version
 publishes nothing. If a release is missing, run the workflow by hand from the
 Actions tab. The README's version badge opens the latest published release.
+
+Release tags are lightweight tags made by the release workflow on the merge commit. A badge or docs-only commit that lands after a tag is not part of that release; the next release picks it up.
 
 ## Checks before publication
 

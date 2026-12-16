@@ -83,6 +83,10 @@ Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/t
 ## ElevenLabs
 
 Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
+The eight bundled skills are the upstream ones that build, voice or transcribe a
+conversation; upstream skills for music, sound effects and other media are linked
+from the [skills index](more-skills.md#elevenlabs) instead. The **agents** skill is
+large (about 700 lines, 37 KB) and loads in full when it triggers.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |

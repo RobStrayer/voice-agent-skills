@@ -19,6 +19,8 @@ foundations skill named in its note.
 
 ## OpenAI
 
+Reported for upstream in [issue #29](https://github.com/RobStrayer/voice-agent-skills/issues/29).
+
 ### OpenAI speech default model shuts down January 6, 2027
 
 Files: `skills/openai/speech/SKILL.md`, `scripts/text_to_speech.py`, `references/audio-api.md`, `references/cli.md`.
@@ -65,7 +67,19 @@ Keep your usual sandbox and approval settings. Approve the one network call when
 asks, or allow network access for a single run you start yourself. Don't change your
 global Codex configuration for this skill.
 
+### OpenAI scripts: speaker audio, output paths, file size and retry waits
+
+These are in the copied `speech` and `transcribe` scripts. Each is minor, and [docs/usage.md](usage.md) already warns about the first two.
+
+- **Dry runs print personal data.** `transcribe_diarize.py --dry-run` prints the request it would send, including each known-speaker clip as a base64 data URL and your prompt, and the speech script's dry run prints the source text and instructions. Don't run dry runs where terminal output is logged or shared. The clips are also uploaded on a real run: use them only with the speakers' consent and delete them when the job ends.
+- **Output paths are not contained.** `text_to_speech.py` creates the parent folders and writes wherever `--out` points. Pass a path inside your project; don't build it from user input.
+- **The 25 MB limit only warns.** `transcribe_diarize.py` prints a warning for a file over 25 MB and then sends it anyway, so the API rejects it. Split or compress long recordings first.
+- **Fractional retry waits are cut short.** The retry-after pattern in `text_to_speech.py` is a raw string with a doubled backslash, so it matches a literal backslash: "retry after 2.5" waits 2 seconds, not 2.5. Add a little slack to any retry loop you build on it.
+
+
 ## ElevenLabs
+
+Reported for upstream in [issue #28](https://github.com/RobStrayer/voice-agent-skills/issues/28).
 
 ### ElevenLabs agents: retired and retiring model names
 
@@ -182,7 +196,14 @@ collector that can be a prohibited disclosure.
   its fixtures include this wrong-person case. Collections calls need a plan reviewed by
   counsel first.
 
+### ElevenLabs latency figures and large skill files
+
+- **Latency.** The copied text-to-speech and agents files list `eleven_flash_v2_5` and `eleven_flash_v2` at about 75 ms. ElevenLabs's models page now lists Flash v2.5 at about 100 ms, the same as Eleven v4 Turbo ([models](https://elevenlabs.io/docs/models), checked December 15, 2026). Plan on about 100 ms of model time, before network and playback.
+- **Size.** The agents skill's `SKILL.md` is about 700 lines (37 KB), above the Agent Skills guidance of under 500 lines. It loads in full when the skill triggers, so install it only where you build ElevenLabs agents.
+
 ## Twilio
+
+Reported for upstream in [issue #27](https://github.com/RobStrayer/voice-agent-skills/issues/27).
 
 ### Twilio recordings: keep card numbers away from the agent and the transcript
 
@@ -335,7 +356,13 @@ helper library's validator, and reject the request when it fails. Sign against t
 public URL Twilio called: behind a proxy, rebuild it from your configured hostname or
 trusted forwarding headers.
 
+### Twilio examples: use your own test numbers
+
+The copied outbound, recordings and TwiML examples dial `+15558675310` and call from `+15017122661` (Twilio's documentation sample). `+1 555 867 5310` is not in the 555-0100 to 555-0199 range set aside for fiction, so it may belong to someone. Replace both with a number you own and a phone you can answer before you run any example, and never point an example at a number you got from a document.
+
 ## Cartesia
+
+Reported for upstream in [issue #30](https://github.com/RobStrayer/voice-agent-skills/issues/30).
 
 ### Cartesia endpoints and webhooks: verify the caller before personal context
 
@@ -355,7 +382,13 @@ each to a fixed, server-owned list of destinations, and render tool output as da
 not HTML. See the ElevenLabs tools and Twilio conference notes above for the same
 pattern.
 
+### Cartesia migration: keep the export private
+
+The copied `cartesia-agents-migrate-from-elevenlabs` skill saves the ElevenLabs agent export to a local file next to the project, and can write `migration-report.md` beside it. An export holds the agent's prompt, tool URLs and sometimes secrets or customer details. Keep it outside the repository (this repo's `.gitignore` ignores `exports/`, recordings and transcripts), delete it after the migration, and don't pass its values as command-line arguments, which shell history keeps. The data-capture read-back checker takes `--stdin` for the same reason.
+
 ## LiveKit
+
+Reported for upstream in [issue #32](https://github.com/RobStrayer/voice-agent-skills/issues/32).
 
 ### LiveKit: keep transcripts and audio minimal
 
@@ -370,6 +403,8 @@ not only on the transcript. See
 [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md).
 
 ## Pipecat
+
+Reported for upstream in [issue #31](https://github.com/RobStrayer/voice-agent-skills/issues/31).
 
 ### Pipecat talk: who can speak commands
 

@@ -26,6 +26,23 @@ UNITS = {
 }
 
 
+def check_profile(p):
+    '''Reject a profile that would divide by zero or give a meaningless total.'''
+    for key in ('minutes_per_call', 'calls_per_month'):
+        if not isinstance(p.get(key), (int, float)) or p[key] <= 0:
+            raise ValueError(f'profile.{key} must be a number above 0, got {p.get(key)!r}')
+    for key in ('turns_per_minute', 'static_prompt_tokens', 'history_tokens_per_turn', 'output_tokens_per_turn'):
+        if not isinstance(p.get(key), (int, float)) or p[key] < 0:
+            raise ValueError(f'profile.{key} must be a number of 0 or more, got {p.get(key)!r}')
+    for key in ('agent_talk_share', 'cached_input_share'):
+        value = p.get(key, 0.0)
+        if not isinstance(value, (int, float)) or not 0 <= value <= 1:
+            raise ValueError(f'profile.{key} must be between 0 and 1, got {value!r}')
+    lengths = p.get('call_lengths_seconds')
+    if lengths is not None and (not lengths or any(not isinstance(s, (int, float)) or s < 0 for s in lengths)):
+        raise ValueError('profile.call_lengths_seconds must be a non-empty list of call lengths of 0 or more')
+
+
 def quantities(p):
     """Units consumed by one call. The LLM re-reads the whole history each turn,
     so input tokens grow with the square of the number of turns."""
@@ -62,6 +79,7 @@ def billed_minutes(p):
 
 def estimate(data):
     p = data['profile']
+    check_profile(p)
     q = quantities(p)
     notes = []
     rows = []
@@ -94,6 +112,8 @@ def report(data):
 
 
 def selftest():
+    if not __debug__:
+        sys.exit('selftest uses assert statements; run it without python -O')
     profile = {'minutes_per_call': 2, 'calls_per_month': 100, 'turns_per_minute': 2,
                'static_prompt_tokens': 1000, 'history_tokens_per_turn': 100,
                'output_tokens_per_turn': 50, 'agent_talk_share': 0.5, 'cached_input_share': 0.5}
@@ -110,7 +130,15 @@ def selftest():
              'components': [{'name': 'phone', 'unit': 'per_call_minute', 'price': 1.0, 'round_up': True}]}
     _, per_call, _, _ = estimate(mixed)
     assert math.isclose(per_call, 1.5), per_call
-    print('PASS: token growth, TTS characters, per-minute rounding, per-call billed minutes and fixed fees.')
+    # bad profiles stop with a message instead of dividing by zero
+    for bad in ({'calls_per_month': 0}, {'minutes_per_call': -1}, {'agent_talk_share': 1.5}):
+        try:
+            estimate({'profile': dict(profile, **bad), 'components': []})
+        except ValueError as error:
+            assert next(iter(bad)) in str(error), error
+        else:
+            raise AssertionError(f'accepted a bad profile: {bad}')
+    print('PASS: token growth, TTS characters, per-minute rounding, per-call billed minutes, fixed fees and bad profiles.')
 
 
 if __name__ == '__main__':
@@ -118,6 +146,9 @@ if __name__ == '__main__':
         selftest()
     elif len(sys.argv) == 2:
         with open(sys.argv[1], encoding='utf-8') as f:
-            report(json.load(f))
+            try:
+                report(json.load(f))
+            except ValueError as error:
+                sys.exit(f'error: {error}')
     else:
         sys.exit(__doc__)

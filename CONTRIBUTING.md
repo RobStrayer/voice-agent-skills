@@ -14,7 +14,8 @@ A smaller, useful collection beats a larger collection of overlapping prompts.
    `python3 scripts/test_build_site.py` after
    `pip install --require-hashes -r site/requirements.txt`.
    If you changed an original skill's description, add or update its cases in
-   `evals/triggers.json`.
+   `evals/triggers.json`. Optionally run `ruff check scripts plugins examples`
+   (settings in `ruff.toml`); it is not part of CI.
 4. Open a pull request and fill in the checklist. The repository checks
    and site build run automatically. A maintainer can request an optional
    Claude review from the Actions tab. A maintainer merges.

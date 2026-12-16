@@ -201,9 +201,9 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Input and version requirements |
 | --- | --- |
-| LiveKit audio turn detector | Python Agents 1.6.1+ or Node 1.4.7+, VAD, and minimum VAD silence duration of at least 250 ms; no transcript required |
+| LiveKit audio turn detector | Multimodal model (`v1` on LiveKit Inference, `v1-mini` local on CPU) that hears the audio and reads the agent's last message; no transcript required. With it, endpointing defaults drop from `min_delay` 0.5 s / `max_delay` 3.0 s to 0.3 s / 2.5 s; if no prediction arrives within about a second the turn is committed and `v1` falls back to `v1-mini` ([turn detector](https://docs.livekit.io/agents/logic/turns/turn-detector/), checked December 15, 2026) |
 | LiveKit text turn detector | Transcript-driven, open weights; deprecated and slated for removal in Agents 2.0, a staging-only beta since 2.0.0b1 (published October 12, 2026) |
-| Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence |
+| Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence. Phone audio arrives at 8 kHz: resample with one stateful resampler per stream (not per chunk), and tune thresholds on real 8 kHz calls, not on wideband recordings |
 | Silero VAD | 8/16 kHz probabilities; current direct ONNX wrapper uses 256/512-sample chunks respectively |
 | Provider-native detection | Selected session/model's controls and event contract |
 
@@ -214,6 +214,8 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 | Smart Turn | Re-evaluate after resumed speech; check the installed analyzer's model artifact. Pipeline commitment may also wait for STT. |
 | Silero | Buffer/resample correctly, isolate state per stream, and supply completion/interruption policy. |
 | Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. |
+
+**Preemptive generation (LiveKit).** LiveKit Agents starts the language model before the end of turn is confirmed, and it is on by default; text-to-speech waits for the confirmed turn unless you turn on `preemptive_tts`. It cuts perceived latency but spends tokens on turns the caller then extends. Configure it through the session's turn handling options (`turn_handling` on `AgentSession` in Python, `turnHandling` in Node), and measure response latency and discarded generations with it on and off ([turn handling options](https://docs.livekit.io/reference/agents/turn-handling-options/)).
 
 Sources: [LiveKit audio and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
 

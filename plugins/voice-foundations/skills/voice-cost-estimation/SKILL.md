@@ -53,11 +53,11 @@ Copy [`references/example-assumptions.json`](references/example-assumptions.json
 replace every price with a current one, and run:
 
 ```bash
-python scripts/estimate.py my-assumptions.json
+python3 scripts/estimate.py my-assumptions.json
 ```
 
 The script prints each component's share of the cost per call, then the cost per
-call, per minute and per month. Run `python scripts/estimate.py --selftest` to check
+call, per minute and per month. Run `python3 scripts/estimate.py --selftest` to check
 the math. Units it understands: `per_call_minute` (set `"round_up": true` for
 per-minute telephony billing), `per_caller_audio_minute`, `per_agent_speech_minute`,
 `per_tts_character`, `per_llm_input_token`, `per_llm_cached_input_token`,

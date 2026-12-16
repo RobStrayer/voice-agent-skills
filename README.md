@@ -1,3 +1,5 @@
+# Voice Agent Skills
+
 ![Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from green listening bars through violet thinking dots to orange speaking bars.](assets/diagrams/hero.svg)
 
 <p align="center">
@@ -6,7 +8,7 @@
   <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
   <br>
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.5.1" src="assets/badges/version.svg?v=1.5.1"></a>
+  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.6.0" src="assets/badges/version.svg?v=1.6.0"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
@@ -85,6 +87,21 @@ Try this with the turn-taking skill installed.
 > Callers get cut off when they pause halfway through a phone number.
 > Use voice-turn-taking to find what ends the caller’s turn. Show me a test
 > that reproduces the cutoff before changing any thresholds.
+
+More prompts to try once the foundations plugin is installed:
+
+> Use voice-latency-audit on this trace. Where did the 2.4 seconds before the
+> agent's first word go, and which stage should I fix first?
+
+> Use voice-cost-estimation to price 5,000 three-minute calls a month on
+> Deepgram, gpt-6-luna and ElevenLabs, with Twilio phone numbers.
+
+> Use voice-phone-compliance to check this outbound campaign before the first
+> dial. Which states and hours are blocked, and what must the agent say first?
+
+Some skills work better with a documentation tool: `voice-stack-selection` asks for
+[Context7](https://github.com/upstash/context7) (an MCP server with current library
+docs) and falls back to the vendors' own pages when it is missing.
 
 **Provider plugins** · In Claude Code, add a provider bundle the same way, for
 example `/plugin install voice-livekit@voice-agent-skills`. The bundles are
@@ -182,7 +199,7 @@ to jump to that provider. Each entry records a source commit or file hash.
 | [Write spoken prompts](docs/more-skills.md#community-references) | [Mahimai Labs](docs/more-skills.md#mahimai-labs) | 1 |
 
 <details>
-<summary>All 67 providers and authors, A to Z</summary>
+<summary>All 67 providers and authors, A to Z (the 64 above plus those with bundled copies only)</summary>
 
 Select **bundled** for the copy in this repo or **linked** for the upstream
 index. Language variants count separately.
@@ -282,7 +299,7 @@ examples, tests and implementation guides.
 ## Contributing
 
 Corrections, new skills and diagrams are welcome. See the [contributing guide](CONTRIBUTING.md)
-and run `python scripts/verify.py` before opening a pull request.
+and run `python3 scripts/verify.py` before opening a pull request.
 
 [Diagram style](docs/diagram-style.md) · [Maintenance](docs/maintenance.md) · [Changelog](CHANGELOG.md)
 

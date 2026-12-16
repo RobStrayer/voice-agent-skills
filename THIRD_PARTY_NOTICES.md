@@ -17,4 +17,6 @@ The exact upstream path, pinned commit, copied path, and SHA256 for each of the 
 
 The website's headings are set in [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), copyright 2022 The Bricolage Grotesque Project Authors, under the [SIL Open Font License 1.1](site/static/fonts/OFL.txt). The font file in `site/static/fonts/` is the Latin subset from the `@fontsource-variable/bricolage-grotesque` 5.3.1 package, unchanged. It is served with the website only and is not part of any skill.
 
+**Copying one skill folder.** Most license files live under [licenses/](licenses/), not inside each skill folder. If you copy a single provider skill out of this repo, copy its provider's license file with it, and keep links to sibling skills or replace them with links to the pinned upstream commit above.
+
 Model weights, recordings, datasets, and hosted services are not included. Their terms can differ from the licenses of linked libraries and example code.
