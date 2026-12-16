@@ -201,7 +201,10 @@ version, in the same pull request as the change:
    `plugin.json`. A pinned version keeps existing installs on their cached copy
    until it changes, so anything changed under `plugins/voice-foundations/`
    needs a new version to reach them.
-3. Add a section at the top of `CHANGELOG.md` headed `## vX.Y.Z (YYYY-MM-DD)`.
+3. Update the title and visible version in [the badge](../assets/badges/version.svg).
+   Match the README badge's alt text and `?v=X.Y.Z` to the new version so
+   GitHub loads a fresh image. The verifier checks all four values.
+4. Add a section at the top of `CHANGELOG.md` headed `## vX.Y.Z (YYYY-MM-DD)`.
    Write it for a reader who has not seen the pull request: what is new, what
    was corrected, and anything they should do.
 
@@ -209,7 +212,7 @@ When the pull request merges, the `release` workflow tags that commit and
 publishes the changelog section as the GitHub release. It does nothing if the
 version already has a release, so a merge that does not change the version
 publishes nothing. If a release is missing, run the workflow by hand from the
-Actions tab. The README's version badge reads the newest tag.
+Actions tab. The README's version badge opens the latest published release.
 
 ## Checks before publication
 

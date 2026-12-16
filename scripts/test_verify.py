@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import release_notes
-from verify import ROOT, verify
+from verify import ROOT, check_release, verify
 
 
 if __name__ == '__main__':
@@ -220,6 +220,24 @@ if __name__ == '__main__':
             raise AssertionError('Changelog and plugin version mismatch was accepted')
         log.write_text(original_log, encoding='utf-8')
         version = release_notes.main(copy, ['--version'])
+        badge = copy / 'assets/badges/version.svg'
+        for path, field, error_text in (
+                (badge, f'>v{version}</text>', 'version.svg must show'),
+                (badge, f'Version v{version}</title>', 'version.svg must show'),
+                (front, f'version.svg?v={version}', 'README.md must link the version badge'),
+                (front, f'alt="Version v{version}"', 'README.md must link the version badge')):
+            original = path.read_text(encoding='utf-8')
+            assert field in original, f'Missing version badge field in {path.name}'
+            path.write_text(original.replace(field, field.replace(version, '0.0.0'), 1), encoding='utf-8')
+            try:
+                check_release(copy)
+            except AssertionError as error:
+                assert error_text in str(error), error
+            else:
+                raise AssertionError(f'Stale version badge accepted in {path.name}')
+            finally:
+                path.write_text(original, encoding='utf-8')
+        print('PASS: the version badge, accessible labels and image URL match the release.')
         notes = release_notes.main(copy)
         assert original_log.count(notes) == 1 and '\n## v' not in notes and f'## v{version} (' in original_log
         newest = original_log.index('\n', original_log.index('\n## v') + 1)
