@@ -10,16 +10,12 @@ Checked December 15, 2026 (America/New_York). [`errata.json`](../errata.json)
 lists the same notes, the copied files they cover and the model shutdown dates.
 `scripts/verify.py` fails when a copied file names a model on that list without a
 note here, or when a listed shutdown date passes before this page is updated.
-Problems that belong upstream are also drafted as "Upstream report" issues in
-this repository so they can be filed with the provider.
 
 The provider-neutral skills in [voice-foundations](../plugins/voice-foundations/README.md)
 cover the same ground without vendor code. Pair each provider skill with the
 foundations skill named in its note.
 
 ## OpenAI
-
-Reported for upstream in [issue #29](https://github.com/RobStrayer/voice-agent-skills/issues/29).
 
 ### OpenAI speech default model shuts down January 6, 2027
 
@@ -78,8 +74,6 @@ These are in the copied `speech` and `transcribe` scripts. Each is minor, and [d
 
 
 ## ElevenLabs
-
-Reported for upstream in [issue #28](https://github.com/RobStrayer/voice-agent-skills/issues/28).
 
 ### ElevenLabs agents: retired and retiring model names
 
@@ -202,8 +196,6 @@ collector that can be a prohibited disclosure.
 - **Size.** The agents skill's `SKILL.md` is about 700 lines (37 KB), above the Agent Skills guidance of under 500 lines. It loads in full when the skill triggers, so install it only where you build ElevenLabs agents.
 
 ## Twilio
-
-Reported for upstream in [issue #27](https://github.com/RobStrayer/voice-agent-skills/issues/27).
 
 ### Twilio recordings: keep card numbers away from the agent and the transcript
 
@@ -362,8 +354,6 @@ The copied outbound, recordings and TwiML examples dial `+15558675310` and call 
 
 ## Cartesia
 
-Reported for upstream in [issue #30](https://github.com/RobStrayer/voice-agent-skills/issues/30).
-
 ### Cartesia endpoints and webhooks: verify the caller before personal context
 
 The endpoints skill keys transfer context on a value the caller gives, and the
@@ -388,8 +378,6 @@ The copied `cartesia-agents-migrate-from-elevenlabs` skill saves the ElevenLabs 
 
 ## LiveKit
 
-Reported for upstream in [issue #32](https://github.com/RobStrayer/voice-agent-skills/issues/32).
-
 ### LiveKit: keep transcripts and audio minimal
 
 The operating, evals and scenario skills describe keeping transcripts and audio for
@@ -403,8 +391,6 @@ not only on the transcript. See
 [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md).
 
 ## Pipecat
-
-Reported for upstream in [issue #31](https://github.com/RobStrayer/voice-agent-skills/issues/31).
 
 ### Pipecat talk: who can speak commands
 
