@@ -357,6 +357,16 @@ def check_release(root: Path) -> None:
     for _, day in sections:
         datetime.strptime(day, '%Y-%m-%d')
 
+    # GitHub can cache a tag lookup across releases. Change the image URL with each version.
+    readme = (root / 'README.md').read_text(encoding='utf-8')
+    badge = ElementTree.parse(root / 'assets/badges/version.svg')
+    assert (badge.findtext('{*}title') == f'Version v{version}'
+            and [label.text for label in badge.iterfind('.//{*}text')] == ['version', f'v{version}']), (
+        'assets/badges/version.svg must show the plugin version')
+    assert (f'<a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest">'
+            f'<img alt="Version v{version}" src="assets/badges/version.svg?v={version}"></a>') in readme, (
+        'README.md must link the version badge to the latest release and refresh its image URL')
+
 
 def verify(root=ROOT):
     # root is injected only for the isolated negative checks below.
