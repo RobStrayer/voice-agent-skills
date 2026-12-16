@@ -1,3 +1,5 @@
+# Voice Agent Skills
+
 ![Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from green listening bars through violet thinking dots to orange speaking bars.](assets/diagrams/hero.svg)
 
 <p align="center">
@@ -21,6 +23,7 @@ coding agents to work on your own project.
 
 ## Start here
 
+- **Try it in 15 minutes.** Follow the [quickstart](docs/quickstart.md): install, run the offline booking starter, then build.
 - **Build your first agent.** [Pick a project](docs/what-to-build.md#good-first-projects) and [get it talking](docs/getting-started.md).
 - **Choose a stack.** [Follow the decision chart](#where-should-you-start) or [compare 212 products](docs/landscape.md).
 - **Use a coding agent.** [Install the skills](#install-the-skills) and [pick one for the job](#find-a-skill-for-the-job).
@@ -85,6 +88,27 @@ Try this with the turn-taking skill installed.
 > Use voice-turn-taking to find what ends the caller’s turn. Show me a test
 > that reproduces the cutoff before changing any thresholds.
 
+More prompts to try once the foundations plugin is installed:
+
+> Use voice-latency-audit on this trace. Where did the 2.4 seconds before the
+> agent's first word go, and which stage should I fix first?
+
+> Use voice-cost-estimation to price 5,000 three-minute calls a month on
+> Deepgram, gpt-6-luna and ElevenLabs, with Twilio phone numbers.
+
+> Use voice-phone-compliance to check this outbound campaign before the first
+> dial. Which states and hours are blocked, and what must the agent say first?
+
+Some skills work better with a documentation tool: `voice-stack-selection` asks for
+[Context7](https://github.com/upstash/context7) (an MCP server with current library
+docs) and falls back to the vendors' own pages when it is missing.
+
+**Provider plugins** · In Claude Code, add a provider bundle the same way, for
+example `/plugin install voice-livekit@voice-agent-skills`. The bundles are
+`voice-livekit`, `voice-pipecat`, `voice-elevenlabs`, `voice-twilio`,
+`voice-cartesia` and `voice-openai-speech`. Install only what you use: every
+installed skill's description is loaded into each session.
+
 The [install guide](docs/usage.md) covers provider plugins and updates. You can
 also [copy a complete skill folder](docs/usage.md#copy-a-folder-by-hand) into
 Hermes Agent, Cursor, GitHub Copilot and other hosts.
@@ -144,16 +168,18 @@ causes, fixes, sources and a skill to use for each.
 ## Provider skills
 
 This repo includes dated copies of six providers’ skills. Select a provider
-to visit its source repository or a count to see the bundled skills.
+to visit its source repository or a count to see the bundled skills. The copies
+are never edited here; read the [provider skill errata](docs/errata.md) before
+you copy their code.
 
 | Provider | What you can do | Skills |
 | --- | --- | ---: |
 | [Cartesia](https://github.com/cartesia-ai/skills) | Build Managed Agents, connect tools and measure calls | [12 skills](docs/catalog.md#cartesia) |
 | [ElevenLabs](https://github.com/elevenlabs/skills) | Create agents, stream speech, dub or isolate voices | [8 skills](docs/catalog.md#elevenlabs) |
 | [LiveKit](https://github.com/livekit/agent-skills) | Build, simulate and debug agents, then score live calls | [10 skills](docs/catalog.md#livekit) |
-| [OpenAI](https://github.com/openai/skills) | Generate speech files and transcribe recordings | [2 skills](docs/catalog.md#openai) |
+| [OpenAI](https://github.com/openai/skills) | Generate speech files and transcribe recordings ([models retire in 2027](docs/errata.md#openai)) | [2 skills](docs/catalog.md#openai) |
 | [Pipecat](https://github.com/pipecat-ai/skills) | Set up and deploy pipelines or talk to agents over MCP | [3 skills](docs/catalog.md#pipecat) |
-| [Twilio](https://github.com/twilio/ai) | Route calls, write TwiML and set up call recording | [6 skills](docs/catalog.md#twilio) |
+| [Twilio](https://github.com/twilio/ai) | Route calls, write TwiML and set up call recording ([read the errata first](docs/errata.md#twilio)) | [6 skills](docs/catalog.md#twilio) |
 
 ### Skills by provider
 
@@ -173,7 +199,7 @@ to jump to that provider. Each entry records a source commit or file hash.
 | [Write spoken prompts](docs/more-skills.md#community-references) | [Mahimai Labs](docs/more-skills.md#mahimai-labs) | 1 |
 
 <details>
-<summary>All 67 providers and authors, A to Z</summary>
+<summary>All 67 providers and authors, A to Z (the 64 above plus those with bundled copies only)</summary>
 
 Select **bundled** for the copy in this repo or **linked** for the upstream
 index. Language variants count separately.
@@ -273,7 +299,7 @@ examples, tests and implementation guides.
 ## Contributing
 
 Corrections, new skills and diagrams are welcome. See the [contributing guide](CONTRIBUTING.md)
-and run `python scripts/verify.py` before opening a pull request.
+and run `python3 scripts/verify.py` before opening a pull request.
 
 [Diagram style](docs/diagram-style.md) · [Maintenance](docs/maintenance.md) · [Changelog](CHANGELOG.md)
 

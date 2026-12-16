@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Turn Taking"
+  short_description: "Stop cut-offs and talk-over"
+  default_prompt: "Find what ends the caller turn too early here and show a test that reproduces it before changing thresholds."

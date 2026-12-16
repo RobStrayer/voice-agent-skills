@@ -92,13 +92,28 @@ def heard_digits(text):
     return ''.join(out), odd
 
 
+# A negation anywhere in the answer means it isn't a confirmation of the digits it holds:
+# "don't use four one five..." or "no, four one five..." must not pass. Ask again.
+NEGATION = re.compile(r"\b(?:no|not|never|nope|wrong|incorrect|cannot|(?:don|doesn|didn|isn|wasn|can|won|aren|ain)'?t)\b")
+
+
 def supported(value, transcript, assume='', exact=False):
     """True if the digits of value appear, in order and unbroken, in what the caller said.
     False when the answer holds a number word ("fifteen") or a dangling "double", because
     either may hide digits: ask for the digits one at a time. exact=True: the answer must
     hold those digits and nothing else, which catches a value cut short. assume is a prefix
     your code added (a country code). Catches digits the model invented; does not prove the
-    digits belong to the right question."""
+    digits belong to the right question. Any negation word fails the check, and with
+    exact=True so does any word that isn't a digit, "double" or "triple"."""
+    said = transcript.lower().replace('’', "'")
+    if NEGATION.search(said):
+        return False
+    # "plus" only stands for the leading + of an E.164 value; anywhere else it is an extra word.
+    plus_ok = str(value).strip().startswith('+')
+    if exact and any(tok not in DIGIT_WORDS and tok not in MULT and not (tok.isascii() and tok.isdigit())
+                     and not (plus_ok and tok == 'plus')
+                     for tok in re.findall(r"[^\W_]+", said)):
+        return False
     want, pre = digits(value), digits(assume)
     heard, odd = heard_digits(transcript)
     opts = [want[len(pre):], want] if pre and want.startswith(pre) else [want]
@@ -280,6 +295,9 @@ def selftest():
         for exact in (False, True):
             assert not supported('+14155550123', said_odd, assume='1', exact=exact), said_odd
     assert not supported('1', 'twenty-one', exact=True)
+    # Critic minor 7: "plus" is the leading + of an E.164 value, not an extra word
+    assert supported('+14155550123', 'plus one ' + said, exact=True)
+    assert not supported('4155550123', 'plus one ' + said, exact=True)
     assert not supported('415', 'four one five ten', exact=True)
     assert not supported('415', 'four one five double um', exact=True)
     assert not supported('+1415555012', 'four one five five five five zero one two double', assume='1', exact=True)
@@ -290,6 +308,12 @@ def selftest():
     assert not supported('+1415555012', said, assume='1', exact=True)       # but not the whole answer
     assert supported('+14155550123', said, assume='1', exact=True)
     assert supported('+14155550123', 'one ' + said, assume='1', exact=True)  # caller said the 1 too
+    # fixture PH-15: a negated answer, or extra words in exact mode, is not a confirmation
+    for negated in ("don't use " + said, 'no ' + said, said + ' is wrong', 'not ' + said, 'it isn’t ' + said):
+        for exact in (False, True):
+            assert not supported('+14155550123', negated, assume='1', exact=exact), negated
+    assert not supported('+14155550123', 'use ' + said, assume='1', exact=True)
+    assert supported('+14155550123', 'yes ' + said, assume='1')              # not exact: words around are fine
     assert raises(supported, 'abc4155550123xyz', said)                      # letters in a value are an error
     # phone: NANP grouping, generic grouping, no plus, and the flags
     p = phone('+1 (415) 555-0123')
@@ -360,16 +384,18 @@ def selftest():
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--stdin', action='store_true',
+                    help='read the value from the first line of standard input, so real caller data stays out of shell history')
     sub = ap.add_subparsers(dest='cmd')
     for name in ('phone', 'code', 'email'):
         s = sub.add_parser(name)
-        s.add_argument('value')
+        s.add_argument('value', nargs='?', default='')
         s.add_argument('--json', action='store_true')
         if name == 'phone':
             s.add_argument('--cc', default='', help='country calling code, such as 44')
     sub.add_parser('heard').add_argument('text')
     s = sub.add_parser('support')
-    s.add_argument('value')
+    s.add_argument('value', help="the value to check; with --stdin, give '-' here")
     s.add_argument('text')
     s.add_argument('--assume', default='', help='digits your code added, such as a country code')
     s.add_argument('--exact', action='store_true', help='the answer must hold only these digits')
@@ -379,6 +405,10 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
+    if a.stdin and a.cmd in ('phone', 'code', 'email', 'support'):
+        a.value = sys.stdin.readline().strip()
+    elif a.cmd in ('phone', 'code', 'email') and not a.value:
+        ap.error('give a value, or pass --stdin and pipe it in')
     try:
         if a.cmd in ('phone', 'code', 'email'):
             r = phone(a.value, a.cc) if a.cmd == 'phone' else {'code': code, 'email': email}[a.cmd](a.value)
@@ -399,7 +429,12 @@ def main(argv):
         elif a.cmd == 'support':
             ok = supported(a.value, a.text, a.assume, a.exact)
             odd = heard_digits(a.text)[1]
-            print('supported' if ok else "NOT supported: the value's digits are not %s what the caller said" % ('exactly' if a.exact else 'in'))
+            if ok:
+                print('supported')
+            elif NEGATION.search(a.text.lower().replace('\u2019', "'")):
+                print('NOT supported: answer contains a negation: ask again')
+            else:
+                print("NOT supported: the value's digits are not %s what the caller said" % ('exactly' if a.exact else 'in'))
             if odd:
                 print('may hide digits: %s. Ask for the digits one at a time.' % ', '.join(odd))
             return 0 if ok else 1

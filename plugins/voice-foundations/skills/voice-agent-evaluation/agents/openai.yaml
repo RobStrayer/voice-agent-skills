@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Agent Evaluation"
+  short_description: "Build call tests and score transcripts"
+  default_prompt: "Write a regression test set for this voice agent from these call transcripts and tell me what each case proves."

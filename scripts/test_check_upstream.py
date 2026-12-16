@@ -93,7 +93,7 @@ def test_large_tree_is_checked_but_file_downloads_stay_bounded():
         {'type': 'blob', 'path': 'new-voice-skill/SKILL.md'}],
         'truncated': False}).encode()
     client = cu.Client('test-token')
-    with patch.object(cu.urllib.request, 'urlopen', side_effect=lambda *a, **k: response(body)):
+    with patch.object(cu.OPENER, 'open', side_effect=lambda *a, **k: response(body)):
         assert client.skill_paths('acme/large', NEW) == (['new-voice-skill/SKILL.md'], False)
         with redirect_stderr(io.StringIO()):
             assert client.get('https://example.com/too-large.md') == (None, b'')
@@ -101,14 +101,14 @@ def test_large_tree_is_checked_but_file_downloads_stay_bounded():
 
 def test_tree_downloads_still_have_a_limit():
     with patch.object(cu, 'MAX_TREE_BYTES', 100), \
-            patch.object(cu.urllib.request, 'urlopen', side_effect=lambda *a, **k: response(b'x' * 101)), \
+            patch.object(cu.OPENER, 'open', side_effect=lambda *a, **k: response(b'x' * 101)), \
             redirect_stderr(io.StringIO()):
         assert cu.Client('test-token').skill_paths('acme/large', NEW) is None
 
 
 def test_truncated_tree_keeps_its_incomplete_marker():
     body = json.dumps({'tree': [{'type': 'blob', 'path': 'one/SKILL.md'}], 'truncated': True}).encode()
-    with patch.object(cu.urllib.request, 'urlopen', side_effect=lambda *a, **k: response(body)):
+    with patch.object(cu.OPENER, 'open', side_effect=lambda *a, **k: response(body)):
         assert cu.Client('test-token').skill_paths('acme/large', NEW) == (['one/SKILL.md'], True)
 
 
@@ -339,6 +339,21 @@ def test_written_json_matches_the_repository_byte_for_byte():
     for name in cu.FILES:
         raw = (cu.ROOT / name).read_bytes()
         assert (json.dumps(json.loads(raw), indent=2, ensure_ascii=False) + '\n').encode() == raw, name
+
+
+def test_redirects_stay_on_https_and_drop_the_token_across_hosts():
+    handler = cu.SafeRedirect()
+    request = cu.urllib.request.Request('https://api.github.com/repos/a/b', headers={'Authorization': 'Bearer x'})
+    same = handler.redirect_request(request, None, 302, 'Found', {}, 'https://api.github.com/repos/a/c')
+    assert same.get_header('Authorization') == 'Bearer x'
+    other = handler.redirect_request(request, None, 302, 'Found', {}, 'https://elsewhere.example/b')
+    assert other.get_header('Authorization') is None
+    try:
+        handler.redirect_request(request, None, 302, 'Found', {}, 'http://api.github.com/plain')
+    except cu.urllib.error.HTTPError as error:
+        assert 'refused redirect' in str(error)
+    else:
+        raise AssertionError('an http redirect was followed')
 
 
 if __name__ == '__main__':

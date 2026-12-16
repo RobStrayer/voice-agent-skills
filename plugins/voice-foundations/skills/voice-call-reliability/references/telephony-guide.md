@@ -2,13 +2,15 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Call reliability skill](../SKILL.md)
 
-Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. The Twilio Media Streams DTMF paragraph was re-checked on December 7, 2026. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
+Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. The Twilio Media Streams DTMF paragraph was re-checked on December 7, 2026. The SIP response, carrier, codec, NAT, keypad-transport and LiveKit transfer notes were added on December 15, 2026. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
 
 ## Contents
 
 - Find the call failure
 - Follow two paths, then verify four outcomes
 - Build inbound and outbound independently
+- Read SIP final responses
+- Compare carriers on the same terms
 - Define the media contract at every boundary
 - Keep answer, machine detection, and task completion separate
 - Make handoff a recoverable transaction
@@ -74,9 +76,37 @@ A dial request does not establish that a person answered.
 Neither status establishes successful conversation. Retain provider-specific state
 alongside normalized state. [Inbound workflow](https://docs.livekit.io/telephony/accepting-calls/workflow-setup/), [outbound workflow](https://docs.livekit.io/telephony/making-calls/workflow-setup/), [participant attributes](https://docs.livekit.io/reference/telephony/sip-participant/).
 
+## Read SIP final responses
+
+A failed outbound call usually ends with a SIP final response. Map each one to an outcome and a retry rule instead of a generic "failed" ([RFC 3261, section 21](https://www.rfc-editor.org/rfc/rfc3261#section-21)). Carriers can also send a Q.850 cause in a `Reason` header; log both.
+
+| Response | Usually means | What to do |
+| --- | --- | --- |
+| 480 Temporarily Unavailable | The callee can't be reached right now (phone off, not registered) | Retry later within your attempt policy |
+| 486 Busy Here | The callee is busy | Retry later, never immediately |
+| 487 Request Terminated | The call was cancelled before answer, often by your own ringing timeout | Count it as your timeout, not a callee failure |
+| 488 Not Acceptable Here | No codec or media setting both sides accept | Fix the SDP offer; a retry won't help |
+| 503 Service Unavailable | A trunk or carrier is overloaded or down | Fail over to another route with backoff |
+| 603 Decline | The callee, or a carrier or analytics service on their behalf, declined the call | Don't retry; check number reputation in the [compliance guide](../../voice-phone-compliance/references/numbers-data-and-call-behavior-guide.md) |
+
+## Compare carriers on the same terms
+
+The examples here use Twilio, LiveKit and jambonz. Telnyx, Plivo, Bandwidth and other carriers offer the same building blocks with different field names, events and prices. Record these for each carrier you test:
+
+- **Billing increment.** Calls are rounded up. Plivo's Zentrunk US pricing page states 6-second minimum and 6-second increments (checked December 15, 2026); others bill per started minute. The increment changes the cost of short calls, voicemail and failed transfers more than the per-minute rate does, so model it with `call_lengths_seconds` in the [cost estimator](../../voice-cost-estimation/SKILL.md).
+- **Codecs and DTMF method** offered on the trunk.
+- **Transfer support:** whether the trunk accepts SIP REFER, and what it reports back.
+- **Status events** and how they map to the outcomes above.
+
 ## Define the media contract at every boundary
 
 Record codec, rate, channel count, byte encoding, packet/frame duration, timestamps, and direction at the carrier, bridge, and model boundaries. Decode and resample exactly where required. Do not attach a WAV header to raw media, reinterpret μ-law bytes as PCM16, or assume a high-rate model stream can be sent unchanged to a narrowband carrier.
+
+On a SIP trunk the codec is negotiated in SDP: the offer lists codecs, the answer picks one. Most PSTN calls use G.711, PCMU (μ-law) in North America and Japan and PCMA (A-law) elsewhere, at 8 kHz with 20 ms packets (`a=ptime:20`, 160 audio bytes per packet) ([RFC 3551](https://www.rfc-editor.org/rfc/rfc3551)). Some trunks and WebRTC legs offer wideband codecs such as G.722 or Opus. Log the codec the SDP answer chose on each leg instead of assuming one, and note every place audio is transcoded, because each adds delay and can hide a rate mismatch.
+
+Good signaling with one-way or no audio is usually NAT or a firewall: the SDP advertises a private address, a SIP ALG on a router rewrites the packets, or the provider's RTP port range is blocked. Compare the `c=` and `m=` lines in the SDP on both sides with the addresses the RTP actually comes from. Allow the provider's published RTP ranges, turn off SIP ALG on the edge device, and use symmetric RTP or the provider's media relay.
+
+Keypad digits travel one of three ways: as RFC 4733 `telephone-event` packets in the RTP stream (the usual default, offered in SDP as `telephone-event/8000`), as in-band tones in the audio, or as SIP INFO messages ([RFC 4733](https://www.rfc-editor.org/rfc/rfc4733)). Compressed codecs and transcoding can distort in-band tones. Use the same method on both sides of every bridge, and test that a digit pressed on a real phone reaches your application once.
 
 Twilio's Media Streams protocol currently specifies μ-law audio at 8 kHz with one channel. Outbound media is base64-wrapped raw audio, and playback is buffered. A returned `mark` may follow `clear` for discarded audio, so correlate media, mark names, and clear operations before claiming playback. Even normal completion evidence is different from a caller-side recording of audible onset. [WebSocket message contract](https://www.twilio.com/docs/voice/media-streams/websocket-messages).
 
@@ -104,7 +134,7 @@ Twilio's progress callback event `completed` is not identical to a `CallStatus` 
 For answering machine detection:
 
 - Test human, machine, relevant fax, and unknown outcomes against actual greetings.
-- Define conversation behavior while synchronous/asynchronous classification is unresolved.
+- Define conversation behavior while synchronous/asynchronous classification is unresolved. On Twilio, detection is synchronous by default and waits up to 30 seconds (`MachineDetectionTimeout`); asynchronous detection (`AsyncAmd`) lets the call proceed and posts the result to a callback; `DetectMessageEnd` waits for the greeting to end before reporting a machine, so a voicemail message starts after the beep; and an async-AMD call can use only one of the four Media Streams forks for the detector ([Twilio AMD](https://www.twilio.com/docs/voice/answering-machine-detection)).
 - Keep a late detection result separate from an earlier guess.
 - Record false-human and false-machine outcomes separately from connection.
 
@@ -126,13 +156,18 @@ Warm-handoff sequence:
 
 Assign the speaker during each transition.
 
-This conceptual sequence is an application policy, not an API recipe.
+This conceptual sequence is an application policy, not an API recipe. Some providers stop sending audio once they accept a REFER, so a media timeout (15 seconds by default in LiveKit) can end the call before a longer ringing timeout expires; test transfers to a destination that rings for a long time.
 
 ![Call-leg timeline: the caller stays connected throughout and the bot retires only after both parties are confirmed live. Any unconfirmed step leaves the caller with the agent and a supported fallback.](../assets/recoverable-handoff.svg)
 
 [Editable diagram](../assets/recoverable-handoff.svg). Warm handoff retains the caller leg while acceptance and connection are checked; failure returns to a supported fallback.
 
-LiveKit's current cold-transfer guide documents a `ringing_timeout`: unsuccessful timeout leaves the caller in the room. Verify that behavior in the installed integration. Do not generalize it to another carrier's REFER or bridge. A request acknowledgement can leave downstream progress unresolved, and some transfer mechanisms relinquish the original bot's control. [LiveKit cold transfer](https://docs.livekit.io/telephony/features/transfers/cold/).
+| LiveKit transfer | How it works | When it fails |
+| --- | --- | --- |
+| Cold ([call forwarding](https://docs.livekit.io/telephony/features/transfers/cold/)) | `TransferSIPParticipant` makes LiveKit send a SIP REFER through your trunk; the caller leaves the room. The trunk must allow transfers (Twilio and Plivo trunks each need it turned on) | LiveKit loses sight of the call once the provider accepts. Before that, a timeout or rejection returns an error and the caller stays in the room |
+| Warm ([agent-assisted transfer](https://docs.livekit.io/telephony/features/transfers/warm/)) | The caller is held, the human is dialed into a private consultation room and briefed, then the two are connected and the agent leaves | If the human doesn't answer, the agent returns to the caller and offers another try or a fallback |
+
+LiveKit's current cold-transfer guide documents a `ringing_timeout` (30 seconds by default): unsuccessful timeout leaves the caller in the room. Verify that behavior in the installed integration. Do not generalize it to another carrier's REFER or bridge. A request acknowledgement can leave downstream progress unresolved, and some transfer mechanisms relinquish the original bot's control. [LiveKit cold transfer](https://docs.livekit.io/telephony/features/transfers/cold/).
 
 When the human queue is unavailable, use a preapproved return-to-agent, bounded waiting, contact instructions, or a separately authorized callback workflow. Do not claim “connected to a person” from ringing, a conference join, or a transfer request alone.
 

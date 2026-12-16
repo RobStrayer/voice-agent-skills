@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Speech Pipeline"
+  short_description: "Choose and tune speech-to-text and voices"
+  default_prompt: "Compare speech-to-text and text-to-speech options for phone calls in this stack and how to test them."

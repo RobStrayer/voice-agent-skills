@@ -36,6 +36,7 @@ if __name__ == '__main__':
         assert '<title>Provider landscape | Voice Agent Skills</title>' in landscape
         assert '<link rel="canonical" href="https://example.test/docs/landscape/">' in landscape
         assert 'id="what-it-costs-per-minute"' in landscape, 'headings must keep the anchors GitHub gives them'
+        assert home.count('<h1') == 1, 'the README title is not repeated under the site header'
         assert 'badgen.net' not in home and 'img.shields.io' not in home, 'the README badge row belongs to GitHub only'
         assert 'href="skills/voice-turn-taking/"' in home and 'href="getting-started/"' in home
         assert f"https://github.com/{config['repository']}/blob/main/LICENSE" in home
@@ -44,6 +45,9 @@ if __name__ == '__main__':
         assert '\nname: voice-turn-taking' not in skill, 'front matter must not be printed'
         sitemap = (out / 'sitemap.xml').read_text(encoding='utf-8')
         assert sitemap.count('<url>') == result['pages'] and '<loc>https://example.test/docs/</loc>' in sitemap
+        llms = (out / 'llms.txt').read_text(encoding='utf-8')
+        assert llms.startswith('# Voice Agent Skills\n') and '(https://example.test/docs/landscape/)' in llms
+        assert 'Sitemap: https://example.test/docs/sitemap.xml' in llms
         missing = (out / '404.html').read_text(encoding='utf-8')
         assert 'noindex' in missing and 'href="https://example.test/docs/landscape/"' in missing
         print(f"PASS: the repo builds into {result['pages']} pages with titles, canonical links and a sitemap.")
@@ -93,6 +97,22 @@ if __name__ == '__main__':
         rejected(copy, out, 'neither a page nor under "not_published"')
         stray.unlink()
         print('PASS: a new guide that site/pages.json does not mention is rejected.')
+
+        guide.write_text(original + '\n<img src="x.png" onerror="alert(1)">\n', encoding='utf-8')
+        rejected(copy, out, 'raw HTML that can run code')
+        guide.write_text(original + '\n<script>alert(1)</script>\n', encoding='utf-8')
+        rejected(copy, out, 'raw HTML that can run code')
+        guide.write_text(original, encoding='utf-8')
+        print('PASS: raw HTML that can run code is rejected.')
+
+        keep = Path(directory) / 'not-a-site'
+        keep.mkdir()
+        (keep / 'notes.txt').write_text('keep me', encoding='utf-8')
+        rejected(copy, keep, 'refusing to delete')
+        rejected(copy, copy, 'refusing to delete')
+        assert (keep / 'notes.txt').read_text(encoding='utf-8') == 'keep me' and (copy / 'README.md').is_file()
+        build(copy, out, 'https://example.test/docs')
+        print('PASS: the build only replaces an empty folder or an earlier build.')
 
         pages = copy / 'site/pages.json'
         saved = pages.read_text(encoding='utf-8')

@@ -70,11 +70,14 @@ codex plugin marketplace add RobStrayer/voice-agent-skills
 codex plugin add voice-foundations@voice-agent-skills
 ```
 
-Start a new Codex session after installing. To update later, run
-`codex plugin marketplace upgrade voice-agent-skills` and start a new session
-([Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)). Then check
-that `codex plugin list` shows the new version; if not, run the `codex plugin add`
-command above again. For the provider skills in Codex, use `npx skills` below.
+Start a new Codex session after installing. To update later:
+
+1. Run `codex plugin marketplace upgrade voice-agent-skills`
+   ([Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)).
+2. Run `codex plugin list` and check the version against the
+   [latest release](https://github.com/RobStrayer/voice-agent-skills/releases/latest).
+3. If it still shows the old version, run the `codex plugin add` command above again.
+4. Start a new session. For the provider skills in Codex, use `npx skills` below.
 
 ## Any agent: `npx skills`
 
@@ -105,6 +108,27 @@ directory:
 git clone https://github.com/RobStrayer/voice-agent-skills.git
 cp -r voice-agent-skills/plugins/voice-foundations/skills/voice-turn-taking ~/.claude/skills/
 ```
+
+## What has been tested
+
+The repository's checks confirm that every skill follows the Agent Skills format,
+that both marketplace files parse, and that the copies match their sources. They
+do not install the skills into each host. The README badge lists the hosts these
+install paths are written for, not a CI result.
+
+| Host | Install path | How it was checked |
+| --- | --- | --- |
+| Claude Code | Plugin marketplace | Install commands run by hand; the plugin README states Claude Code 2.1.275 or later |
+| Codex CLI | Plugin marketplace (foundations), `npx skills` or a copy for provider skills | Install commands run by hand |
+| Hermes Agent, Cursor, GitHub Copilot | `npx skills` or a folder copy | Folder layout from each host's docs; not installed by the maintainers' checks |
+
+If an install fails in your host, open an issue with the host version and the
+command you ran.
+
+Each provider plugin in the Claude Code marketplace uses this repository as its
+source, so installing one caches the whole repository (about 7 MB). The provider
+entries carry the collection version, so a plugin updates when a release is cut,
+not on every commit.
 
 ## Fresh copies versus snapshots
 
@@ -143,9 +167,10 @@ need an equivalent supported workflow. OpenAI script examples assume paths below
 `~/.codex/skills/`; adjust the CLI path to the folder where you actually copied the
 skill. Markdown format compatibility doesn't prove runtime compatibility.
 
-Twelve upstream skills use the Agent Skills specification's `compatibility` field;
-Twilio's architect skill also uses a provider-specific `tier` field. Codex's
-skill-creator validator rejects these extra fields, although all 46 headers
+Seventeen upstream skills (10 Cartesia, 7 ElevenLabs) use the Agent Skills specification's `compatibility` field;
+Twilio's architect skill also uses a provider-specific `tier` field, and the ElevenLabs agents
+skill's `metadata` holds a nested object rather than string values. Codex's
+skill-creator validator rejects these extra fields, although all 41 headers
 parse as YAML and their required names/descriptions pass the collection checks.
 Upstream content is preserved. If a host requires a narrower schema, adapt a local
 installation copy and retain the original snapshot and attribution here.
@@ -175,7 +200,9 @@ recording scope.
 ## Current documentation notes
 
 These notes qualify examples in the dated copies. They do not modify upstream
-files or certify every combination of model, SDK, and transport.
+files or certify every combination of model, SDK, and transport. Corrections to
+specific copied files, including the security and compliance fixes, are on the
+[provider skill errata](errata.md) page.
 
 ### Pipecat CLI installation
 
@@ -257,7 +284,10 @@ same defaults.
   `scripts/text_to_speech.py`), and the other models it documents, `tts-1` and
   `tts-1-hd`, are on the same list. Its script calls the Audio speech endpoint
   (`client.audio.speech`), so check the replacement against that call before
-  changing only the model name.
+  changing only the model name. OpenAI's
+  [text to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
+  says `gpt-realtime-2.1-mini` isn't supported on `/v1/audio/speech`, so a
+  model-name swap won't work: see the [errata](errata.md#openai).
 - **Transcription (notice dated 2026-08-26).** `whisper-1`,
   `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and
   `gpt-4o-transcribe-diarize` are removed on February 26, 2027, with

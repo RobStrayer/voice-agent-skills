@@ -1,6 +1,6 @@
 ---
 name: voice-data-capture
-description: Capture phone numbers, emails, names, addresses, dates, amounts, confirmation codes and yes or no answers correctly on a voice call. Use when a voice agent mishears or misspells what callers say, treats a transcript as truth, flips a negation, or fails on long digit strings or spelled codes, or when spoken data is read back, validated or written to a CRM, booking or payment system. Also for slot filling, E.164 phone numbers, spelling alphabets such as NATO, keypad or DTMF entry, SSML say-as read-back, and keyterms or phrase lists for speech recognition. Covers per-field protocols, asking and read-back, recognition aids, validation in code, test fixtures and keeping card data off the model path. Needs no tools. The optional script needs Python 3.
+description: Capture phone numbers, emails, names, addresses, dates, amounts, codes and yes or no answers correctly on a voice call. Use when a voice agent mishears or misspells what callers say, flips a negation, treats a transcript as truth, fails on long digit strings or spelled codes, or writes spoken data to a CRM, booking or payment system. Covers read-back, spelling alphabets, keypad entry, keyterms, validation in code and keeping card data off the model path.
 license: MIT
 ---
 

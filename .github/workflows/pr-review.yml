@@ -90,7 +90,6 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          allowed_non_write_users: "*"
           # Merged into ~/.claude/settings.json: the file tools refuse any path
           # outside the workspace (/proc, $HOME, the runner temp dir).
           settings: '{"permissions":{"blockReadsOutsideWorkingDirectories":true}}'

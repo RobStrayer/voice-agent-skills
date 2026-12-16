@@ -15,9 +15,12 @@ what was played (the "reference"). Without AEC, an agent on a laptop speaker can
 hear itself and interrupt itself.
 See [audio frontends](../plugins/voice-foundations/skills/voice-audio-frontends/SKILL.md).
 
+**A-law.** The G.711 companding variant used on most phone networks outside North America and Japan (PCMA). Same 8 kHz, 8-bit layout as μ-law, different curve: decode with the wrong one and speech turns to loud noise.
+
 **AMD (answering machine detection).** Deciding whether an outbound call reached
-a person or voicemail. It usually costs a few seconds at the start of the call and
-is never perfect, so plan what the agent says in both cases.
+a person or voicemail. Synchronous detection (Twilio's default) waits until it decides (up to 30 s
+by default) before your code hears anything; asynchronous detection lets the agent talk
+while it decides. Either way it is never perfect, so plan what the agent says in both cases.
 
 **ASR (automatic speech recognition).** Another name for speech-to-text (STT).
 
@@ -54,6 +57,7 @@ first. The caller may land in a queue or voicemail. Compare with *warm transfer*
 **Concurrency.** How many calls run at the same time. Providers often limit it,
 and it drives your server and cost planning more than total minutes do.
 
+**ConversationRelay.** Twilio's managed voice-agent bridge: Twilio does speech-to-text and text-to-speech and sends your WebSocket server text messages (`setup`, `prompt`, `interrupt`) instead of raw audio. See [Twilio](catalog.md#twilio).
 ## D–L
 
 **Diarization.** Labelling who spoke when in a recording ("speaker 1", "speaker 2").
@@ -67,6 +71,10 @@ agent's voice without removing the caller's.
 
 **DTMF.** The tones made by pressing phone keys. Still useful for collecting PINs
 or card numbers without saying them aloud, and for navigating other companies' menus.
+
+**E.164.** The international phone-number format: a plus sign, the country code and the number, up to 15 digits, no spaces (+14155550123). Store and compare numbers in this form.
+
+**Early media.** Audio a carrier sends before the call is answered, such as ringback or a "number not in service" message. It can reach your agent before a 200 OK, so do not treat it as the caller speaking.
 
 **Endpointing.** Deciding that the caller has finished speaking. Simple endpointing
 waits for a fixed silence (say, 500 ms). Smarter *turn detection* also looks at
@@ -82,6 +90,8 @@ start producing text. One of several delays that add up to response time.
 **Full duplex.** Both sides can talk and listen at the same time, as in a real
 conversation. Most agents are effectively half duplex: they talk or listen, and
 handle overlap with barge-in rules.
+
+**Full-duplex.** Both sides can send audio at the same time, as on a normal phone call. Barge-in needs it; a half-duplex path makes the caller wait for the agent to finish.
 
 **Function calling (tools).** The language model asks your code to do something,
 such as look up an order or book a slot, and gets the result back. Voice adds a
@@ -105,6 +115,8 @@ of turn detection, speech-to-text, the model, text-to-speech, network and playba
 See [latency audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md).
 
 ## M–R
+
+**MCP (Model Context Protocol).** A standard way for a coding agent to call tools and read data from a server, such as a vendor's docs or API. Several provider skills expect one.
 
 **Media stream.** A live feed of raw call audio from a telephony provider to your
 server, usually over a WebSocket. You then run speech-to-text and text-to-speech
@@ -147,11 +159,16 @@ caller's wait, so keep it fast or cover it with an honest filler.
 persistent connection (WebSocket or WebRTC). Often used to mean speech-to-speech
 models, such as OpenAI's Realtime API or Google's Gemini Live API.
 
+**REFER.** The SIP request that asks the other side to transfer the call to a new address. LiveKit's cold transfer and Twilio's SIP transfers use it; the transferor drops out once it succeeds.
+
+**RTP (Real-time Transport Protocol).** Carries the call audio in small timed packets, usually every 20 ms, separately from SIP signaling. One-way audio is usually an RTP path problem.
 ## S
 
 **Sample rate.** How many audio samples per second. Phone audio is usually 8 kHz
 (narrowband); many speech models prefer 16 kHz or more. Upsampling phone audio
 does not restore detail that was never captured.
+
+**SDP (Session Description Protocol).** The text inside SIP messages that lists the codecs, addresses and ports each side offers. Compare the offer and answer when a call connects with no audio.
 
 **SIP (Session Initiation Protocol).** The signaling protocol most VoIP and
 business phone systems use to set up calls. A **SIP trunk** connects a phone
@@ -171,14 +188,16 @@ pronunciation, how to read numbers. Support varies by provider; some newer model
 use their own tags or plain-language instructions instead.
 
 **STIR/SHAKEN.** The caller-ID authentication framework used by US and Canadian
-carriers. It affects whether your outbound calls show as verified or get labeled
-"Spam Likely".
+carriers. It signs who placed the call and whether they may use the number. Labels such as
+"Spam Likely" come from carrier and analytics-vendor scoring, which uses the attestation as one input.
 
 ## T–Z
 
 **TCPA.** The US Telephone Consumer Protection Act. Among other things, it restricts
 calls that use an artificial or prerecorded voice, and the FCC ruled in 2024 that AI-generated
 voices count. See [phone compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md).
+
+**telephone-event.** The RTP payload type for keypad digits (RFC 4733), negotiated in SDP. Without it, DTMF has to travel in-band as tones, which compressed codecs can garble.
 
 **Text-to-speech (TTS).** Turns text into audio. For live agents, the key numbers
 are how quickly the first audio arrives and whether it can stream while text is
