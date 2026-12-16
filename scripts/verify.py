@@ -142,34 +142,50 @@ def check_provider_table(more_doc: str, urls: set) -> dict:
     return groups
 
 
-def check_readme_providers(readme_doc: str, groups: dict, bundled: dict) -> None:
-    """README "Skills by provider": every provider with two or more skills, with its bundled plus linked count."""
-    linked = {slug_of(name): total for members in groups.values() for name, total in members.items()}
-    totals = {slug: linked.get(slug, 0) + bundled.get(slug, 0) for slug in set(linked) | set(bundled)}
-    assert f'from {len(linked)} providers' in readme_doc, (
+def check_readme_providers(readme_doc: str, groups: dict, bundled: dict, sources: dict) -> None:
+    """Cross-check the front page against the snapshots and the linked index, including singletons."""
+    linked = {name: total for members in groups.values() for name, total in members.items()}
+    assert f'from {len(linked)} providers and authors' in readme_doc, (
         f'README.md provider count does not match docs/more-skills.md ({len(linked)})')
-    table = readme_doc.split('### Skills by provider', 1)[1].split('\n## ', 1)[0]
-    shown = {}
-    for row in re.findall(r'^\| \*\*[^|]+ \| (.+) \| (\d+) \|$', table, re.M):
-        cells, row_total, running = row[0], int(row[1]), 0
-        for bold, name, page, anchor, total in re.findall(CHIP, cells):
-            assert anchor not in shown, f'README.md lists a provider twice: {name}'
-            shown[anchor] = int(total)
-            running += int(total)
-            assert int(total) == totals.get(anchor), f'README.md provider count is stale: {name}'
-            assert bool(bold) == bool(bundled.get(anchor)), f'README.md bold marks bundled providers only: {name}'
-            assert page == ('docs/more-skills.md' if linked.get(anchor) else 'docs/catalog.md'), (
-                f'README.md provider link should open the page that lists its skills: {name}')
-        more = re.search(r'\[(\d+) more\]\(docs/more-skills\.md#([^)]+)\)', cells)
-        if more:
-            members = next((m for group, m in groups.items() if slug_of(group) == more[2]), None)
-            assert members is not None, 'README.md "more" link does not open a group in docs/more-skills.md'
-            singles = sum(1 for name in members if totals[slug_of(name)] == 1)
-            assert int(more[1]) == singles, f'README.md "more" count is stale: {more[2]}'
-            running += singles
-        assert running == row_total, f'README.md category total is stale: {row_total}'
-    missing = sorted(slug for slug, total in totals.items() if total >= 2 and slug not in shown)
-    assert not missing, 'README.md "Skills by provider" leaves out: ' + ', '.join(missing)
+    section = readme_doc.split('## Provider skills\n', 1)[1].split('\n## ', 1)[0]
+    snapshots, tasks = section.split('### Skills by provider\n', 1)
+    tasks, directory = tasks.split('<details>', 1)
+
+    upstream = {s['provider']: s['url'] for s in sources['collections'] if s['decision'] == 'vendored'}
+    collections = re.findall(r'^\| \[([^]]+)\]\(([^)]+)\) \| [^|]+ \| \[(\d+) skills?\]\(docs/catalog\.md#([^)]+)\) \|$',
+                             snapshots, re.M)
+    assert [row[3] for row in collections] == sorted(bundled), (
+        'README.md must list each bundled collection once in alphabetical order')
+    for name, url, count, anchor in collections:
+        assert slug_of(name) == anchor and url == upstream[anchor], f'README.md wrong provider source: {name}'
+        assert int(count) == bundled[anchor], f'README.md bundled skill count is stale: {name}'
+
+    by_anchor = {slug_of(group): members for group, members in groups.items()}
+    rows = re.findall(r'^\| \[[^]]+\]\(docs/more-skills\.md#([^)]+)\) \| (.+) \| (\d+) \|$', tasks, re.M)
+    assert sorted(row[0] for row in rows) == sorted(by_anchor), 'README.md needs one row per linked skill group'
+    for anchor, examples, total in rows:
+        members = by_anchor[anchor]
+        assert int(total) == sum(members.values()), f'README.md linked task count is stale: {anchor}'
+        for example in examples.split(' · '):
+            match = re.fullmatch(r'\[([^]]+)\]\(docs/more-skills\.md#([^)]+)\)', example)
+            assert match and match[1] in members and match[2] == slug_of(match[1]), (
+                f'README.md wrong provider example for {anchor}: {example}')
+
+    names = set(linked) | {row[0] for row in collections}
+    assert f'All {len(names)} providers and authors' in directory, 'README.md directory size is stale'
+    entries = [table_cells(line) for line in directory.splitlines() if line.startswith('| ')][2:]
+    assert [cells[0] for cells in entries] == sorted(names, key=str.casefold), (
+        'README.md directory must list every provider and author once in alphabetical order')
+    for name, links, total in entries:
+        anchor = slug_of(name)
+        local, remote = bundled.get(anchor, 0), linked.get(name, 0)
+        expected = []
+        if local:
+            expected.append(f'[{local} bundled](docs/catalog.md#{anchor})')
+        if remote:
+            expected.append(f'[{remote} linked](docs/more-skills.md#{anchor})')
+        assert links == ' · '.join(expected), f'README.md wrong directory counts or links: {name}'
+        assert total == str(local + remote), f'README.md provider count is stale: {name}'
 
 
 def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_linked: int, resource_total: int,
@@ -205,6 +221,7 @@ def check_published_counts(root: Path, skill_total: int, repo_linked: int, docs_
     assert f'{linked_total} linked skills' in readme_doc and f'{resource_total} runtime resources' in readme_doc, (
         'README.md headline counts do not match linked-skills.json / resources.json'
     )
+    assert f'compare {product_total} products' in readme_doc, 'README.md product count is stale'
     provider_total = skill_total - original_total
     assert f'{original_total} original skills · {provider_total} bundled provider skills' in readme_doc, (
         'README.md bundled skill counts do not match sources.json'
@@ -405,6 +422,15 @@ def verify(root=ROOT):
         originals = {p.parent.relative_to(ROOT).as_posix()
                      for p in originals_dir.rglob('SKILL.md')}
         assert originals == set(sources['original_skills']), 'Original skill index mismatch'
+        finder = readme.split('## Find a skill for the job', 1)[1].split('\n## ', 1)[0]
+        listed = re.findall(r'\[(voice-[^]]+)\]\((plugins/voice-foundations/skills/[^/]+)/SKILL.md\)', finder)
+        assert sorted(listed) == sorted((Path(folder).name, folder) for folder in originals), (
+            'README.md skill finder must link each original skill once by its install name')
+        problems = (ROOT / 'docs/common-problems.md').read_text(encoding='utf-8')
+        topics = re.findall(r'^## (\d+\. .+)$', problems, re.M)
+        jump_links = re.findall(r'\]\(docs/common-problems\.md#([^)]+)\)', readme)
+        assert f'covers {len(topics)} problems' in readme and sorted(jump_links) == sorted(map(slug_of, topics)), (
+            'README.md troubleshooting links must cover each numbered problem once')
         linked = json.loads((ROOT / 'linked-skills.json').read_text(encoding='utf-8'))
         linked_catalog = (ROOT / 'docs/more-skills.md').read_text(encoding='utf-8')
         origins = {item['repo']: item for item in linked['sources']}
@@ -505,7 +531,7 @@ def verify(root=ROOT):
                     assert unquote(url.fragment) in anchors[local], f'{path}: no heading for {target}'
         groups = check_provider_table(linked_catalog, {item['url'] for item in entries} | {item['url'] for item in docs})
         bundled = Counter(path.relative_to(ROOT / 'skills').parts[0] for path in (ROOT / 'skills').rglob('SKILL.md'))
-        check_readme_providers(readme, groups, bundled)
+        check_readme_providers(readme, groups, bundled, sources)
         for name, anchor, total in re.findall(r'\[([^\]]+)\]\(#([^)]+)\)&nbsp;`(\d+)`', catalog):
             assert int(total) == bundled.get(anchor), f'docs/catalog.md provider skill count is stale: {name}'
         check_release(ROOT)

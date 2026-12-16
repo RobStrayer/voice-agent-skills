@@ -5,6 +5,14 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.5.1 (2026-12-15)
+
+- **Follow one booking call.** The [README](README.md) shows how the agent hears a time, saves an appointment and starts to confirm it. See how to test what the caller actually heard.
+- **Choose a stack.** Every Yes branch now goes right and every No branch goes down. Jump directly to any of the 13 original skills or [20 troubleshooting topics](README.md#troubleshoot-by-symptom).
+- **Find a provider.** Browse [six bundled collections](README.md#provider-skills) and eight groups of linked skills. The expandable A to Z directory shows separate counts and links for all 67 providers and authors.
+
+The installed skills and provider snapshots are unchanged. No reinstall is needed.
+
 ## v1.5.0 (2026-12-14)
 
 - **Find a skill by name.** Search the [website](https://robstrayer.github.io/voice-agent-skills/) for a provider, task or skill name. Results open the matching catalog entry, including optional skills inside closed sections.

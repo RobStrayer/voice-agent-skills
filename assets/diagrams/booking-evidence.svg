@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 442" role="img" aria-labelledby="title desc">
-<title id="title">Did the booking fail, or did the confirmation get cut off?</title>
-<desc id="desc">In this fictional call the booking system saves one appointment. The agent generates a full confirmation, but playback stops after two words. Check the saved booking before retrying, and score the missing spoken confirmation separately.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 442" role="img" aria-labelledby="booking-evidence-title booking-evidence-desc">
+<title id="booking-evidence-title">Did the booking fail, or did the confirmation get cut off?</title>
+<desc id="booking-evidence-desc">In this example the agent saves one appointment and generates a full reply, but the call ends after the first two words of the confirmation.</desc>
 <style>
 svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00;--warn-t:#fff8c5}
 @media(prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922;--warn-t:#2e2508}}
@@ -43,5 +43,5 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <path stroke="var(--line)" stroke-width="2" d="M598 304H820"/>
 <text x="618" y="294" class="label" style="fill:var(--warn)">CALL ENDED</text>
 <rect x="32" y="366" width="816" height="54" rx="10" fill="var(--warn-t)"/>
-<text x="52" y="399" class="bold" style="fill:var(--warn)">Keep the booking. Flag the missing read-back. A second write could book twice.</text>
+<text x="52" y="399" class="bold" style="fill:var(--warn)">Keep the booking. Flag the missing confirmation. A retry could book twice.</text>
 </svg>

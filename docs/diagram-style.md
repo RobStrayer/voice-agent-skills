@@ -6,7 +6,7 @@ Every figure in this repo is a hand-written SVG in [`assets/diagrams/`](../asset
 (or a skill's own `assets/` folder). The SVG is the source: open it in any editor,
 change the text, and save. No build step and no export step.
 
-![A caller's audio goes to three stages. Listen: voice activity, turn detection and speech-to-text. Think: language model, tools and conversation state. Speak: text-to-speech, streaming playback and barge-in handling. Reply audio streams back to the caller.](../assets/diagrams/voice-agent-anatomy.svg)
+![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](../assets/diagrams/voice-agent-anatomy.svg)
 
 ## Rules that make them work on GitHub
 
@@ -74,13 +74,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 
 Copy the structure of [`voice-agent-anatomy.svg`](../assets/diagrams/voice-agent-anatomy.svg):
 
-1. Background card: `<rect class="bg" rx="16">` covering the whole viewBox.
-2. Title (`.h1`) and one-line subtitle (`.sub`) at the top left, 32 px in.
+1. Give front-page diagrams an 880-unit width and a background with `rx="16"`.
+2. Place the title and one-line subtitle 32 units from the left, with baselines
+   at 44 and 72. Use the same type sizes across the set.
 3. Content cards: `rx="14"`, a 5 px colored bar on top for a stage, an icon in
    a tinted circle, a small uppercase eyebrow in the stage color, a card title in ink.
 4. Arrows: 2 px `--ink2` lines with a filled triangle marker. Use a dashed
    `--warn` line for interruptions and other exceptions.
-5. Labels on arrows in the monospace style, 14 px.
+5. On [decision charts](../assets/diagrams/where-to-start.svg), **Yes goes
+   right and No goes down**. Label both branches in monospace at 15 px. Reuse
+   the arrow pair so a later question cannot flip the direction by accident.
 
 Icons are simple line drawings on a 24-unit grid (2 px stroke, round caps),
 drawn for this repo. Reuse the microphone, sparkle, speaker, person and phone

@@ -1,5 +1,6 @@
 """Regression check: reject source tampering, long descriptions, mirror links, and accidental secrets."""
 import json
+import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -126,26 +127,33 @@ if __name__ == '__main__':
         more.write_text(original_more, encoding='utf-8')
         front = copy / 'README.md'
         original_front = front.read_text(encoding='utf-8')
-        chip = '[Bolna](docs/more-skills.md#bolna)&nbsp;`'
-        assert chip in original_front, 'README.md no longer lists Bolna; pick another provider for this test'
-        front.write_text(original_front.replace(chip, chip + '9', 1), encoding='utf-8')
-        try:
-            verify(copy)
-        except AssertionError as error:
-            assert 'README.md provider count is stale: Bolna' in str(error), error
-            print('PASS: README provider counts that drift from the index are rejected.')
-        else:
-            raise AssertionError('Stale README provider count was accepted')
-        row = next(line for line in original_front.splitlines() if chip in line)
-        dropped = row.replace(row[row.index(chip):].split(' · ', 1)[0] + ' · ', '', 1)
-        front.write_text(original_front.replace(row, dropped, 1), encoding='utf-8')
-        try:
-            verify(copy)
-        except AssertionError as error:
-            assert 'category total is stale' in str(error) or 'leaves out: bolna' in str(error), error
-            print('PASS: a README provider table that drops a provider is rejected.')
-        else:
-            raise AssertionError('README provider table without Bolna was accepted')
+        row = next(line for line in original_front.splitlines() if line.startswith('| Bolna |'))
+        task = next(line for line in original_front.splitlines() if line.startswith('| [Build a hosted agent]'))
+        for changed, message in (
+                (original_front.replace(row, row.rsplit(' | ', 1)[0] + ' | 999 |'), 'provider count is stale: Bolna'),
+                (original_front.replace(row, ''), 'directory must list every provider'),
+                (original_front.replace(row, row + '\n' + row), 'directory must list every provider'),
+                (original_front.replace('#bolna)', '#vapi)'), 'wrong directory counts or links: Bolna'),
+                (original_front.replace(' bundled](docs/catalog.md#twilio)', ' linked](docs/catalog.md#twilio)'),
+                 'wrong directory counts or links: Twilio'),
+                (re.sub(r'\[\d+ skills?\]\(docs/catalog.md#cartesia\)', '[999 skills](docs/catalog.md#cartesia)', original_front),
+                 'bundled skill count is stale: Cartesia'),
+                (original_front.replace('github.com/cartesia-ai/skills', 'github.com/openai/skills'),
+                 'wrong provider source: Cartesia'),
+                (original_front.replace(task, task.rsplit(' | ', 1)[0] + ' | 999 |'), 'linked task count is stale'),
+                (original_front.replace('[Plivo](docs/more-skills.md#plivo)', '[Vapi](docs/more-skills.md#vapi)'),
+                 'wrong provider example'),
+                (original_front.replace('[voice-turn-taking]', '[voice-data-capture]'), 'skill finder must link'),
+                (original_front.replace('#3-phone-plumbing)', '#11-interruptions-and-barge-in)'), 'troubleshooting links')):
+            assert changed != original_front, f'Update the README test fixture for {message}'
+            front.write_text(changed, encoding='utf-8')
+            try:
+                verify(copy)
+            except AssertionError as error:
+                assert message in str(error), error
+            else:
+                raise AssertionError(f'Bad README was accepted: {message}')
+        print('PASS: README navigation, examples, counts and provider directory coverage are checked.')
         front.write_text(original_front, encoding='utf-8')
         guide = copy / 'docs/landscape.md'
         original_guide = guide.read_text(encoding='utf-8')
