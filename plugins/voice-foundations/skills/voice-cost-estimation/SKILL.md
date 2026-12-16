@@ -63,6 +63,12 @@ per-minute telephony billing), `per_caller_audio_minute`, `per_agent_speech_minu
 `per_tts_character`, `per_llm_input_token`, `per_llm_cached_input_token`,
 `per_llm_output_token`, `per_call` and `per_month`.
 
+Carriers round each call up to the next minute, so rounding the average call
+undercounts the bill: five 10-second calls and five 70-second calls average 40
+seconds but bill 15 minutes. Add `"call_lengths_seconds"` to the profile (a sample
+of real call lengths) and the script counts started minutes per call. Without it,
+the script rounds the average up and prints a note.
+
 ## 4. Stress the model
 
 Re-run with the cases that break budgets:

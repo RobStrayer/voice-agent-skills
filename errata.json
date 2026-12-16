@@ -150,6 +150,170 @@
         "gpt-realtime",
         "gpt-4o-realtime-preview"
       ]
+    },
+    {
+      "anchor": "openai-speech-keep-your-codex-approval-settings",
+      "files": [
+        "skills/openai/speech/references/codex-network.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-setup-approve-the-cli-sign-in-yourself",
+      "files": [
+        "skills/elevenlabs/agents/SKILL.md",
+        "skills/elevenlabs/dubbing/SKILL.md",
+        "skills/elevenlabs/speech-engine/SKILL.md",
+        "skills/elevenlabs/speech-to-text/SKILL.md",
+        "skills/elevenlabs/text-to-speech/SKILL.md",
+        "skills/elevenlabs/voice-changer/SKILL.md",
+        "skills/elevenlabs/voice-isolator/SKILL.md",
+        "skills/elevenlabs/realtime/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-widget-and-speech-engine-sign-users-in-before-minting-tokens",
+      "files": [
+        "skills/elevenlabs/agents/references/widget-embedding.md",
+        "skills/elevenlabs/speech-engine/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-tools-check-who-owns-the-record-and-render-results-safely",
+      "files": [
+        "skills/elevenlabs/agents/references/client-tools.md",
+        "skills/elevenlabs/agents/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-dont-print-tokens-or-transcripts",
+      "files": [
+        "skills/elevenlabs/agents/SKILL.md",
+        "skills/elevenlabs/speech-to-text/references/realtime-client-side.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-widget-pin-the-embed-script",
+      "files": [
+        "skills/elevenlabs/agents/references/widget-embedding.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-text-to-speech-the-raw-response-accessor",
+      "files": [
+        "skills/elevenlabs/text-to-speech/SKILL.md",
+        "skills/elevenlabs/speech-to-text/references/realtime-server-side.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-outbound-calls-confirm-the-person-before-account-details",
+      "files": [
+        "skills/elevenlabs/agents/references/outbound-calls.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-recordings-validate-and-correlate-status-callbacks",
+      "files": [
+        "skills/twilio/twilio-call-recordings/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-recordings-and-outbound-let-people-refuse-recording",
+      "files": [
+        "skills/twilio/twilio-call-recordings/SKILL.md",
+        "skills/twilio/twilio-voice-outbound-calls/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-recordings-and-architect-pci-mode-deletion-and-consent-claims",
+      "files": [
+        "skills/twilio/twilio-call-recordings/SKILL.md",
+        "skills/twilio/twilio-ai-agent-architect/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-conference-calls-build-twiml-with-the-sdk-and-own-the-destinations",
+      "files": [
+        "skills/twilio/twilio-conference-calls/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-twiml-validate-webhook-signatures",
+      "files": [
+        "skills/twilio/twilio-voice-twiml/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "cartesia-endpoints-and-webhooks-verify-the-caller-before-personal-context",
+      "files": [
+        "skills/cartesia/cartesia-agents-endpoints/SKILL.md",
+        "skills/cartesia/cartesia-agents-webhooks/SKILL.md",
+        "skills/cartesia/cartesia-agents-migrate-from-elevenlabs/references/workflows.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "cartesia-tools-fixed-destinations-and-safe-rendering",
+      "files": [
+        "skills/cartesia/cartesia-agents-tools/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "livekit-keep-transcripts-and-audio-minimal",
+      "files": [
+        "skills/livekit/operating-livekit-agents/SKILL.md",
+        "skills/livekit/writing-livekit-evals/SKILL.md",
+        "skills/livekit/writing-livekit-scenarios/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "pipecat-talk-who-can-speak-commands",
+      "files": [
+        "skills/pipecat/talk/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "pipecat-init-and-deploy-cli-package-and-host-specific-questions",
+      "files": [
+        "skills/pipecat/init/SKILL.md",
+        "skills/pipecat/deploy/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "pipecat-deploy-keep-secrets-and-recordings-out-of-the-image",
+      "files": [
+        "skills/pipecat/deploy/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "short-skill-names-can-collide",
+      "files": [
+        "skills/pipecat/init/SKILL.md",
+        "skills/pipecat/deploy/SKILL.md",
+        "skills/pipecat/talk/SKILL.md",
+        "skills/openai/speech/SKILL.md",
+        "skills/openai/transcribe/SKILL.md",
+        "skills/elevenlabs/agents/SKILL.md",
+        "skills/elevenlabs/realtime/SKILL.md"
+      ],
+      "models": []
     }
   ]
 }

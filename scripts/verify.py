@@ -377,6 +377,21 @@ def check_errata(root: Path, tracked: set, today=None) -> list:
     return warnings
 
 
+def check_triggers(root: Path, originals: set) -> None:
+    """Each original skill has trigger cases and a description that says when to use it."""
+    cases = json.loads((root / 'evals/triggers.json').read_text(encoding='utf-8'))['cases']
+    names = {Path(folder).name for folder in originals}
+    counts = Counter(case['expect'] for case in cases)
+    assert set(counts) <= names | {'none'}, f'evals/triggers.json names unknown skills: {sorted(set(counts) - names - {"none"})}'
+    assert counts['none'] >= 3, 'evals/triggers.json needs at least three prompts that should load no skill'
+    for name in sorted(names):
+        assert counts[name] >= 4, f'evals/triggers.json needs at least four prompts for {name}'
+        header = (root / 'plugins/voice-foundations/skills' / name / 'SKILL.md').read_text(encoding='utf-8')
+        description = frontmatter_text(header.split('\n---', 1)[0], 'description')
+        assert re.search(r'\bUse (?:when|for)\b', description), f'{name}: description must say "Use when" or "Use for"'
+        assert len(description) <= 600, f'{name}: description over 600 characters ({len(description)})'
+
+
 def check_release(root: Path) -> None:
     """One version for the collection: both plugin manifests and the newest CHANGELOG.md section agree."""
     folder = root / 'plugins/voice-foundations'
@@ -393,6 +408,12 @@ def check_release(root: Path) -> None:
     assert len({number for number, _ in sections}) == len(sections), 'CHANGELOG.md has a version twice'
     for _, day in sections:
         datetime.strptime(day, '%Y-%m-%d')
+
+    marketplace = json.loads((root / '.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
+    for plugin in marketplace['plugins']:
+        if plugin.get('source') == './':
+            assert plugin.get('version') == version, (
+                f"{plugin['name']} in .claude-plugin/marketplace.json must carry version {version}")
 
     # GitHub can cache a tag lookup across releases. Change the image URL with each version.
     readme = (root / 'README.md').read_text(encoding='utf-8')
@@ -472,6 +493,7 @@ def verify(root=ROOT):
         originals = {p.parent.relative_to(ROOT).as_posix()
                      for p in originals_dir.rglob('SKILL.md')}
         assert originals == set(sources['original_skills']), 'Original skill index mismatch'
+        check_triggers(ROOT, originals)
         finder = readme.split('## Find a skill for the job', 1)[1].split('\n## ', 1)[0]
         listed = re.findall(r'\[(voice-[^]]+)\]\((plugins/voice-foundations/skills/[^/]+)/SKILL.md\)', finder)
         assert sorted(listed) == sorted((Path(folder).name, folder) for folder in originals), (

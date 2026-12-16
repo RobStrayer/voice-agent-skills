@@ -386,9 +386,15 @@ transfers against real carriers, including call screening and phone menus.
 voicemail or call-screening bots. Answering-machine detection that starts after
 the call connects adds seconds of delay. Numbers get labeled "Spam Likely".
 
-**What works.** Start detection before the call connects and hold the first
-line until it decides. Use dedicated, verified numbers and keep volume per
-number modest. Consent and calling-hour rules apply to AI outbound calls: see
+**What works.** Use asynchronous answering-machine detection, so the call
+connects at once and the agent can greet right away while detection runs; act on
+the result when it arrives. Synchronous detection, Twilio's default, holds the
+call until it decides, for up to the machine detection timeout (30 seconds by
+default), and the person who answered hears silence. Keep the opening short and
+neutral until the result is in. To leave a voicemail, wait for the end of the
+greeting (Twilio's `DetectMessageEnd`) before speaking. See
+[Twilio AMD](https://www.twilio.com/docs/voice/answering-machine-detection). Use
+dedicated, verified numbers and keep volume per number modest. Consent and calling-hour rules apply to AI outbound calls: see
 the next item.
 
 **Skill:** [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md)

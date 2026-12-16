@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -25,3 +29,9 @@ jobs:
         run: python scripts/test_verify.py
       - name: Check the upstream drift logic offline
         run: python scripts/test_check_upstream.py
+      - name: Run the skill script and example selftests
+        run: |
+          python plugins/voice-foundations/skills/voice-cost-estimation/scripts/estimate.py --selftest
+          python plugins/voice-foundations/skills/voice-data-capture/scripts/readback.py --selftest
+          python plugins/voice-foundations/skills/voice-phone-compliance/scripts/predial_gate.py --selftest
+          python examples/booking-starter/booking.py --selftest

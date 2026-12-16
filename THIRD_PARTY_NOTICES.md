@@ -11,7 +11,7 @@ Upstream files remain under their original licenses and copyright notices. The r
 | [twilio/ai](https://github.com/twilio/ai/tree/3f16737b0ed86830773655a4889748bc4994f17f) | `skills/twilio/`, 6 skills | [MIT](licenses/twilio/LICENSE) |
 | [openai/skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431) | `skills/openai/`, 2 skills | [speech LICENSE.txt](skills/openai/speech/LICENSE.txt), [transcribe LICENSE.txt](skills/openai/transcribe/LICENSE.txt) |
 
-Complete upstream skill folders are retained with supporting references, metadata, assets, and scripts where present. Group license files are copied without modification. OpenAI skills include their own Apache-2.0 license files. No license is inferred from a different SDK, provider brand, or general repository popularity.
+Each copied skill folder holds the files listed for it in sources.json, which at the recorded commit were the complete upstream folder with its supporting references, metadata, assets, and scripts. scripts/verify.py rejects any file in a copied folder that sources.json does not list. The weekly upstream check compares the tracked paths and SKILL.md files, so a new file added upstream inside an existing skill is found only when a refresh is reviewed by hand. Group license files are copied without modification. OpenAI skills include their own Apache-2.0 license files. No license is inferred from a different SDK, provider brand, or general repository popularity.
 
 The exact upstream path, pinned commit, copied path, and SHA256 for each of the 121 copied files are recorded in [sources.json](sources.json). Vendored file content is unchanged from the recorded source. Any future changes must be recorded as patches.
 

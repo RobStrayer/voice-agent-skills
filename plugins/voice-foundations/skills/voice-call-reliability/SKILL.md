@@ -1,6 +1,6 @@
 ---
 name: voice-call-reliability
-description: Diagnose and recover voice call failures across signaling, media, transfers, and business actions. Use for silent calls, failed handoffs, duplicate effects, stranded sessions, capacity incidents, or production readiness reviews.
+description: Diagnose and recover voice calls that fail to connect, drop, strand the caller or repeat an action, across signaling, transfers and business actions. Use for unanswered or failed calls, SIP error codes, failed handoffs to a person, duplicate effects, stranded sessions, capacity incidents, or production readiness reviews. For a connected call with silent, one-way or broken audio, use voice-media-debugging.
 license: MIT
 ---
 

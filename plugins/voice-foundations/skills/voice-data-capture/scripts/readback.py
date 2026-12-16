@@ -92,13 +92,25 @@ def heard_digits(text):
     return ''.join(out), odd
 
 
+# A negation anywhere in the answer means it isn't a confirmation of the digits it holds:
+# "don't use four one five..." or "no, four one five..." must not pass. Ask again.
+NEGATION = re.compile(r"\b(?:no|not|never|nope|wrong|incorrect|cannot|(?:don|doesn|didn|isn|wasn|can|won|aren|ain)'?t)\b")
+
+
 def supported(value, transcript, assume='', exact=False):
     """True if the digits of value appear, in order and unbroken, in what the caller said.
     False when the answer holds a number word ("fifteen") or a dangling "double", because
     either may hide digits: ask for the digits one at a time. exact=True: the answer must
     hold those digits and nothing else, which catches a value cut short. assume is a prefix
     your code added (a country code). Catches digits the model invented; does not prove the
-    digits belong to the right question."""
+    digits belong to the right question. Any negation word fails the check, and with
+    exact=True so does any word that isn't a digit, "double" or "triple"."""
+    said = transcript.lower().replace('’', "'")
+    if NEGATION.search(said):
+        return False
+    if exact and any(tok not in DIGIT_WORDS and tok not in MULT and not (tok.isascii() and tok.isdigit())
+                     for tok in re.findall(r"[^\W_]+", said)):
+        return False
     want, pre = digits(value), digits(assume)
     heard, odd = heard_digits(transcript)
     opts = [want[len(pre):], want] if pre and want.startswith(pre) else [want]
@@ -290,6 +302,12 @@ def selftest():
     assert not supported('+1415555012', said, assume='1', exact=True)       # but not the whole answer
     assert supported('+14155550123', said, assume='1', exact=True)
     assert supported('+14155550123', 'one ' + said, assume='1', exact=True)  # caller said the 1 too
+    # fixture PH-15: a negated answer, or extra words in exact mode, is not a confirmation
+    for negated in ("don't use " + said, 'no ' + said, said + ' is wrong', 'not ' + said, 'it isn’t ' + said):
+        for exact in (False, True):
+            assert not supported('+14155550123', negated, assume='1', exact=exact), negated
+    assert not supported('+14155550123', 'use ' + said, assume='1', exact=True)
+    assert supported('+14155550123', 'yes ' + said, assume='1')              # not exact: words around are fine
     assert raises(supported, 'abc4155550123xyz', said)                      # letters in a value are an error
     # phone: NANP grouping, generic grouping, no plus, and the flags
     p = phone('+1 (415) 555-0123')

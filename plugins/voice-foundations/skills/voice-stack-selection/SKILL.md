@@ -1,6 +1,6 @@
 ---
 name: voice-stack-selection
-description: Choose a voice AI architecture, speech engine, transport, and hosting model from real constraints. Use when comparing platforms, planning browser or phone agents, estimating total cost, or migrating an existing stack.
+description: Choose a voice AI architecture, speech engine, transport, and hosting model from real constraints. Use when comparing platforms or frameworks, planning browser or phone agents, weighing cost and lock-in between architectures, or migrating an existing stack. For a per-minute or monthly cost estimate, use voice-cost-estimation.
 license: MIT
 ---
 

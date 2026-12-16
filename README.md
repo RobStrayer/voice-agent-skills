@@ -21,6 +21,7 @@ coding agents to work on your own project.
 
 ## Start here
 
+- **Try it in 15 minutes.** Follow the [quickstart](docs/quickstart.md): install, run the offline booking starter, then build.
 - **Build your first agent.** [Pick a project](docs/what-to-build.md#good-first-projects) and [get it talking](docs/getting-started.md).
 - **Choose a stack.** [Follow the decision chart](#where-should-you-start) or [compare 212 products](docs/landscape.md).
 - **Use a coding agent.** [Install the skills](#install-the-skills) and [pick one for the job](#find-a-skill-for-the-job).
@@ -85,6 +86,12 @@ Try this with the turn-taking skill installed.
 > Use voice-turn-taking to find what ends the caller’s turn. Show me a test
 > that reproduces the cutoff before changing any thresholds.
 
+**Provider plugins** · In Claude Code, add a provider bundle the same way, for
+example `/plugin install voice-livekit@voice-agent-skills`. The bundles are
+`voice-livekit`, `voice-pipecat`, `voice-elevenlabs`, `voice-twilio`,
+`voice-cartesia` and `voice-openai-speech`. Install only what you use: every
+installed skill's description is loaded into each session.
+
 The [install guide](docs/usage.md) covers provider plugins and updates. You can
 also [copy a complete skill folder](docs/usage.md#copy-a-folder-by-hand) into
 Hermes Agent, Cursor, GitHub Copilot and other hosts.
@@ -144,7 +151,9 @@ causes, fixes, sources and a skill to use for each.
 ## Provider skills
 
 This repo includes dated copies of six providers’ skills. Select a provider
-to visit its source repository or a count to see the bundled skills.
+to visit its source repository or a count to see the bundled skills. The copies
+are never edited here; read the [provider skill errata](docs/errata.md) before
+you copy their code.
 
 | Provider | What you can do | Skills |
 | --- | --- | ---: |

@@ -55,6 +55,34 @@ def check_errata_cases(copy):
     errata_file.write_text(original_errata, encoding='utf-8')
 
 
+def check_trigger_cases(copy):
+    """A skill description that never says when to use it is rejected."""
+    skill = copy / 'plugins/voice-foundations/skills/voice-latency-audit/SKILL.md'
+    original = skill.read_text(encoding='utf-8')
+    skill.write_text(original.replace('Use when users say', 'When users say', 1).replace(', and for latency', ', or for latency', 1), encoding='utf-8')
+    try:
+        verify(copy)
+    except AssertionError as error:
+        assert 'Use when' in str(error), error
+        print('PASS: an original skill description must say when to use it.')
+    else:
+        raise AssertionError('Description without "Use when" was accepted')
+    skill.write_text(original, encoding='utf-8')
+    triggers = copy / 'evals/triggers.json'
+    original_triggers = triggers.read_text(encoding='utf-8')
+    data = json.loads(original_triggers)
+    data['cases'] = [c for c in data['cases'] if c['expect'] != 'voice-media-debugging']
+    triggers.write_text(json.dumps(data), encoding='utf-8')
+    try:
+        verify(copy)
+    except AssertionError as error:
+        assert 'voice-media-debugging' in str(error), error
+        print('PASS: every original skill needs trigger cases.')
+    else:
+        raise AssertionError('Skill without trigger cases was accepted')
+    triggers.write_text(original_triggers, encoding='utf-8')
+
+
 if __name__ == '__main__':
     with TemporaryDirectory() as directory:
         copy = Path(directory) / 'collection'
@@ -328,3 +356,4 @@ if __name__ == '__main__':
 
         (copy / 'accidental-secret.txt').unlink()
         check_errata_cases(copy)
+        check_trigger_cases(copy)

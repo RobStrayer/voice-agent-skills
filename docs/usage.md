@@ -106,6 +106,27 @@ git clone https://github.com/RobStrayer/voice-agent-skills.git
 cp -r voice-agent-skills/plugins/voice-foundations/skills/voice-turn-taking ~/.claude/skills/
 ```
 
+## What has been tested
+
+The repository's checks confirm that every skill follows the Agent Skills format,
+that both marketplace files parse, and that the copies match their sources. They
+do not install the skills into each host. The README badge lists the hosts these
+install paths are written for, not a CI result.
+
+| Host | Install path | How it was checked |
+| --- | --- | --- |
+| Claude Code | Plugin marketplace | Install commands run by hand; the plugin README states Claude Code 2.1.275 or later |
+| Codex CLI | Plugin marketplace (foundations), `npx skills` or a copy for provider skills | Install commands run by hand |
+| Hermes Agent, Cursor, GitHub Copilot | `npx skills` or a folder copy | Folder layout from each host's docs; not installed by the maintainers' checks |
+
+If an install fails in your host, open an issue with the host version and the
+command you ran.
+
+Each provider plugin in the Claude Code marketplace uses this repository as its
+source, so installing one caches the whole repository (about 7 MB). The provider
+entries carry the collection version, so a plugin updates when a release is cut,
+not on every commit.
+
 ## Fresh copies versus snapshots
 
 The `voice-foundations` skills are written and maintained here. The provider folders

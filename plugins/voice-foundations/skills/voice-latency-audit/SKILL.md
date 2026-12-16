@@ -1,6 +1,6 @@
 ---
 name: voice-latency-audit
-description: Investigate voice agent response delay using raw turn events, consistent clocks, component timings, and audio playback evidence; use for latency regressions and benchmark audits.
+description: Find out why a voice agent feels slow or laggy: long pauses before it answers, a late first word, slow tool turns, phone calls that lag more than browser tests, or p95 latency regressions. Use when users say the agent is slow, laggy or pauses too long, and for latency regressions and benchmark audits. Works from raw turn events, consistent clocks, component timings, carrier legs and caller-side playback evidence.
 license: MIT
 ---
 
@@ -24,6 +24,15 @@ Record the event boundaries, unit, clock, and evidence source for every duration
 | Runtime response latency | Runtime speech-end event, then its output-start event | The path between those instrumented events. |
 | Audible response latency | End of user speech in captured audio, then first audible agent response | The measured listener path, including buffering and device or phone delivery. |
 | Interruption stop latency | Caller starts interrupting, then agent audio stops on the measured path | Whether playback yielded promptly; generation cancellation is a separate event. |
+| Phone call latency | End of caller speech in a caller-side recording of a real phone call, then first audible reply on that recording | The whole path including the carrier legs, jitter buffers and transcoding that runtime metrics never see. |
+
+On phone calls, the carrier adds delay in both directions: the uplink from the caller to
+your media server and the downlink back, each with jitter buffering and possibly
+transcoding. Runtime metrics start and stop inside your server, so they miss both legs.
+Measure phone latency from a recording made at the caller's end (a second phone, or a
+test number that records both sides) and compare it with the runtime figure for the
+same turn. The difference is the network share. Don't report browser-test latency as
+phone latency.
 
 Separate the first acknowledgment or filler from the first useful answer. A fast
 "I'm checking" can coexist with a slow result. For a tool task, also measure the
