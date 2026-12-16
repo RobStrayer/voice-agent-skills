@@ -34,17 +34,9 @@ A phone agent has a control path that routes and ends calls, and a media path th
 
 This conceptual diagram assigns responsibilities. Its labels are not provider event names.
 
-```mermaid
-flowchart LR
-    Caller[Caller] <-->|PSTN audio| Carrier[Carrier or SIP trunk]
-    Carrier <-->|RTP or provider stream| Bridge[Media bridge]
-    Bridge <-->|Agent audio| Agent[Voice runtime]
-    Carrier -.->|Call progress and control| Control[Call controller]
-    Bridge -.->|Stream state and counters| Control
-    Control -.->|Route, transfer, end legs| Carrier
-    Agent -.->|Proposed action| Gateway[Business action gateway]
-    Gateway -->|Authorized request| Records[Business records]
-```
+![Bidirectional media runs from caller to carrier or SIP trunk, media bridge and voice runtime. The controller exchanges carrier control and receives bridge state. The runtime requests actions through a business gateway.](../assets/telephony-path.svg)
+
+[Editable diagram](../assets/telephony-path.svg).
 
 WebRTC may need TURN on restrictive networks. coturn supplies STUN/TURN traversal
 and supported authentication, but phone numbers, SIP call control, and business
@@ -158,7 +150,7 @@ Assign the speaker during each transition.
 
 This conceptual sequence is an application policy, not an API recipe. Some providers stop sending audio once they accept a REFER, so a media timeout (15 seconds by default in LiveKit) can end the call before a longer ringing timeout expires; test transfers to a destination that rings for a long time.
 
-![Call-leg timeline: the caller stays connected throughout and the bot retires only after both parties are confirmed live. Any unconfirmed step leaves the caller with the agent and a supported fallback.](../assets/recoverable-handoff.svg)
+![A warm transfer keeps the caller connected while a human accepts, connects and is verified. Once both legs are live, only the bot retires. If any step fails, keep the caller and offer a fallback.](../assets/recoverable-handoff.svg)
 
 [Editable diagram](../assets/recoverable-handoff.svg). Warm handoff retains the caller leg while acceptance and connection are checked; failure returns to a supported fallback.
 

@@ -5,14 +5,14 @@
 <p align="center">
   <a href="docs/usage.md"><img alt="Works with Claude Code, Codex, Hermes and Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Hermes%20%7C%20Cursor-6e56cf"></a>
   <a href="https://robstrayer.github.io/voice-agent-skills/"><img alt="Website: read the guides" src="https://img.shields.io/badge/website-read%20the%20guides-0b7a53"></a>
-  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-1a7f37"></a>
   <br>
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.5.1" src="assets/badges/version.svg?v=1.5.1"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0969da"></a>
+  <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills?color=0969da"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
-  <img alt="Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=RobStrayer.voice-agent-skills">
+  <img alt="Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=RobStrayer.voice-agent-skills&right_color=%230969da">
 </p>
 
 Build a voice agent that handles interruptions, books appointments and transfers
@@ -37,7 +37,7 @@ A caller says “Tuesday at ten.” The agent has to hear the time, match it to
 the slot it offered, save the booking and say the time back. Each step can
 succeed while the next one fails.
 
-![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](assets/diagrams/voice-agent-anatomy.svg)
+![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](assets/diagrams/voice-agent-anatomy.svg)
 
 This example uses speech-to-text, a language model with tools and text-to-speech.
 [Compare three speech architectures](docs/walkthrough.md#three-speech-paths-worth-comparing)
@@ -45,7 +45,7 @@ or [see what happened to the confirmation](#common-problems).
 
 ## Where should you start?
 
-![Choose a managed platform for a visual builder. Otherwise, choose an open-source framework if you need control of each stage. For custom code without that requirement, start with a phone provider for calls or a speech-to-speech API for a browser or app.](assets/diagrams/where-to-start.svg)
+![Choose a managed platform for visual setup, a framework for component control, or a provider and server for phone calls. For browser audio use Speech-to-speech, or choose a Delegated design to reuse a backend workflow.](assets/diagrams/where-to-start.svg)
 
 Compare [managed platforms](docs/landscape.md#a-managed-voice-agent-platforms),
 [frameworks](docs/landscape.md#c-orchestration-frameworks),
@@ -147,7 +147,7 @@ straight to the handbook chapter you need.
 Back to Tuesday at ten. The agent generated a complete confirmation, but the
 call ended after two words. Should it book the appointment again?
 
-![One calendar record exists and the agent generated a full confirmation, but playback stopped after “You’re booked.” Repeating the booking could create a duplicate.](assets/diagrams/booking-evidence.svg)
+![The calendar saved Tuesday at 10:00 AM. The agent generated a full confirmation, but the caller heard only “You’re booked.” Keep the booking and flag the incomplete read-back.](assets/diagrams/booking-evidence.svg)
 
 [Turn this case into a regression test](docs/handbook.md#when-a-booking-looks-like-a-failed-call)
 that checks the saved appointment and the spoken confirmation separately.

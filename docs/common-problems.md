@@ -11,7 +11,7 @@ Most fixes below are what builders say worked for them, not controlled
 measurements. Where a number was measured with a published method, the text
 says so.
 
-![The twenty problems builders hit most, in four groups with a one-line fix each. The conversation: knowing when the caller is done, caller trust, names and numbers, interruptions, echo and noise, languages. Actions and the phone: phone plumbing, tool calls, guardrails, handoffs, voicemail and spam labels, consent. Choosing: platform, cost, one model or a pipeline. Running it: latency, reliability, observability, testing, changing APIs.](../assets/diagrams/common-problems.svg)
+![Twenty ranked voice agent problems with first fixes, grouped by conversation, actions and the phone, choosing a stack, and running it.](../assets/diagrams/common-problems.svg)
 
 ## Find your problem
 

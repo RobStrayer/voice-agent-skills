@@ -7,7 +7,7 @@ A skill is a folder with a `SKILL.md` file (plus any `references/`, `assets/` or
 installed skill and loads the full instructions when a task matches. Install the
 **whole folder**, not just `SKILL.md`.
 
-![Three skill tiers — 13 original voice-foundations skills, 41 bundled vendor snapshots, and 391 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
+![Three layers: 13 original foundations skills, 41 bundled vendor snapshots, and 391 linked ecosystem skills. Add the GitHub repo in Claude Code or Codex CLI, or install individual skill folders.](../assets/diagrams/skill-architecture.svg)
 
 The commands below add **this GitHub repository** as a custom plugin source.
 They work independently of listings in the [Claude directory](https://claude.ai/plugins)

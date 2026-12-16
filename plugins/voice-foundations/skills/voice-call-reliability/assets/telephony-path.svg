@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 958" width="480" height="958" role="img" aria-labelledby="t d">
+  <title id="t">How a phone agent is connected</title>
+  <desc id="d">Caller and carrier or SIP trunk exchange PSTN audio. The carrier and media bridge exchange RTP or a provider stream. The bridge and voice runtime exchange agent audio. Carrier sends call progress and control to the call controller, bridge sends stream state and counters to the controller, and the controller tells the carrier to route, transfer or end legs. The runtime proposes an action to the business action gateway, which sends an authorized request to business records.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="957" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">How a phone agent is connected</text>
+  <text x="24" y="68" class="sub">
+    <tspan x="24" dy="0">Media, call control and business requests follow</tspan>
+    <tspan x="24" dy="20">different edges.</tspan>
+  </text>
+  <text x="24" y="123" class="eyebrow">MEDIA PATH</text>
+  <rect x="24" y="136" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="165" class="h2">Caller</text>
+  <path d="M67 186 V216" class="arrow" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="86" y="206" class="muted">PSTN audio</text>
+  <rect x="24" y="219" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="248" class="h2">Carrier or SIP trunk</text>
+  <path d="M67 269 V299" class="arrow" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="86" y="289" class="muted">RTP or provider stream</text>
+  <rect x="24" y="302" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="331" class="h2">Media bridge</text>
+  <path d="M67 352 V382" class="arrow" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text x="86" y="372" class="muted">Agent audio</text>
+  <rect x="24" y="385" width="432" height="48" rx="12" class="card accent"/>
+  <text x="38" y="414" class="h2">Voice runtime</text>
+  <text x="24" y="466" class="eyebrow">CONTROL PATH</text>
+  <rect x="24" y="479" width="202" height="48" rx="12" class="card"/>
+  <text x="38" y="508" class="h2">Carrier</text>
+  <rect x="254" y="479" width="202" height="48" rx="12" class="card"/>
+  <text x="268" y="508" class="h2">Media bridge</text>
+  <path d="M51 529 V622" class="control" marker-end="url(#head)"/>
+  <text x="64" y="551" class="muted">
+    <tspan x="64" dy="0">Call</tspan>
+    <tspan x="64" dy="20">progress</tspan>
+    <tspan x="64" dy="20">and control</tspan>
+  </text>
+  <path d="M178 624 V532" class="control" marker-end="url(#head)"/>
+  <text x="190" y="578" class="muted">
+    <tspan x="190" dy="0">Route,</tspan>
+    <tspan x="190" dy="20">transfer,</tspan>
+    <tspan x="190" dy="20">end legs</tspan>
+  </text>
+  <path d="M420 529 V622" class="control" marker-end="url(#head)"/>
+  <text x="406" y="551" class="muted" text-anchor="end">
+    <tspan x="406" dy="0">Stream state</tspan>
+    <tspan x="406" dy="20">and counters</tspan>
+  </text>
+  <rect x="24" y="626" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="655" class="h2">Call controller</text>
+  <text x="24" y="707" class="eyebrow">BUSINESS ACTIONS</text>
+  <rect x="24" y="720" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="749" class="h2">Voice runtime</text>
+  <path d="M67 770 V800" class="control" marker-end="url(#head)"/>
+  <text x="86" y="790" class="muted">Proposed action</text>
+  <rect x="24" y="803" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="832" class="h2">Business action gateway</text>
+  <path d="M67 853 V883" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="873" class="muted">Authorized request</text>
+  <rect x="24" y="886" width="432" height="48" rx="12" class="card"/>
+  <text x="38" y="915" class="h2">Business records</text>
+</svg>

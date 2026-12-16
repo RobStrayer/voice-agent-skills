@@ -18,7 +18,7 @@ costs real money and a mistake is cheap to undo. Put ordinary code between the m
 anything with consequences. Tell callers it's an AI and give them a fast way to
 reach a person.
 
-![Eighteen voice agent use cases placed on a grid of difficulty against value. Good first projects sit at easy to medium difficulty and medium to high value.](../assets/diagrams/use-case-map.svg)
+![Eighteen use cases ranked by value within four difficulty groups. Start with easy or medium projects of medium to high value. Asterisks flag cases to avoid at first.](../assets/diagrams/use-case-map.svg)
 
 ## Good first projects
 
