@@ -88,8 +88,8 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   as-of line near the top is past its review window (90 days for the landscape
   page, 180 for the rest; a page with no such line is not checked) and broken
   external links. Results go to
-  one standing issue labeled `upstream-drift`, titled "Upstream changes", which
-  the workflow updates in place and closes when nothing is left to report.
+  the workflow run's job summary (Actions → upstream → the run), every week,
+  clean or not. The workflow opens no issues.
 - **Manual PR review.** A maintainer or administrator can open **Actions →
   pr-review → Run workflow**, choose the default branch and enter an open
   pull request number. This is an optional paid Claude review. Opening a PR,
