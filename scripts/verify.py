@@ -176,13 +176,15 @@ def check_readme_providers(readme_doc: str, groups: dict, bundled: dict, sources
     entries = [table_cells(line) for line in directory.splitlines() if line.startswith('| ')][2:]
     assert [cells[0] for cells in entries] == sorted(names, key=str.casefold), (
         'README.md directory must list every provider and author once in alphabetical order')
-    for name, snapshot, external, total in entries:
+    for name, links, total in entries:
         anchor = slug_of(name)
         local, remote = bundled.get(anchor, 0), linked.get(name, 0)
-        assert snapshot == (f'[{local}](docs/catalog.md#{anchor})' if local else '0'), (
-            f'README.md wrong bundled count or link: {name}')
-        assert external == (f'[{remote}](docs/more-skills.md#{anchor})' if remote else '0'), (
-            f'README.md wrong linked count or link: {name}')
+        expected = []
+        if local:
+            expected.append(f'[{local} bundled](docs/catalog.md#{anchor})')
+        if remote:
+            expected.append(f'[{remote} linked](docs/more-skills.md#{anchor})')
+        assert links == ' · '.join(expected), f'README.md wrong directory counts or links: {name}'
         assert total == str(local + remote), f'README.md provider count is stale: {name}'
 
 
