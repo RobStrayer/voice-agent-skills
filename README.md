@@ -1,16 +1,9 @@
 ![Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from green listening bars through violet thinking dots to orange speaking bars.](assets/diagrams/hero.svg)
 
 <p align="center">
-  <a href="docs/usage.md"><img alt="Works with Claude Code, Codex, Hermes and Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Hermes%20%7C%20Cursor-6e56cf"></a>
-  <a href="https://robstrayer.github.io/voice-agent-skills/"><img alt="Website: read the guides" src="https://img.shields.io/badge/website-read%20the%20guides-0b7a53"></a>
-  <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
-  <br>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.5.1" src="assets/badges/version.svg?v=1.5.1"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
-  <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
-  <img alt="Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=RobStrayer.voice-agent-skills">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0969da?style=flat"></a>
+  <a href="https://robstrayer.github.io/voice-agent-skills/"><img alt="Website: read the guides" src="https://img.shields.io/badge/website-read%20the%20guides-0969da?style=flat"></a>
 </p>
 
 Build a voice agent that handles interruptions, books appointments and transfers
