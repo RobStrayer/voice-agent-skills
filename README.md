@@ -151,9 +151,9 @@ to visit its source repository or a count to see the bundled skills.
 | [Cartesia](https://github.com/cartesia-ai/skills) | Build Managed Agents, connect tools and measure calls | [12 skills](docs/catalog.md#cartesia) |
 | [ElevenLabs](https://github.com/elevenlabs/skills) | Create agents, stream speech, dub or isolate voices | [8 skills](docs/catalog.md#elevenlabs) |
 | [LiveKit](https://github.com/livekit/agent-skills) | Build, simulate and debug agents, then score live calls | [10 skills](docs/catalog.md#livekit) |
-| [OpenAI](https://github.com/openai/skills) | Generate speech files and transcribe recordings | [2 skills](docs/catalog.md#openai) |
+| [OpenAI](https://github.com/openai/skills) | Generate speech files and transcribe recordings ([models retire in 2027](docs/errata.md#openai)) | [2 skills](docs/catalog.md#openai) |
 | [Pipecat](https://github.com/pipecat-ai/skills) | Set up and deploy pipelines or talk to agents over MCP | [3 skills](docs/catalog.md#pipecat) |
-| [Twilio](https://github.com/twilio/ai) | Route calls, write TwiML and set up call recording | [6 skills](docs/catalog.md#twilio) |
+| [Twilio](https://github.com/twilio/ai) | Route calls, write TwiML and set up call recording ([read the errata first](docs/errata.md#twilio)) | [6 skills](docs/catalog.md#twilio) |
 
 ### Skills by provider
 

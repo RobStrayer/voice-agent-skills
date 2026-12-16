@@ -66,6 +66,10 @@ No tools are required. Ask these in one message before you write dialer or recor
 6. **Evidence.** Keep consent, suppression and call records in a separate store from audio. Keep do-not-call records at least 5 years. Keep telemarketing consent records, scripts and call records 5 years (16 CFR 310.5). Keep other consent evidence at least 4 years after the last call. Fields: [evidence and retention](references/numbers-data-and-call-behavior-guide.md#evidence-and-retention).
 7. **Test.** Dry-run mode, fail-closed tests, stop and truthfulness tests, with numbers the user owns: [test plan](references/numbers-data-and-call-behavior-guide.md#test-plan).
 
+## Pre-dial check
+
+[`scripts/predial_gate.py`](scripts/predial_gate.py) runs gate 1 and the opening rules for one planned call and fails closed: a missing field blocks the dial. Run `python3 scripts/predial_gate.py call.json` (exit 1 means BLOCK, with every reason) and `python3 scripts/predial_gate.py --selftest`. It checks written consent for AI or prerecorded telemarketing (47 CFR 64.1200(a)(2)), consent that covers an AI voice (FCC 24-17), revocation, the internal and national do-not-call lists, the recipient-local window with the stricter state windows above, the business name and AI disclosure at the start, the opt-out offer, a right-party check before any account detail, account-free voicemail, and a refusal branch when the call is recorded. Its fixtures include a wrong person answering a payment reminder. Add your own states, countries and industry rules; it is a safeguard, not legal clearance.
+
 ## Do not
 
 - Do not claim to be human, or let a persona prompt hide the AI. "Are you a robot?" always gets a truthful yes.

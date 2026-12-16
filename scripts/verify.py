@@ -340,6 +340,43 @@ def check_resource_rows(resource_catalog: str, resources: list) -> None:
             f"docs/resources.md row for {item['name']} must say the repository is archived")
 
 
+def model_pattern(model: str):
+    """A model name as a whole token: gpt-4o matches gpt-4o but not gpt-4o-mini or gpt-4.1."""
+    return re.compile(r'(?<![\w.-])' + re.escape(model) + r'(?![\w-]|\.\d)')
+
+
+def check_errata(root: Path, tracked: set, today=None) -> list:
+    """Copied files stay byte-identical, so fixes live in docs/errata.md. Every copied file
+    that names a model with a shutdown date needs a note there, and a passed shutdown date
+    fails until the note is updated. Returns warnings for dates coming up soon."""
+    today = today or datetime.now().date()
+    errata = json.loads((root / 'errata.json').read_text(encoding='utf-8'))
+    page = root / errata['page']
+    slugs = heading_slugs(page.read_text(encoding='utf-8'))
+    covered = {}
+    for entry in errata['entries']:
+        assert entry['anchor'] in slugs, f"errata.json: no heading #{entry['anchor']} in {errata['page']}"
+        for file in entry['files']:
+            assert file in tracked, f'errata.json: {file} is not a copied upstream file in sources.json'
+            covered.setdefault(file, set()).update(entry['models'])
+    warnings = []
+    for item in errata['deprecations']:
+        shutdown = datetime.strptime(item['shutdown'], '%Y-%m-%d').date()
+        names = ', '.join(item['models'])
+        if shutdown <= today and not item['past']:
+            raise AssertionError(f'errata.json: {names} shut down on {shutdown}; update {errata["page"]} '
+                                 'for the removal and set "past": true')
+        if not item['past'] and (shutdown - today).days <= errata['warn_days']:
+            warnings.append(f'{names} shut down on {shutdown} ({(shutdown - today).days} days)')
+        for model in item['models']:
+            pattern = model_pattern(model)
+            for file in sorted(tracked):
+                if pattern.search((root / file).read_text(encoding='utf-8', errors='replace')):
+                    assert model in covered.get(file, set()), (
+                        f'{file} names {model} (shutdown {shutdown}) but errata.json has no note for it')
+    return warnings
+
+
 def check_release(root: Path) -> None:
     """One version for the collection: both plugin manifests and the newest CHANGELOG.md section agree."""
     folder = root / 'plugins/voice-foundations'
@@ -429,6 +466,9 @@ def verify(root=ROOT):
                         assert member.relative_to(ROOT).as_posix() in tracked, member
         assert len(skills) == sources['skill_count'], 'Skill count mismatch'
         assert len(tracked) == sources['copied_file_count'], 'Copied count mismatch'
+        for warning in check_errata(ROOT, tracked):
+            if ROOT == previous:  # the real repo, not a test copy
+                print('WARNING: ' + warning)
         originals = {p.parent.relative_to(ROOT).as_posix()
                      for p in originals_dir.rglob('SKILL.md')}
         assert originals == set(sources['original_skills']), 'Original skill index mismatch'

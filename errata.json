@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "checked": "2026-12-15",
+  "page": "docs/errata.md",
+  "warn_days": 30,
+  "deprecations": [
+    {
+      "models": [
+        "tts-1",
+        "tts-1-hd",
+        "gpt-4o-mini-tts",
+        "gpt-4o-mini-tts-2025-03-20",
+        "gpt-4o-mini-tts-2025-12-15"
+      ],
+      "shutdown": "2027-01-06",
+      "replacement": "gpt-realtime-2.1-mini (Realtime API only, not /v1/audio/speech)",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "past": false
+    },
+    {
+      "models": [
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4.1",
+        "gpt-4.1-mini"
+      ],
+      "shutdown": "2027-01-14",
+      "replacement": "gpt-6-luna",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "past": false
+    },
+    {
+      "models": [
+        "gpt-realtime"
+      ],
+      "shutdown": "2027-01-20",
+      "replacement": "gpt-realtime-2.1",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "past": false
+    },
+    {
+      "models": [
+        "gpt-4o-mini-transcribe",
+        "gpt-4o-transcribe",
+        "gpt-4o-transcribe-diarize",
+        "whisper-1"
+      ],
+      "shutdown": "2027-02-26",
+      "replacement": "gpt-transcribe or gpt-live-transcribe",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "past": false
+    },
+    {
+      "models": [
+        "gpt-4o-realtime-preview"
+      ],
+      "shutdown": "2026-05-07",
+      "replacement": "gpt-realtime-1.5",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "past": true
+    },
+    {
+      "models": [
+        "gemini-4-argon"
+      ],
+      "shutdown": "2026-12-15",
+      "replacement": "gemini-4-carbon (requests are routed there)",
+      "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "past": true
+    }
+  ],
+  "entries": [
+    {
+      "anchor": "openai-speech-default-model-shuts-down-january-6-2027",
+      "files": [
+        "skills/openai/speech/SKILL.md",
+        "skills/openai/speech/scripts/text_to_speech.py",
+        "skills/openai/speech/references/audio-api.md",
+        "skills/openai/speech/references/cli.md"
+      ],
+      "models": [
+        "tts-1",
+        "tts-1-hd",
+        "gpt-4o-mini-tts",
+        "gpt-4o-mini-tts-2025-12-15"
+      ]
+    },
+    {
+      "anchor": "openai-transcription-models-shut-down-february-26-2027",
+      "files": [
+        "skills/openai/transcribe/SKILL.md",
+        "skills/openai/transcribe/scripts/transcribe_diarize.py",
+        "skills/openai/transcribe/references/api.md"
+      ],
+      "models": [
+        "gpt-4o-mini-transcribe",
+        "gpt-4o-transcribe-diarize"
+      ]
+    },
+    {
+      "anchor": "twilio-recordings-keep-card-numbers-away-from-the-agent-and-the-transcript",
+      "files": [
+        "skills/twilio/twilio-call-recordings/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-outbound-ai-voice-sales-calls-need-written-consent",
+      "files": [
+        "skills/twilio/twilio-voice-outbound-calls/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-conversationrelay-message-types-and-fields",
+      "files": [
+        "skills/twilio/twilio-voice-conversation-relay/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "twilio-conversationrelay-validate-the-websocket-signature",
+      "files": [
+        "skills/twilio/twilio-voice-conversation-relay/SKILL.md"
+      ],
+      "models": []
+    },
+    {
+      "anchor": "elevenlabs-agents-retired-and-retiring-model-names",
+      "files": [
+        "skills/elevenlabs/agents/SKILL.md",
+        "skills/elevenlabs/agents/references/agent-configuration.md"
+      ],
+      "models": [
+        "gemini-4-argon",
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4.1",
+        "gpt-4.1-mini"
+      ]
+    },
+    {
+      "anchor": "elevenlabs-realtime-openai-model-names-in-the-migration-guide",
+      "files": [
+        "skills/elevenlabs/realtime/SKILL.md",
+        "skills/elevenlabs/realtime/references/session-config.md"
+      ],
+      "models": [
+        "gpt-4o",
+        "gpt-realtime",
+        "gpt-4o-realtime-preview"
+      ]
+    }
+  ]
+}

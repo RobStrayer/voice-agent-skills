@@ -37,7 +37,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/elevenlabs/"],
-      "description": "Dated copy of ElevenLabs' official skills (github.com/elevenlabs/skills): agents, Realtime voice models (OpenAI Realtime-compatible API), Speech Engine, text-to-speech, speech-to-text, dubbing, voice changer and isolation.",
+      "description": "Dated copy of ElevenLabs' official skills (github.com/elevenlabs/skills): agents, Realtime voice models (OpenAI Realtime-compatible API), Speech Engine, text-to-speech, speech-to-text, dubbing, voice changer and isolation. Some listed LLMs are retired or retiring; see docs/errata.md.",
       "license": "MIT",
       "category": "voice"
     },
@@ -46,7 +46,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/twilio/"],
-      "description": "Dated copy of Twilio's official voice skills (github.com/twilio/ai): agent architecture, ConversationRelay, TwiML, outbound calls, conferences and recordings.",
+      "description": "Dated copy of Twilio's official voice skills (github.com/twilio/ai): agent architecture, ConversationRelay, TwiML, outbound calls, conferences and recordings. Read docs/errata.md first: ConversationRelay message fixes, WebSocket signature checks, PCI and outbound consent notes.",
       "license": "MIT",
       "category": "voice"
     },
@@ -64,7 +64,7 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/openai/"],
-      "description": "Dated copy of OpenAI's speech and transcribe skills (github.com/openai/skills): file-based text-to-speech and transcription.",
+      "description": "Dated copy of OpenAI's speech and transcribe skills (github.com/openai/skills): file-based text-to-speech and transcription. OpenAI shuts down the default speech models on Jan 6, 2027 and the transcription models on Feb 26, 2027; see docs/errata.md.",
       "license": "Apache-2.0",
       "category": "voice"
     }

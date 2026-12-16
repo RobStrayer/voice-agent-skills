@@ -177,7 +177,7 @@ Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/
 
 Official file-based speech workflows. Included Python scripts need Python/OpenAI SDK and API access.
 
-OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations).
+OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations), and the [errata](errata.md#openai) say what to do for each skill.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |

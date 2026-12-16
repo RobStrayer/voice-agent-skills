@@ -175,7 +175,9 @@ recording scope.
 ## Current documentation notes
 
 These notes qualify examples in the dated copies. They do not modify upstream
-files or certify every combination of model, SDK, and transport.
+files or certify every combination of model, SDK, and transport. Corrections to
+specific copied files, including the security and compliance fixes, are on the
+[provider skill errata](errata.md) page.
 
 ### Pipecat CLI installation
 
@@ -257,7 +259,10 @@ same defaults.
   `scripts/text_to_speech.py`), and the other models it documents, `tts-1` and
   `tts-1-hd`, are on the same list. Its script calls the Audio speech endpoint
   (`client.audio.speech`), so check the replacement against that call before
-  changing only the model name.
+  changing only the model name. OpenAI's
+  [text to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
+  says `gpt-realtime-2.1-mini` isn't supported on `/v1/audio/speech`, so a
+  model-name swap won't work: see the [errata](errata.md#openai).
 - **Transcription (notice dated 2026-08-26).** `whisper-1`,
   `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and
   `gpt-4o-transcribe-diarize` are removed on February 26, 2027, with

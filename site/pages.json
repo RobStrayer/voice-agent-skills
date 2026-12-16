@@ -103,6 +103,11 @@
           "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio, Cartesia and OpenAI."
         },
         {
+          "source": "docs/errata.md",
+          "label": "Provider skill errata",
+          "description": "Fixes for the dated provider skill copies: model shutdowns, protocol errors, and security and compliance gaps, each with the vendor source."
+        },
+        {
           "source": "docs/more-skills.md",
           "label": "More voice skills",
           "wide": true,

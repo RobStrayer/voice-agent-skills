@@ -5,7 +5,54 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import release_notes
-from verify import ROOT, check_release, verify
+from verify import ROOT, check_errata, check_release, verify
+
+
+
+def tracked_files(root):
+    sources = json.loads((root / 'sources.json').read_text(encoding='utf-8'))
+    return {item['copied_path'] for source in sources['collections'] if source['decision'] == 'vendored'
+            for item in source['copied_files']}
+
+
+def check_errata_cases(copy):
+    """Copied files can't be edited, so errata.json must cover every retiring model they name."""
+    from datetime import date
+    tracked = tracked_files(copy)
+    errata_file = copy / 'errata.json'
+    original_errata = errata_file.read_text(encoding='utf-8')
+    check_errata(copy, tracked, today=date(2026, 12, 15))
+    errata = json.loads(original_errata)
+    errata['entries'] = [e for e in errata['entries'] if not e['anchor'].startswith('openai-speech')]
+    errata_file.write_text(json.dumps(errata), encoding='utf-8')
+    try:
+        check_errata(copy, tracked, today=date(2026, 12, 15))
+    except AssertionError as error:
+        assert 'gpt-4o-mini-tts-2025-12-15' in str(error) or 'tts-1' in str(error), error
+        print('PASS: a copied file that names a retiring model without an errata note is rejected.')
+    else:
+        raise AssertionError('Uncovered retiring model was accepted')
+    errata_file.write_text(original_errata, encoding='utf-8')
+    try:
+        check_errata(copy, tracked, today=date(2027, 1, 6))
+    except AssertionError as error:
+        assert 'shut down on 2027-01-06' in str(error), error
+        print('PASS: a shutdown date that has passed fails until the errata are updated.')
+    else:
+        raise AssertionError('Passed shutdown date was accepted')
+    warnings = check_errata(copy, tracked, today=date(2026, 12, 20))
+    assert any('2027-01-06' in w for w in warnings), warnings
+    errata = json.loads(original_errata)
+    errata['entries'][0]['anchor'] = 'no-such-heading'
+    errata_file.write_text(json.dumps(errata), encoding='utf-8')
+    try:
+        check_errata(copy, tracked, today=date(2026, 12, 15))
+    except AssertionError as error:
+        assert 'no heading' in str(error), error
+        print('PASS: an errata entry must point at a heading on the errata page.')
+    else:
+        raise AssertionError('Missing errata heading was accepted')
+    errata_file.write_text(original_errata, encoding='utf-8')
 
 
 if __name__ == '__main__':
@@ -278,3 +325,6 @@ if __name__ == '__main__':
             print('PASS: accidental credential patterns are rejected without printing values.')
         else:
             raise AssertionError('Credential pattern was accepted')
+
+        (copy / 'accidental-secret.txt').unlink()
+        check_errata_cases(copy)
