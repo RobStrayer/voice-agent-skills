@@ -59,12 +59,13 @@ inside its folder so installing it preserves those instructions. Check diagrams
 against the revised state and event contracts, and keep each figure's alt text
 and `<desc>` in step with the drawing.
 
-Keep the README a front door, not the whole library. It opens with a banner, then
-a "Start here" list, a short "how it works" figure, a "where to start" chart,
-the install steps, the skill finder, the "Level up" and common-problems figures,
-the provider tables and a "Go deeper" table of the guides. Longer explanations
-live in guides under `docs/`: the [walkthrough](walkthrough.md) and the
-[handbook](handbook.md) carry the implementation depth, and the skills carry the rest.
+Keep every original skill and troubleshooting topic one click from the README.
+Use a concrete call to connect the diagrams, the skill finder and the tests.
+The [learning path](getting-started.md#where-next) and [problem map](common-problems.md)
+live in the guides. Show bundled sources separately from linked examples, then
+list each provider and author once in the expandable A to Z directory. Link
+nonzero counts to their respective catalog sections. Check the tables on a
+phone as well as at GitHub reading width.
 
 Figures follow [diagram style](diagram-style.md): one hand-written SVG per idea,
 readable at README width, with a `<title>`, a `<desc>` and a plain-text explanation
@@ -235,8 +236,8 @@ Markdown paths, source records, Python syntax, and a bounded set of credential
 patterns. It also checks the numbers that are repeated by hand: headline counts
 in the README, the catalogs, the skill-tier figure and its alt text, the copied
 file count and snapshot links in the notices, the per-provider and per-task
-counts in the linked index, the README's "Skills by provider" table (every
-provider with two or more skills, with its bundled and linked total), the
+counts in the linked index, the README's skill and troubleshooting links,
+provider sources, examples, task totals and A to Z counts, the
 per-category product counts on the landscape page, the counts in the research
 notes, and the version in the changelog and plugin manifests. It compares three
 pages with their data: the landscape's status, open-source and MCP labels per

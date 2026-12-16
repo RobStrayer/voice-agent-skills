@@ -241,7 +241,7 @@ td code { white-space: nowrap; }
 .button.primary { border-color: var(--think); background: var(--think); color: var(--on-think); }
 .button.primary:hover { filter: brightness(1.12); }
 .home .actions + p { font-size: 1.25rem; line-height: 1.55; }
-.home .actions + p + p { color: var(--ink2); font-size: 0.98rem; }
+.home .actions + p + p { max-width: none; color: var(--ink2); font-size: 0.98rem; text-wrap: balance; }
 .home section:has(> #start-here) > ul {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem;
   max-width: none; padding: 0; list-style: none;
@@ -252,6 +252,20 @@ td code { white-space: nowrap; }
 }
 .home section:has(> #start-here) > ul > li > strong:first-child {
   display: block; margin-bottom: 0.3rem; font: 650 1.1rem/1.25 var(--display);
+}
+.home article details { max-width: none; border: 1px solid var(--line); border-radius: 8px; padding: 0 1rem; }
+.home article summary { padding: 0.8rem 0; text-wrap: balance; }
+.home article details .table-wrap { margin-bottom: 1rem; }
+.home article td:first-child { font-weight: 500; }
+.home article .filter { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.home article .filter input { min-width: 0; max-width: min(100%, 18rem); }
+@media (max-width: 40rem) {
+  .home article :is(th, td) { white-space: normal; padding: 0.55rem 0.45rem; overflow-wrap: anywhere; }
+  .home article details { border: 0; padding: 0; }
+  .home article details :is(th, td) { padding-inline: 0.3rem; }
+  .home article th:first-child { width: 36%; }
+  .home article section:has(> #find-a-skill-for-the-job) th:first-child { width: 54%; }
+  .home article section:has(> #provider-skills) > .table-wrap th:last-child { width: 22%; }
 }
 
 /* Skill pages */
@@ -313,6 +327,7 @@ main > footer p { margin: 0 0 0.5rem; }
   .neighbours .next { grid-column: 1; text-align: left; }
 }
 @media (max-width: 30rem) {
+  .home .actions { display: grid; gap: 0.5rem; margin-block: 1rem 1.5rem; text-align: center; }
   .brand svg { display: none; }
   .top-links { gap: 0.9rem; }
   .version { display: none; }

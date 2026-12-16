@@ -14,7 +14,7 @@ experience needed. If a word is new, check the [glossary](glossary.md).
 
 ## How a voice agent works
 
-![A caller's audio goes to three stages. Listen: voice activity, turn detection and speech-to-text. Think: language model, tools and conversation state. Speak: text-to-speech, streaming playback and barge-in handling. Reply audio streams back to the caller.](../assets/diagrams/voice-agent-anatomy.svg)
+![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](../assets/diagrams/voice-agent-anatomy.svg)
 
 Every voice agent does three jobs, over and over, many times a minute:
 
