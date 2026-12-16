@@ -26,8 +26,14 @@ In Claude Code:
 /plugin install voice-livekit@voice-agent-skills
 ```
 
-In the Codex CLI, install `voice-foundations` the same way
-(`codex plugin add voice-foundations@voice-agent-skills`) and add one provider skill
+In the Codex CLI, add the marketplace first, then install `voice-foundations`:
+
+```text
+codex plugin marketplace add RobStrayer/voice-agent-skills
+codex plugin add voice-foundations@voice-agent-skills
+```
+
+Then add one provider skill
 with `npx skills add RobStrayer/voice-agent-skills --skill <name>`. Start a new
 session afterward. Check the [provider skill errata](errata.md) for the bundle you
 chose.

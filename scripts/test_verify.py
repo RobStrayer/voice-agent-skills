@@ -55,6 +55,21 @@ def check_errata_cases(copy):
     errata_file.write_text(original_errata, encoding='utf-8')
 
 
+def check_plugin_link_cases(copy):
+    """A relative link from a foundations skill to a file outside the plugin folder is rejected."""
+    skill = copy / 'plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md'
+    original = skill.read_text(encoding='utf-8')
+    skill.write_text(original + '\n[outside](../../../../examples/README.md)\n', encoding='utf-8')
+    try:
+        verify(copy)
+    except AssertionError as error:
+        assert 'leaves the plugin folder' in str(error), error
+        print('PASS: a plugin link that leaves the plugin folder is rejected.')
+    else:
+        raise AssertionError('A plugin link outside the plugin folder was accepted')
+    skill.write_text(original, encoding='utf-8')
+
+
 def check_trigger_cases(copy):
     """A skill description that never says when to use it is rejected."""
     skill = copy / 'plugins/voice-foundations/skills/voice-latency-audit/SKILL.md'
@@ -366,3 +381,4 @@ if __name__ == '__main__':
         (copy / 'accidental-secret.txt').unlink()
         check_errata_cases(copy)
         check_trigger_cases(copy)
+        check_plugin_link_cases(copy)

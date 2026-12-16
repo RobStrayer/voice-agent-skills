@@ -108,7 +108,10 @@ def supported(value, transcript, assume='', exact=False):
     said = transcript.lower().replace('’', "'")
     if NEGATION.search(said):
         return False
+    # "plus" only stands for the leading + of an E.164 value; anywhere else it is an extra word.
+    plus_ok = str(value).strip().startswith('+')
     if exact and any(tok not in DIGIT_WORDS and tok not in MULT and not (tok.isascii() and tok.isdigit())
+                     and not (plus_ok and tok == 'plus')
                      for tok in re.findall(r"[^\W_]+", said)):
         return False
     want, pre = digits(value), digits(assume)
@@ -292,6 +295,9 @@ def selftest():
         for exact in (False, True):
             assert not supported('+14155550123', said_odd, assume='1', exact=exact), said_odd
     assert not supported('1', 'twenty-one', exact=True)
+    # Critic minor 7: "plus" is the leading + of an E.164 value, not an extra word
+    assert supported('+14155550123', 'plus one ' + said, exact=True)
+    assert not supported('4155550123', 'plus one ' + said, exact=True)
     assert not supported('415', 'four one five ten', exact=True)
     assert not supported('415', 'four one five double um', exact=True)
     assert not supported('+1415555012', 'four one five five five five zero one two double', assume='1', exact=True)
@@ -423,7 +429,12 @@ def main(argv):
         elif a.cmd == 'support':
             ok = supported(a.value, a.text, a.assume, a.exact)
             odd = heard_digits(a.text)[1]
-            print('supported' if ok else "NOT supported: the value's digits are not %s what the caller said" % ('exactly' if a.exact else 'in'))
+            if ok:
+                print('supported')
+            elif NEGATION.search(a.text.lower().replace('\u2019', "'")):
+                print('NOT supported: answer contains a negation: ask again')
+            else:
+                print("NOT supported: the value's digits are not %s what the caller said" % ('exactly' if a.exact else 'in'))
             if odd:
                 print('may hide digits: %s. Ask for the digits one at a time.' % ', '.join(odd))
             return 0 if ok else 1

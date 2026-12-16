@@ -18,8 +18,8 @@ See [audio frontends](../plugins/voice-foundations/skills/voice-audio-frontends/
 **A-law.** The G.711 companding variant used on most phone networks outside North America and Japan (PCMA). Same 8 kHz, 8-bit layout as μ-law, different curve: decode with the wrong one and speech turns to loud noise.
 
 **AMD (answering machine detection).** Deciding whether an outbound call reached
-a person or voicemail. Synchronous detection (Twilio's default) holds the call for up to a
-few seconds before your code hears anything; asynchronous detection lets the agent talk
+a person or voicemail. Synchronous detection (Twilio's default) waits until it decides (up to 30 s
+by default) before your code hears anything; asynchronous detection lets the agent talk
 while it decides. Either way it is never perfect, so plan what the agent says in both cases.
 
 **ASR (automatic speech recognition).** Another name for speech-to-text (STT).

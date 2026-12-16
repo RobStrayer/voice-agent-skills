@@ -394,6 +394,19 @@ def check_triggers(root: Path, originals: set) -> None:
         assert len(description) <= 600, f'{name}: description over 600 characters ({len(description)})'
 
 
+def check_plugin_links(root: Path) -> None:
+    """Installed plugin copies hold only plugins/voice-foundations, so relative links must stay inside it."""
+    base = (root / 'plugins/voice-foundations').resolve()
+    for md in sorted(base.rglob('*.md')):
+        for target in re.findall(r'\]\(([^)\s]+)\)', md.read_text(encoding='utf-8')):
+            if re.match(r'[a-z][a-z0-9+.-]*:|#|/', target, re.I):
+                continue
+            resolved = (md.parent / unquote(target.split('#')[0])).resolve()
+            assert resolved == base or base in resolved.parents, (
+                f'{md.relative_to(root)}: {target} leaves the plugin folder and breaks in installed copies; '
+                'use an absolute GitHub URL')
+
+
 def check_release(root: Path) -> None:
     """One version for the collection: both plugin manifests and the newest CHANGELOG.md section agree."""
     folder = root / 'plugins/voice-foundations'
@@ -498,6 +511,7 @@ def verify(root=ROOT):
                      for p in originals_dir.rglob('SKILL.md')}
         assert originals == set(sources['original_skills']), 'Original skill index mismatch'
         check_triggers(ROOT, originals)
+        check_plugin_links(ROOT)
         finder = readme.split('## Find a skill for the job', 1)[1].split('\n## ', 1)[0]
         listed = re.findall(r'\[(voice-[^]]+)\]\((plugins/voice-foundations/skills/[^/]+)/SKILL.md\)', finder)
         assert sorted(listed) == sorted((Path(folder).name, folder) for folder in originals), (

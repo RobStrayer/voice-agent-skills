@@ -42,6 +42,13 @@ def _get(call, path, reasons):
 def check(call):
     """Return (allowed, reasons). Every reason is a blocker."""
     reasons = []
+    if not isinstance(call, dict):
+        return False, ['the plan must be a JSON object']
+    # Blocks that hold several fields must be objects; anything else blocks instead of crashing.
+    for name in ('consent', 'dnc', 'script', 'recording'):
+        if name in call and not isinstance(call[name], dict):
+            reasons.append(f'{name} must be an object')
+            call = dict(call, **{name: {}})
     purpose = _get(call, 'purpose', reasons)
     voice = _get(call, 'voice', reasons)
     if purpose is not None and purpose not in PURPOSES:
@@ -96,15 +103,22 @@ def check(call):
             reasons.append('the opening must name the business at the start (64.1200(b)(1))')
         if script.get('ai_disclosure') is not True:
             reasons.append('the opening must say the caller is an AI or automated voice')
-        if purpose == 'telemarketing' and script.get('opt_out_offered') is not True:
-            reasons.append('telemarketing messages must offer the automated opt-out (64.1200(b)(3))')
+        if script.get('states_callback_number') is not True:
+            reasons.append('the message must state a callback number for the business (64.1200(b)(2))')
+        if script.get('opt_out_offered') is not True:
+            reasons.append('artificial or prerecorded messages, including exempt informational ones, must offer the automated opt-out (64.1200(b)(3))')
     if script.get('account_details_before_right_party_check') is not False:
         reasons.append('confirm you reached the right person before any account detail (wrong person, family member, reassigned number)')
     if script.get('voicemail_has_account_details') is not False:
         reasons.append('voicemail must not carry balances or account details')
 
-    recording = call.get('recording', {})
-    if recording.get('enabled'):
+    # recording.enabled is required and must be true or false: an unstated recording
+    # setting blocks, so a recorded call cannot skip the announcement and refusal checks.
+    enabled = _get(call, 'recording.enabled', reasons)
+    if enabled is not None and not isinstance(enabled, bool):
+        reasons.append('recording.enabled must be true or false')
+    if enabled is True:
+        recording = call['recording']
         if recording.get('announced') is not True:
             reasons.append('recording is on but the call does not announce it')
         if recording.get('stop_on_objection') is not True:
@@ -119,7 +133,8 @@ def _good():
         'dnc': {'internal_listed': False, 'national_scrubbed': True},
         'recipient_local_time': 'tue 10:30', 'recipient_state': 'NY', 'state_window_checked': True,
         'script': {'identifies_business_at_start': True, 'ai_disclosure': True, 'opt_out_offered': True,
-                   'account_details_before_right_party_check': False, 'voicemail_has_account_details': False},
+                   'account_details_before_right_party_check': False, 'voicemail_has_account_details': False,
+                   'states_callback_number': True},
         'recording': {'enabled': True, 'announced': True, 'stop_on_objection': True},
     }
 
@@ -156,11 +171,28 @@ def selftest():
     blocked(lambda c: c.update(purpose='debt_collection'), 'counsel-reviewed')
     blocked(lambda c: c['recording'].update(stop_on_objection=False), 'refusal branch')
     blocked(lambda c: c.update(recipient_local_time='10:30'), 'recipient_local_time must')
+    # S1 (Critic, PR #33): a missing or malformed recording or consent block must BLOCK, not allow or crash
+    blocked(lambda c: c.pop('recording'), 'missing recording.enabled')
+    blocked(lambda c: c['recording'].pop('enabled'), 'missing recording.enabled')
+    blocked(lambda c: c['recording'].update(enabled='yes'), 'recording.enabled must be true or false')
+    blocked(lambda c: c.update(recording=True), 'recording must be an object')
+    blocked(lambda c: c.update(recording=None), 'recording must be an object')
+    blocked(lambda c: c.update(consent='written'), 'consent must be an object')
+    blocked(lambda c: c.update(dnc=['none']), 'dnc must be an object')
+    assert not check(['not', 'a', 'plan'])[0]
+    # an unrecorded call needs no recording announcement
+    unrecorded = _good()
+    unrecorded['recording'] = {'enabled': False}
+    assert check(unrecorded)[0], check(unrecorded)[1]
+    # 64.1200(b)(2) callback number and (b)(3) opt-out on informational artificial-voice calls
+    blocked(lambda c: c['script'].update(states_callback_number=False), '64.1200(b)(2)')
+    blocked(lambda c: c['script'].pop('states_callback_number'), '64.1200(b)(2)')
+    blocked(lambda c: c['script'].update(opt_out_offered=False), '64.1200(b)(3)')
     good_sales = _good()
     good_sales.update(purpose='telemarketing')
     good_sales['consent'].update(type='written', names_seller=True)
     assert check(good_sales)[0], check(good_sales)[1]
-    print('PASS: consent type, AI-voice consent, DNC, calling windows, opening, wrong-party and recording checks.')
+    print('PASS: consent type, AI-voice consent, DNC, calling windows, opening, callback number, opt-out, wrong-party, recording and malformed-plan checks.')
 
 
 if __name__ == '__main__':

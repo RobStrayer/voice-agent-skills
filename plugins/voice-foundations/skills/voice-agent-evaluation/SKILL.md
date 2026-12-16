@@ -6,7 +6,7 @@ license: MIT
 
 # Voice agent evaluation
 
-For a runnable starting point, see the offline [booking starter](../../../../examples/README.md): its selftest cases (offered slots only, read-back before write, negation, interrupted read-back) are the first regression tests most booking agents need.
+For a runnable starting point, see the offline [booking starter](https://github.com/RobStrayer/voice-agent-skills/blob/main/examples/README.md): its selftest cases (offered slots only, read-back before write, negation, interrupted read-back) are the first regression tests most booking agents need.
 
 Define the behavior being evaluated and a clear passing outcome. Inspect the
 actual engine, transport, turn policy, tool permissions, and state lifecycle.
