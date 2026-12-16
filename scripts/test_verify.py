@@ -9,6 +9,52 @@ from verify import ROOT, check_errata, check_release, verify
 
 
 
+def check_frontmatter_yaml_cases(copy):
+    """S2 (Critic r2, PR #33): every SKILL.md frontmatter must be valid YAML."""
+    from verify import check_frontmatter_yaml, parse_frontmatter_yaml
+    assert check_frontmatter_yaml(copy, set()) == [], 'a SKILL.md frontmatter does not parse'
+    skill = copy / 'plugins/voice-foundations/skills/voice-latency-audit/SKILL.md'
+    good = skill.read_text(encoding='utf-8')
+    lines = good.split('\n')
+    end = lines.index('---', 1)
+    desc = next(i for i in range(1, end) if lines[i].startswith('description: '))
+    value = lines[desc][len('description: '):]
+    if value[:1] in ('"', "'"):
+        value = value[1:-1]
+    bad_cases = {
+        'unquoted ": " in the description': 'description: ' + value.replace('why a voice agent', 'why a voice agent is laggy: long pauses and why a voice agent', 1) if ': ' not in value else 'description: laggy: long pauses',
+        'unterminated double quote': 'description: "' + value,
+        'tab indentation': lines[desc] + '\nmetadata:\n\tauthor: x',
+        'text after a quoted string': 'description: "Find out why a voice agent is slow." extra. Use when it lags.',
+        'duplicate key': lines[desc] + '\n' + lines[desc],
+        'not a mapping': '- just a list item',
+    }
+    bad_cases['unquoted ": " in the description'] = 'description: Find out why a voice agent feels slow or laggy: long pauses before it answers. Use when users say the agent is slow.'
+    for label, replacement in bad_cases.items():
+        lines2 = lines[:desc] + replacement.split('\n') + lines[desc + 1:]
+        skill.write_text('\n'.join(lines2), encoding='utf-8')
+        try:
+            check_frontmatter_yaml(copy, set())
+            verify(copy)
+        except AssertionError as error:
+            assert 'frontmatter is not valid YAML' in str(error), (label, error)
+        else:
+            raise AssertionError('invalid frontmatter was accepted: ' + label)
+    skill.write_text(good, encoding='utf-8')
+    for ok in ('name: a\ndescription: "quoted: colon is fine"\n', "name: a\ndescription: 'it''s fine: yes'\n",
+               'name: a\ndescription: >\n  folded: text\n', 'name: a\nmetadata: {"x": ["y"]}\n'):
+        assert isinstance(parse_frontmatter_yaml(ok), dict), ok
+    # a copied skill that fails is reported, not rejected, so it can be recorded as errata
+    vend = sorted((copy / 'skills').rglob('SKILL.md'))[0]
+    vend_good = vend.read_text(encoding='utf-8')
+    vend.write_text(vend_good.replace('\ndescription: ', '\ndescription: broken: colon ', 1) if not vend_good.split('\n')[2].startswith(('description: "', "description: '", 'description: >')) else vend_good.replace('\ndescription: ', '\ndescription: "unterminated ', 1), encoding='utf-8')
+    failures = check_frontmatter_yaml(copy, set())
+    assert len(failures) == 1 and vend.relative_to(copy).as_posix() in failures[0], failures
+    vend.write_text(vend_good, encoding='utf-8')
+    verify(copy)
+    print('PASS: invalid SKILL.md frontmatter is rejected (unquoted ": ", unterminated quote, tab, trailing text, duplicate key, non-mapping); a copied skill that fails is reported for errata.')
+
+
 def tracked_files(root):
     sources = json.loads((root / 'sources.json').read_text(encoding='utf-8'))
     return {item['copied_path'] for source in sources['collections'] if source['decision'] == 'vendored'
@@ -371,3 +417,4 @@ if __name__ == '__main__':
         check_errata_cases(copy)
         check_trigger_cases(copy)
         check_plugin_link_cases(copy)
+        check_frontmatter_yaml_cases(copy)

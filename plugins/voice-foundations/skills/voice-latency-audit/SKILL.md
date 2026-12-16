@@ -1,6 +1,6 @@
 ---
 name: voice-latency-audit
-description: Find out why a voice agent feels slow or laggy: long pauses before it answers, a late first word, slow tool turns, phone calls that lag more than browser tests, or p95 latency regressions. Use when users say the agent is slow, laggy or pauses too long, and for latency regressions and benchmark audits. Works from raw turn events, consistent clocks, component timings, carrier legs and caller-side playback evidence.
+description: "Find out why a voice agent feels slow or laggy: long pauses before it answers, a late first word, slow tool turns, phone calls that lag more than browser tests, or p95 latency regressions. Use when users say the agent is slow, laggy or pauses too long, and for latency regressions and benchmark audits. Works from raw turn events, consistent clocks, component timings, carrier legs and caller-side playback evidence."
 license: MIT
 ---
 
