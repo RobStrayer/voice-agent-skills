@@ -35,8 +35,8 @@
   <rect x="0.5" y="0.5" width="479" height="951" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">A correction during booking</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Caller, turn controller, playback and booking</tspan>
-    <tspan x="24" dy="20">API.</tspan>
+    <tspan x="24" dy="0">Caller, turn controller,</tspan>
+    <tspan x="24" dy="20">playback and booking API.</tspan>
   </text>
   <text x="75" y="124" text-anchor="middle">Caller</text>
   <text x="183" y="124" text-anchor="middle">

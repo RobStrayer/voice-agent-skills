@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 808" width="480" height="808" role="img" aria-labelledby="t d">
-  <title id="t">Cancel echo at the caller’s device</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 782" width="480" height="782" role="img" aria-labelledby="t d">
+  <title id="t">Cancel echo on the device</title>
   <desc id="d">Playback audio drives the speaker and supplies the timed reference to capture processing on the device. The room carries speaker echo back to the microphone, which feeds capture processing. Processed audio reaches optional server enhancement and then VAD and the speech model. The server does not receive the device reference automatically.</desc>
   <style>
     svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
@@ -29,51 +29,48 @@
       <path d="M0 0L6 3L0 6Z" class="tip"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="479" height="807" rx="16" class="bg"/>
-  <text x="24" y="44" class="h1">
-    <tspan x="24" dy="0">Cancel echo at the caller’s</tspan>
-    <tspan x="24" dy="26">device</tspan>
+  <rect x="0.5" y="0.5" width="479" height="781" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">Cancel echo on the device</text>
+  <text x="24" y="68" class="sub">
+    <tspan x="24" dy="0">The device can use a timed copy</tspan>
+    <tspan x="24" dy="20">of the audio it plays.</tspan>
   </text>
-  <text x="24" y="94" class="sub">
-    <tspan x="24" dy="0">The device can use a timed copy of what it is</tspan>
-    <tspan x="24" dy="20">playing.</tspan>
-  </text>
-  <text x="24" y="149" class="eyebrow">CALLER’S DEVICE</text>
-  <rect x="24" y="162" width="432" height="69" rx="12" class="card accent"/>
-  <text x="38" y="191" class="h2">Playback audio</text>
-  <text x="38" y="212" class="muted">Timed render signal</text>
-  <path d="M100 233 V260" class="arrow" marker-end="url(#head)"/>
-  <text x="113" y="252" class="muted">Plays</text>
-  <rect x="24" y="266" width="220" height="69" rx="12" class="card"/>
-  <text x="38" y="295" class="h2">Speaker</text>
-  <text x="38" y="316" class="muted">Audio in the room</text>
-  <path d="M100 337 V364" class="arrow" marker-end="url(#head)"/>
-  <text x="113" y="356" class="muted">Room echo</text>
-  <rect x="24" y="370" width="220" height="69" rx="12" class="card"/>
-  <text x="38" y="399" class="h2">Microphone</text>
-  <text x="38" y="420" class="muted">Speech and room sound</text>
-  <path d="M100 441 V468" class="arrow" marker-end="url(#head)"/>
-  <text x="113" y="460" class="muted">Samples</text>
-  <path d="M375 233 V469" class="arrow" marker-end="url(#head)"/>
-  <text x="358" y="346" class="acc" text-anchor="end">
+  <text x="24" y="123" class="eyebrow">CALLER’S DEVICE</text>
+  <rect x="24" y="136" width="432" height="69" rx="12" class="card accent"/>
+  <text x="38" y="165" class="h2">Playback audio</text>
+  <text x="38" y="186" class="muted">Timed render signal</text>
+  <path d="M100 207 V234" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="226" class="muted">Plays</text>
+  <rect x="24" y="240" width="220" height="69" rx="12" class="card"/>
+  <text x="38" y="269" class="h2">Speaker</text>
+  <text x="38" y="290" class="muted">Audio in the room</text>
+  <path d="M100 311 V338" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="330" class="muted">Room echo</text>
+  <rect x="24" y="344" width="220" height="69" rx="12" class="card"/>
+  <text x="38" y="373" class="h2">Microphone</text>
+  <text x="38" y="394" class="muted">Speech and room sound</text>
+  <path d="M100 415 V442" class="arrow" marker-end="url(#head)"/>
+  <text x="113" y="434" class="muted">Samples</text>
+  <path d="M375 207 V443" class="arrow" marker-end="url(#head)"/>
+  <text x="358" y="320" class="acc" text-anchor="end">
     <tspan x="358" dy="0">Timed</tspan>
     <tspan x="358" dy="20">echo</tspan>
     <tspan x="358" dy="20">reference</tspan>
   </text>
-  <rect x="24" y="474" width="432" height="69" rx="12" class="card"/>
-  <text x="38" y="503" class="h2">Capture processing</text>
-  <text x="38" y="524" class="muted">Echo cancellation, noise suppression and gain</text>
-  <path d="M67 545 V575" class="arrow" marker-end="url(#head)"/>
-  <text x="86" y="565" class="muted">Processed audio across network</text>
-  <text x="24" y="593" class="eyebrow">AGENT SERVER</text>
-  <rect x="24" y="606" width="432" height="89" rx="12" class="card pending"/>
-  <text x="38" y="635" class="h2">Server enhancement</text>
-  <text x="38" y="656" class="muted">
+  <rect x="24" y="448" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="477" class="h2">Capture processing</text>
+  <text x="38" y="498" class="muted">Echo cancellation, noise suppression and gain</text>
+  <path d="M67 519 V549" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="539" class="muted">Processed audio across network</text>
+  <text x="24" y="567" class="eyebrow">AGENT SERVER</text>
+  <rect x="24" y="580" width="432" height="89" rx="12" class="card pending"/>
+  <text x="38" y="609" class="h2">Server enhancement</text>
+  <text x="38" y="630" class="muted">
     <tspan x="38" dy="0">Optional stage; the endpoint’s echo reference</tspan>
     <tspan x="38" dy="20">is not automatically available.</tspan>
   </text>
-  <path d="M67 697 V712" class="arrow" marker-end="url(#head)"/>
-  <rect x="24" y="715" width="432" height="69" rx="12" class="card"/>
-  <text x="38" y="744" class="h2">VAD and speech model</text>
-  <text x="38" y="765" class="muted">Check that quiet words survive processing.</text>
+  <path d="M67 671 V686" class="arrow" marker-end="url(#head)"/>
+  <rect x="24" y="689" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="718" class="h2">VAD and speech model</text>
+  <text x="38" y="739" class="muted">Check that quiet words survive processing.</text>
 </svg>

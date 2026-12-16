@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="811" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Build one level at a time</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Start with a talking demo and work toward real</tspan>
-    <tspan x="24" dy="20">calls.</tspan>
+    <tspan x="24" dy="0">Start with a talking demo</tspan>
+    <tspan x="24" dy="20">and work toward real calls.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="111" rx="12" class="card accent"/>
   <text x="38" y="134" class="eyebrow acc">LEVEL 1</text>

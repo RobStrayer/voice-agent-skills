@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 552" width="480" height="552" role="img" aria-labelledby="t d">
-  <title id="t">Trust boundaries in a voice call</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 526" width="480" height="526" role="img" aria-labelledby="t d">
+  <title id="t">Voice call trust boundaries</title>
   <desc id="d">Caller-side speech, metadata and fetched content are untrusted. The model proposes an action across the trust boundary. Trusted server code verifies identity, enforces allowlists and limits, confirms the action, and redacts logs.</desc>
   <style>
     svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
@@ -29,29 +29,26 @@
       <path d="M0 0L6 3L0 6Z" class="tip"/>
     </marker>
   </defs>
-  <rect x="0.5" y="0.5" width="479" height="551" rx="16" class="bg"/>
-  <text x="24" y="44" class="h1">
-    <tspan x="24" dy="0">Trust boundaries in a voice</tspan>
-    <tspan x="24" dy="26">call</tspan>
-  </text>
-  <text x="24" y="94" class="sub">The model proposes. Server code decides.</text>
-  <text x="24" y="129" class="eyebrow warning">UNTRUSTED INPUT</text>
-  <rect x="24" y="142" width="432" height="89" rx="12" class="card warn"/>
-  <text x="38" y="171" class="h2">Speech, metadata and fetched content</text>
-  <text x="38" y="192" class="muted">
+  <rect x="0.5" y="0.5" width="479" height="525" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">Voice call trust boundaries</text>
+  <text x="24" y="68" class="sub">The model proposes. Server code decides.</text>
+  <text x="24" y="103" class="eyebrow warning">UNTRUSTED INPUT</text>
+  <rect x="24" y="116" width="432" height="89" rx="12" class="card warn"/>
+  <text x="38" y="145" class="h2">Speech, metadata and fetched content</text>
+  <text x="38" y="166" class="muted">
     <tspan x="38" dy="0">Caller or background voices, caller ID, keypad</tspan>
     <tspan x="38" dy="20">digits, documents and webhooks.</tspan>
   </text>
-  <rect x="24" y="243" width="432" height="69" rx="12" class="card"/>
-  <text x="38" y="272" class="h2">Model</text>
-  <text x="38" y="293" class="muted">Reads untrusted input and proposes an action.</text>
-  <path d="M24 328 H456" class="rule"/>
-  <path d="M67 338 V368" class="arrow" marker-end="url(#head)"/>
-  <text x="86" y="358" class="muted">Proposal crosses the trust boundary</text>
-  <text x="24" y="386" class="eyebrow">TRUSTED SERVER</text>
-  <rect x="24" y="399" width="432" height="129" rx="12" class="card accent"/>
-  <text x="38" y="428" class="h2">Authorization and safeguards</text>
-  <text x="38" y="449" class="muted">
+  <rect x="24" y="217" width="432" height="69" rx="12" class="card"/>
+  <text x="38" y="246" class="h2">Model</text>
+  <text x="38" y="267" class="muted">Reads untrusted input and proposes an action.</text>
+  <path d="M24 302 H456" class="rule"/>
+  <path d="M67 312 V342" class="arrow" marker-end="url(#head)"/>
+  <text x="86" y="332" class="muted">Proposal crosses the trust boundary</text>
+  <text x="24" y="360" class="eyebrow">TRUSTED SERVER</text>
+  <rect x="24" y="373" width="432" height="129" rx="12" class="card accent"/>
+  <text x="38" y="402" class="h2">Authorization and safeguards</text>
+  <text x="38" y="423" class="muted">
     <tspan x="38" dy="0">Verify identity and permissions.</tspan>
     <tspan x="38" dy="20">Apply allowlists and rate and spending caps.</tspan>
     <tspan x="38" dy="20">Confirm the target and amount before acting.</tspan>

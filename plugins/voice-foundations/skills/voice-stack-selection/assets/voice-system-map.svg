@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="726" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">One call, several owners</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Draw the audio, call control and business paths</tspan>
-    <tspan x="24" dy="20">separately.</tspan>
+    <tspan x="24" dy="0">Draw separate paths for audio,</tspan>
+    <tspan x="24" dy="20">call control and business requests.</tspan>
   </text>
   <text x="24" y="123" class="eyebrow">CALL CONTROL</text>
   <rect x="24" y="136" width="432" height="89" rx="12" class="card"/>

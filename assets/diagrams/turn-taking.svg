@@ -35,8 +35,8 @@
   <rect x="0.5" y="0.5" width="479" height="841" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Knowing when to talk</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">A booking turn, in order, with a pause and a</tspan>
-    <tspan x="24" dy="20">correction.</tspan>
+    <tspan x="24" dy="0">A booking turn in order,</tspan>
+    <tspan x="24" dy="20">with a pause and a correction.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="69" rx="12" class="card"/>
   <text x="38" y="137" class="h2">Caller</text>

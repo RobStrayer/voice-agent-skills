@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="801" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Clean audio before recognition</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">A typical capture chain and where its inputs come</tspan>
-    <tspan x="24" dy="20">from.</tspan>
+    <tspan x="24" dy="0">A typical capture chain and</tspan>
+    <tspan x="24" dy="20">where its inputs come from.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="89" rx="12" class="card"/>
   <text x="38" y="137" class="h2">Microphone</text>

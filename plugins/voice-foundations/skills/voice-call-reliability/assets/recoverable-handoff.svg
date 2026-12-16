@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="792" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Verify before the bot leaves</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">A warm transfer keeps the caller connected</tspan>
-    <tspan x="24" dy="20">throughout.</tspan>
+    <tspan x="24" dy="0">A warm transfer keeps the caller</tspan>
+    <tspan x="24" dy="20">connected throughout.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="69" rx="12" class="card"/>
   <text x="38" y="137" class="h2">1 · Explain the hold</text>

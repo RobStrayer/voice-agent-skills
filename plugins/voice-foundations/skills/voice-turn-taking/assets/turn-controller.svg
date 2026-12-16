@@ -35,8 +35,8 @@
   <rect x="0.5" y="0.5" width="479" height="854" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Listen, commit, respond, yield</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">One turn controller commits turns and releases</tspan>
-    <tspan x="24" dy="20">output.</tspan>
+    <tspan x="24" dy="0">One turn controller commits</tspan>
+    <tspan x="24" dy="20">turns and releases output.</tspan>
   </text>
   <rect x="63" y="108" width="169" height="48" rx="24.0" class="state"/>
   <text x="147.5" y="137" class="h2" text-anchor="middle">Listening</text>

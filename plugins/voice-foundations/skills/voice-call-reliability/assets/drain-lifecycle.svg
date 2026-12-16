@@ -35,8 +35,8 @@
   <rect x="0.5" y="0.5" width="479" height="714" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Drain a voice worker safely</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Lifecycle of a worker that may still own live</tspan>
-    <tspan x="24" dy="20">calls.</tspan>
+    <tspan x="24" dy="0">Lifecycle of a worker that may</tspan>
+    <tspan x="24" dy="20">still own live calls.</tspan>
   </text>
   <text x="254" y="125" class="muted">Start</text>
   <path d="M240 117 V138" class="arrow" marker-end="url(#head)"/>

@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="910" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">How a call reaches your agent</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Pick one media route. Call control travels</tspan>
-    <tspan x="24" dy="20">separately.</tspan>
+    <tspan x="24" dy="0">Pick one media route.</tspan>
+    <tspan x="24" dy="20">Call control travels separately.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="89" rx="12" class="card"/>
   <text x="38" y="137" class="h2">Caller → phone network → provider</text>

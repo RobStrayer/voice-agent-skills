@@ -35,8 +35,8 @@
   <rect x="0.5" y="0.5" width="479" height="921" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Streaming a voice reply</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">The stages overlap as words, phrases and audio</tspan>
-    <tspan x="24" dy="20">arrive.</tspan>
+    <tspan x="24" dy="0">The stages overlap as words,</tspan>
+    <tspan x="24" dy="20">phrases and audio arrive.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="91" rx="12" class="card"/>
   <text x="38" y="134" class="eyebrow">LISTEN</text>

@@ -32,8 +32,8 @@
   <rect x="0.5" y="0.5" width="479" height="451" rx="16" class="bg"/>
   <text x="24" y="44" class="h1">Trace phone audio to the model</text>
   <text x="24" y="68" class="sub">
-    <tspan x="24" dy="0">Capture and transport come before server</tspan>
-    <tspan x="24" dy="20">processing.</tspan>
+    <tspan x="24" dy="0">Capture and transport come</tspan>
+    <tspan x="24" dy="20">before server processing.</tspan>
   </text>
   <rect x="24" y="108" width="432" height="48" rx="12" class="card"/>
   <text x="38" y="137" class="h2">Phone capture and endpoint processing</text>

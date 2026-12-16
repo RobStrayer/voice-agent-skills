@@ -1,9 +1,10 @@
 # Diagram style
 
+[Home](../README.md) / Diagram style
+
 Use one self-contained, hand-written SVG per figure. Keep shared figures in
 [assets/diagrams/](../assets/diagrams/) and skill figures in their owning skill’s
-assets directory. The Diagram Design and Archify tools were unavailable for
-this pass, so the figures were written directly as SVG.
+assets directory. Editing the SVG requires no build or export step.
 
 ![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](../assets/diagrams/voice-agent-anatomy.svg)
 
@@ -30,7 +31,9 @@ the Markdown as text. The two ASCII sketches under the vendored
   weight 700, with 1 px of letter spacing.
 - Wrap text by hand with `tspan` elements. At a 360 px viewport with 16 px
   insets, a 480 px figure scales to 328 px and 15 px text renders at about
-  10.3 px. Keep every line inside its box at that size.
+  10.3 px. Keep every line inside its box at that size. Use one line for
+  titles when possible, and balance wrapped titles and subtitles so the last
+  line has at least two words.
 - Use sentence case for titles, nodes and edge labels. Use **Cascade**,
   **Speech-to-speech** and **Delegated** for the three speech architectures.
 
@@ -38,10 +41,10 @@ The existing hero is a banner with its own layout.
 
 ## Color and shapes
 
-Use neutrals for the canvas and most elements. Use blue for one focal path or
-element. Use amber for interruptions, risks, exceptions and unknown outcomes.
-Name the stages and outcomes in words so color adds emphasis without carrying
-meaning by itself. Pair accents and warnings with their corresponding tints.
+Use neutrals for the canvas and most elements. Use blue for one focal path,
+element or group. Use amber for interruptions, risks, exceptions and unknown
+outcomes. Name the stages and outcomes in words so color adds emphasis without
+carrying meaning by itself. Pair accents and warnings with their corresponding tints.
 The text pairs in the palette meet WCAG AA.
 
 | Role | Light | Dark |
@@ -62,6 +65,9 @@ The text pairs in the palette meet WCAG AA.
 - Draw optional or pending steps with a dashed outline. Use 2 px arrows with
   a filled triangle marker. Use dashed amber arrows for interruptions and
   dashed neutral edges for control when the figure distinguishes it from media.
+- Mark recommended rows with a filled accent circle of radius 4 before each
+  name. Draw the same circle in a legend below the subtitle and name what it
+  marks. Keep row names in primary ink. The circle and value label can use blue.
 - Keep shapes inline and avoid gradients, filters, shadows, glow, blur, opacity,
   embedded images, scripts, external URLs, external fonts and use elements.
 
