@@ -5,6 +5,9 @@
 Use one self-contained, hand-written SVG per figure. Keep shared figures in
 [assets/diagrams/](../assets/diagrams/) and skill figures in their owning skill’s
 assets directory. Editing the SVG requires no build or export step.
+Build new figures with the diagram-design skill for flows, sequences,
+timelines, state and decision figures, and with Archify for architecture
+and system maps, then save the result as SVG in this style.
 
 ![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](../assets/diagrams/voice-agent-anatomy.svg)
 
