@@ -40,7 +40,9 @@ against control.
 | --- | --- | --- | --- |
 | **Managed platform** (Vapi, Retell, ElevenAgents, Bland and others) | You want a working phone agent fast, or you don't want to run servers | Minutes to an hour, often without code | A per-minute platform fee, and less control over each stage |
 | **Open-source framework** (LiveKit Agents, Pipecat) | You're a developer who wants to pick every component, self-host, or tune latency and cost | An hour or two with a quickstart | You run and scale the agent yourself (or pay for their cloud) |
-| **Speech-to-speech API** (OpenAI GPT-Live or Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
+| **Speech-to-speech API** (OpenAI Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
+
+The times are rough guesses for a developer following each vendor's quickstart, not measurements.
 
 Not sure? Start with a managed platform to learn what a good call feels like.
 Move to a framework when you hit a wall on cost, control or latency. Both
@@ -77,18 +79,23 @@ this page links to them instead of copying commands.
 Using a coding agent? Install the vendor skills first so it follows current APIs:
 `voice-livekit` or `voice-pipecat` from this repo's [marketplace](usage.md), or
 straight from [LiveKit](https://github.com/livekit/agent-skills) and
-[Pipecat](https://github.com/pipecat-ai/skills).
+[Pipecat](https://github.com/pipecat-ai/skills). For the other paths, `voice-elevenlabs`
+and `voice-cartesia` cover managed agents, `voice-twilio` covers phone numbers and
+TwiML, and `voice-openai-speech` covers speech files and transcription ([catalog](catalog.md)).
 
 **Speech-to-speech API**
 
 1. Read the provider guide:
-   [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) ·
    [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime) ·
    [OpenAI voice agents](https://developers.openai.com/api/docs/guides/voice-agents) ·
    [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api).
 2. Keep your API key on a server. Browsers connect with a short-lived token that
    your server issues. Never put a real key in front-end code. The
    [security skill](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) covers this.
+
+[OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) is a
+Delegated design: it listens and speaks at once but leaves reasoning and tools to
+a backend you choose, so use it when an existing text workflow should do that work.
 
 ## Put it on a phone number
 
@@ -103,7 +110,7 @@ straight from [LiveKit](https://github.com/livekit/agent-skills) and
   With [Twilio ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay),
   Twilio handles speech and your code only sees text.
 
-Phone audio is usually narrowband (8 kHz), so recognition that worked in the browser can
+Phone audio is usually sampled at 8 kHz (about a 300–3,400 Hz band), so recognition that worked in the browser can
 get worse on a real call. Test on real phone calls early.
 
 Calling people (outbound) is where most legal rules bite: consent, AI disclosure,
@@ -197,7 +204,9 @@ covers the waiting.
 Expect roughly $0.05 to $0.14 a minute on a managed platform, before the phone
 line. That is what one independent test measured from five platforms' own billing
 on short test calls, with the carrier leg left out
-([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). Advertised
+([OpenBenchmarks](https://openbenchmarks.com/voice-agent-latency)). The low end is per
+billed minute: a platform that bills whole minutes charged 60 seconds for a call of about
+44 seconds, closer to $0.07 a minute of talk. Advertised
 prices usually cover one layer, and speech, the model, the voice and the phone
 line can be billed separately. Before you promise anyone a price, run your own
 numbers with the [cost estimation skill](../plugins/voice-foundations/skills/voice-cost-estimation/SKILL.md).

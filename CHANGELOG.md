@@ -5,6 +5,18 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.6.0 (2026-12-15)
+
+- **Read the provider errata before you copy code.** A new [errata page](docs/errata.md) lists what is out of date or unsafe in the bundled provider copies, which stay byte-identical to upstream: OpenAI speech and transcription models that shut down on January 6 and February 26, 2027, ConversationRelay's current message types and signature check, PCI and consent rules for Twilio recordings and outbound calls, token minting and safe rendering for ElevenLabs, and more. The verifier now fails if a copied file names a retiring model without a note, or once a shutdown date passes.
+- **Check a call before you dial.** `voice-phone-compliance` adds a [pre-dial gate](plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md#pre-dial-check) that fails closed on missing written consent for AI-voice sales calls, do-not-call hits, calling hours in the recipient's time zone, a missing opening disclosure or a missing right-party check.
+- **Safer data capture.** The read-back checker rejects negated answers ("don't use 415…"), and `--stdin` keeps caller data out of shell history.
+- **Truer costs.** The cost estimator counts started minutes per call from a sample of call lengths, and rejects profiles that would divide by zero. The [per-minute comparison](docs/landscape.md#what-it-costs-per-minute) now runs $0.017 to $0.116 with SIP-trunk telephony and the current OpenAI and Retell prices.
+- **Start faster.** A [quickstart](docs/quickstart.md) and an offline [booking starter](examples/booking-starter/) with tests, more sample prompts in the README, and ten new [glossary](docs/glossary.md) terms.
+- **Phone details.** SIP final responses, carrier billing increments, codecs and DTMF, NAT, LiveKit cold and warm transfers, answering-machine detection, echo on the phone path, preemptive generation and the Pipecat Twilio serializer.
+- **Maintainers.** Skill trigger cases in `evals/triggers.json`, safer site builds (no script-running HTML, no deleting a folder that isn't a build), `llms.txt` on the website, upstream fetches that never carry a token across hosts, and tighter workflow credentials.
+
+Update the plugin to get the new skill text and scripts. See the [December 15 review](docs/reviews/2026-12-15.md) for sources and what was not changed.
+
 ## v1.5.1 (2026-12-15)
 
 - **Follow one booking call.** The [README](README.md) shows how the agent hears a time, saves an appointment and starts to confirm it. See how to test what the caller actually heard.

@@ -12,13 +12,13 @@
           "how": "$0.30/hr / 60"
         },
         {
-          "label": "LLM: gpt-oss-120b on GroqCloud",
-          "entry": "groq-groqcloud",
-          "as_displayed": "$0.33 input / $0.17 cached input / $0.71 output",
-          "item": "openai/gpt-oss-120b",
-          "url": "https://console.groq.com/docs/models",
-          "usd_per_min": 0.001114,
-          "how": "3000 x $0.33/1M + 175 x $0.71/1M"
+          "label": "LLM: OpenAI gpt-6-luna",
+          "entry": "openai-gpt-6",
+          "as_displayed": "$0.10 input / $0.01 cached input / $0.125 cache writes / $0.50 output",
+          "item": "gpt-6-luna, Standard",
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "usd_per_min": 0.000388,
+          "how": "3000 x $0.10/1M + 175 x $0.50/1M"
         },
         {
           "label": "TTS: Deepgram Aura-1 (Pay As You Go)",
@@ -30,17 +30,17 @@
           "how": "600 chars x $0.015/1K"
         },
         {
-          "label": "Telephony: Telnyx SIP trunk, inbound US local",
-          "entry": "telnyx-sip-trunking",
-          "as_displayed": "Starting at $0.0032 per minute",
-          "item": "Receive inbound calls: local",
-          "url": "https://telnyx.com/pricing/elastic-sip",
-          "usd_per_min": 0.0032,
-          "how": "as displayed (starting at)"
+          "label": "Telephony: Plivo Zentrunk SIP trunk, inbound US local",
+          "entry": "plivo-zentrunk",
+          "as_displayed": "$0.0028/min",
+          "item": "Local numbers: inbound",
+          "url": "https://www.plivo.com/sip-trunking/pricing/us/",
+          "usd_per_min": 0.0028,
+          "how": "as displayed; billed in 6-second increments"
         }
       ],
-      "total": 0.0183,
-      "note": "Runtime not priced (self-hosted compute excluded); all other lines are list prices. AssemblyAI's model reference says AssemblyAI-STT-3.7-Realtime is not a voice agent model and names AssemblyAI-STT-3.7-Realtime-Agent ($0.45/hr = $0.0075/min) as its voice-agent default; with that model this Low total would be about $0.0208."
+      "total": 0.0172,
+      "note": "Runtime not priced (self-hosted compute excluded); all other lines are list prices. AssemblyAI's model reference says AssemblyAI-STT-3.7-Realtime is not a voice agent model and names AssemblyAI-STT-3.7-Realtime-Agent ($0.45/hr = $0.0075/min) as its voice-agent default; with that model this Low total would be about $0.0197."
     },
     "mid": {
       "lines": [
@@ -54,13 +54,13 @@
           "how": "regular price $0.0077/min (promotional $0.0048 not used)"
         },
         {
-          "label": "LLM: OpenAI gpt-6-luna",
+          "label": "LLM: OpenAI gpt-6.1-terra",
           "entry": "openai-gpt-6",
-          "as_displayed": "$0.10 input / $0.01 cached input / $0.50 output",
-          "item": "gpt-6-luna",
-          "url": "https://developers.openai.com/api/docs/pricing.md",
-          "usd_per_min": 0.000388,
-          "how": "3000 x $0.10/1M + 175 x $0.50/1M"
+          "as_displayed": "$1.00 input / $0.05 cached input / $1.25 cache writes / $5.00 output",
+          "item": "gpt-6.1-terra, Standard",
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "usd_per_min": 0.003875,
+          "how": "3000 x $1.00/1M + 175 x $5.00/1M"
         },
         {
           "label": "TTS: ElevenLabs Flash v2.5 / Turbo row",
@@ -72,21 +72,12 @@
           "how": "600 chars x $0.04/1K"
         },
         {
-          "label": "Telephony: Twilio inbound US local",
-          "entry": "twilio-programmable-voice",
-          "as_displayed": "$0.0085 / min",
-          "item": "Local calls: receive",
-          "url": "https://www.twilio.com/en-us/voice/pricing/us",
-          "usd_per_min": 0.0085,
-          "how": "as displayed"
-        },
-        {
-          "label": "Telephony: Twilio Media Streams (audio over WebSocket)",
-          "entry": "twilio-programmable-voice",
-          "as_displayed": "$0.0044 / min",
-          "item": "Media Streams",
-          "url": "https://www.twilio.com/en-us/voice/pricing/us",
-          "usd_per_min": 0.0044,
+          "label": "Telephony: Twilio Elastic SIP Trunking origination, US local (SIP into LiveKit)",
+          "entry": "twilio-elastic-sip-trunking",
+          "as_displayed": "$0.0045 / min",
+          "item": "Origination: local",
+          "url": "https://www.twilio.com/en-us/sip-trunking/pricing/us",
+          "usd_per_min": 0.0045,
           "how": "as displayed"
         },
         {
@@ -99,8 +90,8 @@
           "how": "as displayed"
         }
       ],
-      "total": 0.055,
-      "note": "Mid LLM line swapped on 2026-11-16 from gpt-4.1-mini to OpenAI's named replacement gpt-6-luna ($0.10 input / $0.50 output per 1M tokens) ahead of the 2027-01-14 gpt-4.1-mini-2025-04-14 shutdown."
+      "total": 0.0501,
+      "note": "Updated 2026-12-15: the language model line is gpt-6.1-terra so Low, Mid and High rise in price (Low uses gpt-6-luna), and telephony is a Twilio Elastic SIP trunk, the path a LiveKit Cloud agent takes (Media Streams is for a WebSocket runtime such as Pipecat). LiveKit SIP minute charges, if your plan has them, are not included."
     },
     "high": {
       "lines": [
@@ -114,13 +105,13 @@
           "how": "$1/hr / 60"
         },
         {
-          "label": "LLM: OpenAI gpt-6-astra",
+          "label": "LLM: OpenAI gpt-6.3-astra",
           "entry": "openai-gpt-6",
-          "as_displayed": "$10.00 input / $1.00 cached input / $12.50 cache writes / $50.00 output",
-          "item": "gpt-6-astra, Standard",
+          "as_displayed": "$8.00 input / $0.40 cached input / $10.00 30m cache writes / $40.00 output",
+          "item": "gpt-6.3-astra, Standard",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "usd_per_min": 0.03875,
-          "how": "3000 x $10/1M + 175 x $50/1M"
+          "usd_per_min": 0.031,
+          "how": "3000 x $8/1M + 175 x $40/1M"
         },
         {
           "label": "TTS: ElevenLabs Eleven v4, list price",
@@ -132,21 +123,12 @@
           "how": "600 chars x $0.08/1K"
         },
         {
-          "label": "Telephony: Twilio outbound US local",
-          "entry": "twilio-programmable-voice",
-          "as_displayed": "$0.0140 / min",
-          "item": "Local calls: make",
-          "url": "https://www.twilio.com/en-us/voice/pricing/us",
-          "usd_per_min": 0.014,
-          "how": "as displayed"
-        },
-        {
-          "label": "Telephony: Twilio Media Streams",
-          "entry": "twilio-programmable-voice",
-          "as_displayed": "$0.0044 / min",
-          "item": "Media Streams",
-          "url": "https://www.twilio.com/en-us/voice/pricing/us",
-          "usd_per_min": 0.0044,
+          "label": "Telephony: Twilio Elastic SIP Trunking termination, US 48 states (SIP from LiveKit)",
+          "entry": "twilio-elastic-sip-trunking",
+          "as_displayed": "$0.0100 / min",
+          "item": "Termination: United States - 48 States (Zone 1)",
+          "url": "https://www.twilio.com/en-us/sip-trunking/pricing/us",
+          "usd_per_min": 0.01,
           "how": "as displayed"
         },
         {
@@ -159,21 +141,21 @@
           "how": "as displayed"
         }
       ],
-      "total": 0.1318
+      "total": 0.1157
     }
   },
   "cascade_llm_sensitivity": {
-    "gpt-oss-120b (Groq)": [
-      0.001114,
-      0.010024
-    ],
     "gpt-6-luna": [
       0.000388,
       0.003088
     ],
-    "gpt-6-astra": [
-      0.03875,
-      0.30875
+    "gpt-6.1-terra": [
+      0.003875,
+      0.030875
+    ],
+    "gpt-6.3-astra": [
+      0.031,
+      0.247
     ]
   },
   "managed": [
@@ -243,9 +225,9 @@
     {
       "name": "Retell AI",
       "entry": "retell-ai",
-      "figure": "$0.07-$0.31/min vendor-stated range; telephony $0.015/min extra on Retell numbers",
+      "figure": "$0.07-$0.44/min vendor-stated range; telephony $0.015/min extra on Retell numbers",
       "low": 0.07,
-      "high": 0.31,
+      "high": 0.44,
       "includes": "voice infra + TTS + LLM; telephony extra",
       "url": "https://www.retellai.com/pricing"
     },
@@ -288,7 +270,7 @@
   ],
   "managed_range": [
     0.05,
-    0.31
+    0.44
   ],
   "s2s": [
     {
@@ -378,8 +360,8 @@
     0.096
   ],
   "telephony_add_range": [
-    0.0032,
-    0.0184
+    0.0028,
+    0.01
   ],
   "assumptions": {
     "llm_input_tokens_per_min": 3000,

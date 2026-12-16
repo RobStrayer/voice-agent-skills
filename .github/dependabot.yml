@@ -8,3 +8,11 @@ updates:
       actions:
         patterns:
           - "*"
+  - package-ecosystem: pip
+    directory: /site
+    schedule:
+      interval: monthly
+    groups:
+      site:
+        patterns:
+          - "*"

@@ -1,10 +1,29 @@
 ---
 name: voice-latency-audit
-description: Investigate voice agent response delay using raw turn events, consistent clocks, component timings, and audio playback evidence; use for latency regressions and benchmark audits.
+description: "Find out why a voice agent feels slow or laggy: long pauses before it answers, a late first word, slow tool turns, phone calls that lag more than browser tests, or p95 latency regressions. Use when users say the agent is slow, laggy or pauses too long, and for latency regressions and benchmark audits. Works from raw turn events, consistent clocks, component timings, carrier legs and caller-side playback evidence."
 license: MIT
 ---
 
 # Voice latency audit
+
+## First 10 minutes
+
+1. Reproduce the reported delay, or find a conversation that shows it.
+2. Write down the start, end, clock and evidence source of every duration, using the metric table below.
+3. Put one turn on a timeline, keeping separate clocks apart and overlapping stages separate.
+4. Find the largest avoidable delay, and check the other explanations listed under "Find and verify the correction".
+5. Change one demonstrated cause, then compare the same workload before and after, including false cutoffs.
+
+Example prompt:
+
+> Use voice-latency-audit on this trace. Where did the 2.4 seconds before the agent's first word go, and which stage should I fix first?
+
+| Default | What this skill says |
+| --- | --- |
+| Headline metric | Audible response latency: end of user speech in captured audio to the first audible agent response |
+| Phone calls | Measure from a recording made at the caller's end; runtime metrics miss both carrier legs |
+| LiveKit preemptive generation | On for the language model; `preemptive_tts` off, so record whether it was on |
+| Percentiles | Never add component medians or percentiles to get an end-to-end percentile |
 
 Reproduce the reported delay or locate a conversation that demonstrates it. Trace
 capture, transport, turn detection, speech recognition, model response, tools,
@@ -24,6 +43,15 @@ Record the event boundaries, unit, clock, and evidence source for every duration
 | Runtime response latency | Runtime speech-end event, then its output-start event | The path between those instrumented events. |
 | Audible response latency | End of user speech in captured audio, then first audible agent response | The measured listener path, including buffering and device or phone delivery. |
 | Interruption stop latency | Caller starts interrupting, then agent audio stops on the measured path | Whether playback yielded promptly; generation cancellation is a separate event. |
+| Phone call latency | End of caller speech in a caller-side recording of a real phone call, then first audible reply on that recording | The whole path including the carrier legs, jitter buffers and transcoding that runtime metrics never see. |
+
+On phone calls, the carrier adds delay in both directions: the uplink from the caller to
+your media server and the downlink back, each with jitter buffering and possibly
+transcoding. Runtime metrics start and stop inside your server, so they miss both legs.
+Measure phone latency from a recording made at the caller's end (a second phone, or a
+test number that records both sides) and compare it with the runtime figure for the
+same turn. The difference is the network share. Don't report browser-test latency as
+phone latency.
 
 Separate the first acknowledgment or filler from the first useful answer. A fast
 "I'm checking" can coexist with a slow result. For a tool task, also measure the
@@ -67,6 +95,10 @@ overlap endpointing, model work, and synthesis. Sum components only when their
 boundaries prove they are adjacent, disjoint spans of the same turn. Never add
 component medians or percentiles to produce an end-to-end percentile. Label a
 component-sum estimate and show which delivery stages it omits.
+
+Record whether speculative work was on. LiveKit's preemptive generation (on by default for
+the language model; `preemptive_tts` off) starts a reply before the turn is confirmed, so
+compare latency and wasted generations with it on and off before crediting another change.
 
 ## Reconcile records and comparison groups
 

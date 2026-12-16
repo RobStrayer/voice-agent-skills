@@ -72,6 +72,8 @@ Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
+Errata: [fixes and cautions for these copies](errata.md#livekit).
+
 Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/bebe6dd9a07427726b2d006768356f85f3d2690c). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
 
 </details>
@@ -81,6 +83,10 @@ Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/t
 ## ElevenLabs
 
 Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
+The eight bundled skills are the upstream ones that build, voice or transcribe a
+conversation; upstream skills for music, sound effects and other media are linked
+from the [skills index](more-skills.md#elevenlabs) instead. The **agents** skill is
+large (about 700 lines, 37 KB) and loads in full when it triggers.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
@@ -95,6 +101,8 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
+
+Errata: [fixes and cautions for these copies](errata.md#elevenlabs).
 
 Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
 
@@ -118,6 +126,8 @@ Selected official voice skills. Requires appropriate Twilio API/MCP access; opti
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
+Errata: [fixes and cautions for these copies](errata.md#twilio).
+
 Current source: [twilio/ai](https://github.com/twilio/ai/tree/main). [Recorded snapshot](https://github.com/twilio/ai/tree/3f16737b0ed86830773655a4889748bc4994f17f). License: MIT. Source repository stars: 34 (dated snapshot; applies to the source collection).
 
 </details>
@@ -136,6 +146,8 @@ Official CLI and MCP workflows. Some instructions assume Claude Code tools; veri
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
+
+Errata: [fixes and cautions for these copies](errata.md#pipecat).
 
 Current source: [pipecat-ai/skills](https://github.com/pipecat-ai/skills/tree/main). [Recorded snapshot](https://github.com/pipecat-ai/skills/tree/cca35d3b85665fb417fddb2bc8ec8a5c3805aa57). License: BSD-2-Clause. Source repository stars: 27 (dated snapshot; applies to the source collection).
 
@@ -167,6 +179,8 @@ Test on a separate development agent. Tools and knowledge documents can be share
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
+Errata: [fixes and cautions for these copies](errata.md#cartesia).
+
 Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/fc04c7946e0f113d4a41b5395ea6ce7405846be4). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>
@@ -177,7 +191,7 @@ Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/
 
 Official file-based speech workflows. Included Python scripts need Python/OpenAI SDK and API access.
 
-OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations).
+OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations), and the [errata](errata.md#openai) say what to do for each skill.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
@@ -186,6 +200,8 @@ OpenAI has scheduled the models these two skills default to for removal: text to
 
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
+
+Errata: [fixes and cautions for these copies](errata.md#openai).
 
 Current source: [openai/skills](https://github.com/openai/skills/tree/main). [Recorded snapshot](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431). License: Apache-2.0 (per-skill). Source repository stars: 27,814 (dated snapshot; applies to the source collection).
 

@@ -26,9 +26,9 @@ answers only part of that design.
 
 | Starting point | Why you might choose it | What to prove |
 | :--- | :--- | :--- |
-| **Speech-to-text → text agent → text-to-speech** | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
-| **Speech-to-speech session** | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
-| **Spoken interface with delegated backend work** | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
+| **Cascade** (speech-to-text → text agent → text-to-speech) | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
+| **Speech-to-speech** session | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
+| **Delegated** (spoken interface with delegated backend work) | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
 
 These are conceptual boundaries. The [current OpenAI voice guide](https://developers.openai.com/api/docs/guides/voice-agents)
 describes all three paths. No path guarantees the lowest caller-perceived delay;
@@ -93,15 +93,16 @@ who need more time to formulate a response.
 
 When an interruption is accepted, follow it through the system:
 
-1. Invalidate the old response and cancel obsolete generation where supported.
-2. Stop active playback and clear its queued audio.
-3. Reject late chunks belonging to that response.
-4. Reconcile conversation history with playback evidence.
-5. Keep any external action under its own cancellation or recovery contract.
+1. Invalidate the reply ID, so late chunks of that reply are dropped.
+2. Stop playback and flush queued audio.
+3. Close the speech stream.
+4. Cancel the reply.
+5. Trim history to what was heard, using ConversationRelay's `utteranceUntilInterrupt` when available.
 
-The figure shows the same five jobs in the order the caller notices them. The
-list is the order to run them in code: a reply that is invalidated first cannot
-refill the queue you are about to clear.
+The figure shows the same five steps in this order: invalidating the reply ID
+first means a late chunk cannot refill the queue you are about to clear. Track
+any pending action separately; stopping the speech does not cancel a booking,
+payment or transfer.
 
 A stopped generator can leave seconds of audio in another buffer. A stopped
 coroutine can't prove that a remote write stopped. Check every boundary
@@ -300,9 +301,11 @@ cover event authentication, duplicate delivery, draining, overload, and incident
 ![Illustrative phone reply budget with 80 ms on each phone leg and 500 ms to confirm the turn end. Playback starts at 1,460 ms and useful words arrive at 1,520 ms after the caller stops.](../assets/diagrams/latency-budget.svg)
 
 **Synthetic trace, not a benchmark or target.** On one assumed shared clock:
-speech ends at 0 ms; turn commit is 260 ms; the first speakable phrase is ready at
-720 ms; the first synthesis chunk at 900 ms; its arrival at 950 ms; the first
-playback sound at 1,060 ms; useful speech at 1,120 ms. The latter two are deliberately
+speech ends at 0 ms; an illustrative 80 ms phone uplink and a 500 ms end-of-turn wait
+(LiveKit's default minimum delay) put turn commit at 580 ms; the first speakable phrase is
+ready at 1,040 ms; the first synthesis chunk at 1,220 ms; it is handed to the carrier at
+1,270 ms; it reaches the device at 1,350 ms after an illustrative 80 ms downlink; the first
+playback sound at 1,460 ms; useful words at 1,520 ms. The latter two are deliberately
 different: hearing something is not necessarily hearing a useful answer.
 
 ### Read one turn from left to right

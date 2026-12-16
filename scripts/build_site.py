@@ -242,10 +242,13 @@ class Site:
         if page.kind == 'home':
             # The badge row is for GitHub; the site has its own header.
             text = re.sub(r'<p align="center">.*?</p>\n', '', text, count=1, flags=re.S)
+            # The README's title is for GitHub; the site header already shows the name.
+            text = re.sub(r'\A# [^\n]+\n+', '', text, count=1)
         else:
             # The "Home / This page" line under a guide's title repeats the site's menu.
             text = re.sub(r'^\[Home\]\([^)\n]*\) / .*\n\n', '', text, count=1, flags=re.M)
         tokens = self.markdown.parse(text)
+        unsafe_html(page.source, tokens)
         seen = Counter()
         entries = catalog_entries(self.root, page.source, tokens)
         for index, token in enumerate(tokens):
@@ -481,6 +484,7 @@ class Site:
 
     def build(self, out: Path) -> None:
         if out.exists():
+            safe_to_replace(out, self.root)
             shutil.rmtree(out)
         for page in self.pages:
             self.render(page)
@@ -502,6 +506,16 @@ class Site:
         # A missing page can be asked for at any depth, so its links are full addresses.
         (out / '404.html').write_text(self.shell(missing, style, manifest['version'], absolute=True), encoding='utf-8')
         (out / 'sitemap.xml').write_text(self.sitemap(), encoding='utf-8')
+        (out / 'llms.txt').write_text(self.llms(manifest), encoding='utf-8')
+
+    def llms(self, manifest: dict) -> str:
+        '''A plain index of every page for language-model tools (https://llmstxt.org).'''
+        lines = ['# Voice Agent Skills', '', '> ' + manifest.get('description', '').strip(), '',
+                 f"Version {manifest['version']}. Sitemap: {self.base_url}sitemap.xml", '', '## Pages', '']
+        for page in self.pages:
+            title = page.title or page.label
+            lines.append(f'- [{title}]({self.base_url}{page.url})' + (f': {page.description}' if page.description else ''))
+        return '\n'.join(lines) + '\n'
 
     def last_changed(self, source: str) -> str:
         try:
@@ -519,6 +533,28 @@ class Site:
                         + (f'<lastmod>{changed}</lastmod>' if changed else '') + '</url>')
         return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + '\n'.join(rows) + '\n</urlset>\n')
+
+
+# Raw HTML is allowed for layout (the README badge row, <details>), but nothing that runs code.
+UNSAFE_HTML = re.compile(r'<\s*/?\s*(?:script|iframe|object|embed|form|base|meta|link|style)\b'
+                         r'|\son[a-z]+\s*=|javascript:|vbscript:|data:text/html', re.I)
+
+
+def unsafe_html(source: str, tokens) -> None:
+    for token in tokens:
+        parts = [token] + list(token.children or [])
+        for part in parts:
+            if part.type in ('html_block', 'html_inline') and UNSAFE_HTML.search(part.content):
+                raise BuildError(f'{source}: raw HTML that can run code is not allowed: {part.content.strip()[:80]}')
+
+
+def safe_to_replace(out: Path, root: Path) -> None:
+    '''Only delete a folder that is empty or holds an earlier build of this site.'''
+    out, root = out.resolve(), root.resolve()
+    if out in (root, Path.home().resolve(), Path(out.anchor)) or out in root.parents or (out / '.git').exists():
+        raise BuildError(f'refusing to delete {out}: it is not a site output folder')
+    if any(out.iterdir()) and not ((out / '404.html').is_file() and (out / 'sitemap.xml').is_file()):
+        raise BuildError(f'refusing to delete {out}: it is not empty and holds no earlier build')
 
 
 class Anchors(HTMLParser):

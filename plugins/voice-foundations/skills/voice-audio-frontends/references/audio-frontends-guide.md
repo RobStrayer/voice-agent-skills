@@ -57,6 +57,8 @@ Capture processing can include AEC, suppression, and AGC, depending on the devic
 
 For a phone call, investigate echo at the caller's endpoint and the actual carrier/media path. The agent's generated TTS file alone lacks the caller's playback timing, speaker behavior, and capture clock. A noise filter on received media cannot substitute for a working endpoint echo-reference path.
 
+**Phone path.** On a phone call the server produced the outbound audio, so it does have a reference signal; what it lacks is the caller's playback timing. Check whether the carrier or trunk already cancels line echo (network echo cancellers follow ITU-T G.168) before adding your own. If echo still reaches the agent, use server-side AEC with delay estimation against the audio you sent, drop transcripts that match the agent's own recent speech, and test speakerphone, Bluetooth and conference-room phones, where acoustic echo is worst.
+
 For browser capture:
 
 1. Request appropriate `echoCancellation`, `noiseSuppression`, and `autoGainControl` constraints.

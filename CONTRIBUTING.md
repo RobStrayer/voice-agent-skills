@@ -7,8 +7,15 @@ A smaller, useful collection beats a larger collection of overlapping prompts.
 
 1. Fork the repo and create a branch.
 2. Make your change. For a typo or broken link, that's all.
-3. Run `python scripts/verify.py`, `python scripts/test_verify.py` and
-   `python scripts/test_check_upstream.py`.
+3. Run `python3 scripts/verify.py`, `python3 scripts/test_verify.py` and
+   `python3 scripts/test_check_upstream.py`, plus the `--selftest` of any script
+   you changed (the list is in `.github/workflows/verify.yml`). If you changed a
+   guide or the website, also run `python3 scripts/build_site.py` and
+   `python3 scripts/test_build_site.py` after
+   `pip install --require-hashes -r site/requirements.txt`.
+   If you changed an original skill's description, add or update its cases in
+   `evals/triggers.json`. Optionally run `ruff check scripts plugins examples`
+   (settings in `ruff.toml`); it is not part of CI.
 4. Open a pull request and fill in the checklist. The repository checks
    and site build run automatically. A maintainer can request an optional
    Claude review from the Actions tab. A maintainer merges.
