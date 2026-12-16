@@ -14,7 +14,7 @@ experience needed. If a word is new, check the [glossary](glossary.md).
 
 ## How a voice agent works
 
-![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](../assets/diagrams/voice-agent-anatomy.svg)
+![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](../assets/diagrams/voice-agent-anatomy.svg)
 
 Every voice agent does three jobs, over and over, many times a minute:
 
@@ -31,7 +31,7 @@ mumble, change their minds and interrupt.
 
 ## Pick a starting path
 
-![Three ways to build the voice loop: a cascade of speech-to-text, a language model and text-to-speech; a single speech-to-speech model; and a hybrid with a speech model in front of an existing text workflow.](../assets/diagrams/speech-architectures.svg)
+![Cascade passes text between recognition, a language model and synthesis. Speech-to-speech uses one realtime model. Delegated passes work from a speech interface to an existing text workflow.](../assets/diagrams/speech-architectures.svg)
 
 There are three common ways in. None is "the best"; they trade speed of setup
 against control.
@@ -92,7 +92,7 @@ straight from [LiveKit](https://github.com/livekit/agent-skills) and
 
 ## Put it on a phone number
 
-![How a phone call reaches your agent: the phone network, a telephony provider, then one of three routes with more or less control, plus a separate call-control path.](../assets/diagrams/phone-call-path.svg)
+![A phone call reaches a provider and takes one of three media routes: provider speech with text over WebSocket, raw audio over WebSocket, or SIP and RTP. Call control uses a separate API and webhook path.](../assets/diagrams/phone-call-path.svg)
 
 - **Managed platforms** sell or import phone numbers directly. Click, pick a
   number, attach your agent.
@@ -164,7 +164,7 @@ When you're ready to automate these checks, use
 
 ## What good feels like
 
-![An illustrative timeline of one reply: the caller stops talking at 0 ms, the turn is committed at 260 ms, the first phrase is ready at 720 ms, playback starts at 1,060 ms and useful words are heard at 1,120 ms.](../assets/diagrams/latency-budget.svg)
+![Illustrative phone reply budget with 80 ms on each phone leg and 500 ms to confirm the turn end. Playback starts at 1,460 ms and useful words arrive at 1,520 ms after the caller stops.](../assets/diagrams/latency-budget.svg)
 
 Speed is the thing people notice first. Some reference points:
 
@@ -204,7 +204,7 @@ numbers with the [cost estimation skill](../plugins/voice-foundations/skills/voi
 
 ## Where next
 
-![A four-step staircase. 1, Talk to it: voice-stack-selection. 2, Put it to work: voice-conversation-design, voice-turn-taking, voice-data-capture, voice-phone-compliance. 3, Own the pipeline: voice-speech-pipeline, voice-latency-audit, voice-audio-frontends, voice-media-debugging. 4, Run it for real: voice-agent-evaluation, voice-call-reliability, voice-agent-security, voice-cost-estimation.](../assets/diagrams/learning-path.svg)
+![Four levels with the skills for each: make a talking demo, give it a task, own the speech pipeline and run real calls.](../assets/diagrams/learning-path.svg)
 
 - **Ideas for what to build, and what's hard:** [what to build](what-to-build.md)
 - **Every provider, compared:** [provider landscape](landscape.md)

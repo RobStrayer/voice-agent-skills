@@ -8,7 +8,7 @@ updated on October 30, November 16 or December 7, 2026 are as of those dates; th
 unless a row gives another date. Prices and products change often, so follow the
 links before you rely on a number.
 
-![The voice agent stack by category: a caller reaches telephony and transport, then turn detection and audio cleanup, then either a cascade of streaming speech-to-text, a language model and text-to-speech, or a single speech-to-speech model. Orchestration frameworks wire the pieces together, managed platforms bundle them, and testing tools watch the whole thing.](../assets/diagrams/provider-landscape.svg)
+![Nine provider categories show transport and turn handling, a Cascade or Speech-to-speech loop, and managed platforms, frameworks and testing across the stack.](../assets/diagrams/provider-landscape.svg)
 
 **On this page:** [How to choose](#how-to-choose) ·
 [What it costs per minute](#what-it-costs-per-minute) ·

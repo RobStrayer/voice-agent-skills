@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 442" role="img" aria-labelledby="booking-evidence-title booking-evidence-desc">
-<title id="booking-evidence-title">Did the booking fail, or did the confirmation get cut off?</title>
-<desc id="booking-evidence-desc">In this example the agent saves one appointment and generates a full reply, but the call ends after the first two words of the confirmation.</desc>
-<style>
-svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0;--warn:#8a5c00;--warn-t:#fff8c5}
-@media(prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014;--warn:#d29922;--warn-t:#2e2508}}
-text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:17px}
-.title{font-size:27px;font-weight:700}.caption{font-size:16px;fill:var(--ink2)}
-.label{font-size:14px;letter-spacing:1.1px;font-weight:700}.bold{font-weight:600}
-.panel{fill:var(--card);stroke:var(--line)}.think{fill:var(--think)}.speak{fill:var(--speak)}
-.icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style>
-<rect x=".5" y=".5" width="879" height="441" rx="16" fill="var(--bg)" stroke="var(--line)"/>
-<text class="title" x="32" y="44">Did the booking fail?</text>
-<text class="caption" x="32" y="72">In this example, the caller agreed to Tuesday at ten. Three records tell us what happened next.</text>
-<rect class="panel" x="32" y="94" width="816" height="252" rx="14"/>
-<path stroke="var(--line)" d="M32 178H848M32 262H848"/>
-<g transform="translate(72 136)">
-  <circle r="22" fill="var(--think-t)"/>
-  <g class="icon" color="var(--think)"><rect x="-10" y="-9" width="20" height="19" rx="3"/><path d="M-5-12v6m10-6v6M-10-3h20M-4 3l3 3 6-6"/></g>
-</g>
-<text x="110" y="131" class="label think">BOOKING SYSTEM</text>
-<text x="110" y="155" class="bold">One record saved</text>
-<rect x="350" y="113" width="230" height="46" rx="8" fill="var(--think-t)"/>
-<text x="370" y="142" class="bold think">Tuesday · 10:00 AM</text>
-<text x="617" y="142" class="caption">The appointment exists.</text>
-<g transform="translate(72 220)">
-  <circle r="22" fill="var(--think-t)"/>
-  <path class="icon" color="var(--think)" d="M-7-9H7Q11-9 11-5V3Q11 7 7 7H-2L-8 12V7Q-11 7-11 3V-5Q-11-9-7-9ZM-5-3H5M-5 1H2"/>
-</g>
-<text x="110" y="215" class="label think">GENERATED REPLY</text>
-<text x="110" y="239" class="bold">Full sentence</text>
-<text x="350" y="226">“You’re booked for Tuesday at ten.”</text>
-<g transform="translate(72 304)">
-  <circle r="22" fill="var(--speak-t)"/>
-  <path class="icon" color="var(--speak)" d="M-11-4h5l6-5V9L-6 4h-5ZM5-5Q10 0 5 5M9-9Q17 0 9 9"/>
-</g>
-<text x="110" y="299" class="label speak">CALLER PLAYBACK</text>
-<text x="110" y="323" class="bold">Only two words</text>
-<text x="350" y="310" class="speak">“You’re booked…”</text>
-<path stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 4" d="M599 275v58"/>
-<path stroke="var(--speak)" stroke-width="3" stroke-linecap="round" d="M531 301v6m7-10v14m7-22v30m7-23v16m7-8v1m7-10v18m7-23v28m7-20v12m7-8v4"/>
-<path stroke="var(--line)" stroke-width="2" d="M598 304H820"/>
-<text x="618" y="294" class="label" style="fill:var(--warn)">CALL ENDED</text>
-<rect x="32" y="366" width="816" height="54" rx="10" fill="var(--warn-t)"/>
-<text x="52" y="399" class="bold" style="fill:var(--warn)">Keep the booking. Flag the missing confirmation. A retry could book twice.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 461" width="480" height="461" role="img" aria-labelledby="t d">
+  <title id="t">Did the booking fail?</title>
+  <desc id="d">The calendar saved one appointment for Tuesday at 10:00 AM. The complete generated reply was cut off after “You’re booked.” Keep the appointment and flag the incomplete read-back. Retrying could create a duplicate.</desc>
+  <style>
+    svg{--bg:#f6f8fa;--card:#ffffff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--accent:#0969da;--accent-t:#ddf4ff;--warn:#7d4e00;--warn-t:#fff8c5}
+    @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#3d444d;--ink:#e6edf3;--ink2:#9198a1;--accent:#4493f8;--accent-t:#121d2f;--warn:#d29922;--warn-t:#2e2508}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink);font-size:15px}
+    .bg{fill:var(--bg);stroke:var(--line)}
+    .card,.state,.decision{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+    .h1{font-size:22px;font-weight:700}
+    .sub,.muted{fill:var(--ink2)}
+    .h2{font-size:17px;font-weight:600}
+    .eyebrow{font-weight:700;letter-spacing:1px}
+    .acc{fill:var(--accent)}
+    .accent{fill:var(--accent-t);stroke:var(--accent)}
+    .warn{fill:var(--warn-t);stroke:var(--warn)}
+    .warning{fill:var(--warn)}
+    .pending{stroke-dasharray:5 4}
+    .arrow,.control,.interrupt,.rule,.icon{fill:none;stroke:var(--ink2);stroke-linecap:round;stroke-linejoin:round}
+    .arrow,.control,.interrupt,.icon{stroke-width:2}
+    .control,.interrupt{stroke-dasharray:5 4}
+    .interrupt{stroke:var(--warn)}
+    .rule{stroke:var(--line);stroke-width:1.5}
+    .tip{fill:var(--ink2)}
+    .warn-tip{fill:var(--warn)}
+  </style>
+  <defs>
+    <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse" viewBox="0 0 6 6">
+      <path d="M0 0L6 3L0 6Z" class="tip"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="460" rx="16" class="bg"/>
+  <text x="24" y="44" class="h1">Did the booking fail?</text>
+  <text x="24" y="68" class="sub">Compare three records from one Tuesday booking.</text>
+  <rect x="24" y="88" width="432" height="91" rx="12" class="card accent"/>
+  <text x="38" y="114" class="eyebrow acc">BOOKING SYSTEM</text>
+  <text x="38" y="139" class="h2">One appointment saved</text>
+  <text x="38" y="160" class="muted">Tuesday at 10:00 AM</text>
+  <rect x="24" y="191" width="432" height="91" rx="12" class="card"/>
+  <text x="38" y="217" class="eyebrow">GENERATED REPLY</text>
+  <text x="38" y="242" class="h2">Full confirmation generated</text>
+  <text x="38" y="263" class="muted">“You’re booked for Tuesday at ten.”</text>
+  <rect x="24" y="294" width="432" height="91" rx="12" class="card warn"/>
+  <text x="38" y="320" class="eyebrow">CALLER PLAYBACK</text>
+  <text x="38" y="345" class="h2">Two words played</text>
+  <text x="38" y="366" class="muted">“You’re booked…” The call ended.</text>
+  <text x="24" y="412" class="muted">
+    <tspan x="24" dy="0">Keep the booking and flag the missing read-back.</tspan>
+    <tspan x="24" dy="20">Retrying could create a duplicate.</tspan>
+  </text>
 </svg>

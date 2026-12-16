@@ -34,7 +34,7 @@ A caller says “Tuesday at ten.” The agent has to hear the time, match it to
 the slot it offered, save the booking and say the time back. Each step can
 succeed while the next one fails.
 
-![The agent listens for the end of “Tuesday at ten,” checks that the calendar saved the appointment, then streams the spoken confirmation. If the caller interrupts, playback stops and the agent listens again.](assets/diagrams/voice-agent-anatomy.svg)
+![The caller says “Tuesday at ten.” The agent waits for turn end, verifies the calendar saved the appointment and streams the spoken reply while listening for a correction.](assets/diagrams/voice-agent-anatomy.svg)
 
 This example uses speech-to-text, a language model with tools and text-to-speech.
 [Compare three speech architectures](docs/walkthrough.md#three-speech-paths-worth-comparing)
@@ -42,7 +42,7 @@ or [see what happened to the confirmation](#common-problems).
 
 ## Where should you start?
 
-![Choose a managed platform for a visual builder. Otherwise, choose an open-source framework if you need control of each stage. For custom code without that requirement, start with a phone provider for calls or a speech-to-speech API for a browser or app.](assets/diagrams/where-to-start.svg)
+![Choose a managed platform for visual setup, a framework for component control, or a provider and server for phone calls. For browser audio use Speech-to-speech, or choose a Delegated design to reuse a backend workflow.](assets/diagrams/where-to-start.svg)
 
 Compare [managed platforms](docs/landscape.md#a-managed-voice-agent-platforms),
 [frameworks](docs/landscape.md#c-orchestration-frameworks),
@@ -123,7 +123,7 @@ straight to the handbook chapter you need.
 Back to Tuesday at ten. The agent generated a complete confirmation, but the
 call ended after two words. Should it book the appointment again?
 
-![One calendar record exists and the agent generated a full confirmation, but playback stopped after “You’re booked.” Repeating the booking could create a duplicate.](assets/diagrams/booking-evidence.svg)
+![The calendar saved Tuesday at 10:00 AM. The agent generated a full confirmation, but the caller heard only “You’re booked.” Keep the booking and flag the incomplete read-back.](assets/diagrams/booking-evidence.svg)
 
 [Turn this case into a regression test](docs/handbook.md#when-a-booking-looks-like-a-failed-call)
 that checks the saved appointment and the spoken confirmation separately.
