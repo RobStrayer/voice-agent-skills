@@ -87,7 +87,7 @@ Try this with the turn-taking skill installed.
 
 The [install guide](docs/usage.md) covers provider plugins and updates. You can
 also [copy a complete skill folder](docs/usage.md#copy-a-folder-by-hand) into
-Hermes Agent, Cursor, GitHub Copilot and other hosts.
+Hermes Agent, Grok Build (formerly Cursor), GitHub Copilot and other hosts.
 
 ## Find a skill for the job
 

@@ -26,9 +26,9 @@ answers only part of that design.
 
 | Starting point | Why you might choose it | What to prove |
 | :--- | :--- | :--- |
-| **Speech-to-text → text agent → text-to-speech** | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
-| **Speech-to-speech session** | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
-| **Spoken interface with delegated backend work** | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
+| **Cascade:** speech-to-text → text agent → text-to-speech | You need intermediate text, an existing text workflow, or separate speech components. | Transcript revisions, phrase buffering, and cancellation behave correctly across stages. |
+| **Speech-to-speech:** one session | You want the model to interpret and produce audio within the conversation. | The chosen session provides the controls, languages, tool behavior, and evidence your application needs. |
+| **Hybrid:** spoken interface with delegated backend work | You want to retain an existing workflow behind the voice interaction. | Delegation, progress, returned results, and failure recovery preserve the right state. |
 
 These are conceptual boundaries. The [current OpenAI voice guide](https://developers.openai.com/api/docs/guides/voice-agents)
 describes all three paths. No path guarantees the lowest caller-perceived delay;

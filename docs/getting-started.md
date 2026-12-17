@@ -33,14 +33,16 @@ mumble, change their minds and interrupt.
 
 ![Three ways to build the voice loop: a cascade of speech-to-text, a language model and text-to-speech; a single speech-to-speech model; and a hybrid with a speech model in front of an existing text workflow.](../assets/diagrams/speech-architectures.svg)
 
-There are three common ways in. None is "the best"; they trade speed of setup
+There are three common ways in, plus a fourth if you start from a phone number:
+your own server behind a phone provider (see
+[put it on a phone number](#put-it-on-a-phone-number)). None is "the best"; they trade speed of setup
 against control.
 
 | Path | Pick it when | Time to first conversation | What you give up |
 | --- | --- | --- | --- |
 | **Managed platform** (Vapi, Retell, ElevenAgents, Bland and others) | You want a working phone agent fast, or you don't want to run servers | Minutes to an hour, often without code | A per-minute platform fee, and less control over each stage |
 | **Open-source framework** (LiveKit Agents, Pipecat) | You're a developer who wants to pick every component, self-host, or tune latency and cost | An hour or two with a quickstart | You run and scale the agent yourself (or pay for their cloud) |
-| **Speech-to-speech API** (OpenAI GPT-Live or Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
+| **Speech-to-speech API** (OpenAI Realtime, Gemini Live) | You want the most natural-sounding conversation in a browser or app prototype | An hour or so for a browser demo | Less control over each stage, and you build the phone and tool plumbing |
 
 Not sure? Start with a managed platform to learn what a good call feels like.
 Move to a framework when you hit a wall on cost, control or latency. Both
@@ -57,7 +59,7 @@ this page links to them instead of copying commands.
 **Managed platform**
 
 1. Sign up and create an agent from a template:
-   [Vapi](https://docs.vapi.ai/quickstart) ·
+   [Vapi](https://docs.vapi.ai/assistants/quickstart) ·
    [Retell](https://docs.retellai.com/get-started/quick-start) ·
    [ElevenLabs ElevenAgents](https://elevenlabs.io/docs/eleven-agents/quickstart).
 2. Write a short system prompt (see [write for the ear](#write-for-the-ear)).
@@ -68,10 +70,10 @@ this page links to them instead of copying commands.
 1. Run the quickstart:
    [LiveKit Agents](https://docs.livekit.io/agents/start/voice-ai/) ·
    [Pipecat](https://docs.pipecat.ai/pipecat/get-started/quickstart).
-2. You'll need API keys for a speech-to-text, a language model and a
-   text-to-speech provider (or one speech-to-speech model). The quickstarts
-   suggest defaults.
-3. Talk to it from the browser playground, then read the agent file top to bottom:
+2. Pipecat's quickstart needs API keys for a speech-to-text, a language model
+   and a text-to-speech provider. LiveKit's runs its default models through
+   LiveKit Inference, so a LiveKit Cloud account is enough to start.
+3. Talk to it from the browser, then read the agent file top to bottom:
    it's the whole listen, think, speak loop in one place.
 
 Using a coding agent? Install the vendor skills first so it follows current APIs:
@@ -82,8 +84,9 @@ straight from [LiveKit](https://github.com/livekit/agent-skills) and
 **Speech-to-speech API**
 
 1. Read the provider guide:
-   [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live) ·
    [OpenAI Realtime](https://developers.openai.com/api/docs/guides/realtime) ·
+   [OpenAI GPT-Live](https://developers.openai.com/api/docs/guides/live)
+   (a voice front end that hands reasoning and tools to a backend you choose) ·
    [OpenAI voice agents](https://developers.openai.com/api/docs/guides/voice-agents) ·
    [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api).
 2. Keep your API key on a server. Browsers connect with a short-lived token that

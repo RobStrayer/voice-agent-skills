@@ -93,7 +93,7 @@
         {
           "source": "docs/usage.md",
           "label": "Install the skills",
-          "description": "Install the skills in Claude Code, Codex, Hermes Agent, Cursor or GitHub Copilot: as a plugin, with npx skills add, or by hand."
+          "description": "Install the skills in Claude Code, Codex, Hermes Agent, Grok Build (formerly Cursor) or GitHub Copilot: as a plugin, with npx skills add, or by hand."
         },
         {
           "source": "docs/catalog.md",

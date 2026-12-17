@@ -85,7 +85,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <g class="ico s-net" transform="translate(998 382)"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
 <text class="eyebrow net" x="532" y="384">OPEN SKILL FOLDERS AND CLI</text>
 <text class="h2" x="532" y="408">Install individual skills</text>
-<text class="desc" x="532" y="431">Hermes, Cursor, Copilot, Gemini CLI, Windsurf</text>
+<text class="desc" x="532" y="431">Hermes, Grok Build, Copilot, Gemini CLI, Devin</text>
 <rect class="chip" x="526" y="450" width="510" height="34" rx="8"/>
 <text class="monoink" x="536" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
 <text class="desc" x="532" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>

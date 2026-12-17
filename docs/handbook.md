@@ -58,7 +58,7 @@ turn decisions, recognition, and playback influence one another.
 <details>
 <summary>See how streaming chunks and barge-in cancellation fit together</summary>
 
-![Four stages overlap going forward: speech-to-text sends words while the caller is still talking, the language model streams its reply in short phrases, speech synthesis starts on the first phrase, and small chunks of audio play as they arrive. When the caller interrupts, three things are cancelled together, in order: flush the queued audio, close the speech synthesis stream, cancel the model's reply. Actions already sent to another system keep running, so check their status separately.](../assets/diagrams/streaming-pipeline.svg)
+![Four stages overlap going forward: speech-to-text sends words while the caller is still talking, the language model streams its reply in short phrases, speech synthesis starts on the first phrase, and small chunks of audio play as they arrive. When the caller interrupts, three things are cancelled together, drawn in the order the caller notices them: flush the queued audio, close the speech synthesis stream, cancel the model's reply. Actions already sent to another system keep running, so check their status separately.](../assets/diagrams/streaming-pipeline.svg)
 
 [Open the speech pipeline engineering guide →](../plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md)
 
