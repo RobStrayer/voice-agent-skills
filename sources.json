@@ -3,7 +3,7 @@
   "snapshot_date": "2026-09-29",
   "snapshot_timezone": "America/New_York",
   "link_policy": "Original upstream default-branch URLs are primary; bundled files are dated snapshots.",
-  "checked_at": "2026-12-14T17:38:25.251721+00:00",
+  "checked_at": "2026-12-17T15:05:49.183579+00:00",
   "skill_count": 54,
   "copied_file_count": 121,
   "verification": "Every copied file was compared byte-for-byte with its commit-pinned source. Full upstream skill folder trees retained, including nested licenses and optional metadata/assets.",
@@ -13,8 +13,8 @@
       "url": "https://github.com/elevenlabs/skills",
       "stars": 569,
       "stars_source": "https://api.github.com/repos/elevenlabs/skills",
-      "sha": "19f67eb4da5a6f66466f2f57baf01909d137241f",
-      "retrieved_at": "2026-12-14T17:38:25.251721+00:00",
+      "sha": "0b96c4747da23706eb3dcd1a305f3424417d3c10",
+      "retrieved_at": "2026-12-17T15:05:49.183579+00:00",
       "decision": "vendored",
       "provider": "elevenlabs",
       "license": "MIT",
@@ -36,14 +36,14 @@
         {
           "upstream_path": "agents/SKILL.md",
           "copied_path": "skills/elevenlabs/agents/SKILL.md",
-          "sha256": "a0563d6e7b2128442e0df9feff0107ea02a60401594cb34c42391ec5d0b7d95e",
-          "bytes": 37409
+          "sha256": "3a60bc485abecc034343794ac63cea6593aa68f15362141e1b5637615901949c",
+          "bytes": 37486
         },
         {
           "upstream_path": "agents/references/agent-configuration.md",
           "copied_path": "skills/elevenlabs/agents/references/agent-configuration.md",
-          "sha256": "e2a4b4c30c05057db023e0e7fdce8ef678c3f86e8bd28f81d9ebc3b27538fa2b",
-          "bytes": 36137
+          "sha256": "ef4c41394c8fe42726572d4f5f55134b256647956e1df3e47fb16864f8832815",
+          "bytes": 36515
         },
         {
           "upstream_path": "agents/references/client-tools.md",
@@ -138,8 +138,8 @@
         {
           "upstream_path": "speech-to-text/references/realtime-server-side.md",
           "copied_path": "skills/elevenlabs/speech-to-text/references/realtime-server-side.md",
-          "sha256": "f28620fd63d8b448fac9e0e3baa6537f74e53d729b952059f282d0d5d928b68d",
-          "bytes": 12278
+          "sha256": "3a103db4e87e96a7e72071e1fc5eabd632e956617ceef5c45d6e0bce8f24a605",
+          "bytes": 13143
         },
         {
           "upstream_path": "speech-to-text/references/transcription-options.md",
@@ -186,26 +186,26 @@
         {
           "upstream_path": "voice-changer/SKILL.md",
           "copied_path": "skills/elevenlabs/voice-changer/SKILL.md",
-          "sha256": "8dafae08f904cbde5cc0a7ee637245d9b9c71be4a1246b86a4fbfeb83841a8d1",
-          "bytes": 12448
+          "sha256": "267b71e6fa2ddec6301c2cc0143ef51009542ed9afb4a83657a713a6251e0d3d",
+          "bytes": 15980
         },
         {
           "upstream_path": "voice-changer/references/installation.md",
           "copied_path": "skills/elevenlabs/voice-changer/references/installation.md",
-          "sha256": "8e9af1fbba41c95a3a791004291dd462be951bf3974be73ff032949e0629c881",
-          "bytes": 2307
+          "sha256": "b1d59b22ce2b1519cc63c0e38c28af7fb6e37fcb1a0bbcd2d0436b605fca5337",
+          "bytes": 2304
         },
         {
           "upstream_path": "dubbing/SKILL.md",
           "copied_path": "skills/elevenlabs/dubbing/SKILL.md",
-          "sha256": "7903128517798ea87b6405d6485a0fbf87aea7134f630592bbaa8ef037828802",
-          "bytes": 13395
+          "sha256": "fcf8bbc774a680613a7944db3f32a0779f1f82a51e8bd675da003001b0414215",
+          "bytes": 13636
         },
         {
           "upstream_path": "dubbing/references/api-reference.md",
           "copied_path": "skills/elevenlabs/dubbing/references/api-reference.md",
-          "sha256": "8bf65a492565a2291a6789e82ef7ac78443582ee01cc650eb4c5ef263a9e8f4e",
-          "bytes": 13987
+          "sha256": "250f3b8a06539453a0f146775a8bcca7b1c296620d4a0375f81a95717c688b0d",
+          "bytes": 14355
         },
         {
           "upstream_path": "dubbing/references/installation.md",
@@ -240,7 +240,7 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/elevenlabs/skills/tree/main",
-      "snapshot_url": "https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f"
+      "snapshot_url": "https://github.com/elevenlabs/skills/tree/0b96c4747da23706eb3dcd1a305f3424417d3c10"
     },
     {
       "repo": "livekit/agent-skills",
@@ -447,8 +447,8 @@
       "url": "https://github.com/cartesia-ai/skills",
       "stars": 6,
       "stars_source": "https://api.github.com/repos/cartesia-ai/skills",
-      "sha": "fc04c7946e0f113d4a41b5395ea6ce7405846be4",
-      "retrieved_at": "2026-12-14T17:38:25.251721+00:00",
+      "sha": "ec431a51945b79f49e4d3b8010f110ba3a9ac2a2",
+      "retrieved_at": "2026-12-17T15:05:49.183579+00:00",
       "decision": "vendored",
       "provider": "cartesia",
       "license": "MIT",
@@ -492,8 +492,8 @@
         {
           "upstream_path": "skills/cartesia-agents-intake/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-agents-intake/SKILL.md",
-          "sha256": "eb8032c7f37e7dd9ec6580e88005aeaf1af541b478ff2a4a1b2676044ef4b844",
-          "bytes": 5898
+          "sha256": "15bf8be6d927a2116532dffe16d9c94651b48b76cacdadef75ddfd3193ecd201",
+          "bytes": 5896
         },
         {
           "upstream_path": "skills/cartesia-agents-prompting/SKILL.md",
@@ -504,8 +504,8 @@
         {
           "upstream_path": "skills/cartesia-agents-prompting/references/example-prompt.md",
           "copied_path": "skills/cartesia/cartesia-agents-prompting/references/example-prompt.md",
-          "sha256": "963da9f11b6e547897d5fd245c4064be99f13c3aa5d11bcfbe80cf874976f6fc",
-          "bytes": 5291
+          "sha256": "53cbeb8cbbe01923307df8d16173b08ceac355f9e4564f3ca18fe54b0beb72ae",
+          "bytes": 5464
         },
         {
           "upstream_path": "skills/cartesia-agents-tools/SKILL.md",
@@ -558,8 +558,8 @@
         {
           "upstream_path": "skills/cartesia-agents-migrate-from-elevenlabs/references/feature-map.md",
           "copied_path": "skills/cartesia/cartesia-agents-migrate-from-elevenlabs/references/feature-map.md",
-          "sha256": "a3a182af45ab6d97caf6eff8a5a87480f162821756d02aa242467ae74056e6f6",
-          "bytes": 12189
+          "sha256": "470ebbdd436716248e9088eff3a347130d79bb1ae5392361b3e61f8f62993d89",
+          "bytes": 12365
         },
         {
           "upstream_path": "skills/cartesia-agents-migrate-from-elevenlabs/references/workflows.md",
@@ -582,16 +582,16 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/cartesia-ai/skills/tree/main",
-      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/fc04c7946e0f113d4a41b5395ea6ce7405846be4",
-      "committed_at": "2026-12-14T17:20:31Z"
+      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/ec431a51945b79f49e4d3b8010f110ba3a9ac2a2",
+      "committed_at": "2026-12-16T22:05:49Z"
     },
     {
       "repo": "twilio/ai",
       "url": "https://github.com/twilio/ai",
       "stars": 34,
       "stars_source": "https://api.github.com/repos/twilio/ai",
-      "sha": "3f16737b0ed86830773655a4889748bc4994f17f",
-      "retrieved_at": "2026-12-14T17:38:25.251721+00:00",
+      "sha": "c2331591314b145259374a2df534e495bf8a82d5",
+      "retrieved_at": "2026-12-17T15:05:49.183579+00:00",
       "decision": "vendored",
       "provider": "twilio",
       "license": "MIT",
@@ -635,8 +635,8 @@
         {
           "upstream_path": "skills/twilio/twilio-voice-conversation-relay/SKILL.md",
           "copied_path": "skills/twilio/twilio-voice-conversation-relay/SKILL.md",
-          "sha256": "f0d6cd430779ff49bc2298a20b9565d60ea5c220d4c90d7618a49bda011caef2",
-          "bytes": 7634
+          "sha256": "df4da553d7b06bf986665ba4764a27264e1c81d2d10a70c94f240792f4b33943",
+          "bytes": 13911
         },
         {
           "upstream_path": "skills/twilio/twilio-voice-conversation-relay/agents/openai.yaml",
@@ -761,7 +761,7 @@
       ],
       "default_branch": "main",
       "live_url": "https://github.com/twilio/ai/tree/main",
-      "snapshot_url": "https://github.com/twilio/ai/tree/3f16737b0ed86830773655a4889748bc4994f17f"
+      "snapshot_url": "https://github.com/twilio/ai/tree/c2331591314b145259374a2df534e495bf8a82d5"
     },
     {
       "repo": "openai/skills",

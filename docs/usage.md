@@ -79,7 +79,7 @@ command above again. For the provider skills in Codex, use `npx skills` below.
 ## Any agent: `npx skills`
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) finds every skill in the
-repo and installs it for Claude Code, Codex, Cursor and other agents it supports:
+repo and installs it for Claude Code, Codex, Grok Build (formerly Cursor) and other agents it supports:
 
 ```bash
 npx skills add RobStrayer/voice-agent-skills --list
@@ -96,10 +96,11 @@ directory:
 | Claude Code | `~/.claude/skills/<name>/` | `.claude/skills/<name>/` |
 | OpenAI Codex | `~/.agents/skills/<name>/` (older Codex versions: `~/.codex/skills/`) | `.agents/skills/<name>/` ([Codex skills docs](https://learn.chatgpt.com/docs/build-skills)) |
 | Hermes Agent | `~/.hermes/skills/<name>/` | `.agents/skills/<name>/` |
-| Cursor | `~/.cursor/skills/<name>/` | `.cursor/skills/<name>/` |
+| Grok Build (formerly Cursor) | `~/.cursor/skills/<name>/` | `.cursor/skills/<name>/` |
 | GitHub Copilot | `~/.copilot/skills/<name>/` | `.github/skills/<name>/` |
 | Gemini CLI | `~/.gemini/skills/<name>/` | `.gemini/skills/<name>/` |
-| Windsurf | `~/.codeium/windsurf/skills/<name>/` | `.windsurf/skills/<name>/` |
+| Google Antigravity (replacing Gemini CLI) | `~/.gemini/config/skills/<name>/` or `~/.agents/skills/<name>/` | `.agents/skills/<name>/` ([Antigravity skills docs](https://antigravity.google/docs/skills/)) |
+| Devin Desktop (formerly Windsurf) | `~/.config/devin/skills/<name>/` | `.devin/skills/<name>/` (the older `.windsurf/skills/` is still read; [Devin Desktop docs](https://docs.devin.ai/desktop/devin-local/customizations)) |
 
 ```bash
 git clone https://github.com/RobStrayer/voice-agent-skills.git
@@ -143,9 +144,10 @@ need an equivalent supported workflow. OpenAI script examples assume paths below
 `~/.codex/skills/`; adjust the CLI path to the folder where you actually copied the
 skill. Markdown format compatibility doesn't prove runtime compatibility.
 
-Twelve upstream skills use the Agent Skills specification's `compatibility` field;
+Seventeen upstream skills (ten Cartesia, seven ElevenLabs) use the Agent Skills
+specification's `compatibility` field;
 Twilio's architect skill also uses a provider-specific `tier` field. Codex's
-skill-creator validator rejects these extra fields, although all 46 headers
+skill-creator validator rejects these extra fields, although all 54 headers
 parse as YAML and their required names/descriptions pass the collection checks.
 Upstream content is preserved. If a host requires a narrower schema, adapt a local
 installation copy and retain the original snapshot and attribution here.
@@ -256,8 +258,11 @@ same defaults.
   `gpt-4o-mini-tts-2025-12-15`** (in `SKILL.md` and
   `scripts/text_to_speech.py`), and the other models it documents, `tts-1` and
   `tts-1-hd`, are on the same list. Its script calls the Audio speech endpoint
-  (`client.audio.speech`), so check the replacement against that call before
-  changing only the model name.
+  (`client.audio.speech`). OpenAI's
+  [text to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
+  says `gpt-realtime-2.1-mini` isn't a supported model for that endpoint, so
+  changing only the model name will not work. The script has to move to the
+  Realtime API.
 - **Transcription (notice dated 2026-08-26).** `whisper-1`,
   `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and
   `gpt-4o-transcribe-diarize` are removed on February 26, 2027, with

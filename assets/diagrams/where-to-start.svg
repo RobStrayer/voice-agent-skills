@@ -80,5 +80,5 @@ text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica
 </g>
 <text class="choice" x="104" y="562">Speech-to-speech API</text>
 <text class="caption" x="104" y="587">Stream audio from a browser or app.</text>
-<text class="caption" x="534" y="574">OpenAI GPT-Live or Gemini Live</text>
+<text class="caption" x="534" y="574">OpenAI Realtime or Gemini Live</text>
 </svg>

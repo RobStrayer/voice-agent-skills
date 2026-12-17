@@ -120,7 +120,7 @@ counters, and a synthetic credential pattern. A separate review checks first-par
 heading anchors and publication text.
 
 All bundled frontmatter is checked as YAML. The narrower Codex skill-creator
-validator rejects thirteen preserved upstream metadata extensions: twelve
+validator rejects eighteen preserved upstream metadata extensions: seventeen
 `compatibility` fields and one Twilio `tier` field. Required names/descriptions
 remain valid; [usage notes](usage.md) explain host portability.
 
@@ -135,7 +135,7 @@ The reading structure was revised on 2026-09-30 UTC. At that time the README was
 a substantial illustrated introduction, with diagrams explaining the cascade,
 call routing, timing, turns, acoustic processing, and action recovery. Those
 diagrams now live in the [walkthrough](walkthrough.md), and the README is a
-short front door: a banner, a "Start here" list and five overview figures. The
+short front door: a banner, a "Start here" list and three overview figures. The
 [handbook](handbook.md) groups fifteen work areas into four longer reading
 paths; implementation guides stay with each foundation skill. Catalog entries
 and their qualifications remain intact. Timing values and conversation traces in

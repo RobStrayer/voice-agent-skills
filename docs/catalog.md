@@ -6,7 +6,7 @@
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
-Reviewed: **2026-12-14 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
+Reviewed: **2026-12-17 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
 
 ## Choose your starting point
 
@@ -96,7 +96,7 @@ Official speech and agent workflows. Requires the relevant SDK/API, CLI, or MCP.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/19f67eb4da5a6f66466f2f57baf01909d137241f). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
+Current source: [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/main). [Recorded snapshot](https://github.com/elevenlabs/skills/tree/0b96c4747da23706eb3dcd1a305f3424417d3c10). License: MIT. Source repository stars: 569 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -118,7 +118,7 @@ Selected official voice skills. Requires appropriate Twilio API/MCP access; opti
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [twilio/ai](https://github.com/twilio/ai/tree/main). [Recorded snapshot](https://github.com/twilio/ai/tree/3f16737b0ed86830773655a4889748bc4994f17f). License: MIT. Source repository stars: 34 (dated snapshot; applies to the source collection).
+Current source: [twilio/ai](https://github.com/twilio/ai/tree/main). [Recorded snapshot](https://github.com/twilio/ai/tree/c2331591314b145259374a2df534e495bf8a82d5). License: MIT. Source repository stars: 34 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -167,7 +167,7 @@ Test on a separate development agent. Tools and knowledge documents can be share
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/fc04c7946e0f113d4a41b5395ea6ce7405846be4). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/ec431a51945b79f49e4d3b8010f110ba3a9ac2a2). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>
 

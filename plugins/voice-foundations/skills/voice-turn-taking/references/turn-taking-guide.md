@@ -201,7 +201,7 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Input and version requirements |
 | --- | --- |
-| LiveKit audio turn detector | Python Agents 1.6.1+ or Node 1.4.7+, VAD, and minimum VAD silence duration of at least 250 ms; no transcript required |
+| LiveKit multimodal turn detector (`TurnDetector`; called the audio turn detector before November 2026) | Built into Python Agents 1.8.12+ or Node 1.10.0+, on top of VAD; no user transcript required. It also reads the agent's last message. With it, endpointing delays you do not set default to `min_delay` 0.3 s and `max_delay` 2.5 s instead of 0.5 s and 3.0 s, so retest endpoint timing after an upgrade (checked December 17, 2026) |
 | LiveKit text turn detector | Transcript-driven, open weights; deprecated and slated for removal in Agents 2.0, a staging-only beta since 2.0.0b1 (published October 12, 2026) |
 | Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence |
 | Silero VAD | 8/16 kHz probabilities; current direct ONNX wrapper uses 256/512-sample chunks respectively |
@@ -209,13 +209,13 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Deployment and policy work |
 | --- | --- |
-| LiveKit audio | Full v1 on LiveKit Inference; v1-mini local. Observe fallback and language thresholds. |
-| LiveKit text | Preserve legacy STT timing/language coverage; audio and text configurations are different integrations. |
+| LiveKit multimodal | Full v1 on LiveKit Inference; v1-mini local. Observe fallback and language thresholds. |
+| LiveKit text | Preserve legacy STT timing/language coverage; multimodal and text configurations are different integrations. |
 | Smart Turn | Re-evaluate after resumed speech; check the installed analyzer's model artifact. Pipeline commitment may also wait for STT. |
 | Silero | Buffer/resample correctly, isolate state per stream, and supply completion/interruption policy. |
 | Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. |
 
-Sources: [LiveKit audio and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
+Sources: [LiveKit multimodal and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
 
 LiveKit adaptive interruption is a separate model that decides whether speech over the agent is a real interruption or a backchannel. It is on by default for agents deployed to LiveKit Cloud, or running in dev mode with LiveKit Cloud credentials, when the session has VAD and either an STT or a realtime model with its server-side turn detection off. A self-hosted agent outside dev mode sets the interruption `mode` to `"adaptive"`. The current guide says it works with any STT, with or without aligned transcripts; Python 1.7.1 (published August 27, 2026) made it work without word timestamps. With a realtime model, a confirmed backchannel drops the whole buffered user turn, while the STT pipeline drops only the backchannel words. If LiveKit Inference fails or the usage limit is reached, the session falls back to VAD-only interruption. Since Python 1.8.9 (published October 24, 2026), an inference error moves to that fallback without retrying the connection by default. EOT accuracy does not establish interruption accuracy. [Adaptive interruption](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/), [1.7.1 release](https://github.com/livekit/agents/releases/tag/livekit-agents@1.7.1), [1.8.9 release](https://github.com/livekit/agents/releases/tag/livekit-agents@1.8.9), [interruption source](https://github.com/livekit/agents/blob/livekit-agents@1.8.9/livekit-agents/livekit/agents/inference/interruption.py).
 

@@ -186,7 +186,7 @@ Retrieved 2026-09-30 by fetching each page. "Shown" is a date printed on the pag
 | [Google speech-to-text adaptation](https://cloud.google.com/speech-to-text/v2/docs/adaptation-model), [class tokens](https://cloud.google.com/speech-to-text/docs/class-tokens) | Boost side effects, address class tokens | Updated 2026-09-24 |
 | [Google Address Validation](https://developers.google.com/maps/documentation/address-validation/understand-response), [overview](https://developers.google.com/maps/documentation/address-validation/overview) | Verdict fields, coverage list | Updated 2026-09-24 |
 | [Google Conversation Design: Confirmations](https://developers.google.com/assistant/conversation-design/confirmations) | No confirmation of plain yes or no answers. The page belongs to Conversational Actions, which Google deprecated in 2023, so it is used for the pattern only | Updated 2024-09-18 |
-| [IANA Time Zone Database](https://www.iana.org/time-zones) | Database updates; release 2026e | Released 2026-09-29 |
+| [IANA Time Zone Database](https://www.iana.org/time-zones) | Database updates; release 2026f | Released 2026-10-27 |
 | [Python zoneinfo](https://docs.python.org/3/library/zoneinfo.html) | IANA support, `tzdata` fallback | none shown |
 | [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) | Currency codes, minor units | none shown |
 | [ABC News, 14 August 2026](https://www.abc.net.au/news/2026-08-14/ai-medical-scribe-error-leaves-patient-devastated/107031672) | Polarity and side errors in clinical scribes | Dated 2026-08-14 |

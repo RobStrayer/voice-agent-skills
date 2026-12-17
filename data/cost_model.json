@@ -243,19 +243,19 @@
     {
       "name": "Retell AI",
       "entry": "retell-ai",
-      "figure": "$0.07-$0.31/min vendor-stated range; telephony $0.015/min extra on Retell numbers",
+      "figure": "$0.07-$0.44/min vendor-stated range; telephony $0.015/min extra on Retell numbers",
       "low": 0.07,
-      "high": 0.31,
+      "high": 0.44,
       "includes": "voice infra + TTS + LLM; telephony extra",
       "url": "https://www.retellai.com/pricing"
     },
     {
       "name": "Bolna",
       "entry": "bolna",
-      "figure": "from 6.00 cents/min (standard volume-based rate); pilot packs about 4.2-4.6 cents/min",
-      "low": 0.06,
+      "figure": "pay-as-you-go from 4 cents/min (Value rate; Standard rate 6 cents/min); Pilots plan from 4.2 cents/min",
+      "low": 0.04,
       "high": 0.06,
-      "includes": "platform rate; the recorded entry does not itemise what it includes (BYOK supported, credits billed on tokens)",
+      "includes": "STT, LLM, TTS, telephony and platform fee on Bolna's bundled models (BYOK supported)",
       "url": "https://www.bolna.ai/pricing"
     },
     {
@@ -287,8 +287,8 @@
     }
   ],
   "managed_range": [
-    0.05,
-    0.31
+    0.04,
+    0.44
   ],
   "s2s": [
     {

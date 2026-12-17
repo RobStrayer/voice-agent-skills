@@ -289,17 +289,17 @@
     "license": "proprietary",
     "open_source_notes": "Hosted service; no public core source found. GitHub org retellai publishes Apache-2.0 TypeScript and Python SDKs, an MIT n8n node and custom-LLM demo repos; retell-client-js-sdk shows no license in the GitHub API (null).",
     "pricing_model": "Pay-as-you-go per-minute components (voice infrastructure + TTS + LLM + telephony) paid from prepaid credits; Enterprise custom.",
-    "headline_price": "$0.07-$0.31/min for AI voice agents (pay-as-you-go, $10 free credits); components: Retell Voice Infra $0.055/min + TTS from $0.015/min + LLM per model; telephony $0.015/min on Retell-provided Twilio/Telnyx numbers; Enterprise custom.",
+    "headline_price": "$0.07-$0.44/min for AI voice agents (pay-as-you-go; range re-read 2026-12-17, component prices as seen 2026-09-30); components: Retell Voice Infra $0.055/min + TTS from $0.015/min + LLM per model; telephony $0.015/min on Retell-provided Twilio/Telnyx numbers; Enterprise custom.",
     "pricing_gated": false,
     "pricing_details": [
       {
         "item": "AI voice agents, all-in range",
-        "price": "$0.07-$0.31 / min",
+        "price": "$0.07-$0.44 / min",
         "price_usd": null,
         "unit": "per minute",
-        "conditions": "Pay as you go; $10 in free credits; range depends on LLM and voice choice; billed to the nearest second including silence and hold",
+        "conditions": "Pay as you go; range depends on LLM and voice choice ($0.07-$0.31 on 2026-09-30)",
         "url": "https://www.retellai.com/pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-17"
       },
       {
         "item": "Retell Voice Infra",
@@ -965,7 +965,7 @@
     "license": "proprietary",
     "open_source_notes": "Hosted platform and models are closed. GitHub org elevenlabs publishes MIT-licensed SDKs (JavaScript, Python, Swift, Kotlin, Flutter, Unity), a CLI, an ElevenAgents TypeScript SDK (packages), the ElevenLabs UI components and a skills repo. The earlier official elevenlabs-mcp repo is MIT but archived (last push 2026-08-20).",
     "pricing_model": "Monthly subscription tiers with included call minutes and concurrency; additional minutes at a flat per-minute rate; text per message; LLM usage passed through; telephony billed by your own provider.",
-    "headline_price": "Plans from $0 (Free, 15 min) to $990/month (Business, 12,375 min); additional call minutes $0.080/min; text message $0.003; burst $0.160/min; LLM billed separately; telephony billed by your provider; Enterprise custom.",
+    "headline_price": "Plans from $0 (Free, 15 min) to $990/month (Business, 12,375 min); additional call minutes $0.080/min; text message $0.010 (re-read 2026-12-17; $0.003 before); burst $0.160/min; LLM billed separately; telephony billed by your provider; Enterprise custom.",
     "pricing_gated": false,
     "pricing_details": [
       {
@@ -1042,12 +1042,12 @@
       },
       {
         "item": "Text message",
-        "price": "$0.003 per message",
-        "price_usd": 0.003,
+        "price": "$0.010 per message",
+        "price_usd": 0.01,
         "unit": "per message",
-        "conditions": "Same on every listed tier; text-only calls are charged per message",
+        "conditions": "Page says text messages are $0.010 each beyond the plan quota ($0.003 on 2026-09-30)",
         "url": "https://elevenlabs.io/pricing/agents",
-        "seen": "2026-09-30"
+        "seen": "2026-12-17"
       },
       {
         "item": "Burst pricing",
@@ -3322,13 +3322,22 @@
     "pricing_gated": false,
     "pricing_details": [
       {
-        "item": "Standard volume-based rate",
-        "price": "6.00 cents (Rs 5.52) per minute",
+        "item": "Pay-as-you-go Value rate",
+        "price": "4 cents (Rs 3.68) per minute",
+        "price_usd": 0.04,
+        "unit": "per minute",
+        "conditions": "All three models (transcriber, LLM, voice) are Value models; page says speech-to-text, the LLM, text-to-speech, telephony and the platform fee are included when the agent uses Bolna's bundled models",
+        "url": "https://www.bolna.ai/pricing",
+        "seen": "2026-12-17"
+      },
+      {
+        "item": "Pay-as-you-go Standard rate",
+        "price": "6 cents (Rs 5.52) per minute",
         "price_usd": 0.06,
         "unit": "per minute",
-        "conditions": "Page shows 'Standard rate - increase volume for better pricing' with prepaid tiers from $15 (250 minutes) to $3K; display is optimized for location (cents and rupees shown)",
+        "conditions": "A mix of Value and Standard models, or all Standard models; models outside both are billed on usage",
         "url": "https://www.bolna.ai/pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-17"
       },
       {
         "item": "Pilot plan (tier 1)",
@@ -3388,7 +3397,7 @@
     "open_source": "partial",
     "license": "MIT",
     "pricing_model": "Hosted: prepaid per-minute plans and pay-as-you-go credits billed on tokens, with BYOK for LLM, TTS and ASR; enterprise custom. Self-hosting the MIT repo has no Bolna fee.",
-    "headline_price": "Standard volume-based rate from 6.00 cents/min; Pilot plans $300 for 6,500 min (about 4.6 cents/min) or $500 for 12,000 min (about 4.2 cents/min); pay-as-you-go credits $10-$5000 billed on tokens; $5 free credits; BYOK supported.",
+    "headline_price": "Pay-as-you-go from 4 cents/min (Value rate) or 6 cents/min (Standard rate), including STT, LLM, TTS, telephony and platform fee on bundled models; Pilots plan from 4.2 cents/min; credits $10-$5000; $5 free credits; BYOK supported (re-read 2026-12-17).",
     "pricing_source_url": "https://www.bolna.ai/pricing",
     "pricing_seen": "2026-09-30",
     "strengths": [
@@ -5148,7 +5157,7 @@
         "url": "https://ai.google.dev/gemini-api/docs/live-api.md.txt"
       },
       {
-        "text": "Older Live models: on the Gemini API, gemini-2.5-flash-native-audio-preview-12-2025 shuts down no earlier than 2027-03-31 and gemini-3.1-flash-live-preview shows 'No shutdown date announced' (the 2026-11-17 date recorded on 2026-09-30 no longer appears); Google calls listed dates the earliest possible. On Agent Platform, gemini-live-2.5-flash-native-audio retires on 2026-12-13 (replacement gemini-3.8-live).",
+        "text": "Older Live models: on the Gemini API, gemini-2.5-flash-native-audio-preview-12-2025 shuts down no earlier than 2027-03-31 and gemini-3.1-flash-live-preview shows 'No shutdown date announced' (the 2026-11-17 date recorded on 2026-09-30 no longer appears); Google calls listed dates the earliest possible. On Agent Platform, gemini-live-2.5-flash-native-audio retires on 2027-03-31 (replacement gemini-3.8-live; re-read 2026-12-17, the page said 2026-12-13 on 2026-12-07).",
         "url": "https://ai.google.dev/gemini-api/docs/deprecations"
       }
     ],
@@ -7723,7 +7732,7 @@
     "open_source": "no",
     "license": "proprietary",
     "pricing_model": "No per-minute price: usage is billed at the plan's TTS (per character), STT (per hour) and LLM (at cost) rates; monthly plans include credits.",
-    "headline_price": "Realtime API billed on underlying usage; On-Demand rates: TTS-2 $25/1M chars, TTS-2 Flash $15/1M chars, STT 1 $0.15/hr, LLMs at cost.",
+    "headline_price": "Realtime API billed on underlying usage; On-Demand rates: TTS-2 $20/1M chars, TTS-2 Flash $15/1M chars, STT 1 $0.10/hr, LLMs at cost (re-read 2026-12-17; $25 and $0.15 before).",
     "pricing_source_url": "https://inworld.ai/pricing",
     "docs_url": "https://docs.inworld.ai/realtime/overview",
     "agent_skills_status": "none-found",
@@ -12290,7 +12299,7 @@
     "name": "Soniox speech-to-text (stt-rt-v6 real-time)",
     "vendor": "Soniox",
     "status": "active",
-    "status_notes": "Docs models page (re-read 2026-12-07): stt-rt-v6 and stt-async-v6 released 2026-11-03 and Active, replacing stt-rt-v5 and stt-async-v5. The v5 models are Deprecated and will be removed on 2026-12-15; after that date requests naming them route to v6. stt-rt-v5 was released 2026-06-16.",
+    "status_notes": "Docs models page (re-read 2026-12-07): stt-rt-v6 and stt-async-v6 released 2026-11-03 and Active, replacing stt-rt-v5 and stt-async-v5. The v5 models are Deprecated and will be removed on 2027-02-01 (re-read 2026-12-17; the page said 2026-12-15 on 2026-12-07); after that date requests naming them route to v6. stt-rt-v5 was released 2026-06-16.",
     "status_sources": [
       "https://soniox.com/docs/stt/models.mdx"
     ],
@@ -12385,7 +12394,7 @@
         "url": "https://soniox.com/pricing"
       },
       {
-        "text": "The docs list a single active real-time STT model (stt-rt-v6) and a single async model (stt-async-v6); stt-rt-v5 and stt-async-v5 are deprecated and removed on 2026-12-15.",
+        "text": "The docs list a single active real-time STT model (stt-rt-v6) and a single async model (stt-async-v6); stt-rt-v5 and stt-async-v5 are deprecated and removed on 2027-02-01.",
         "url": "https://soniox.com/docs/stt/models"
       }
     ],
@@ -16914,7 +16923,7 @@
     "license": "proprietary",
     "open_source_notes": "Hosted service; no published model weights found on the pages opened. Python and Node.js SDK packages are documented.",
     "pricing_model": "Monthly plans with credits and per-1M-character TTS rates that fall by tier; free On-Demand start; overage charged at the plan rate.",
-    "headline_price": "On-Demand: TTS-2 $25 per 1M characters, TTS-2 Flash $15 per 1M characters. Creator $25/mo ($20 / $10), Builder $100/mo ($17.50 / $9), Developer $300/mo ($15 / $8), Growth $1,500/mo ($12.50 / $7); Enterprise TTS-2 'as low as $5/1M'.",
+    "headline_price": "On-Demand: TTS-2 $20 per 1M characters, TTS-2 Flash $15 per 1M characters (re-read 2026-12-17; TTS-2 was $25). Plan rates as seen earlier and since changed, for example Creator is now $16 / $10: Creator $25/mo ($20 / $10), Builder $100/mo ($17.50 / $9), Developer $300/mo ($15 / $8), Growth $1,500/mo ($12.50 / $7); Enterprise TTS-2 'as low as $5/1M'.",
     "pricing_gated": false,
     "pricing_details": [
       {
@@ -17100,7 +17109,7 @@
       "https://www.assemblyai.com/llms/models.md"
     ],
     "activity_evidence": "Launched 2026-10-27 per the model reference; model and pricing references read 2026-10-30.",
-    "what_it_is": "AssemblyAI text-to-speech with a streaming WebSocket mode for voice agent loops and an HTTP mode that returns a full file, in six languages (English, Spanish, French, German, Italian, Portuguese).",
+    "what_it_is": "AssemblyAI text-to-speech with a streaming WebSocket mode for voice agent loops and an HTTP mode that returns a full file. AssemblyAI-TTS-1.1 (launched 2026-12-09) is the default, in 25 languages; AssemblyAI-TTS-1 (2026-10-27) remains for six languages (English, Spanish, French, German, Italian, Portuguese) at the same price (re-read 2026-12-17).",
     "best_for": "Teams already on AssemblyAI streaming STT that want STT, LLM Gateway and TTS on one API key.",
     "open_source": "no",
     "license": "proprietary",
@@ -18545,15 +18554,18 @@
     "subcategory": "hosted-tts-api-and-open-source-model",
     "name": "Resemble AI (hosted TTS API, Resemble Ultra; open-source Chatterbox)",
     "vendor": "Resemble AI",
-    "status": "active",
-    "status_notes": "Resemble's Model Versions doc (opened 2026-09-30) says Resemble Ultra is the current TTS model and lists the hosted Chatterbox, Chatterbox-Turbo, Chatterbox Multilingual and Resemble Enhanced TTS v1 to v3 versions as end of life. The marketing pricing page and product menu now center on deepfake detection, watermarking and identity products (page title 'Deepfake Detection & AI Security Pricing'), while the docs still list TTS, speech-to-speech, STT and voice cloning APIs.",
+    "status": "unverified",
+    "status_notes": "Resemble's Model Versions doc (opened 2026-09-30) says Resemble Ultra is the current TTS model and lists the hosted Chatterbox, Chatterbox-Turbo, Chatterbox Multilingual and Resemble Enhanced TTS v1 to v3 versions as end of life. The marketing pricing page and product menu now center on deepfake detection, watermarking and identity products (page title 'Deepfake Detection & AI Security Pricing'), while the docs still list TTS, speech-to-speech, STT and voice cloning APIs. Re-read 2026-12-17: the README of resemble-ai/chatterbox now carries a notice that, as of August 2026, 'Resemble AI does not sell text-to-speech, voice cloning, or any other voice AI product'; resemble.ai and its pricing page describe deepfake detection only, and docs.resemble.ai/llms.txt no longer lists any text-to-speech page. Against that, the Model Versions doc still calls Resemble Ultra the current text-to-speech model, the text-to-speech docs page still loads, and the billing plans API still lists Text-To-Speech as a product on active Flex, Team and Business plans at the rates recorded here. The two sets of pages disagree, so whether new customers can still buy hosted speech was not confirmed either way.",
     "status_sources": [
       "https://docs.resemble.ai/getting-started/model-versions.md",
-      "https://www.resemble.ai/pricing/"
+      "https://www.resemble.ai/pricing/",
+      "https://raw.githubusercontent.com/resemble-ai/chatterbox/master/README.md",
+      "https://docs.resemble.ai/llms.txt",
+      "https://app.resemble.ai/billing/api/v1/plans"
     ],
     "activity_evidence": "GitHub resemble-ai org repos pushed 2026-09-24 (resemble-mcp), 2026-09-23 (detect-skill) and 2026-09-16 (agents); docs pages opened 2026-09-30 describe Resemble Ultra as current; the Chatterbox repo was last pushed 2026-07-21.",
     "what_it_is": "Hosted voice API (text to speech with synchronous, HTTP-streaming and WebSocket-streaming modes, speech-to-speech, speech-to-text, voice cloning) plus deepfake-detection products; the open-source Chatterbox TTS model is published separately on GitHub and Hugging Face.",
-    "best_for": "Developers who want a hosted TTS API billed per second of generated audio, or who want to self-host the MIT-licensed Chatterbox model.",
+    "best_for": "Check with Resemble first: its own pages disagree on whether hosted text-to-speech is still sold (see status_notes). Earlier fit: developers who want a hosted TTS API billed per second of generated audio.",
     "open_source": "partial",
     "license": "MIT (Chatterbox code and model weights per GitHub and Hugging Face); hosted Resemble Ultra API is proprietary",
     "open_source_notes": "resemble-ai/chatterbox is MIT per the GitHub API and ResembleAI/chatterbox is MIT per the Hugging Face model metadata (ResembleAI/chatterbox-turbo also MIT). The hosted Resemble Ultra model is not published, and the hosted Chatterbox API versions are end of life.",
@@ -19749,12 +19761,14 @@
     "also_listed_in": [],
     "name": "Chatterbox (Resemble AI)",
     "vendor": "Resemble AI",
-    "status": "active",
-    "status_notes": "",
-    "status_sources": [],
+    "status": "deprecated",
+    "status_notes": "README notice read 2026-12-17: 'As of August 2026, Chatterbox is retired research and is no longer maintained.' It adds that the repository is not a Resemble AI product and that the code stays public as an archive under the MIT license, with no support, updates or paid tier. The notice was not in the README copy recorded on 2026-09-30, so it was added after that date; the date it was added was not established.",
+    "status_sources": [
+      "https://raw.githubusercontent.com/resemble-ai/chatterbox/master/README.md"
+    ],
     "activity_evidence": "GitHub API: repo last pushed 2026-07-21 (https://api.github.com/repos/resemble-ai/chatterbox)",
     "what_it_is": "Open-source TTS model family from Resemble AI: Turbo (350M, English), Nano (110M, English, CPU-oriented) and Multilingual V3 (500M, 23+ languages), with voice cloning and built-in watermarking.",
-    "best_for": "Self-hosted voice agents that need MIT-licensed TTS; the README positions Turbo for low-latency English agents.",
+    "best_for": "Self-hosting teams that accept an unmaintained model: the MIT code and weights remain available, but upstream gives no support or updates. The README positions Turbo for low-latency English agents.",
     "open_source": "yes",
     "license": "MIT",
     "open_source_notes": "Repo LICENSE is MIT; Hugging Face card ResembleAI/chatterbox is tagged mit (HF API). The hosted Resemble AI API is a separate commercial product (see E2).",
@@ -21056,7 +21070,7 @@
     "license": "proprietary",
     "open_source_notes": "Hosted commercial service; terms not opened.",
     "pricing_model": "per-minute origination and termination rates plus monthly number fees; no contracts, no channel limits (as shown); committed-use discounts for higher volume",
-    "headline_price": "US termination from $0.0011/min (toll-free destinations); US 48 states termination $0.0100/min; origination local $0.0034/min, toll-free $0.0130/min; local number $1.15/mo; call concurrency included (page: pricing current as of August 2026)",
+    "headline_price": "US termination from $0.0011/min (toll-free destinations); US 48 states termination $0.0100/min; origination local $0.0045/min, toll-free $0.0180/min (origination re-read 2026-12-17; $0.0034 and $0.0130 on 2026-09-30); local number $1.15/mo; call concurrency included",
     "pricing_gated": false,
     "pricing_details": [
       {
@@ -31082,7 +31096,7 @@
     ],
     "limits": [
       {
-        "text": "gpt-5-mini and gpt-5-nano snapshots shut down Dec 11, 2026; gpt-4.1-nano shuts down Oct 23, 2026 (OpenAI deprecations page).",
+        "text": "gpt-5-mini and gpt-5-nano shut down on Dec 11, 2026 and gpt-4.1-nano on Oct 23, 2026; all three are under Past deprecations on OpenAI's deprecations page (re-read 2026-12-17). gpt-4.1-mini and gpt-4o-mini shut down Jan 14, 2027 and gpt-5.4-nano Apr 1, 2027.",
         "url": "https://developers.openai.com/api/docs/deprecations.md"
       },
       {
@@ -31391,13 +31405,13 @@
     "pricing_seen": "2026-09-30",
     "id": "anthropic-claude-sonnet-5-5",
     "subcategory": "closed-weight LLM API (mid tier, reference)",
-    "name": "Claude Sonnet 5.5 (claude-sonnet-5-5), with Opus 5.5 and Fable 5.1 prices for reference",
+    "name": "Claude Sonnet 5.5 (claude-sonnet-5-5), with Opus 5.5 and Fable 5.2 prices for reference",
     "vendor": "Anthropic",
     "activity_evidence": "Model deprecations page (opened 2026-09-30) contains a notice dated 2026-09-30 and lists claude-sonnet-5-5 as Active.",
     "what_it_is": "Anthropic's Claude Sonnet 5.5: adaptive thinking, 1M-token context window and 128K max output; priced between Haiku 4.5 and Opus 5.5 on Anthropic's pricing table.",
     "best_for": "Voice agents that need stronger reasoning or tool use than a small tier and can absorb a higher per-minute LLM cost.",
     "pricing_model": "per-token (input, output) per million tokens (MTok); prompt-cache multipliers; Batch API 50% discount",
-    "headline_price": "Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10 / MTok; Opus 5.5 $4 / $20; Fable 5.1 $10 / $50",
+    "headline_price": "Sonnet 5.5 $2 / MTok input, $10 / MTok output; cache hits $0.10 / MTok; Opus 5.5 $4 / $20; Fable 5.2 $8 / $40",
     "pricing_details": [
       {
         "item": "Claude Sonnet 5.5 base tokens",
@@ -31436,13 +31450,13 @@
         "seen": "2026-09-30"
       },
       {
-        "item": "Claude Fable 5.1 base tokens (reference)",
-        "price": "$10 input / $50 output; cache hit $0.25",
+        "item": "Claude Fable 5.2 base tokens (reference)",
+        "price": "$8 input / $40 output",
         "price_usd": null,
         "unit": "per MTok",
-        "conditions": "Claude API, standard; 'Slower' latency rating",
-        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "seen": "2026-09-30"
+        "conditions": "Claude API, standard; 'Moderate' latency rating; read from the models overview (Fable 5.1 was $10 / $50 on 2026-09-30)",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "seen": "2026-12-17"
       },
       {
         "item": "Retell platform rate card, 'Claude 5 Sonnet' (Retell's name)",
@@ -32511,7 +32525,7 @@
     "name": "Cerebras Inference, Shared Inference (gpt-oss-120b, qwen-3.8-27b)",
     "vendor": "Cerebras",
     "activity_evidence": "Cerebras change log has entries dated 2026-09-22 and 2026-09-03 (qwen-3.8-27b added to public endpoints; gemma-4-31b removed).",
-    "what_it_is": "Cerebras's hosted inference API on its own hardware; Shared Inference currently serves two models, OpenAI GPT OSS 120B and Qwen 3.8 27B.",
+    "what_it_is": "Cerebras's hosted inference API on its own hardware; Shared Inference currently serves two models, OpenAI GPT OSS 120B and Qwen 3.8 27B, plus Inkling 2 Small for evaluation until 2027-01-13 (re-read 2026-12-17).",
     "best_for": "Voice agents that want a very high vendor-stated token rate from gpt-oss-120b and can live with a two-model catalog.",
     "pricing_model": "per-token (input, output) per 1M tokens, Developer tier pay as you go with free $5 credit; Enterprise 'Contact us for a quote'",
     "headline_price": "gpt-oss-120b $0.35 input / $0.75 output per 1M tokens (~3000 tokens/s, vendor states); qwen-3.8-27b $0.99 / $1.49 (~1,850 tokens/s)",
@@ -33813,7 +33827,7 @@
     "license": "proprietary",
     "open_source_notes": "Hosted REST and WebSocket APIs with Python and TypeScript SDKs.",
     "pricing_model": "Credit subscriptions",
-    "headline_price": "Free tier (5K credits one-time); paid plans from $5/month (Essentials) to $900/month",
+    "headline_price": "Free tier (20K credits one-time; 5K on 2026-09-30); paid plans from $5/month (Essentials) to $900/month",
     "pricing_gated": false,
     "pricing_details": [],
     "pricing_source_url": "https://www.camb.ai/pricing",

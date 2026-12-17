@@ -6,7 +6,7 @@
   <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
   <br>
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.5.1" src="assets/badges/version.svg?v=1.5.1"></a>
+  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.5.2" src="assets/badges/version.svg?v=1.5.2"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
@@ -87,7 +87,7 @@ Try this with the turn-taking skill installed.
 
 The [install guide](docs/usage.md) covers provider plugins and updates. You can
 also [copy a complete skill folder](docs/usage.md#copy-a-folder-by-hand) into
-Hermes Agent, Cursor, GitHub Copilot and other hosts.
+Hermes Agent, Grok Build (formerly Cursor), GitHub Copilot and other hosts.
 
 ## Find a skill for the job
 

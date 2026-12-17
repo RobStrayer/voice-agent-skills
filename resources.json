@@ -1395,9 +1395,9 @@
     "license": "MIT",
     "license_source": "https://raw.githubusercontent.com/resemble-ai/chatterbox/5de7a54aa4e5e2baadb0182dde554908b48b85c2/LICENSE",
     "resource_type": "tts",
-    "curated_description": "Local speech synthesis and voice-cloning models with multilingual variants.",
+    "curated_description": "Local speech synthesis and voice-cloning models with multilingual variants. Upstream retired it in August 2026 and no longer maintains it.",
     "recommendation": "add",
-    "license_notes": "The checked ResembleAI/chatterbox model card declares MIT. Hardware, chosen checkpoint, language, pacing and synthesis API determine practical agent suitability; provider preference benchmarks do not establish transport latency.",
+    "license_notes": "The checked ResembleAI/chatterbox model card declares MIT. Hardware, chosen checkpoint, language, pacing and synthesis API determine practical agent suitability; provider preference benchmarks do not establish transport latency. The README read on 2026-12-17 says that as of August 2026 Chatterbox is retired research and no longer maintained, kept public as an MIT archive with no support or updates; the repository is not marked archived on GitHub.",
     "reason": "Distinct practical tts coverage for voice-agent builders; stars are snapshot adoption evidence, not quality validation.",
     "is_installable_agent_skill": false,
     "context7": {

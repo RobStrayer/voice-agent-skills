@@ -5,6 +5,19 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.5.2 (2026-12-17)
+
+- **Corrected skill guides.** Six foundation skills now match the vendor pages read on December 17: [turn taking](plugins/voice-foundations/skills/voice-turn-taking/references/turn-taking-guide.md) (LiveKit's multimodal turn detector and its shorter default delays), [speech pipeline](plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md) (AssemblyAI no longer names a default streaming model), [data capture](plugins/voice-foundations/skills/voice-data-capture/references/recognition-aids.md) (keyterm limits for ElevenLabs, AssemblyAI and Cartesia, and Twilio's keypad message), [agent security](plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md), [phone compliance](plugins/voice-foundations/skills/voice-phone-compliance/references/legal-requirements-guide.md) and [media debugging](plugins/voice-foundations/skills/voice-media-debugging/SKILL.md).
+- **Check before you rely on Chatterbox.** Its README now says the project was retired in August 2026 and is no longer maintained. The [landscape](docs/landscape.md#open-text-to-speech-models-you-run-yourself) and [resources](docs/resources.md) pages say so, and Resemble AI's hosted speech API is marked status unverified because Resemble's own pages disagree about whether it is still sold.
+- **Prices and dates that moved.** The [landscape](docs/landscape.md) updates Retell AI's top rate, Bolna's pay-as-you-go rates, Twilio SIP origination, Inworld TTS-2 and several model rows. The Soniox and Google Cloud retirement dates both moved later. About 165 of the 212 rows were not re-read.
+- **Provider updates.** The [ElevenLabs](docs/catalog.md#elevenlabs), [Cartesia](docs/catalog.md#cartesia) and [Twilio](docs/catalog.md#twilio) bundles are re-copied from upstream: eleven files changed.
+- **Current host names.** The [usage notes](docs/usage.md) list Grok Build (formerly Cursor), Google Antigravity and Devin Desktop (formerly Windsurf) with their skill folders. The getting-started guide separates OpenAI Realtime and Gemini Live from GPT-Live, which hands reasoning to a backend you choose.
+- **Read on a phone.** The Copy button no longer covers the first line of a code block on touch screens, and figures say they can be tapped to enlarge. The Codex install command now fits its box in the skills figure.
+
+Update the `voice-foundations` plugin and the ElevenLabs, Cartesia and Twilio provider plugins to get the corrected files.
+
+See the [December 17 review](docs/reviews/2026-12-17.md) for sources and test limits.
+
 ## v1.5.1 (2026-12-15)
 
 - **Follow one booking call.** The [README](README.md) shows how the agent hears a time, saves an appointment and starts to confirm it. See how to test what the caller actually heard.
