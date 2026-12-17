@@ -100,7 +100,7 @@ counts emitted samples or frames. Require both fields, a positive count delta,
 and nondecreasing counters. Keep packet loss, network jitter, and this buffer
 delay separate. None measures sound reaching a listener's ear. Field availability
 depends on the implementation. [W3C statistics definitions](https://www.w3.org/TR/webrtc-stats/)
-(published Candidate Recommendation Draft: 2025-09-25; checked 2026-09-30).
+(published Candidate Recommendation Draft: 2026-12-10; checked 2026-12-17).
 
 Handle the promise from `HTMLMediaElement.play()`. A `NotAllowedError` can indicate
 that browser autoplay policy prevented playback; provide a normal user-initiated
