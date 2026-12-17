@@ -177,7 +177,7 @@ Compare engines and checkpoints separately, including their streaming and licens
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) | Local TTS engine suited to on-device and self-hosted speech output. | 5,716 | GPL-3.0 code; voice terms vary |
 | [F5-TTS](https://github.com/SWivid/F5-TTS) | Flow-matching TTS research and inference with reference-audio conditioning. | 15,313 | MIT code; pretrained weights CC-BY-NC |
 | [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio) | Apple Silicon speech recognition, synthesis, and speech-to-speech inference. | 8,273 | MIT library; loaded models vary |
-| [Chatterbox](https://github.com/resemble-ai/chatterbox) | Local speech synthesis and voice-cloning models with multilingual variants. | 26,617 | MIT; checked model card MIT |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) | Local speech synthesis and voice-cloning models with multilingual variants. Upstream retired it in August 2026 and no longer maintains it. | 26,617 | MIT; checked model card MIT; no longer maintained |
 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) | Speech synthesis and voice-cloning research with streaming-capable model design. | 13,594 | Apache-2.0; backend streaming limits |
 
 <details>
@@ -201,7 +201,7 @@ MIT library; each loaded model retains its own license.
 
 **Chatterbox**
 
-MIT. The checked ResembleAI/chatterbox model card declares MIT. Hardware, chosen checkpoint, language, pacing and synthesis API determine practical agent suitability; provider preference benchmarks do not establish transport latency.
+MIT. The checked ResembleAI/chatterbox model card declares MIT. Hardware, chosen checkpoint, language, pacing and synthesis API determine practical agent suitability; provider preference benchmarks do not establish transport latency. The README read on December 17, 2026 says that as of August 2026 Chatterbox is retired research and no longer maintained, kept public as an MIT archive with no support or updates; the repository is not marked archived on GitHub.
 
 **Qwen3-TTS**
 
