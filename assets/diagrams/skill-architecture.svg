@@ -31,33 +31,33 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="sub" x="32" y="78">Install from this GitHub repository. Linked skills stay with their original publishers.</text>
 
 <!-- left zone: three layers -->
-<rect class="zone" x="32" y="106" width="470" height="482" rx="14"/>
+<rect class="zone" x="32" y="106" width="438" height="482" rx="14"/>
 <text class="eyebrow net" x="56" y="138">THREE LAYERS OF SKILLS</text>
-<clipPath id="c1"><rect x="48" y="152" width="438" height="132" rx="14"/></clipPath>
-<rect class="card" x="48" y="152" width="438" height="132" rx="14"/>
-<rect class="net" x="48" y="152" width="438" height="5" clip-path="url(#c1)"/>
-<circle class="t-net" cx="448" cy="192" r="22"/>
-<g class="ico s-net" transform="translate(436 180)"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></g>
+<clipPath id="c1"><rect x="48" y="152" width="406" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="152" width="406" height="132" rx="14"/>
+<rect class="net" x="48" y="152" width="406" height="5" clip-path="url(#c1)"/>
+<circle class="t-net" cx="416" cy="192" r="22"/>
+<g class="ico s-net" transform="translate(404 180)"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></g>
 <text class="eyebrow net" x="66" y="182">LAYER 1 · 13 SKILLS</text>
 <text class="h2" x="66" y="206">Original foundations</text>
 <text class="desc" x="66" y="229">Provider-neutral: architecture, turn-taking,</text>
 <text class="desc" x="66" y="250">latency, audio, telephony, evals, security.</text>
 <text class="mono" x="66" y="272">plugins/voice-foundations/skills/</text>
-<clipPath id="c2"><rect x="48" y="296" width="438" height="132" rx="14"/></clipPath>
-<rect class="card" x="48" y="296" width="438" height="132" rx="14"/>
-<rect class="net" x="48" y="296" width="438" height="5" clip-path="url(#c2)"/>
-<circle class="t-net" cx="448" cy="336" r="22"/>
-<g class="ico s-net" transform="translate(436 324)"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></g>
+<clipPath id="c2"><rect x="48" y="296" width="406" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="296" width="406" height="132" rx="14"/>
+<rect class="net" x="48" y="296" width="406" height="5" clip-path="url(#c2)"/>
+<circle class="t-net" cx="416" cy="336" r="22"/>
+<g class="ico s-net" transform="translate(404 324)"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></g>
 <text class="eyebrow net" x="66" y="326">LAYER 2 · 41 SKILLS</text>
 <text class="h2" x="66" y="350">Bundled provider snapshots</text>
 <text class="desc" x="66" y="373">LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia, OpenAI</text>
 <text class="desc" x="66" y="394">Dated copies pinned to exact upstream commits.</text>
 <text class="mono" x="66" y="416">skills/</text>
-<clipPath id="c3"><rect x="48" y="440" width="438" height="132" rx="14"/></clipPath>
-<rect class="card" x="48" y="440" width="438" height="132" rx="14"/>
-<rect class="net" x="48" y="440" width="438" height="5" clip-path="url(#c3)"/>
-<circle class="t-net" cx="448" cy="480" r="22"/>
-<g class="ico s-net" transform="translate(436 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
+<clipPath id="c3"><rect x="48" y="440" width="406" height="132" rx="14"/></clipPath>
+<rect class="card" x="48" y="440" width="406" height="132" rx="14"/>
+<rect class="net" x="48" y="440" width="406" height="5" clip-path="url(#c3)"/>
+<circle class="t-net" cx="416" cy="480" r="22"/>
+<g class="ico s-net" transform="translate(404 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
 <text class="eyebrow net" x="66" y="470">LAYER 3 · 391 SKILLS</text>
 <text class="h2" x="66" y="494">Linked index</text>
 <text class="desc" x="66" y="517">360 GitHub repo skills + 31 vendor docs skills</text>
@@ -65,34 +65,34 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="mono" x="66" y="560">docs/more-skills.md + linked-skills.json</text>
 
 <!-- right column: two ways to reach the agent -->
-<text class="eyebrow net" x="558" y="138">TWO WAYS TO REACH YOUR CODING AGENT</text>
-<clipPath id="c4"><rect x="558" y="152" width="490" height="190" rx="14"/></clipPath>
-<rect class="card" x="558" y="152" width="490" height="190" rx="14"/>
-<rect class="net" x="558" y="152" width="490" height="5" clip-path="url(#c4)"/>
+<text class="eyebrow net" x="514" y="138">TWO WAYS TO REACH YOUR CODING AGENT</text>
+<clipPath id="c4"><rect x="514" y="152" width="534" height="190" rx="14"/></clipPath>
+<rect class="card" x="514" y="152" width="534" height="190" rx="14"/>
+<rect class="net" x="514" y="152" width="534" height="5" clip-path="url(#c4)"/>
 <circle class="t-net" cx="1010" cy="192" r="22"/>
 <g class="ico s-net" transform="translate(998 180)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
-<text class="eyebrow net" x="576" y="182">ADD THIS GITHUB REPOSITORY</text>
-<text class="h2" x="576" y="206">Claude Code and Codex CLI</text>
-<text class="desc" x="576" y="229">Claude Code offers 7 bundles. Codex offers voice-foundations.</text>
-<rect class="chip" x="572" y="248" width="465" height="34" rx="8"/>
-<text class="monoink" x="582" y="270.5">/plugin marketplace add RobStrayer/voice-agent-skills</text>
-<rect class="chip" x="572" y="294" width="465" height="34" rx="8"/>
-<text class="monoink" x="582" y="316.5">codex plugin marketplace add RobStrayer/voice-agent-skills</text>
-<clipPath id="c5"><rect x="558" y="354" width="490" height="218" rx="14"/></clipPath>
-<rect class="card" x="558" y="354" width="490" height="218" rx="14"/>
-<rect class="net" x="558" y="354" width="490" height="5" clip-path="url(#c5)"/>
+<text class="eyebrow net" x="532" y="182">ADD THIS GITHUB REPOSITORY</text>
+<text class="h2" x="532" y="206">Claude Code and Codex CLI</text>
+<text class="desc" x="532" y="229">Claude Code offers 7 bundles. Codex offers voice-foundations.</text>
+<rect class="chip" x="526" y="248" width="510" height="34" rx="8"/>
+<text class="monoink" x="536" y="270.5">/plugin marketplace add RobStrayer/voice-agent-skills</text>
+<rect class="chip" x="526" y="294" width="510" height="34" rx="8"/>
+<text class="monoink" x="536" y="316.5">codex plugin marketplace add RobStrayer/voice-agent-skills</text>
+<clipPath id="c5"><rect x="514" y="354" width="534" height="218" rx="14"/></clipPath>
+<rect class="card" x="514" y="354" width="534" height="218" rx="14"/>
+<rect class="net" x="514" y="354" width="534" height="5" clip-path="url(#c5)"/>
 <circle class="t-net" cx="1010" cy="394" r="22"/>
 <g class="ico s-net" transform="translate(998 382)"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
-<text class="eyebrow net" x="576" y="384">OPEN SKILL FOLDERS AND CLI</text>
-<text class="h2" x="576" y="408">Install individual skills</text>
-<text class="desc" x="576" y="431">Hermes, Cursor, Copilot, Gemini CLI, Windsurf</text>
-<rect class="chip" x="572" y="450" width="465" height="34" rx="8"/>
-<text class="monoink" x="582" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
-<text class="desc" x="576" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>
-<text class="mono" x="576" y="535">~/.hermes/skills/ · .cursor/skills/ · .github/skills/</text>
-<text class="mono" x="576" y="557">~/.claude/skills/ · ~/.agents/skills/ · .gemini/skills/</text>
+<text class="eyebrow net" x="532" y="384">OPEN SKILL FOLDERS AND CLI</text>
+<text class="h2" x="532" y="408">Install individual skills</text>
+<text class="desc" x="532" y="431">Hermes, Cursor, Copilot, Gemini CLI, Windsurf</text>
+<rect class="chip" x="526" y="450" width="510" height="34" rx="8"/>
+<text class="monoink" x="536" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
+<text class="desc" x="532" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>
+<text class="mono" x="532" y="535">~/.hermes/skills/ · .cursor/skills/ · .github/skills/</text>
+<text class="mono" x="532" y="557">~/.claude/skills/ · ~/.agents/skills/ · .gemini/skills/</text>
 
 <!-- two arrows, from the gaps between layers to the two ways in -->
-<path class="flow" d="M506 290H552" marker-end="url(#a)"/>
-<path class="flow" d="M506 434H552" marker-end="url(#a)"/>
+<path class="flow" d="M474 290H508" marker-end="url(#a)"/>
+<path class="flow" d="M474 434H508" marker-end="url(#a)"/>
 </svg>
