@@ -10,7 +10,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
-  <img alt="Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=RobStrayer.voice-agent-skills">
+  <img alt="Views" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/views.svg">
 </p>
 
 Build a voice agent that handles interruptions, books appointments and transfers
