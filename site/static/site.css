@@ -175,7 +175,14 @@ article { padding-top: 2.25rem; }
 /* Reading text keeps a short line; figures, tables and code may use the full column. */
 :is(article, article > section) > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, aside, details) { max-width: var(--prose); }
 :is(article, article > section) > p:has(> a.figure:only-child) { max-width: none; }
-a.figure { display: block; }
+a.figure { display: block; text-decoration: none; }
+@media (max-width: 40rem) {
+  /* A wide figure is small on a phone. Say that it opens at full size. */
+  a.figure:not([href$="hero.svg"])::after {
+    content: "Tap the figure to enlarge"; display: block; margin-top: 0.3rem;
+    color: var(--ink2); font-size: 0.8rem; text-align: center;
+  }
+}
 article h1, article h2, article h3, article h4 { line-height: 1.2; text-wrap: balance; }
 article h1 { margin: 0 0 1rem; font: 700 2.7rem/1.08 var(--display); letter-spacing: -0.025em; }
 article h2 { margin: 3rem 0 0.75rem; font: 650 1.75rem/1.15 var(--display); letter-spacing: -0.015em; }
@@ -210,7 +217,11 @@ article pre code { padding: 0; background: none; font-size: 0.86rem; }
 }
 .code:hover .copy, .copy:focus-visible { opacity: 1; }
 .copy:hover { color: var(--ink); }
-@media (hover: none) { .copy { opacity: 1; } }
+@media (hover: none) {
+  /* On a touch screen the button is always shown, so it gets a row of its own above the code. */
+  .copy { opacity: 1; }
+  .code pre { padding-top: 2.5rem; }
+}
 article details { margin: 0 0 1rem; }
 article summary { cursor: pointer; font-weight: 600; }
 
