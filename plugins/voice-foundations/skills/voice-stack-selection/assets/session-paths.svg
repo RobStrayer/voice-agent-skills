@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 702" width="1080" height="702" role="img" aria-labelledby="t d">
+<title id="t">Where the audio goes, and who runs the tools</title>
+<desc id="d">Two designs for a speech-to-speech session. Direct: the caller’s browser exchanges WebRTC audio with the realtime session, signs in and sets up through your backend, and your backend exchanges events and control messages with the same session and sends checked tool calls to your records. Relay: the phone network exchanges call audio with your relay, and the relay exchanges model audio with the speech service. The relay makes the tool calls to your records, translates events, converts codecs, limits queues, handles interruptions and closes both sides. In both designs your own backend holds the key and checks every tool call.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--think:#4a3aa7;--think-t:#eae8f8;--good:#1a7f37;--good-t:#dafbe1}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--think:#a29af0;--think-t:#262045;--good:#3fb950;--good-t:#12301a}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.bg{fill:var(--bg);stroke:var(--line)}
+.card{fill:var(--card);stroke:var(--line)}
+.band{fill:var(--net-t);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}
+.sub{font-size:16px;fill:var(--ink2)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.name{font-size:16px;font-weight:600}
+.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}
+.ah{fill:var(--ink2)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.net{fill:var(--net)}
+.t-net{fill:var(--net-t)}
+.s-net{stroke:var(--net)}
+.think{fill:var(--think)}
+.t-think{fill:var(--think-t)}
+.s-think{stroke:var(--think)}
+.good{fill:var(--good)}
+.t-good{fill:var(--good-t)}
+.s-good{stroke:var(--good)}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="701" rx="16"/>
+<text class="h1" x="32" y="50">Where the audio goes, and who runs the tools</text>
+<text class="sub" x="32" y="78">In both designs your own server keeps the key and checks every tool call.</text>
+<rect class="band" x="32" y="108" width="1016" height="262" rx="14"/><text class="eyebrow net" x="48" y="146">DIRECT</text><text class="desc" x="48" y="170">Browser</text><text class="desc" x="48" y="189">or app</text>
+<rect class="band" x="32" y="390" width="1016" height="262" rx="14"/><text class="eyebrow net" x="48" y="428">RELAY</text><text class="desc" x="48" y="452">Phone, or</text><text class="desc" x="48" y="471">your own</text><text class="desc" x="48" y="490">audio path</text>
+<rect class="card" x="150" y="128" width="230" height="88" rx="12"/><rect class="net" x="150" y="128" width="230" height="5" rx="2.5"/><circle class="t-net" cx="180" cy="164" r="17"/><g class="ico s-net" transform="translate(169.188 153.188) scale(0.901)"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></g><text class="name" x="206" y="170">Caller’s browser</text><text class="desc" x="166" y="200">Microphone and speaker</text>
+<rect class="card" x="640" y="128" width="250" height="88" rx="12"/><rect class="think" x="640" y="128" width="250" height="5" rx="2.5"/><circle class="t-think" cx="670" cy="164" r="17"/><g class="ico s-think" transform="translate(659.188 153.188) scale(0.901)"><path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5L3.5 12 10 10z"/></g><text class="name" x="696" y="170">Realtime session</text><text class="desc" x="656" y="200">Hears, thinks and speaks</text>
+
+<rect class="card" x="400" y="262" width="290" height="88" rx="12"/><rect class="net" x="400" y="262" width="290" height="5" rx="2.5"/><circle class="t-net" cx="430" cy="298" r="17"/><g class="ico s-net" transform="translate(419.188 287.188) scale(0.901)"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></g><text class="name" x="456" y="304">Your backend</text><text class="desc" x="416" y="334">Holds the key, checks every tool</text>
+<rect class="card" x="822" y="262" width="210" height="88" rx="12"/><rect class="good" x="822" y="262" width="210" height="5" rx="2.5"/><circle class="t-good" cx="852" cy="298" r="17"/><g class="ico s-good" transform="translate(841.188 287.188) scale(0.901)"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></g><text class="name" x="878" y="304">Your records</text><text class="desc" x="838" y="334">What was saved</text>
+
+<path class="flow" d="M380 172H638" marker-end="url(#a)" marker-start="url(#a)"/><text class="mono" x="509" y="162" text-anchor="middle">WebRTC audio</text>
+<path class="flow" d="M265 216V306H398" marker-end="url(#a)"/><text class="mono" x="277" y="248">sign-in and</text><text class="mono" x="277" y="266">setup</text>
+<path class="flow" d="M665 218V260" marker-end="url(#a)" marker-start="url(#a)"/><text class="mono" x="679" y="244">events and control</text>
+<path class="flow" d="M690 306H820" marker-end="url(#a)"/><text class="mono" x="755" y="296" text-anchor="middle">tool calls</text>
+<rect class="card" x="150" y="410" width="210" height="88" rx="12"/><rect class="net" x="150" y="410" width="210" height="5" rx="2.5"/><circle class="t-net" cx="180" cy="446" r="17"/><g class="ico s-net" transform="translate(169.188 435.188) scale(0.901)"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g><text class="name" x="206" y="452">Phone network</text><text class="desc" x="166" y="482">Carrier or SIP trunk</text>
+<rect class="card" x="490" y="410" width="220" height="88" rx="12"/><rect class="net" x="490" y="410" width="220" height="5" rx="2.5"/><circle class="t-net" cx="520" cy="446" r="17"/><g class="ico s-net" transform="translate(509.188 435.188) scale(0.901)"><path d="M4 12h6l5-6h5M10 12l5 6h5"/><path d="M17.5 3.5L20 6l-2.5 2.5M17.5 15.5L20 18l-2.5 2.5"/></g><text class="name" x="546" y="452">Your relay</text><text class="desc" x="506" y="482">Runs both connections</text>
+<rect class="card" x="840" y="410" width="192" height="88" rx="12"/><rect class="think" x="840" y="410" width="192" height="5" rx="2.5"/><circle class="t-think" cx="870" cy="446" r="17"/><g class="ico s-think" transform="translate(859.188 435.188) scale(0.901)"><path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5L3.5 12 10 10z"/></g><text class="name" x="896" y="452">Speech service</text><text class="desc" x="856" y="482">One or several</text>
+
+<path class="flow" d="M360 454H488" marker-end="url(#a)" marker-start="url(#a)"/><text class="mono" x="424" y="444" text-anchor="middle">call audio</text>
+<path class="flow" d="M710 454H838" marker-end="url(#a)" marker-start="url(#a)"/><text class="mono" x="774" y="444" text-anchor="middle">model audio</text>
+<path class="flow" d="M600 498V542" marker-end="url(#a)"/><text class="mono" x="612" y="525">tool calls</text>
+<rect class="card" x="490" y="544" width="220" height="88" rx="12"/><rect class="good" x="490" y="544" width="220" height="5" rx="2.5"/><circle class="t-good" cx="520" cy="580" r="17"/><g class="ico s-good" transform="translate(509.188 569.188) scale(0.901)"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></g><text class="name" x="546" y="586">Your records</text><text class="desc" x="506" y="616">What was saved</text>
+
+<text class="desc" x="736" y="560">The relay also translates events,</text><text class="desc" x="736" y="579">converts codecs, limits queues,</text><text class="desc" x="736" y="598">handles interruptions and closes</text><text class="desc" x="736" y="617">both sides cleanly.</text>
+<text class="desc" x="150" y="570">Pick this when you process audio,</text><text class="desc" x="150" y="589">use several providers or already</text><text class="desc" x="150" y="608">have a media path.</text>
+<text class="desc" x="32" y="682">Conceptual roles, not provider event names. Direct SIP is a third option when its documented controls fit the task.</text>
+</svg>
