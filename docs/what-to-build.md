@@ -90,7 +90,8 @@ two. A note in brackets says how many independent reports there are.
    agent for about $0.42 each, plus a $99 monthly plan. The first run stacked
    questions and rushed silences until the instructors limited it to one question
    at a time
-   ([write-up](https://www.behind-the-enemy-lines.com/2025/12/fighting-fire-with-fire-scalable-oral.html)).
+   ([write-up](https://www.behind-the-enemy-lines.com/2025/12/fighting-fire-with-fire-scalable-oral.html),
+   since expanded into a November 2026 article in *Communications of the ACM*).
 2. **Put code between the model and consequences.** Check the menu, calendar,
    eligibility or payment rules in code before the agent commits anything. The
    drive-thru failures read as missing hard limits, not proof that voice ordering
@@ -104,7 +105,7 @@ two. A note in brackets says how many independent reports there are.
    applicants found AI-led interviews led to 12% more job offers and better retention, and 78%
    of applicants chose the AI when given the choice
    ([Jabarian and Henkel](https://arxiv.org/abs/2607.28222);
-   [authors' summary](https://brianjabarian.org/voiceai)). Yet in a
+   [authors' summary](https://brianjabarian.org/research)). Yet in a
    hiring-software vendor's survey, 38% of candidates had walked away from a hiring
    process because of an AI interview, and 70% weren't clearly told up front
    ([Greenhouse, May 2026](https://www.greenhouse.com/uk/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet)).

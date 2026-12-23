@@ -58,15 +58,6 @@
       "description": "Dated copy of Cartesia's official skills (github.com/cartesia-ai/skills): speech API, and Managed Agents build, intake, prompting, tools, knowledge bases, languages, migration, testing, metrics and webhooks.",
       "license": "MIT",
       "category": "voice"
-    },
-    {
-      "name": "voice-openai-speech",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/openai/"],
-      "description": "Dated copy of OpenAI's speech and transcribe skills (github.com/openai/skills): file-based text-to-speech and transcription.",
-      "license": "Apache-2.0",
-      "category": "voice"
     }
   ]
 }

@@ -101,7 +101,7 @@ ignore timeouts.
 
 **Why.** Phone audio is narrowband (8 kHz) and adds delay. Hidden sample-rate
 conversions break components built for 16 kHz: in one Pipecat issue a turn
-model's accuracy fell from 98% to 60% on 8 kHz audio. SIP behavior differs by
+model's accuracy fell from 98% to 60% on 8 kHz audio (since fixed). SIP behavior differs by
 carrier and region.
 
 **What works.** Set audio formats explicitly from end to end, and test with real
@@ -252,7 +252,8 @@ background voices or the agent's own echo. Several thresholds interact, and
 state can be left half-finished after a cut-off.
 
 **What works.** Trigger barge-in from the transcript rather than raw voice
-activity. Require a minimum number of words or duration before stopping. Make
+activity. A minimum number of words or duration also filters noise, but it can
+swallow a real one-word "no", so test short answers before you raise it. Make
 transactions safe to interrupt so a booking doesn't fire after the caller
 changed their mind.
 
@@ -291,8 +292,8 @@ thread a commenter's agent heard its own audio in Firefox but worked in Edge, an
 a maintainer pointed to Chrome and Safari for their echo cancellation.
 
 **What works.** Use WebRTC or an SDK that applies echo cancellation. Add a
-denoiser before voice detection. Mute or gate the microphone while the agent
-speaks if you can live with weaker barge-in. Check whether a noise filter only
+denoiser before voice detection. Mute the microphone while the agent speaks only
+as a last resort: callers can no longer interrupt. Check whether a noise filter only
 works on a vendor's cloud before you plan to self-host.
 
 **Skill:** [voice-audio-frontends](../plugins/voice-foundations/skills/voice-audio-frontends/SKILL.md)
@@ -387,7 +388,8 @@ voicemail or call-screening bots. Answering-machine detection that starts after
 the call connects adds seconds of delay. Numbers get labeled "Spam Likely".
 
 **What works.** Start detection before the call connects and hold the first
-line until it decides. Use dedicated, verified numbers and keep volume per
+line until it decides. Recent LiveKit Agents releases include answering-machine
+detection, which closed the first issue below. Use dedicated, verified numbers and keep volume per
 number modest. Consent and calling-hour rules apply to AI outbound calls: see
 the next item.
 
@@ -406,7 +408,7 @@ them to mobile phones and homes generally need the person's prior consent, and
 prior written consent for telemarketing. An artificial-voice message must name
 the business at the start. Telemarketing must also honor do-not-call requests
 and calling hours (8 a.m. to 9 p.m. the called person's time under federal rules;
-some states are stricter, for example Florida ends at 8 p.m. and Texas starts at 9 a.m.). Courts and the FCC are still changing parts of the
+many states are stricter: Pennsylvania allows 9 a.m. to 7 p.m. and no Sundays or legal holidays, and Florida ends at 8 p.m.). Courts and the FCC are still changing parts of the
 consent rules ([new FCC rules on honoring stop requests](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls)
 took effect on November 25, 2026), so check the current state before you dial.
 Wiretap lawsuits over recording and AI transcription are moving fast, and courts are split on whether an AI vendor in the audio path counts as a third-party eavesdropper. In the

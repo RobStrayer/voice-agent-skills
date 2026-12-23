@@ -65,8 +65,10 @@ get telemarketing calls. US telemarketers must check them and honor requests.
 **Double-talk.** Both sides talking at once. Echo cancellation has to remove the
 agent's voice without removing the caller's.
 
-**DTMF.** The tones made by pressing phone keys. Still useful for collecting PINs
-or card numbers without saying them aloud, and for navigating other companies' menus.
+**DTMF.** The tones made by pressing phone keys. Useful for collecting PINs or
+card numbers without saying them aloud, and for navigating other companies' menus.
+The digits are not private by default: send them straight to the payment or
+verification service, not to the model.
 
 **Endpointing.** Deciding that the caller has finished speaking. Simple endpointing
 waits for a fixed silence (say, 500 ms). Smarter *turn detection* also looks at

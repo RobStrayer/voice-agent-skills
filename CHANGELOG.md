@@ -5,6 +5,21 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v1.6.0 (2026-12-23)
+
+- **More skills to choose from.** The [linked index](docs/more-skills.md) grows from 391 to 434 skills and from 64 to 70 providers. New: [Vonage](docs/more-skills.md#vonage), [Phonic](docs/more-skills.md#phonic), [DIDWW](docs/more-skills.md#didww), [Wavix](docs/more-skills.md#wavix), [Vobiz](docs/more-skills.md#vobiz) and [Fonoster](docs/more-skills.md#fonoster), with more from Bland AI, Hookdeck, Inworld, Gradium and others. DIDWW's skills connect a phone number to OpenAI Realtime, GPT-Live and Grok.
+- **The OpenAI speech plugin is gone.** OpenAI marks its skills repository as deprecated and shuts down the speech and transcription models those two skills use on January 6 and February 26, 2027. If you installed `voice-openai-speech`, uninstall it and read [what to use instead](docs/usage.md#openai-speech-and-transcription-model-deprecations).
+- **Every product row checked again.** The [landscape](docs/landscape.md) covers 241 products: 32 are new and three were removed. Prices, model names and closing dates were compared with the vendors' own pages. Azure Communication Services no longer gives phone numbers to new customers and closes in September 2028.
+- **Calling hours by state.** The [phone compliance guide](plugins/voice-foundations/skills/voice-phone-compliance/references/legal-requirements-guide.md) replaces one combined window with a table by state, and covers Pennsylvania's new law and Colorado's final AI rules, which take effect on January 14, 2027.
+- **Corrected guides.** [Agent security](plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md) (ElevenLabs keeps conversations with no time limit until you set one), [data capture](plugins/voice-foundations/skills/voice-data-capture/references/recognition-aids.md), [turn taking](plugins/voice-foundations/skills/voice-turn-taking/references/turn-taking-guide.md) and [stack selection](plugins/voice-foundations/skills/voice-stack-selection/references/architecture-guide.md).
+- **Read tables on a phone.** The website shows each table row as a card on a small screen. Diagrams that appeared as code are now figures, including [where the audio goes](plugins/voice-foundations/skills/voice-stack-selection/references/architecture-guide.md) in a direct or relayed call.
+- **Provider updates.** The [LiveKit](docs/catalog.md#livekit) and [Cartesia](docs/catalog.md#cartesia) bundles are re-copied from upstream: eight files changed and one is new. The [resource library](docs/resources.md) swaps two examples that no longer work.
+- **Maintainers.** The weekly check reports files a provider adds to a bundled skill, which it missed before.
+
+Update the `voice-foundations` plugin and the LiveKit and Cartesia provider plugins to get the corrected files.
+
+See the [December 23 review](docs/reviews/2026-12-23.md) for sources and test limits.
+
 ## v1.5.2 (2026-12-17)
 
 - **Corrected skill guides.** Six foundation skills now match the vendor pages read on December 17: [turn taking](plugins/voice-foundations/skills/voice-turn-taking/references/turn-taking-guide.md) (LiveKit's multimodal turn detector and its shorter default delays), [speech pipeline](plugins/voice-foundations/skills/voice-speech-pipeline/references/speech-pipeline-guide.md) (AssemblyAI no longer names a default streaming model), [data capture](plugins/voice-foundations/skills/voice-data-capture/references/recognition-aids.md) (keyterm limits for ElevenLabs, AssemblyAI and Cartesia, and Twilio's keypad message), [agent security](plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md), [phone compliance](plugins/voice-foundations/skills/voice-phone-compliance/references/legal-requirements-guide.md) and [media debugging](plugins/voice-foundations/skills/voice-media-debugging/SKILL.md).

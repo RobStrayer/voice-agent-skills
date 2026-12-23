@@ -19,7 +19,7 @@ changed skills, and cases where current primary sources contradict the index.
 The [October 30 review](reviews/2026-10-30.md) records the October refresh,
 including the two corrections marked in the tables below. The [November 16 review](reviews/2026-11-16.md)
 records the November upstream sync, Hume API shutdown, `gpt-6-luna` cost-model update, California AB 1609 statute verification, and 16 added landscape products.
-The [November 30 review](reviews/2026-11-30.md) records the next upstream sync, three bundled Cartesia Managed Agents skills, nine added linked skills, and the checks added for candidate skills and repeated counts. The [December 7 review](reviews/2026-12-07.md) records the December upstream sync, three more bundled Cartesia skills, a linked index of 390 skills after additions from Zoom, Cognigy, Kore.ai, Speechify and others and the removal of SLNG, the compliance, security and landscape refresh, and the redrawn figures and banner. The [December 8 review](reviews/2026-12-08.md) records a consistency pass over every page, the provider tables, and the release process. The [December 14 review](reviews/2026-12-14.md) covers production evaluations, provider changes and catalog search. The [December 17 review](reviews/2026-12-17.md) records an accuracy pass over the guides, the six corrected skill references, the landscape rows that moved and the retirement of Chatterbox.
+The [November 30 review](reviews/2026-11-30.md) records the next upstream sync, three bundled Cartesia Managed Agents skills, nine added linked skills, and the checks added for candidate skills and repeated counts. The [December 7 review](reviews/2026-12-07.md) records the December upstream sync, three more bundled Cartesia skills, a linked index of 390 skills after additions from Zoom, Cognigy, Kore.ai, Speechify and others and the removal of SLNG, the compliance, security and landscape refresh, and the redrawn figures and banner. The [December 8 review](reviews/2026-12-08.md) records a consistency pass over every page, the provider tables, and the release process. The [December 14 review](reviews/2026-12-14.md) covers production evaluations, provider changes and catalog search. The [December 17 review](reviews/2026-12-17.md) records an accuracy pass over the guides, the six corrected skill references, the landscape rows that moved and the retirement of Chatterbox. The [December 23 review](reviews/2026-12-23.md) records a check of every landscape row, 53 added skills, the removal of the OpenAI bundle, calling hours by state, and tables that read well on a phone.
 
 ## Architecture and runtime sources
 
@@ -149,7 +149,8 @@ still contain an old installation example or an incomplete recipe.
 
 These are repository-head commit times, not each skill's last edit date. Full file
 hashes and licenses remain in [sources.json](../sources.json). The current Pipecat
-installation and OpenAI output-path caveats are in [usage notes](usage.md).
+installation caveats are in [usage notes](usage.md). The OpenAI skills were bundled
+until December 23, 2026.
 
 ## Architecture graphic check, 2026-09-30 UTC
 

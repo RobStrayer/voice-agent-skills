@@ -107,7 +107,7 @@ if __name__ == '__main__':
         tiers.write_text(original_tiers, encoding='utf-8')
         more = copy / 'docs/more-skills.md'
         original_more = more.read_text(encoding='utf-8')
-        chip = next(part for part in original_more.split(' · ') if part.startswith('[Vapi](#vapi)&nbsp;`'))
+        chip = re.search(r'\[Vapi\]\(#vapi\)&nbsp;`\d+`', original_more)[0]
         more.write_text(original_more.replace(chip, '[Vapi](#vapi)&nbsp;`999`', 1), encoding='utf-8')
         try:
             verify(copy)

@@ -2,7 +2,7 @@
 
 [Home](../README.md) / Skill catalog
 
-**54 skills in this repo** · **13 original foundations** · **41 provider skills**
+**52 skills in this repo** · **13 original foundations** · **39 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
@@ -23,7 +23,7 @@ Reviewed: **2026-12-17 UTC**. [More upstream skills](more-skills.md) cover addit
 | Stay legal on the phone, or fix spam-labeled numbers | [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Review security before launch | [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) |
 
-**Provider skills:** [LiveKit](#livekit)&nbsp;`10` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`12` · [OpenAI](#openai)&nbsp;`2`
+**Provider skills:** [LiveKit](#livekit)&nbsp;`10` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`12`
 
 ## Foundations
 
@@ -58,7 +58,7 @@ Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed.
 
 | Skill and original source | What it helps with | Bundled copy |
 | --- | --- | --- |
-| [building-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/building-livekit-agents/SKILL.md) | Build voice agents, tools, handoffs, and agent workflows with LiveKit; on LiveKit Cloud it defaults to LiveKit Inference for models. | [Snapshot](../skills/livekit/building-livekit-agents/SKILL.md) |
+| [building-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/building-livekit-agents/SKILL.md) | Build voice agents, tools, handoffs, and agent workflows with LiveKit; on LiveKit Cloud it defaults to LiveKit Inference for models. Also covers decision models that block, steer, route or score a reply. | [Snapshot](../skills/livekit/building-livekit-agents/SKILL.md) |
 | [debugging-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/debugging-livekit-agents/SKILL.md) | Drive a local agent through a multi-turn conversation, in text mode or (with a LiveKit Cloud project) audio mode, to diagnose behavior. | [Snapshot](../skills/livekit/debugging-livekit-agents/SKILL.md) |
 | [operating-livekit-agents](https://github.com/livekit/agent-skills/blob/main/skills/operating-livekit-agents/SKILL.md) | Deploy, roll back, configure, and operate LiveKit workers. | [Snapshot](../skills/livekit/operating-livekit-agents/SKILL.md) |
 | [reading-livekit-docs](https://github.com/livekit/agent-skills/blob/main/skills/reading-livekit-docs/SKILL.md) | Retrieve current SDK, CLI, integration, and provider documentation. | [Snapshot](../skills/livekit/reading-livekit-docs/SKILL.md) |
@@ -72,7 +72,7 @@ Official lifecycle skills. Relevant SDK/CLI and documentation MCP may be needed.
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/bebe6dd9a07427726b2d006768356f85f3d2690c). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
+Current source: [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/main). [Recorded snapshot](https://github.com/livekit/agent-skills/tree/9449021672d9bcf43c8d645a62fc84339117450f). License: MIT. Source repository stars: 75 (dated snapshot; applies to the source collection).
 
 </details>
 
@@ -155,7 +155,7 @@ Test on a separate development agent. Tools and knowledge documents can be share
 | [cartesia-agents](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents/SKILL.md) | Preview a hosted agent, configure its tools and knowledge, and plan a move from the Line SDK. | [Snapshot](../skills/cartesia/cartesia-agents/SKILL.md) |
 | [cartesia-agents-intake](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-intake/SKILL.md) | Agree on goals, call flow and test cases for a new or migrated agent before configuring it. | [Snapshot](../skills/cartesia/cartesia-agents-intake/SKILL.md) |
 | [cartesia-agents-prompting](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-prompting/SKILL.md) | Write or revise a Cartesia voice agent's instructions and introduction for spoken delivery, with a worked example prompt. | [Snapshot](../skills/cartesia/cartesia-agents-prompting/SKILL.md) |
-| [cartesia-agents-tools](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-tools/SKILL.md) | Add, change and debug the tools a Cartesia Managed Agent calls: system tools, webhook tools and client tools, their execution settings, mock endpoints and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-tools/SKILL.md) |
+| [cartesia-agents-tools](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-tools/SKILL.md) | Add, change and debug the tools a Cartesia Managed Agent calls: system tools (transfers, voicemail messages, notices read word for word), webhook tools and client tools, their execution settings, mock endpoints and test calls. | [Snapshot](../skills/cartesia/cartesia-agents-tools/SKILL.md) |
 | [cartesia-agents-knowledge-base](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-knowledge-base/SKILL.md) | Create, organize, edit and test the knowledge base documents a Cartesia Managed Agent searches during calls. | [Snapshot](../skills/cartesia/cartesia-agents-knowledge-base/SKILL.md) |
 | [cartesia-agents-multilingual](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-multilingual/SKILL.md) | Set up the languages a Cartesia Managed Agent speaks, a voice for each, how callers switch, and tests for each language. | [Snapshot](../skills/cartesia/cartesia-agents-multilingual/SKILL.md) |
 | [cartesia-agents-endpoints](https://github.com/cartesia-ai/skills/blob/main/skills/cartesia-agents-endpoints/SKILL.md) | Build and test the HTTPS endpoint a webhook tool calls during a conversation. | [Snapshot](../skills/cartesia/cartesia-agents-endpoints/SKILL.md) |
@@ -167,26 +167,6 @@ Test on a separate development agent. Tools and knowledge documents can be share
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/ec431a51945b79f49e4d3b8010f110ba3a9ac2a2). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
-
-</details>
-
-
-
-## OpenAI
-
-Official file-based speech workflows. Included Python scripts need Python/OpenAI SDK and API access.
-
-OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations).
-
-| Skill and original source | What it helps with | Bundled copy |
-| --- | --- | --- |
-| [speech](https://github.com/openai/skills/blob/main/skills/.curated/speech/SKILL.md) | Generate speech from text using the OpenAI audio API and included CLI. | [Snapshot](../skills/openai/speech/SKILL.md) |
-| [transcribe](https://github.com/openai/skills/blob/main/skills/.curated/transcribe/SKILL.md) | Transcribe recorded audio, with optional diarization and known-speaker references. | [Snapshot](../skills/openai/transcribe/SKILL.md) |
-
-<details>
-<summary>Source, snapshot, license and dated stars</summary>
-
-Current source: [openai/skills](https://github.com/openai/skills/tree/main). [Recorded snapshot](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431). License: Apache-2.0 (per-skill). Source repository stars: 27,814 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/5f780b499587e1e3515053f4d13fa1ed8b2b7f3b). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>

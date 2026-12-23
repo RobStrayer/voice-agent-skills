@@ -28,6 +28,7 @@ What decides it is how clear the user is on the agent's goals, not whether an ag
 - Who does the agent speak for, and who calls it (or whom does it call)?
 - What does a successful call achieve? Name the one outcome that matters most.
 - Inbound, outbound, or both? Phone, web, or inside the user's app?
+- For outbound calls, what the agent says if it reaches voicemail, and whether that changes per person.
 
 **Conversation flow**
 - How a good call goes, step by step: who speaks first, the order of the main tasks, and how it ends.
@@ -52,7 +53,7 @@ What decides it is how clear the user is on the agent's goals, not whether an ag
 - Language and accent, and whether callers may switch language.
 
 **Constraints**
-- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back.
+- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back. For a notice or question that must be read exactly, get the approved wording and when in the call it's read.
 - Call volume and hours, if the user knows them.
 
 **Success**
@@ -69,9 +70,10 @@ Then put the answers into the agent. The agent's configuration on Cartesia is th
 |---|---|
 | Purpose, flow, scope, voice and manner, constraints | `config.instructions` and `config.initial_message` (cartesia-agents-prompting) |
 | Handoffs and ending the call | System tools, and when to use them in the instructions |
+| Wording that must be read exactly | The `say_verbatim` system tool (cartesia-agents-tools) |
 | Short fixed facts | The instructions |
 | Longer material | The knowledge base (cartesia-agents-knowledge-base) |
-| Per-caller values | `{{variables}}` in the instructions |
+| Per-caller values | `{{variables}}` in the instructions, or in the voicemail message |
 | Systems to look up or change | Webhook or client tools (cartesia-agents-tools); an event webhook to hear about calls |
 | Voice and language | The agent's voice and model |
 | Success checks and worrying calls | Test calls, and evaluation metrics (cartesia-agents-metrics) |

@@ -1915,14 +1915,15 @@
       "Cresta"
     ],
     "event_type": "acquisition",
-    "headline": "Salesforce signs a definitive agreement to acquire Cresta; close expected February to April 2027",
-    "detail": "Futurum Group's analyst note dated November 3, 2026 reports that Salesforce announced a definitive agreement to acquire Cresta on November 2, 2026. Cresta sells voice agents, live guidance for human agents and conversation analytics. The note says close is expected in the first quarter of Salesforce's fiscal 2028 (February to April 2027), subject to regulatory approval, and that Salesforce did not disclose a price. Salesforce's own announcement page did not load when checked on December 7, 2026, so this is recorded from the analyst note.",
+    "headline": "Salesforce signs a definitive agreement to acquire Cresta for about $2.7 billion; close expected February to April 2027",
+    "detail": "Salesforce's announcement of November 2, 2026 confirms a signed definitive agreement to acquire Cresta, with close expected in the first quarter of its fiscal 2028 (February to April 2027), subject to regulatory approval. Salesforce's 10-Q for the quarter ended October 31, 2026 gives the price as about $2.7 billion in cash, subject to customary adjustments.",
     "why_it_matters_for_builders": "The deal is pending, so Cresta is still listed as an independent product. Cresta customers on non-Salesforce contact center platforms can ask what support is committed after close.",
     "sources": [
-      "https://futurumgroup.com/insights/salesforce-moves-to-acquire-cresta/"
+      "https://www.salesforce.com/news/stories/salesforce-signs-definitive-agreement-to-acquire-cresta/",
+      "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/R20.htm"
     ],
-    "evidence_grade": "single-source",
-    "checked_at": "2026-12-07"
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
   },
   {
     "id": "x-elevenlabs-acquires-kotoba",
@@ -1932,15 +1933,14 @@
       "Kotoba"
     ],
     "event_type": "acquisition",
-    "headline": "ElevenLabs announces it is acquiring Kotoba, a Japanese voice AI lab",
-    "detail": "Kotoba's news page dated November 16, 2026 and ElevenLabs' blog post both announce the acquisition and both say it is expected to close later in Q4 2026, subject to customary regulatory approvals and closing conditions. ElevenLabs' post says Kotoba's voice model Koto covers Japanese text-to-speech, speech-to-text and speech-to-speech interpretation, and that Salesforce's Agentforce Voice uses it for Japanese conversations. The date of ElevenLabs' post is not shown on the page.",
-    "why_it_matters_for_builders": "Adds Japanese voice research to ElevenLabs. The deal had not closed when the posts were published.",
+    "headline": "ElevenLabs acquires Kotoba, a Japanese voice AI lab (closed December 17, 2026)",
+    "detail": "ElevenLabs announced the acquisition on November 16, 2026 and updated its post on December 21 to say it closed on December 17, 2026. The post says Kotoba's voice model Koto covers Japanese text-to-speech, speech-to-text and speech-to-speech interpretation. Kotoba's own news page now redirects to it.",
+    "why_it_matters_for_builders": "Adds Japanese voice research to ElevenLabs. Kotoba is now part of ElevenLabs.",
     "sources": [
-      "https://elevenlabs.io/blog/kotoba",
-      "https://site.kotoba.tech/news/kotoba-is-joining-elevenlabs"
+      "https://elevenlabs.io/blog/kotoba"
     ],
     "evidence_grade": "primary",
-    "checked_at": "2026-12-07"
+    "checked_at": "2026-12-23"
   },
   {
     "id": "x-elevenlabs-scribe-price-cut-2026-11",
@@ -2009,5 +2009,152 @@
     ],
     "evidence_grade": "primary",
     "checked_at": "2026-12-07"
+  },
+  {
+    "id": "x-azure-communication-services-retirement",
+    "date": "2026-09-23",
+    "vendors": [
+      "Microsoft"
+    ],
+    "event_type": "deprecation",
+    "headline": "Microsoft announces the retirement of Azure Communication Services as a standalone service",
+    "detail": "Microsoft announced on September 23, 2026 that ACS retires as a standalone offering on September 30, 2028. New customers cannot get phone numbers since October 23, 2026. Call Automation, Audio Streaming, Call Recording and the Calling SDK continue only with Teams services.",
+    "why_it_matters_for_builders": "Do not start a new phone agent on ACS. Existing ones have until September 30, 2028 to move.",
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-resemble-exits-hosted-voice",
+    "date": "2026-08-13",
+    "vendors": [
+      "Resemble AI"
+    ],
+    "event_type": "shutdown",
+    "headline": "Resemble AI closes its hosted voice products to new customers",
+    "detail": "Resemble's CEO wrote on August 13, 2026 that the company supports existing voice customers but takes no new ones and will not make new voice models for commercial sale. It now sells deepfake detection. Chatterbox stays public under MIT with no support.",
+    "why_it_matters_for_builders": "Pick another hosted text-to-speech provider for new builds.",
+    "sources": [
+      "https://www.resemble.ai/resources/why-a-former-voice-ai-company-went-all-in-on-deepfake-detection",
+      "https://docs.resemble.ai/voice-archive.md"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-foundry-voice-agents-ga",
+    "date": "2026-11-18",
+    "vendors": [
+      "Microsoft"
+    ],
+    "event_type": "launch",
+    "headline": "Voice agents in Microsoft Foundry Agent Service become generally available",
+    "detail": "Foundry manages the realtime session; you set the model, voice, turn detection and tools and connect by WebRTC, WebSocket, Teams Phone or Twilio. SIP bindings and outbound campaigns need a preview opt-in.",
+    "why_it_matters_for_builders": "A managed option on Azure above the Voice Live API.",
+    "sources": [
+      "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/voice-agents-in-microsoft-foundry-agent-service-now-generally-available/4573013",
+      "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-meta-muse-realtime-voice",
+    "date": "2026-12-17",
+    "vendors": [
+      "Meta"
+    ],
+    "event_type": "model_release",
+    "headline": "Meta releases Muse Realtime Voice 1.0",
+    "detail": "A hosted realtime voice model on a WebSocket at $0.02 per session minute, billed per second including silence, with sessions of up to 60 minutes. It can delegate work to your agent or a Muse text model.",
+    "why_it_matters_for_builders": "One of the lowest published speech-to-speech prices from a large vendor.",
+    "sources": [
+      "https://dev.meta.ai/docs/muse-realtime-voice"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-openai-gpt-live-1-2",
+    "date": "2026-12-18",
+    "vendors": [
+      "OpenAI"
+    ],
+    "event_type": "model_release",
+    "headline": "OpenAI releases gpt-live-1.2 with live video input",
+    "detail": "gpt-live-1.2 costs $0.05 per minute for audio, $0.07 while the caller shares video and $0.02 on standby. gpt-live-1 still shuts down on June 1, 2027.",
+    "why_it_matters_for_builders": "The model the GPT-Live guide now tells you to use; the audio price is unchanged.",
+    "sources": [
+      "https://developers.openai.com/api/docs/changelog.md",
+      "https://developers.openai.com/api/docs/pricing.md"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-deepgram-flux-stt-1-5",
+    "date": "2026-12-17",
+    "vendors": [
+      "Deepgram"
+    ],
+    "event_type": "model_release",
+    "headline": "Deepgram releases Flux STT v1.5 with 55 languages",
+    "detail": "flux-general-en-v1.5 and flux-general-multi-v1.5 add context across turns, and the multilingual model goes from 10 to 55 languages at the same price. The plain model names still serve v1.0.",
+    "why_it_matters_for_builders": "Name the v1.5 model to get it, and retest turn thresholds per language.",
+    "sources": [
+      "https://developers.deepgram.com/changelog/2026/12/17"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-agora-conversational-ai-platform-ga",
+    "date": "2026-12-21",
+    "vendors": [
+      "Agora"
+    ],
+    "event_type": "launch",
+    "headline": "Agora makes its new Conversational AI Platform generally available",
+    "detail": "The platform is now the default in Agent Studio. Apps on the older Voice Agent API (v2 Engine) are not moved automatically. Mainland China and geofencing are not supported yet.",
+    "why_it_matters_for_builders": "New builds get the new platform; existing ones need a planned move.",
+    "sources": [
+      "https://docs.agora.io/en/ai/release-notes.md"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-claude-sonnet-opus-5-6",
+    "date": "2026-12-21",
+    "vendors": [
+      "Anthropic"
+    ],
+    "event_type": "model_release",
+    "headline": "Anthropic launches Claude Sonnet 5.6 and Opus 5.6",
+    "detail": "Sonnet 5.6 costs $2 / $10 and Opus 5.6 $4 / $20 per million input / output tokens, the same as the 5.5 models.",
+    "why_it_matters_for_builders": "A same-price upgrade for cascades on Sonnet or Opus.",
+    "sources": [
+      "https://platform.claude.com/docs/en/release-notes/overview"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
+  },
+  {
+    "id": "x-fish-audio-voice-agents-ga",
+    "date": "2026-11-18",
+    "vendors": [
+      "Fish Audio"
+    ],
+    "event_type": "launch",
+    "headline": "Fish Audio Voice Agents become generally available",
+    "detail": "A hosted platform for phone and web agents at $0.035 per minute through December 31, 2026 and $0.07 after that.",
+    "why_it_matters_for_builders": "A low-priced managed platform; budget at the standard rate.",
+    "sources": [
+      "https://docs.fish.audio/agents/pricing"
+    ],
+    "evidence_grade": "primary",
+    "checked_at": "2026-12-23"
   }
 ]

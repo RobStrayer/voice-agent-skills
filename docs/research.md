@@ -11,9 +11,9 @@ limits of the review. It is not an inventory of every voice skill on the interne
 | Material | Coverage | Treatment |
 | --- | --- | --- |
 | Original foundations | 13 skills | Architecture, conversation, turn taking, audio frontends, recognition/synthesis, call reliability, latency, evaluation, media debugging, cost, compliance, security, and data capture; maintained here. |
-| Core provider skills | 41 skills from 6 repositories | Current original links, plus 121 licensed files preserved at recorded commits. |
-| Additional source links | 391 skills: 360 from 72 repositories and 31 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
-| Runtime resources | 43 unique projects | Frameworks, models, transport, evaluation, and learning material with dated metadata and license qualifications. |
+| Core provider skills | 39 skills from 5 repositories | Current original links, plus 99 licensed files preserved at recorded commits. |
+| Additional source links | 434 skills: 407 from 80 repositories and 27 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
+| Runtime resources | 44 unique projects | Frameworks, models, transport, evaluation, and learning material with dated metadata and license qualifications. |
 
 The counts in this table are kept current; the rest of this page describes the
 September 30 review unless a later date is given.
@@ -69,12 +69,13 @@ collection's purpose.
 
 | Source or finding | Decision and evidence |
 | --- | --- |
-| Central Deepgram, Vapi, AssemblyAI, Synthflow | Original links only. A complete repository license was not found in the inspected sources. Vapi frontmatter alone did not establish all supporting-file terms. Deepgram's separate SDK repositories have MIT licenses. |
+| Central Vapi, AssemblyAI and older Synthflow | Original links only. A complete repository license was not found in the inspected sources. Vapi frontmatter alone did not establish all supporting-file terms. |
 | Azure AI Transcription Python skill | Excluded after released SDK inspection found its streaming/batch method examples absent. Use the [current SDK README](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/transcription/azure-ai-transcription/README.md). |
 | Deepgram Go conversational-STT skill | Excluded because its claim that the v2 client and Flux examples do not exist contradicts the current repository. The current example is linked in the catalog. |
 | Azure Voice Live language skills | Retained with explicit preview-version and API-name qualifications. A valid pinned Java preview example is not labeled broken merely because a later release changes the signature. |
 | [Large community skills aggregator](https://github.com/sickn33/agentic-awesome-skills) | Searched, including its voice subset. Several voice guides trace to [Vibeship's original YAML skills](https://github.com/vibeforge1111/vibeship-spawner-skills/tree/main/ai-agents/voice-agents). Old snippets and unqualified timing claims did not justify promoting a mirror over maintained provider sources. |
-| [Vobiz skills](https://github.com/vobiz-ai/Agent-Skills) | Inspected but not selected in this revision. Voice-agent and audio-stream guides disagree about stop events and media formats; current [WebSocket documentation](https://www.vobiz.ai/docs/integrations/websockets) distinguishes incoming messages from outbound commands. |
+| [Vobiz skills](https://github.com/vobiz-ai/Agent-Skills) | Left out until December 23, 2026 because two guides disagreed about stop events and media formats. They now agree, so the two that cover voice agents are linked. |
+| OpenAI `speech` and `transcribe` skills | Bundled until version 1.5.2, then removed. OpenAI marks [their repository](https://github.com/openai/skills) as deprecated and shuts down the models they use on January 6 and February 26, 2027. |
 | [Generovo voice skills](https://github.com/Generovo/claude-voice-skills) | Discovery record retained. Several references/examples are marked unfinished, and a local research dependency is not portable. |
 | [Community Retell pack](https://github.com/bachhao-tech/RETELL-AI) | Discovery record retained; limited evidence that it improves on current provider documentation. No official endorsement inferred. |
 | Cloudflare and Strands general agent skills | Voice documentation linked as a learning resource. No dedicated realtime voice skill was established in the bounded trees/searches examined. This is not a claim that none exists anywhere. |
@@ -85,7 +86,7 @@ collection's purpose.
 
 All 104 files copied at the time were rechecked against their pinned archives and freshly
 observed upstream heads. The six heads and all selected copied files matched the
-existing snapshots. Licenses and the nested OpenAI licenses remain intact. That
+existing snapshots, and their licenses were intact. That
 proves file identity at review time, not that every upstream example is current.
 
 The linked catalog checks actual manifests and source identity. Selected SDK

@@ -1,6 +1,6 @@
 ---
 name: building-livekit-agents
-description: 'Builds voice and chat AI agents with LiveKit Agents and LiveKit Cloud. Use when the user asks to "build a voice agent", "create a LiveKit agent", "add voice AI to my app", "build a phone agent", "let people call my agent", "implement handoffs", "structure an agent workflow", "my agent is slow / too chatty", "it says it booked but nothing was saved", "make it confirm before committing", "it keeps re-asking things the caller already said", or is writing code against the LiveKit Agents SDK. Covers architecture: designing for latency, keeping context small, splitting a monolithic agent into handoffs and tasks, and designing for voice. Also covers keeping the model in charge of meaning while code owns state, approvals, and effects. For API specifics use reading-livekit-docs. To check behavior use debugging-livekit-agents and testing-livekit-agents.'
+description: 'Builds voice and chat AI agents with LiveKit Agents and LiveKit Cloud. Use when the user asks to "build a voice agent", "create a LiveKit agent", "add voice AI to my app", "build a phone agent", "let people call my agent", "implement handoffs", "structure an agent workflow", "my agent is slow / too chatty", "it says it booked but nothing was saved", "make it confirm before committing", "it keeps re-asking things the caller already said", "add a guardrail", "block what it must never say", "use a decision model", or is writing code against the LiveKit Agents SDK. Covers architecture: designing for latency, keeping context small, splitting a monolithic agent into handoffs and tasks, and designing for voice. Also covers keeping the model in charge of meaning while code owns state, approvals, and effects, and decision models for guardrails, routing, and scoring. For API specifics use reading-livekit-docs. To check behavior use debugging-livekit-agents and testing-livekit-agents.'
 license: MIT
 metadata:
   author: livekit
@@ -33,9 +33,27 @@ not copy that pattern. Inference is better for these reasons:
   voice.
 - **One dependency and one bill**, instead of one per provider.
 
-For the LLM, start with Gemma through Inference. The reference examples in livekit/agents run on
-it, so it is the most exercised choice. The model you remember from other examples is not a reason
-to choose something else. Get the model name from `reading-livekit-docs`.
+For a new LiveKit Cloud voice pipeline, use these defaults unless the user specifies a model:
+
+- **LLM** — Use Gemma 4 31B (`google/gemma-4-31b-it`) through Inference for low-latency replies.
+- **TTS** — Enable expressive mode on the session. Default to `fishaudio/s3-pro`. If the
+  requested language or voice requires a different model, prefer `inworld/inworld-tts-2`,
+  `google/gemini-3.8-flash-tts`, then `cartesia/sonic-3.6`.
+- **Turn detection** — Explicitly select the full LiveKit turn detector (`turn-detector-v1`) so
+  the SDK starts with it in local development too.
+
+Check these settings in the generated project after scaffolding. Use `reading-livekit-docs` to
+verify language and voice support and the configuration syntax for the project's SDK.
+
+LiveKit Inference also supports realtime speech-to-speech models with the same LiveKit Cloud
+credentials. Set OpenAI GPT-Live on the session to handle audio input, audio output, and turn
+detection in one model.
+
+```python
+from livekit.agents import AgentSession
+
+session = AgentSession(llm="openai/gpt-live-1")
+```
 
 Use a provider plugin only when:
 
@@ -147,7 +165,7 @@ the demo and fail in production" have that line blurred somewhere.
   Tuesday" — the runtime model interprets those. A regex, a keyword list, or a phrase whitelist
   will be wrong in ways you never test, and adding one as a "conservative" second gate has the same
   defect. Validate *structure* in code (typed dates, enums, required fields); leave *meaning* to
-  the model.
+  the model. When code itself needs the answer, ask a decision model (see "Decision models" below).
 - **A tool call is the model's interpretation, not proof it was right.** Keep message provenance,
   version checks, ordering, and business rules in code, where they can be checked.
 - **Tools return facts, not sentences.** Compact data, outcomes, and actionable errors; the model
@@ -156,6 +174,23 @@ the demo and fail in production" have that line blurred somewhere.
   missing or ambiguous, and never demand ritual wording ("say yes to confirm") after a clear answer.
 - **One authoritative state object per session**, and keep model-supplied facts separate from
   trusted identity, the clock, ids, and receipts.
+
+## Decision models: when code must decide from what was said
+
+When your code must decide from what was said, such as whether to stop a reply, hand off to a
+person, or label the call, use a decision model instead of a regex or another instruction in the
+LLM's prompt. It answers questions you define in advance with a probability, an option, or a
+score. It runs outside the LLM, so the agent's context and tools don't grow. Your code owns the
+threshold and the action.
+
+A decision model doesn't write free text, such as tool arguments or a reply to a tool result, and
+it can't answer a question without a fixed set of answers. Keep that work with the LLM. It also
+adds cost and latency to the turn, so skip it for a question the LLM already gets right in its
+reply.
+
+Read `references/decision-models.md` when you need to block or steer a reply, route a caller
+without waiting for the LLM, confirm before an action you can't undo, or score a call. Also read
+it before you set a threshold or choose what happens when a check fails.
 
 ## Make every change mean exactly one thing
 
@@ -217,6 +252,8 @@ production, and move on.
 - Turn-level tests: `testing-livekit-agents`
 - Whole-conversation testing: `writing-livekit-scenarios`, `running-livekit-simulations`
 - State, approvals, commits, delivery, closing: `references/state-and-effects.md`
+- Blocking or steering a reply, routing, confirming, or scoring with a decision model:
+  `references/decision-models.md`
 - Deploying it and keeping it healthy in production: `operating-livekit-agents`
 - After a prompt, tool or model change to a live agent, checking its production evals still fit:
   `writing-livekit-evals`

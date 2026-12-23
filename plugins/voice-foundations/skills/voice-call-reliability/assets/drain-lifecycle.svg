@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 482" width="1080" height="482" role="img" aria-labelledby="t d">
+<title id="t">Let calls finish before a worker stops</title>
+<desc id="d">A state diagram of one worker during a deployment. Ready means it is verified and healthy but has no calls. It moves to Serving when new sessions are admitted. A rollout moves it to Draining, where it takes no new sessions and active calls finish. When all calls are done and outcomes are reconciled it moves to Stopped. If a deadline, crash or dependency failure hits first, Draining moves to Recovery, which closes the remaining calls in a controlled way and reconciles them before Stopped. While the old version drains, new calls go to healthy capacity, and callbacks keep working for every version that still has a call.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--warn:#8a5c00;--warn-t:#fff8c5;--good:#1a7f37;--good-t:#dafbe1}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--warn:#d29922;--warn-t:#2e2508;--good:#3fb950;--good-t:#12301a}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.bg{fill:var(--bg);stroke:var(--line)}
+.card{fill:var(--card);stroke:var(--line)}
+.band{fill:var(--net-t);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}
+.sub{font-size:16px;fill:var(--ink2)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.h2{font-size:20px;font-weight:700}
+.name{font-size:16px;font-weight:600}
+.desc{font-size:15px;fill:var(--ink2)}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:var(--ink2)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}
+.dash{fill:none;stroke:var(--warn);stroke-width:2;stroke-dasharray:6 5}
+.ah{fill:var(--ink2)}
+.ahw{fill:var(--warn)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.net{fill:var(--net)}
+.t-net{fill:var(--net-t)}
+.s-net{stroke:var(--net)}
+.warn{fill:var(--warn)}
+.t-warn{fill:var(--warn-t)}
+.s-warn{stroke:var(--warn)}
+.good{fill:var(--good)}
+.t-good{fill:var(--good-t)}
+.s-good{stroke:var(--good)}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahw"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="481" rx="16"/>
+<text class="h1" x="32" y="50">Let calls finish before a worker stops</text>
+<text class="sub" x="32" y="78">One worker during a deployment. New calls go elsewhere while the calls it already has come to an end.</text>
+<path class="flow" d="M222 180H305" marker-end="url(#a)"/><text class="mono" x="264" y="170" text-anchor="middle">admit</text>
+<path class="flow" d="M497 180H581" marker-end="url(#a)"/><text class="mono" x="539" y="170" text-anchor="middle">rollout</text>
+<path class="flow" d="M773 180H856" marker-end="url(#a)"/><text class="mono" x="814" y="170" text-anchor="middle">all done</text>
+<path class="dash" d="M678 236V310" marker-end="url(#aw)"/><text class="mono" x="692" y="268">deadline, crash or</text><text class="mono" x="692" y="286">dependency failure</text>
+<path class="dash" d="M773 368H945Q953 368 953 360V238" marker-end="url(#aw)"/><text class="mono" x="862" y="390" text-anchor="middle">close and reconcile</text>
+<rect class="card" x="32" y="120" width="190" height="116" rx="12"/><rect class="net" x="32" y="120" width="190" height="5" rx="2.5"/>
+<circle class="t-net" cx="62" cy="154" r="16"/><g class="ico s-net" transform="translate(51.824 143.824) scale(0.848)"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></g><text class="h2" x="88" y="161">Ready</text><text class="desc" x="48" y="192">Verified and healthy.</text><text class="desc" x="48" y="210">No calls yet.</text>
+<rect class="card" x="307" y="120" width="190" height="116" rx="12"/><rect class="good" x="307" y="120" width="190" height="5" rx="2.5"/>
+<circle class="t-good" cx="337" cy="154" r="16"/><g class="ico s-good" transform="translate(326.824 143.824) scale(0.848)"><path d="M8 5.5v13l10.5-6.5z"/></g><text class="h2" x="363" y="161">Serving</text><text class="desc" x="323" y="192">Takes new sessions.</text><text class="desc" x="323" y="210"></text>
+<rect class="card" x="583" y="120" width="190" height="116" rx="12"/><rect class="net" x="583" y="120" width="190" height="5" rx="2.5"/>
+<circle class="t-net" cx="613" cy="154" r="16"/><g class="ico s-net" transform="translate(602.824 143.824) scale(0.848)"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></g><text class="h2" x="639" y="161">Draining</text><text class="desc" x="599" y="192">No new sessions.</text><text class="desc" x="599" y="210">Active calls finish.</text>
+<rect class="card" x="858" y="120" width="190" height="116" rx="12"/><rect class="net" x="858" y="120" width="190" height="5" rx="2.5"/>
+<circle class="t-net" cx="888" cy="154" r="16"/><g class="ico s-net" transform="translate(877.824 143.824) scale(0.848)"><rect x="5.5" y="5.5" width="13" height="13" rx="2.5"/></g><text class="h2" x="914" y="161">Stopped</text><text class="desc" x="874" y="192">Outcomes reconciled,</text><text class="desc" x="874" y="210">resources released.</text>
+<rect class="card" x="583" y="312" width="190" height="116" rx="12"/><rect class="warn" x="583" y="312" width="190" height="5" rx="2.5"/>
+<circle class="t-warn" cx="613" cy="346" r="16"/><g class="ico s-warn" transform="translate(602.824 335.824) scale(0.848)"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.8h.01"/></g><text class="h2" x="639" y="353">Recovery</text><text class="desc" x="599" y="384">Some calls did not</text><text class="desc" x="599" y="402">end cleanly.</text>
+<rect class="band" x="32" y="312" width="465" height="116" rx="12"/><text class="eyebrow net" x="52" y="342">WHILE THE OLD VERSION DRAINS</text><text class="name" x="52" y="370">Send new calls to healthy capacity.</text><text class="desc" x="52" y="394">Keep callbacks and control handlers working for</text><text class="desc" x="52" y="412">every version that still has a call.</text>
+<text class="desc" x="32" y="462">A deployment policy, not a runtime API. Moving where new calls land does not move a call that is already connected.</text>
+</svg>

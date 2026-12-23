@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 552" width="1080" height="552" role="img" aria-labelledby="t d">
 <title id="t">Where does the conversation happen?</title>
-<desc id="d">Three common speech paths, one per row. Chained: audio goes into speech-to-text (listen), the text goes to a text agent that reasons and uses tools (think), and its text goes to text-to-speech (speak), which produces audio. Text is available between the stages. Speech-to-speech: audio goes into one speech model session that does all three jobs, listening, thinking and speaking, and audio comes out. Delegated: audio goes both ways through a spoken interface that listens and speaks; it sends work to a backend workflow, which holds the existing reasoning and tools, and receives results back. The figure does not rank latency or specify transport, permissions or durable records.</desc>
+<desc id="d">Three common speech paths, one per row. Cascade: audio goes into speech-to-text (listen), the text goes to a text agent that reasons and uses tools (think), and its text goes to text-to-speech (speak), which produces audio. Text is available between the stages. Speech-to-speech: audio goes into one speech model session that does all three jobs, listening, thinking and speaking, and audio comes out. Hybrid: audio goes both ways through a spoken interface that listens and speaks; it sends work to a backend workflow, which holds the existing reasoning and tools, and receives results back. The figure does not rank latency or specify transport, permissions or durable records.</desc>
 <style>
 svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--listen:#0b7a53;--listen-x:#0e8659;--listen-t:#dff3ea;--think:#4a3aa7;--think-t:#eae8f8;--speak:#b3441a;--speak-t:#fbe9e0}
 @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--listen:#2fb784;--listen-x:#2fb784;--listen-t:#12301f;--think:#a29af0;--think-t:#262045;--speak:#ec7a45;--speak-t:#3a2014}}
@@ -25,8 +25,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <text class="h1" x="32" y="50">Where does the conversation happen?</text>
 <text class="sub" x="32" y="78">Three common speech paths. The path changes; your application still owns turns, actions and records.</text>
 
-<!-- row 1: chained, text between the stages -->
-<text class="h2" x="56" y="158">Chained</text>
+<!-- row 1: cascade, text between the stages -->
+<text class="h2" x="56" y="158">Cascade</text>
 <text class="desc" x="56" y="182">Inspect or reuse the text</text><text class="desc" x="56" y="200">between stages</text>
 <path class="flow" d="M286 164H332" marker-end="url(#a)"/><text class="mono" x="310" y="154" text-anchor="middle">audio</text>
 <rect class="card" x="334" y="116" width="176" height="96" rx="12"/><rect class="listen" x="334" y="116" width="176" height="5" rx="2.5"/>
@@ -63,7 +63,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <path class="rule" d="M56 368H1024"/>
 
 <!-- row 3: a spoken interface delegates work -->
-<text class="h2" x="56" y="430">Delegated</text>
+<text class="h2" x="56" y="430">Hybrid</text>
 <text class="desc" x="56" y="454">Keep your existing</text><text class="desc" x="56" y="472">backend workflow</text>
 <path class="flow" d="M286 416H332" marker-end="url(#a)"/><text class="mono" x="310" y="406" text-anchor="middle">audio</text>
 <path class="flow" d="M332 450H288" marker-end="url(#a)"/><text class="mono" x="310" y="470" text-anchor="middle">audio</text>

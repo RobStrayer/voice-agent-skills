@@ -2,9 +2,9 @@
 
 [Home](../README.md) / [Engineering handbook](handbook.md) / Runtime resources
 
-**43 projects** for the runtime behind a voice agent: frameworks, media tools, speech models, examples and evaluation utilities. For instructions that guide a coding agent, browse the [core skills](catalog.md) or [expanded skill index](more-skills.md).
+**44 projects** for the runtime behind a voice agent: frameworks, media tools, speech models, examples and evaluation utilities. For instructions that guide a coding agent, browse the [core skills](catalog.md) or [expanded skill index](more-skills.md).
 
-Reviewed and expanded: **2026-09-30 UTC**. The original 28 records retain their September 29 (America/New_York) observations; 15 additions have fresh UTC timestamps. MLX-Audio was re-read on November 16, 2026, after its repository moved to Neywa-Labs. Exact dates and commits are in [resources.json](../resources.json).
+Reviewed and expanded: **2026-09-30 UTC**. The original 28 records retain their September 29 (America/New_York) observations; 15 additions have fresh UTC timestamps. MLX-Audio was re-read on November 16, 2026, after its repository moved to Neywa-Labs. On December 23, 2026 two outdated examples were replaced and the NVIDIA blueprint was added. Exact dates and commits are in [resources.json](../resources.json).
 
 ## Choose the part you need
 
@@ -285,7 +285,7 @@ Choose evidence for the layer you are testing: speech, transport, task or model/
 | [Arize Phoenix](https://github.com/arize-ai/phoenix) | Trace inspection and evaluation for the model/tool layers of a voice agent. | 11,655 | Elastic License 2.0 |
 | [Coval evaluation skills](https://github.com/coval-ai/coval-external-skills) | Coval workflows for evidence review, bounded runs, judge calibration and matched regressions. | 2 | MIT skills; hosted runs need budget |
 | [EVA](https://github.com/ServiceNow/eva) | End-to-end voice-agent benchmark with multi-turn synthetic callers and task and speech-quality evaluation. | 221 | MIT; caller/provider usage may cost |
-| [Future AGI Simulate SDK](https://github.com/future-agi/simulate-sdk) | LiveKit voice simulation SDK with per-speaker recordings, transcripts and evaluation helpers. | 58 | Apache-2.0; repository archived; check current SDK consolidation |
+| [Agent Learning Kit](https://github.com/future-agi/agent-learning-kit) | Future AGI's local SDK and command line for simulated conversations, evaluations and red-team tests. | 134 | Apache-2.0; cloud and voice providers may cost |
 
 <details>
 <summary>Full license and deployment notes (7 projects)</summary>
@@ -314,9 +314,9 @@ MIT. Skills are open source; executing hosted simulations requires an authorized
 
 MIT. Caller models and evaluation providers require API credentials and can incur cost. OpenAI Realtime caller is marked experimental in the pinned README. Synthetic caller success does not prove production prevalence.
 
-**Future AGI Simulate SDK**
+**Agent Learning Kit**
 
-Apache-2.0. Text cloud simulation uses hosted Future AGI; voice caller/provider dependencies may incur costs. Compare pinned SDK docs with Agent Learning Kit before choosing imports because repositories document consolidation differently.
+Apache-2.0. It replaces Future AGI's archived simulate-sdk and brings its simulate, evals and optimize parts into one package. Cloud features and voice providers need accounts and can cost money.
 
 </details>
 
@@ -327,12 +327,13 @@ Read a complete path, then check the APIs and model assets it depends on.
 | Resource | Use it for | Dated stars | Terms at a glance |
 | --- | --- | ---: | --- |
 | [Pipecat Examples](https://github.com/pipecat-ai/pipecat-examples) | Practical telephony, web clients, realtime APIs, translation, and deployment examples. | 387 | BSD-2-Clause; provider usage may cost |
-| [OpenAI Realtime Console](https://github.com/openai/openai-realtime-console) | Browser WebRTC sample for inspecting realtime session events and tool interactions. | 3,611 | MIT; example application |
-| [Twilio Call GPT](https://github.com/twilio-labs/call-gpt) | Reference for phone-call streaming, conversational state, and tool execution. | 492 | MIT; check current APIs |
+| [OpenAI Realtime Console](https://github.com/openai/openai-realtime-console) | Browser WebRTC sample for inspecting realtime session events and tool interactions. | 3,611 | MIT; change the model name before January 20, 2027 |
+| [Twilio Agent Connect](https://github.com/twilio/twilio-agent-connect-python) | Twilio's maintained SDK and examples for phone agents on ConversationRelay, GPT-Live or OpenAI Realtime. | 18 | MIT; calls and models cost money |
+| [NVIDIA Nemotron Voice Agent](https://github.com/NVIDIA-AI-Blueprints/nemotron-voice-agent) | Complete voice agent on open NVIDIA speech and language models, built on Pipecat and LiveKit Agents. | 288 | Apache-2.0 code; model terms vary |
 | [Voice Agents from Scratch](https://github.com/pguso/voice-agents-from-scratch) | Chaptered runnable guide to STT, language models, TTS and streamed voice-agent pipelines. | 47 | MIT; downloaded models need review |
 
 <details>
-<summary>Full license and deployment notes (4 projects)</summary>
+<summary>Full license and deployment notes (5 projects)</summary>
 
 **Pipecat Examples**
 
@@ -340,11 +341,15 @@ BSD-2-Clause; provider-dependent examples require credentials and may incur cost
 
 **OpenAI Realtime Console**
 
-MIT; example application, not a production template guarantee.
+MIT; an example, not a production template. It names the model `gpt-realtime`, which OpenAI removes on January 20, 2027. Change it to `gpt-realtime-2.1` in `server.js` and `App.jsx`.
 
-**Twilio Call GPT**
+**Twilio Agent Connect**
 
-MIT; inspect current provider API compatibility before reuse.
+MIT. The Python SDK; a TypeScript one and packages for AWS, Microsoft and Google are linked from its README. It replaces Call GPT here, whose model was shut down in October 2026.
+
+**NVIDIA Nemotron Voice Agent**
+
+Apache-2.0 code and CC-BY-4.0 documentation. Needs NVIDIA GPUs or hosted NIM endpoints. Check the license of each model you deploy.
 
 **Voice Agents from Scratch**
 
@@ -366,8 +371,8 @@ MIT. A learning repository, not an installable SKILL.md pack. Setup downloads mo
 ### Cloud voice and native speech services
 
 - [Azure Voice Live](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/voice-live) for Microsoft's managed voice service and integration choices. The source page records an update on 2026-10-27.
-- [Gemini Live API](https://ai.google.dev/gemini-api/docs/live-api) for direct live sessions; [ADK live and voice agents](https://adk.dev/live/) for ADK orchestration.
-- [Strands bidirectional streaming](https://strandsagents.com/docs/user-guide/sdk/bidirectional-streaming/) and [Bedrock Nova Sonic](https://strandsagents.com/docs/user-guide/sdk/bidirectional-streaming/models/bedrock/) for the current Python experimental integration. Verify current class names; older indexed examples use a different API.
+- [Gemini Live API](https://aistudio.google.com/docs/live-api) for direct live sessions; [ADK live and voice agents](https://adk.dev/live/) for ADK orchestration.
+- [Strands bidirectional streaming](https://strandsagents.com/docs/user-guide/sdk/bidirectional-streaming/) and [Bedrock Nova Sonic](https://strandsagents.com/docs/user-guide/sdk/bidirectional-streaming/models/bedrock/) for AWS's Python voice agents, generally available since October 2026. Older indexed examples use a different API, so check class names.
 - [Cloudflare Agents voice](https://developers.cloudflare.com/agents/communication-channels/voice/) for its voice integration. This is a focused reference within the general Agents SDK, not another dedicated voice skill counted here.
 - [NVIDIA Speech NIM](https://docs.nvidia.com/nim/speech/latest/) for speech microservices and deployment documentation. Older `/nim/riva/latest/` links were unavailable during this review.
 
@@ -408,7 +413,7 @@ Reddit supplied discovery leads and user-reported concerns. Vote totals, persona
 <details>
 <summary>Observation methods, source coverage and research limits</summary>
 
-[resources.json](../resources.json) holds 43 unique projects with source URLs, exact star counts, observation timestamps, and observed default-branch commits. Of the original 28 projects, eighteen were verified through the unauthenticated GitHub API. The shared public API quota was exhausted during research; ten were verified through GitHub's embedded repository JSON instead. The fallback and each new observation method are explicitly marked per record. License classification for fallback entries was checked against commit-pinned license files. No models or third-party code were executed. New skill sources are also indexed in the [expanded skill catalog](more-skills.md); their presence in this resource library does not add another unique skill.
+[resources.json](../resources.json) holds 44 unique projects with source URLs, exact star counts, observation timestamps, and observed default-branch commits. Of the original 28 projects, eighteen were verified through the unauthenticated GitHub API. The shared public API quota was exhausted during research; ten were verified through GitHub's embedded repository JSON instead. The fallback and each new observation method are explicitly marked per record. License classification for fallback entries was checked against commit-pinned license files. No models or third-party code were executed. New skill sources are also indexed in the [expanded skill catalog](more-skills.md); their presence in this resource library does not add another unique skill.
 
 This is a curated starting collection, not a claim to inventory every voice project. Docker Firecrawl was unavailable in this run. General web search, Reddit pages, GitHub API/HTML, and primary READMEs were covered. Community opinions and benchmark numbers were not independently reproduced. Library licenses do not automatically cover model weights, datasets, sample audio, or hosted services. Keep third-party projects linked unless their redistribution terms have been reviewed and required notices preserved.
 

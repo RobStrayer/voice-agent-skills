@@ -143,7 +143,7 @@ Spoken-form rules to start from. A provider can advise otherwise, so test them w
 Two rules for keypad capture:
 
 1. **Say the length or the end key, and set a timeout.** "Enter the ten digits, then press pound." Without one, the system does not know the entry is over.
-2. **Decide where the digits go before you build.** Pipecat's aggregator is built to turn keypresses into text for the language model, and LiveKit's `GetDtmfTask` example returns the digits from a function tool to the model. Keypad digits are therefore not private by default. For card numbers and PINs, send the keypresses to the payment or verification service and not to the model ([privacy](../SKILL.md#keep-sensitive-data-off-the-model-path)).
+2. **Decide where the digits go before you build.** Pipecat's aggregator is built to turn keypresses into text for the language model, and LiveKit's `GetDtmfTask` example returns the digits from a function tool to the model. Keypad digits are therefore not private by default. LiveKit Agents 1.9.7 (December 22, 2026) can mark an input as sensitive on LiveKit Cloud, which keeps its audio and keypresses from other participants; only [the pull request](https://github.com/livekit/agents/pull/9227) describes it so far. For card numbers and PINs, send the keypresses to the payment or verification service and not to the model ([privacy](../SKILL.md#keep-sensitive-data-off-the-model-path)).
 
 ## Sources
 

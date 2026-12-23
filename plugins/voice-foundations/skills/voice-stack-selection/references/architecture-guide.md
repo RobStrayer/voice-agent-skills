@@ -71,11 +71,12 @@ not require operating its runtime yourself.
 
 ### Choose the speech architecture
 
-![A speech chain separates recognition, text reasoning, and synthesis; speech-to-speech uses one audio session; a delegated conversational layer calls an existing backend workflow.](../assets/speech-architectures.svg)
+![A cascade separates recognition, text reasoning, and synthesis; speech-to-speech uses one audio session; a hybrid puts a spoken interface in front of an existing backend workflow.](../assets/speech-architectures.svg)
 
 [Editable comparison](../assets/speech-architectures.svg). These are architectural boundaries, not model-version or performance claims.
 
-OpenAI's current guide distinguishes three paths:
+OpenAI's current guide distinguishes three paths. Chain is its name for a cascade, and
+GPT-Live is its hybrid:
 
 | Path | Documented responsibility |
 | --- | --- |
@@ -89,13 +90,17 @@ Added October 30, 2026: OpenAI's [deprecations page](https://developers.openai.c
 lists `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` for shutdown on January 6, 2027
 (notice dated October 1, 2026) and names `gpt-realtime-2.1-mini`, a Realtime API
 model, as the replacement. A chain that ends in OpenAI speech generation needs a
-migration plan or another text-to-speech provider (engineering judgment).
+migration plan or another text-to-speech provider (engineering judgment). The same
+page retires older speech-to-speech models: `gpt-realtime` and `gpt-realtime-mini` on
+January 20, 2027, and `gpt-realtime-2` and `gpt-live-1` on June 1, 2027. The
+[provider landscape](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/landscape.md#upcoming-dates)
+keeps the full list of dates.
 
 | Task requirement | Candidate to test | Boundary to verify |
 | --- | --- | --- |
 | Conversational timing and prosody; no text checkpoint before every answer | Native speech-to-speech | Application controls, timing, and playback |
-| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A speech chain | Recognition, text-agent, and synthesis contracts |
-| Keep an existing backend workflow | A delegated conversational layer | Availability and integration; replacement is not automatic |
+| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A cascade | Recognition, text-agent, and synthesis contracts |
+| Keep an existing backend workflow | A hybrid | Availability and integration; replacement is not automatic |
 
 No speech architecture guarantees lower latency. Streaming, endpointing, model behavior,
 and playback affect the result; native speech-to-speech still needs application controls.
@@ -153,12 +158,11 @@ OpenAI recommends WebRTC for browser/mobile clients and WebSocket for server-to-
 [Realtime WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime),
 [Realtime WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime)
 
-```text
-Browser microphone/speaker <== WebRTC media ==> Realtime session
-Browser ---- authenticated setup ----> Application backend
-Application backend <== sideband events ==> same session
-Application backend ---- authorized tools ----> Business records
-```
+In that design the browser exchanges audio with the session, signs in and sets up through
+your backend, and the backend joins the same session to exchange events and run
+authorized tools against your records.
+
+![Where the audio goes. Direct: the browser exchanges WebRTC audio with the realtime session, while your backend handles sign-in, session events and checked tool calls. Relay: your relay sits between the phone network and the speech service and makes the tool calls itself.](../assets/session-paths.svg)
 
 Realtime documents incoming SIP: configure the trunk, receive the incoming-call webhook,
 accept/reject in the application, and attach a control WebSocket using the call ID.
@@ -167,20 +171,19 @@ and answers tool calls.
 [Realtime SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=realtime),
 [Server controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=realtime)
 
-An audio bridge has two connections:
-
-```text
-Phone network <== provider media ==> Application relay <== model stream ==> Speech service
-                                         |
-                                  tools and durable state
-```
+An audio bridge has two connections: provider media between the phone network and your
+relay, and a model stream between your relay and the speech service. The relay also runs
+the tools and keeps durable state (the lower half of the figure).
 
 | Path | Use when | Required ownership |
 | --- | --- | --- |
 | Direct SIP | Its documented controls and media path satisfy the task | Call admission, session controls, and business service |
 | Audio relay | Audio processing, multiple providers, or existing transport logic requires it | Event translation, codec conversion, queue limits, interruptions, and shutdown on both legs |
 
-Verify inbound and outbound support separately.
+Verify inbound and outbound support separately. At OpenAI, outbound SIP calls work
+only through the Live API (GPT-Live), not Realtime. Live also has its own
+incoming-call webhook, `live.transport.incoming`; let one handler accept each call.
+[OpenAI SIP](https://developers.openai.com/api/docs/guides/voice-sip) (checked December 23, 2026)
 
 A text relay differs from raw audio streaming. Twilio ConversationRelay exchanges
 speech-related events and application text; bidirectional Media Streams exchanges

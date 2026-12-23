@@ -62,7 +62,7 @@ Once an agent is live (it answers a phone number or runs call batches), make eve
 
 | The agent needs to | Use |
 |---|---|
-| End the call, transfer, press keys, detect voicemail, or stay silent for a turn | A system tool in `config.system_tools` |
+| End the call, transfer, press keys, detect voicemail, stay silent for a turn, or read a fixed message word for word | A system tool in `config.system_tools` |
 | Look up or change data in the user's systems during a call | A `webhook` tool (`create_agent_tool`, then `attach_agent_tool`) |
 | Do something in the caller's app, such as show a screen | A `client` tool. Only works when the call runs through the user's app over WebSocket |
 | Answer from documents: FAQs, policies, product details | A knowledge folder or documents, then attach them |
@@ -77,7 +77,7 @@ For knowledge from the user's files, ask them to upload the files in the Playgro
 
 1. **Promote** the tested change from the dev agent with the cartesia-agents-testing skill.
 2. **Phone number.** Check `list_phone_numbers` for one the user already has. To use their own Twilio number, the user links the account in the Playground, then import the number with `import_phone_number`. To buy a Cartesia number, check `get_phone_provisioning_usage`, confirm the purchase with the user, then call `provision_phone_number`. Assigning a number to an agent with `update_phone_number` makes it answer live calls at once.
-3. **Outbound calls.** Use `create_agent_calls` for a few numbers and `create_call_batch` for a list, with per-recipient `dynamic_variables`. Follow a batch with `get_call_batch` and `list_agent_calls` filtered by `batch_id`.
+3. **Outbound calls.** Use `create_agent_calls` for a few numbers and `create_call_batch` for a list, with per-recipient `dynamic_variables`, which can include a voicemail message (see the cartesia-agents-tools skill). Follow a batch with `get_call_batch` and `list_agent_calls` filtered by `batch_id`.
 
 ## Docs
 

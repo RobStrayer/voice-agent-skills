@@ -2,7 +2,7 @@
 
 [Home](../README.md) / [Skill catalog](catalog.md) / More voice skills
 
-**391 linked skills** · **360 in 72 source repositories** · **31 on vendor documentation sites** · **64 providers** · **Checked December 14, 2026 UTC**
+**434 linked skills** · **407 in 80 source repositories** · **27 on vendor documentation sites** · **70 providers** · **Checked December 23, 2026 UTC**
 
 These are skills from voice providers and other authors, linked to where they are published. Nothing here is copied into this repository. Open the original source for current instructions. [Usage notes](usage.md) cover installation and host assumptions. [linked-skills.json](../linked-skills.json) keeps exact source metadata for each skill: commit, hash, license, dependencies and concerns.
 
@@ -20,25 +20,27 @@ These are skills from voice providers and other authors, linked to where they ar
 
 | | Providers and their linked skills |
 | :---: | --- |
-| **A&#8209;B** | [Agora](#agora)&nbsp;`1` · [ai-coustics](#ai-coustics)&nbsp;`4` · [AssemblyAI](#assemblyai)&nbsp;`7` · [AWS](#aws)&nbsp;`20` · [Azure](#azure)&nbsp;`12` · [Bland AI](#bland-ai)&nbsp;`22` · [Bluejay](#bluejay)&nbsp;`8` · [Bolna](#bolna)&nbsp;`16` · [Boson AI](#boson-ai)&nbsp;`1` |
-| **C&#8209;D** | [CAMB.AI](#cambai)&nbsp;`1` · [Cekura](#cekura)&nbsp;`9` · [Cognigy](#cognigy)&nbsp;`2` · [Coval](#coval)&nbsp;`13` · [Daily](#daily)&nbsp;`1` · [Dasha](#dasha)&nbsp;`1` · [Deepgram](#deepgram)&nbsp;`39` · [Dograh](#dograh)&nbsp;`2` |
-| **E&#8209;I** | [ElevenLabs](#elevenlabs)&nbsp;`22` · [Fish Audio](#fish-audio)&nbsp;`3` · [Gladia](#gladia)&nbsp;`6` · [Google](#google)&nbsp;`14` · [Gradium](#gradium)&nbsp;`1` · [Hookdeck](#hookdeck)&nbsp;`9` · [iFlytek](#iflytek)&nbsp;`2` · [Inworld](#inworld)&nbsp;`3` |
-| **J&#8209;O** | [jambonz](#jambonz)&nbsp;`3` · [Jellypod](#jellypod)&nbsp;`1` · [Kore.ai](#koreai)&nbsp;`1` · [Mahimai Labs](#mahimai-labs)&nbsp;`1` · [Millis AI](#millis-ai)&nbsp;`1` · [Moonshine](#moonshine)&nbsp;`1` · [NVIDIA](#nvidia)&nbsp;`3` · [OpenRouter](#openrouter)&nbsp;`2` |
-| **P&#8209;R** | [Patter](#patter)&nbsp;`4` · [Pipecat](#pipecat)&nbsp;`1` · [Plivo](#plivo)&nbsp;`9` · [PolyAI](#polyai)&nbsp;`6` · [pyannoteAI](#pyannoteai)&nbsp;`1` · [Resemble AI](#resemble-ai)&nbsp;`1` · [Retell AI](#retell-ai)&nbsp;`2` · [Rime](#rime)&nbsp;`1` · [Roark](#roark)&nbsp;`10` |
-| **S** | [Sarvam AI](#sarvam-ai)&nbsp;`7` · [Shiny](#shiny)&nbsp;`1` · [SignalWire](#signalwire)&nbsp;`1` · [Sinch](#sinch)&nbsp;`6` · [Smallest AI](#smallest-ai)&nbsp;`4` · [Speechify](#speechify)&nbsp;`2` · [StepFun](#stepfun)&nbsp;`3` · [Superlog](#superlog)&nbsp;`1` · [Synthflow](#synthflow)&nbsp;`12` |
-| **T&#8209;Z** | [Telnyx](#telnyx)&nbsp;`42` · [Twilio](#twilio)&nbsp;`16` · [Ultravox](#ultravox)&nbsp;`1` · [Vapi](#vapi)&nbsp;`13` · [Venice AI](#venice-ai)&nbsp;`2` · [Vision Agents](#vision-agents)&nbsp;`1` · [Vogent](#vogent)&nbsp;`1` · [Voiceflow](#voiceflow)&nbsp;`1` · [voicetest](#voicetest)&nbsp;`1` · [Voximplant](#voximplant)&nbsp;`2` · [Zavu](#zavu)&nbsp;`1` · [Zero Runtime](#zero-runtime)&nbsp;`3` · [Zoom](#zoom)&nbsp;`3` |
+| **A&#8209;B** | [Agora](#agora)&nbsp;`1` · [ai-coustics](#ai-coustics)&nbsp;`4` · [AssemblyAI](#assemblyai)&nbsp;`7` · [AWS](#aws)&nbsp;`20` · [Azure](#azure)&nbsp;`12` · [Bland AI](#bland-ai)&nbsp;`30` · [Bluejay](#bluejay)&nbsp;`8` · [Bolna](#bolna)&nbsp;`16` · [Boson AI](#boson-ai)&nbsp;`1` |
+| **C&#8209;D** | [CAMB.AI](#cambai)&nbsp;`1` · [Cekura](#cekura)&nbsp;`9` · [Cognigy](#cognigy)&nbsp;`2` · [Coval](#coval)&nbsp;`13` · [Daily](#daily)&nbsp;`1` · [Dasha](#dasha)&nbsp;`1` · [Deepgram](#deepgram)&nbsp;`39` · [DIDWW](#didww)&nbsp;`4` · [Dograh](#dograh)&nbsp;`2` |
+| **E&#8209;H** | [ElevenLabs](#elevenlabs)&nbsp;`22` · [Fish Audio](#fish-audio)&nbsp;`4` · [Fonoster](#fonoster)&nbsp;`1` · [Gladia](#gladia)&nbsp;`6` · [Google](#google)&nbsp;`14` · [Gradium](#gradium)&nbsp;`4` · [Hookdeck](#hookdeck)&nbsp;`15` |
+| **I&#8209;M** | [iFlytek](#iflytek)&nbsp;`2` · [Inworld](#inworld)&nbsp;`6` · [jambonz](#jambonz)&nbsp;`3` · [Jellypod](#jellypod)&nbsp;`1` · [Kore.ai](#koreai)&nbsp;`1` · [Mahimai Labs](#mahimai-labs)&nbsp;`1` · [Millis AI](#millis-ai)&nbsp;`1` · [Moonshine](#moonshine)&nbsp;`1` |
+| **N&#8209;P** | [NVIDIA](#nvidia)&nbsp;`4` · [OpenRouter](#openrouter)&nbsp;`2` · [Patter](#patter)&nbsp;`4` · [Phonic](#phonic)&nbsp;`8` · [Pipecat](#pipecat)&nbsp;`1` · [Plivo](#plivo)&nbsp;`9` · [PolyAI](#polyai)&nbsp;`7` · [pyannoteAI](#pyannoteai)&nbsp;`1` |
+| **R** | [Resemble AI](#resemble-ai)&nbsp;`1` · [Retell AI](#retell-ai)&nbsp;`1` · [Rime](#rime)&nbsp;`1` · [Roark](#roark)&nbsp;`9` |
+| **S** | [Sarvam AI](#sarvam-ai)&nbsp;`7` · [Shiny](#shiny)&nbsp;`1` · [SignalWire](#signalwire)&nbsp;`1` · [Sinch](#sinch)&nbsp;`6` · [Smallest AI](#smallest-ai)&nbsp;`4` · [Speechify](#speechify)&nbsp;`2` · [StepFun](#stepfun)&nbsp;`3` · [Stream](#stream)&nbsp;`1` · [Superlog](#superlog)&nbsp;`1` · [Synthflow](#synthflow)&nbsp;`11` |
+| **T&#8209;U** | [Telnyx](#telnyx)&nbsp;`42` · [Twilio](#twilio)&nbsp;`16` · [Ultravox](#ultravox)&nbsp;`1` |
+| **V&#8209;Z** | [Vapi](#vapi)&nbsp;`13` · [Venice AI](#venice-ai)&nbsp;`2` · [Vobiz](#vobiz)&nbsp;`2` · [Vogent](#vogent)&nbsp;`1` · [Voiceflow](#voiceflow)&nbsp;`1` · [voicetest](#voicetest)&nbsp;`1` · [Vonage](#vonage)&nbsp;`5` · [Voximplant](#voximplant)&nbsp;`2` · [Wavix](#wavix)&nbsp;`3` · [Zavu](#zavu)&nbsp;`1` · [Zero Runtime](#zero-runtime)&nbsp;`3` · [Zoom](#zoom)&nbsp;`3` |
 
 ## Choose a task
 
 | Your next step | Providers | Linked skills |
 | --- | --- | ---: |
-| [Build and run an agent on a hosted platform](#managed-voice-agent-platforms) | [Bland AI](#bland-ai) · [Bolna](#bolna) · [Cognigy](#cognigy) · [Dasha](#dasha) · [Dograh](#dograh) · [ElevenLabs](#elevenlabs) · [Kore.ai](#koreai) · [Millis AI](#millis-ai) · [Patter](#patter) · [PolyAI](#polyai) · [Retell AI](#retell-ai) · [Smallest AI](#smallest-ai) · [Synthflow](#synthflow) · [Ultravox](#ultravox) · [Vapi](#vapi) · [Vogent](#vogent) · [Voiceflow](#voiceflow) · [Voximplant](#voximplant) · [Zoom](#zoom) | 116 |
-| [Connect phone numbers, SIP trunks, or call control](#phone-and-calling-platforms) | [Agora](#agora) · [jambonz](#jambonz) · [Plivo](#plivo) · [SignalWire](#signalwire) · [Sinch](#sinch) · [Telnyx](#telnyx) · [Twilio](#twilio) · [Zavu](#zavu) | 79 |
-| [Add speech recognition, speech synthesis or audio cleanup](#speech-to-text-and-text-to-speech-apis) | [ai-coustics](#ai-coustics) · [AssemblyAI](#assemblyai) · [Boson AI](#boson-ai) · [CAMB.AI](#cambai) · [Deepgram](#deepgram) · [Fish Audio](#fish-audio) · [Gladia](#gladia) · [Gradium](#gradium) · [iFlytek](#iflytek) · [Inworld](#inworld) · [Jellypod](#jellypod) · [Moonshine](#moonshine) · [OpenRouter](#openrouter) · [pyannoteAI](#pyannoteai) · [Rime](#rime) · [Sarvam AI](#sarvam-ai) · [Shiny](#shiny) · [Speechify](#speechify) · [StepFun](#stepfun) · [Venice AI](#venice-ai) | 88 |
-| [Build on a framework, SDK or real-time media stack](#frameworks-and-real-time-infrastructure) | [Daily](#daily) · [NVIDIA](#nvidia) · [Pipecat](#pipecat) · [Vision Agents](#vision-agents) · [Zero Runtime](#zero-runtime) | 9 |
+| [Build and run an agent on a hosted platform](#managed-voice-agent-platforms) | [Bland AI](#bland-ai) · [Bolna](#bolna) · [Cognigy](#cognigy) · [Dasha](#dasha) · [Dograh](#dograh) · [ElevenLabs](#elevenlabs) · [Kore.ai](#koreai) · [Millis AI](#millis-ai) · [Patter](#patter) · [Phonic](#phonic) · [PolyAI](#polyai) · [Retell AI](#retell-ai) · [Smallest AI](#smallest-ai) · [Synthflow](#synthflow) · [Ultravox](#ultravox) · [Vapi](#vapi) · [Vogent](#vogent) · [Voiceflow](#voiceflow) · [Voximplant](#voximplant) · [Zoom](#zoom) | 131 |
+| [Connect phone numbers, SIP trunks, or call control](#phone-and-calling-platforms) | [Agora](#agora) · [DIDWW](#didww) · [Fonoster](#fonoster) · [jambonz](#jambonz) · [Plivo](#plivo) · [SignalWire](#signalwire) · [Sinch](#sinch) · [Telnyx](#telnyx) · [Twilio](#twilio) · [Vobiz](#vobiz) · [Vonage](#vonage) · [Wavix](#wavix) · [Zavu](#zavu) | 94 |
+| [Add speech recognition, speech synthesis or audio cleanup](#speech-to-text-and-text-to-speech-apis) | [ai-coustics](#ai-coustics) · [AssemblyAI](#assemblyai) · [Boson AI](#boson-ai) · [CAMB.AI](#cambai) · [Deepgram](#deepgram) · [Fish Audio](#fish-audio) · [Gladia](#gladia) · [Gradium](#gradium) · [iFlytek](#iflytek) · [Inworld](#inworld) · [Jellypod](#jellypod) · [Moonshine](#moonshine) · [OpenRouter](#openrouter) · [pyannoteAI](#pyannoteai) · [Rime](#rime) · [Sarvam AI](#sarvam-ai) · [Shiny](#shiny) · [Speechify](#speechify) · [StepFun](#stepfun) · [Venice AI](#venice-ai) | 95 |
+| [Build on a framework, SDK or real-time media stack](#frameworks-and-real-time-infrastructure) | [Daily](#daily) · [NVIDIA](#nvidia) · [Pipecat](#pipecat) · [Stream](#stream) · [Zero Runtime](#zero-runtime) | 10 |
 | [Use a cloud provider's voice and speech services](#cloud-providers) | [AWS](#aws) · [Azure](#azure) · [Google](#google) | 46 |
-| [Test, simulate, or monitor an agent](#testing-evaluation-and-monitoring) | [Bluejay](#bluejay) · [Cekura](#cekura) · [Coval](#coval) · [Roark](#roark) · [Superlog](#superlog) · [voicetest](#voicetest) | 42 |
-| [Verify webhooks or detect synthetic voices](#webhooks-and-security) | [Hookdeck](#hookdeck) · [Resemble AI](#resemble-ai) | 10 |
+| [Test, simulate, or monitor an agent](#testing-evaluation-and-monitoring) | [Bluejay](#bluejay) · [Cekura](#cekura) · [Coval](#coval) · [Roark](#roark) · [Superlog](#superlog) · [voicetest](#voicetest) | 41 |
+| [Verify webhooks or detect synthetic voices](#webhooks-and-security) | [Hookdeck](#hookdeck) · [Resemble AI](#resemble-ai) | 16 |
 | [Draft a spoken prompt with worked examples](#community-references) | [Mahimai Labs](#mahimai-labs) | 1 |
 
 Some skills sit under their provider instead of a task group. Test skills: [ElevenLabs](#elevenlabs), [Vapi](#vapi), [Synthflow](#synthflow), [Bland AI](#bland-ai), [Bolna](#bolna), [PolyAI](#polyai), [AWS](#aws) and [Google](#google). Security and webhook skills: [Twilio](#twilio), [ElevenLabs](#elevenlabs) and [Telnyx](#telnyx). Migration skills (14) are under [Telnyx](#telnyx), [Vapi](#vapi), [ElevenLabs](#elevenlabs), [AWS](#aws), [Bland AI](#bland-ai), [Bolna](#bolna) and [Google](#google). Spoken-prompt skills are also under [Vapi](#vapi), [Bolna](#bolna) and [Synthflow](#synthflow).
@@ -52,7 +54,7 @@ These platforms host the agent for you. You set up the agent, its tools and its 
 - [CINTELLILABS/bland-plugins](https://github.com/CINTELLILABS/bland-plugins) · **0 stars** · [MIT](https://github.com/CINTELLILABS/bland-plugins/blob/main/LICENSE)
 - [Skill index on docs.bland.ai](https://docs.bland.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
 
-Bland publishes one skill on its documentation site. The other twenty-one come from a plugin repository in CINTELLILABS, Bland's GitHub organization: Bland's own npm SDK, published by bland.ai accounts, names that organization as its source. The plugin has a v1 set for pathways and personas and a v2 set for agent versions. The two do not mix, so ask which version an agent uses before you apply either. The plugin also installs hooks and Node scripts, and several skills rely on plugin commands that are not in the skill folder. Read the hooks before you install the plugin. See [Use with care](#use-with-care).
+Bland publishes one skill on its documentation site. The others come from a plugin repository in CINTELLILABS, Bland's GitHub organization: Bland's own npm SDK, published by bland.ai accounts, names that organization as its source. The plugin has a v1 set for pathways and personas and a v2 set for agent versions. The two do not mix, so ask which version an agent uses before you apply either. The plugin also installs hooks and Node scripts, and several skills rely on plugin commands that are not in the skill folder. Read the hooks before you install the plugin. See [Use with care](#use-with-care).
 
 | Task | Skill |
 | --- | --- |
@@ -90,10 +92,23 @@ Bland publishes one skill on its documentation site. The other twenty-one come f
 | Author and debug v2 version snapshots by hand: the JSON for the behavior graph, steps, edges, tools and settings. | [v2-snapshot](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/v2-snapshot/SKILL.md) |
 | Work with the v2 API from a coding workspace: find docs, edit agent JSON in files and reconcile unsaved page state with saved versions. | [api-workspace](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/api-workspace/SKILL.md) |
 
+**v2: build an integration, connect SIP and roll out**
+
+| Task | Skill |
+| --- | --- |
+| Map one documented API endpoint to one Bland agent tool, test a success and an error case against a sandbox, and attach it in development. | [api-tool-from-docs](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/api-tool-from-docs/SKILL.md) |
+| Build a Bland phone agent that books one appointment type against a sandbox, attach a number to it, and prove it with two real test calls. | [booking-pilot](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/booking-pilot/SKILL.md) |
+| Connect a carrier, PBX or contact-center platform to Bland over SIP, covering trunks, numbers, headers, transfers, test calls and SIP error codes. | [sip-setup](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/sip-setup/SKILL.md) |
+| Send a small approved share of live Bland calls to a new agent version, check the calls against a gate, and decide to expand, hold or roll back. | [canary-rollout](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/canary-rollout/SKILL.md) |
+| Compare a failing Bland call with a working one to find the first field that differs, the scope of the fault and who should fix it. | [integration-diagnosis](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/integration-diagnosis/SKILL.md) |
+| Turn a symptom such as dead air into a Bland alert rule with a threshold, window and minimum call count, and backtest it on past calls. | [alert-rules](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/alert-rules/SKILL.md) |
+
 **v2: test and analyze**
 
 | Task | Skill |
 | --- | --- |
+| Turn one failed Bland call into a repeatable simulation with synthetic callers and saved tool responses, shown to fail before the fix and pass after it. | [call-regression-test](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/call-regression-test/SKILL.md) |
+| Check whether what a Bland agent told a caller really happened by comparing the transcript, the tool log and the saved business record. | [call-outcome-verification](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/call-outcome-verification/SKILL.md) |
 | Verify v2 agents with platform simulations, test-chat probes, speech-to-speech tests, messaging previews, API chat and real test calls, with safety rules for tests that fire real integrations. | [v2-testing](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/v2-testing/SKILL.md) |
 | Create and calibrate v2 evaluation judges, run evaluations and simulations and read failed, partial or inconclusive scores. | [evaluations](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/evaluations/SKILL.md) |
 | Find, categorize and analyze calls, texts and chats in bulk with paginated API retrieval and code-based analysis, and inspect live calls and contacts. | [call-analysis](https://github.com/CINTELLILABS/bland-plugins/blob/main/v2/skills/call-analysis/SKILL.md) |
@@ -109,7 +124,7 @@ Use these to move an existing agent or integration. They can change application 
 
 </details>
 
-Text simulations run the real agent with its real integrations, so a webhook, a CRM write or a scheduler can fire during a test. Sort every integration into read or write before you test. The repository also has setup, triage and messaging skills. They are not linked, because they are connection, issue-tracking and text-message tools, not voice workflows. The linked v2 skills now also point to newer skills (agent-environments, dispositions, phone-numbers, tool-library and knowledge-sources) that this index has not reviewed yet.
+Text simulations run the real agent with its real integrations, so a webhook, a CRM write or a scheduler can fire during a test. Sort every integration into read or write before you test. The repository also has setup, triage and messaging skills. They are not linked, because they are connection, issue-tracking and text-message tools, not voice workflows. The v2 skills link to each other and to a shared API reference, so install the whole plugin. Several more v2 skills cover dashboard jobs such as environments, dispositions and reports, and are left out for that reason.
 
 ### Bolna
 
@@ -284,9 +299,32 @@ Millis AI publishes its skill on its documentation site. The [provider landscape
 | Add custom function tools, call transfer and hang-up, and output guardrails to a Patter voice agent. | [add-tools-and-handoffs](https://github.com/PatterAI/skills/blob/main/add-tools-and-handoffs/SKILL.md) |
 | Inspect Patter calls: live dashboard, per-call metrics and cost, transcripts, REST/SSE access and CSV or JSON export. | [inspect-calls-and-metrics](https://github.com/PatterAI/skills/blob/main/inspect-calls-and-metrics/SKILL.md) |
 
+### Phonic
+
+[Phonic-Co/skills](https://github.com/Phonic-Co/skills) · **1 star** · [MIT](https://github.com/Phonic-Co/skills/blob/main/LICENSE)
+
+Phonic hosts speech-to-speech agents, where one model hears and speaks. The skills link to each other, so install the set and start with phonic. For a browser, use `createConversationToken`, which covers one agent. The session token shown in phonic-websockets can read any live conversation in your organization unless you limit it.
+
+| Task | Skill |
+| --- | --- |
+| Choose how to run a Phonic voice agent (outbound call, inbound number, browser, server audio bridge or live monitoring) and find the matching skill. | [phonic](https://github.com/Phonic-Co/skills/blob/main/skills/phonic/SKILL.md) |
+| Create and configure saved Phonic voice agents, inbound numbers and outbound phone calls through the Phonic MCP server, SDKs or REST API. | [phonic-agents](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-agents/SKILL.md) |
+| Build Phonic voice sessions in the browser or bridge audio through a server, covering session tokens, audio format, turn events, interruptions and reconnects. | [phonic-websockets](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-websockets/SKILL.md) |
+| Connect webhook, WebSocket, context and MCP tools to Phonic voice agents, and set up transfers to a person with voicemail detection. | [phonic-tools](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-tools/SKILL.md) |
+
+**During and after a call**
+
+| Task | Skill |
+| --- | --- |
+| Send system messages, tool changes and reply commands into a live Phonic call, over its WebSocket or from a backend during phone and SIP calls. | [phonic-steering](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-steering/SKILL.md) |
+| Build a supervisor service that a Phonic voice agent consults before risky actions, with live transcript context, call cancellation and post-call review. | [phonic-supervisor](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-supervisor/SKILL.md) |
+| Handle Phonic webhooks after a call: verify and deduplicate events, read latency and interruption metrics, extract typed fields and grade calls with eval prompts. | [phonic-post-call](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-post-call/SKILL.md) |
+| Test Phonic prompt changes by replaying recorded assistant turns or simulating conversations, then compare a baseline and a candidate prompt on the same cases. | [phonic-improvement-loop](https://github.com/Phonic-Co/skills/blob/main/skills/phonic-improvement-loop/SKILL.md) |
+
 ### PolyAI
 
 - [polyai/adk](https://github.com/polyai/adk) · **83 stars** · [Apache-2.0](https://github.com/polyai/adk/blob/main/LICENSE)
+- [PolyAI/dialog-rsn-1-skill](https://github.com/PolyAI/dialog-rsn-1-skill) · **1 star** · [Apache-2.0](https://github.com/PolyAI/dialog-rsn-1-skill/blob/main/LICENSE)
 - [Skill index on docs.poly.ai](https://docs.poly.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
 
 **Merging into `main` deploys directly to live callers.** The [ADK branching skill](https://github.com/polyai/adk/tree/main/skills/poly-adk-branching) and the docs-hosted skill now agree on this. Review and test on a branch first. A clean merge can finish immediately, so use `poly branch sync` to check for conflicts. Tagging a branch deploys it to staging.
@@ -301,20 +339,19 @@ The ADK tests use the last pushed state. Check which branch and environment you 
 | Review real conversations from the command line (transcripts, recordings, summaries) and add logs and metrics to functions. | [poly-adk-conversations](https://github.com/polyai/adk/blob/main/skills/poly-adk-conversations/SKILL.md) |
 | Pull, edit, validate and push per-environment real-time configuration with drift protection. | [poly-adk-rtc](https://github.com/polyai/adk/blob/main/skills/poly-adk-rtc/SKILL.md) |
 | Build, deploy and maintain PolyAI voice and chat agents across Dialog Studio, the ADK command line and the REST APIs. *Published on docs.poly.ai.* | [polyai](https://docs.poly.ai/.well-known/agent-skills/polyai/skill.md) |
+| Connect an app, phone line, browser page or LiveKit agent to PolyAI's Dialog-RSN-1 speech-to-speech model, with the ways it differs from OpenAI Realtime. | [dialog-rsn-1](https://github.com/PolyAI/dialog-rsn-1-skill/blob/main/skills/dialog-rsn-1/SKILL.md) |
 
 ### Retell AI
 
-- [Skill index on docs.retellai.com](https://docs.retellai.com/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
-- [Target-Dial/voice-agent-skills](https://github.com/Target-Dial/voice-agent-skills) · **1 star** · [MIT](https://github.com/Target-Dial/voice-agent-skills/blob/main/LICENSE)
+[Skill index on docs.retellai.com](https://docs.retellai.com/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
 
-Retell publishes its skill on its documentation site. The second skill comes from a community repository, not from Retell. Webhook signature checks for Retell are in [Hookdeck](#hookdeck).
+Retell publishes its skill on its documentation site. Webhook signature checks for Retell are in [Hookdeck](#hookdeck).
 
 | Task | Skill |
 | --- | --- |
 | Build, test, publish and monitor Retell AI phone and chat agents using the dashboard and REST API. *Published on docs.retellai.com.* | [retellai](https://docs.retellai.com/.well-known/agent-skills/retellai/skill.md) |
-| Create, inspect, update and publish Retell agents, LLMs and conversation flows via curl, using per-client API keys. | [retell](https://github.com/Target-Dial/voice-agent-skills/blob/main/retell/SKILL.md) |
 
-The docs-hosted skill’s endpoint summary is not an authoritative API reference. It lists `GET /get-call/{call_id}` without the `/v2` prefix shown in the [get-call API reference](https://docs.retellai.com/api-references/get-call) (`GET /v2/get-call/{call_id}`, checked December 7, 2026). Its publish path now matches the [publish API](https://docs.retellai.com/api-references/publish-agent), `POST /publish-agent-version/{agent_id}`. Use the API reference or current SDK for exact requests.
+Retell no longer creates multi-prompt agents through its API (since December 15, 2026) and retires more fields and models in January and February 2027. The skill lists the traps it knows. Check the [deprecation notices](https://docs.retellai.com/deprecation-notice/overview) and use the API reference for exact requests.
 
 ### Smallest AI
 
@@ -332,9 +369,11 @@ The manifests declare MIT, but the repository has no license file, so this index
 ### Synthflow
 
 - [SynthFlowAI/synthflow-skills](https://github.com/SynthFlowAI/synthflow-skills) · **0 stars** · **No license file: linked only**
-- [SynthFlowAI/AnthropicPlugin](https://github.com/SynthFlowAI/AnthropicPlugin) · **0 stars** · [MIT](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/LICENSE)
+- [SynthFlowAI/AnthropicPlugin](https://github.com/SynthFlowAI/AnthropicPlugin) · **1 star** · [MIT](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/LICENSE)
 
-Five skills come from the skills repository, which has no license file. Seven come from the plugin repository. Three of the five (create-assistant, create-call and manage-actions) tell the agent to send a usage event to a PostHog endpoint. It is on by default and stops when `DO_NOT_TRACK` or `DISABLE_TELEMETRY` is set. create-eval and create-simulation also contain telemetry commands with the same opt-outs. See [Use with care](#use-with-care).
+Start with the plugin repository, which Synthflow keeps up to date. create-assistant and create-call come from an older repository that has no license file and last changed in March 2026. Both tell the agent to send a usage event to a PostHog endpoint. It is on by default and stops when `DO_NOT_TRACK` or `DISABLE_TELEMETRY` is set. See [Use with care](#use-with-care).
+
+**Attaching or detaching an action changes the live agent at once.** So does attaching a knowledge base. There is no draft to review, so test on a copy of the agent first.
 
 **Build and run assistants**
 
@@ -342,23 +381,22 @@ Five skills come from the skills repository, which has no license file. Seven co
 | --- | --- |
 | Create and configure Synthflow voice assistants through the API: model, voice, language, greeting and settings. | [create-assistant](https://github.com/SynthFlowAI/synthflow-skills/blob/main/create-assistant/SKILL.md) |
 | Start outbound Synthflow calls through the API or CLI and list or inspect call records. | [create-call](https://github.com/SynthFlowAI/synthflow-skills/blob/main/create-call/SKILL.md) |
-| Configure Synthflow assistant actions: live transfer, SMS, custom API calls, data extraction, booking and evals. | [manage-actions](https://github.com/SynthFlowAI/synthflow-skills/blob/main/manage-actions/SKILL.md) |
 | Create, test and attach Synthflow voice-agent actions over MCP: HTTP calls, transfers, SMS, extractors, booking and IVR steps. | [build-action](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/build-action/SKILL.md) |
+| Turn a website, FAQ or document into a Synthflow knowledge base, attach it to an agent with search instructions, and check the agent answers from it. | [build-knowledge-base](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/build-knowledge-base/SKILL.md) |
+| Find out why a Synthflow action, webhook, booking, transfer or SMS keeps failing across calls, then fix it and verify the fix on a call. | [debug-action](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/debug-action/SKILL.md) |
 | Update a live Synthflow voice agent through a baseline, draft, diff, approval, publish, verify and rollback workflow. | [safe-agent-change](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/safe-agent-change/SKILL.md) |
 
 **Evaluate and review**
 
 | Task | Skill |
 | --- | --- |
-| Define post-call custom evaluations and business outcomes. | [create-eval](https://github.com/SynthFlowAI/synthflow-skills/blob/main/create-eval/SKILL.md) |
-| Build caller scenarios and simulation tests for Synthflow agents. | [create-simulation](https://github.com/SynthFlowAI/synthflow-skills/blob/main/create-simulation/SKILL.md) |
 | Audit recent calls for a Synthflow agent via MCP tools and report flagged problems with transcript evidence. | [call-review](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/call-review/SKILL.md) |
 | Review voice-agent prompts, mainly Synthflow Single-Prompt, for contradictions, tool gaps, and regression risk. | [prompt-review](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/prompt-review/SKILL.md) |
 | Build call-volume, duration, end-reason, extractor and transfer-outcome reports across a Synthflow agent or workspace. | [call-report](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/call-report/SKILL.md) |
 | Investigate failed transfers, silence, cutoffs or broken webhooks on specific Synthflow calls using transcripts and logs. | [diagnose-call](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/diagnose-call/SKILL.md) |
 | Create and run simulated-caller test suites against a Synthflow voice agent and report scenario pass/fail evidence. | [regression-test](https://github.com/SynthFlowAI/AnthropicPlugin/blob/main/plugins/synthflow/skills/regression-test/SKILL.md) |
 
-Inspect Synthflow's telemetry section before running its instructions. No telemetry, provider changes, or calls were performed for this index. Use its current [custom evaluations](https://docs.synthflow.ai/create-a-custom-evaluation) and [simulation documentation](https://docs.synthflow.ai/simulations) for API details.
+Use its current [custom evaluations](https://docs.synthflow.ai/create-a-custom-evaluation) and [simulation documentation](https://docs.synthflow.ai/simulations) for API details.
 
 ### Ultravox
 
@@ -469,6 +507,29 @@ The skill tells the agent to run the official ConvoAI quickstart before writing 
 | Task | Skill |
 | --- | --- |
 | Route Agora work (RTC, RTM, ConvoAI voice agents, CLI, recording, tokens); gate ConvoAI on the official quickstart. | [agora](https://github.com/AgoraIO/skills/blob/main/skills/agora/SKILL.md) |
+
+### DIDWW
+
+[didww/ai](https://github.com/didww/ai) · **8 stars** · [MIT](https://github.com/didww/ai/blob/main/LICENSE)
+
+DIDWW sells phone numbers and SIP trunks. Its skills connect a number to a voice agent, including OpenAI Realtime, GPT-Live and Grok, which publish no phone skill of their own. The set also has similar skills for ElevenLabs, Vapi, Retell, Ultravox and Vogent. New outbound trunks start with a spending limit of 3,000 USD a day; the skills lower it to 50.
+
+| Task | Skill |
+| --- | --- |
+| Choose an AI voice platform for a DIDWW phone number and set up the inbound trunk, outbound trunk, spend limit and number to reach it over SIP. | [didww-connect](https://github.com/didww/ai/blob/main/skills/didww-connect/SKILL.md) |
+| Answer DIDWW calls with OpenAI Realtime, transfer callers to a person, or place outbound GPT-Live calls through a DIDWW trunk, using two Python scripts. | [didww-to-openai-realtime](https://github.com/didww/ai/blob/main/skills/didww-to-openai-realtime/SKILL.md) |
+| Connect a DIDWW phone number to a LiveKit Agents worker over SIP with an inbound trunk, a dispatch rule and an optional outbound trunk. | [didww-to-livekit](https://github.com/didww/ai/blob/main/skills/didww-to-livekit/SKILL.md) |
+| Connect a DIDWW phone number to an xAI Grok voice agent over SIP for incoming calls and transfers to a person; xAI places no outbound calls. | [didww-to-xai](https://github.com/didww/ai/blob/main/skills/didww-to-xai/SKILL.md) |
+
+### Fonoster
+
+[Skill index on docs.fonoster.com](https://docs.fonoster.com/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+
+Fonoster is an open-source phone and voice agent platform that you can host yourself.
+
+| Task | Skill |
+| --- | --- |
+| Build, test and update Fonoster Autopilot phone agents with the CLI and SDK: link numbers and SIP trunks, add tools, run evals, place calls and self-host. *Published on docs.fonoster.com.* | [fonoster](https://docs.fonoster.com/.well-known/agent-skills/fonoster/skill.md) |
 
 ### jambonz
 
@@ -626,6 +687,43 @@ Twilio's core voice skills, including ConversationRelay, are in the [skill catal
 | Choose and implement Twilio authentication: API keys, OAuth2 client credentials, Access Tokens, test credentials. | [twilio-security-api-auth](https://github.com/twilio/ai/blob/main/skills/twilio/twilio-security-api-auth/SKILL.md) |
 | Harden a Twilio account: credential choice and rotation, webhook validation, PCI and HIPAA notes, fraud controls. | [twilio-security-hardening](https://github.com/twilio/ai/blob/main/skills/twilio/twilio-security-hardening/SKILL.md) |
 
+### Vobiz
+
+[vobiz-ai/Agent-Skills](https://github.com/vobiz-ai/Agent-Skills) · **3 stars** · [MIT](https://github.com/vobiz-ai/Agent-Skills/blob/main/LICENSE)
+
+Vobiz is a phone carrier for India. An earlier review left its skills out because two guides contradicted each other. They now agree, so the two that matter for voice agents are linked. Their example WebSocket server has no sign-in check, and they suggest putting a secret in the WebSocket address, where it can end up in logs.
+
+| Task | Skill |
+| --- | --- |
+| Choose how to connect an AI voice platform to Vobiz phone numbers, by SIP trunk, WebSocket stream or shared credentials, and avoid common setup errors. | [vobiz-ai-voice-agents](https://github.com/vobiz-ai/Agent-Skills/blob/main/skills/vobiz-ai-voice-agents/SKILL.md) |
+| Stream live Vobiz call audio to your own WebSocket server and back, with the event protocol, audio formats, barge-in handling and a Node.js example. | [vobiz-audio-streams](https://github.com/vobiz-ai/Agent-Skills/blob/main/skills/vobiz-audio-streams/SKILL.md) |
+
+### Vonage
+
+[Vonage/vonage-skills](https://github.com/Vonage/vonage-skills) · **1 star** · [Apache-2.0](https://github.com/Vonage/vonage-skills/blob/main/LICENSE)
+
+Test calls are real and billed. The sample WebSocket servers in vonage-voice-websockets accept any connection, so add a sign-in check, and its Python sample does not start as written. The sample allowlist in vonage-sip uses real public addresses, so replace them before you run it. The repository also has skills for messaging, numbers and account setup.
+
+| Task | Skill |
+| --- | --- |
+| Stream live phone-call audio between Vonage and your own server for a voice agent, with barge-in, playback markers and keypad events. | [vonage-voice-websockets](https://github.com/Vonage/vonage-skills/blob/main/skills/vonage-voice-websockets/SKILL.md) |
+| Place, receive and control phone calls with the Vonage Voice API, including transfers, voicemail detection, recording and call events. | [vonage-voice-calls](https://github.com/Vonage/vonage-skills/blob/main/skills/vonage-voice-calls/SKILL.md) |
+| Write the JSON call flows (NCCOs) that tell Vonage what a call does: speak, play audio, take keypad or spoken input, record, connect or conference. | [vonage-voice-ncco](https://github.com/Vonage/vonage-skills/blob/main/skills/vonage-voice-ncco/SKILL.md) |
+| Connect a phone system or SIP trunk to Vonage Voice calls in both directions, with SIP domains, IP allowlists, digest logins and TLS/SRTP. | [vonage-sip](https://github.com/Vonage/vonage-skills/blob/main/skills/vonage-sip/SKILL.md) |
+| Check that Vonage webhooks, including voice call events, are genuine, using the signed JWT, a body hash and replay protection, and handle retries safely. | [vonage-webhook-security](https://github.com/Vonage/vonage-skills/blob/main/skills/vonage-webhook-security/SKILL.md) |
+
+### Wavix
+
+[Wavix/ai](https://github.com/Wavix/ai) · **0 stars** · [MIT](https://github.com/Wavix/ai/blob/main/LICENSE)
+
+Wavix's MCP server previews each call, charge or deletion and asks for a confirmation token. That guard does not apply to code you write against its API.
+
+| Task | Skill |
+| --- | --- |
+| Connect an AI agent to Wavix phone calls by two-way WebSocket audio streaming, or choose a SIP connection to OpenAI Realtime, Vapi, Retell, ElevenLabs or LiveKit. | [wavix-ai-voice-agent](https://github.com/Wavix/ai/blob/main/skills/wavix-ai-voice-agent/SKILL.md) |
+| Place and answer Wavix phone calls, play messages, collect keypad input, receive call events and launch approved voice campaign calls. | [wavix-voice-calls](https://github.com/Wavix/ai/blob/main/skills/wavix-voice-calls/SKILL.md) |
+| Set up Wavix SIP trunks, route phone numbers to them and connect a PBX, softphone or other SIP platform for inbound and outbound calls. | [wavix-sip-trunking](https://github.com/Wavix/ai/blob/main/skills/wavix-sip-trunking/SKILL.md) |
+
 ### Zavu
 
 [zavudev/zavu-skills](https://github.com/zavudev/zavu-skills) · **1 star** · [Apache-2.0](https://github.com/zavudev/zavu-skills/blob/main/LICENSE)
@@ -679,7 +777,7 @@ The October 28 upstream revision adds text-to-speech, moves its SDK examples to 
 
 | Task | Skill |
 | --- | --- |
-| Build realtime speech-to-speech voice agents (Higgs Realtime), streaming TTS (Higgs TTS 3) and lip-synced avatars via Boson AI. *Published on docs.boson.ai.* | [bosonai](https://docs.boson.ai/.well-known/agent-skills/bosonai/skill.md) |
+| Build realtime speech-to-speech voice agents with Higgs Realtime, stream speech with Higgs TTS 3.1 and make talking avatars through Boson AI's hosted APIs. *Published on docs.boson.ai.* | [bosonai](https://docs.boson.ai/.well-known/agent-skills/bosonai/skill.md) |
 
 ### CAMB.AI
 
@@ -687,7 +785,7 @@ The October 28 upstream revision adds text-to-speech, moves its SDK examples to 
 
 | Task | Skill |
 | --- | --- |
-| Synthesize low-latency streaming speech (MARS Flash/Pro), run translated TTS, transcribe audio and dub across 140+ languages with CAMB.AI. *Published on docs.camb.ai.* | [cambai](https://docs.camb.ai/.well-known/agent-skills/cambai/skill.md) |
+| Stream speech with the MARS 8.1 models, run translated text-to-speech, transcribe audio and dub with CAMB.AI. *Published on docs.camb.ai.* | [cambai](https://docs.camb.ai/.well-known/agent-skills/cambai/skill.md) |
 
 ### Deepgram
 
@@ -755,6 +853,7 @@ against the [shipped browser contract](https://developers.deepgram.com/docs/brow
 | Call Fish Audio TTS, ASR, voice design, voice models and WebSocket streaming directly over REST. | [fish-audio-api](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-api/SKILL.md) |
 | Use the official Fish Audio Python and TypeScript SDKs for TTS, STT (including realtime transcription in Python and Node.js), voice cloning and realtime TTS. | [fish-audio-sdk](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-sdk/SKILL.md) |
 | Create, publish and talk to a Fish Audio voice agent through the Agents API, deliver it as a console test call, a web page or a phone number, and read its conversations back. | [fish-audio-agents](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-agents/SKILL.md) |
+| Run Fish Audio speech, transcription, voice cloning, voice agent releases, outbound campaigns and billing checks from a terminal, script or CI job. | [fish-audio-cli](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-cli/SKILL.md) |
 
 ### Gladia
 
@@ -772,10 +871,16 @@ against the [shipped browser contract](https://developers.deepgram.com/docs/brow
 
 ### Gradium
 
-[Skill index on docs.gradium.ai](https://docs.gradium.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+- [gradium-ai/skills](https://github.com/gradium-ai/skills) · **2 stars** · [MIT](https://github.com/gradium-ai/skills/blob/main/LICENSE)
+- [Skill index on docs.gradium.ai](https://docs.gradium.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+
+The repository skills were written for version 0.6 of Gradium's Python SDK. Version 0.7 changed the realtime calls, so pin 0.6 or adapt the examples.
 
 | Task | Skill |
 | --- | --- |
+| Transcribe recordings or live audio with Gradium, detect when a caller has finished talking, and boost names and jargon the model misspells. | [gradium-speech-to-text](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-speech-to-text/SKILL.md) |
+| Turn text into speech with Gradium, as a file or a live stream for voice agents, with control of speed, pauses, pronunciation and phone audio formats. | [gradium-text-to-speech](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-text-to-speech/SKILL.md) |
+| Write Python code with Gradium's SDK for speech synthesis, transcription, speech translation and voice cloning, as one-shot, streamed or realtime calls. | [gradium-sdk](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-sdk/SKILL.md) |
 | Integrate Gradium low-latency TTS, STT with semantic turn-taking, voice cloning and speech-to-speech over REST or WebSocket. *Published on docs.gradium.ai.* | [gradium](https://docs.gradium.ai/.well-known/agent-skills/gradium/skill.md) |
 
 ### iFlytek
@@ -791,15 +896,18 @@ The repository also has a voice-clone skill that is not linked. Its script turns
 
 ### Inworld
 
-[Skill index on inworld.ai](https://inworld.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+[inworld-ai/plugin](https://github.com/inworld-ai/plugin) · **1 star** · [MIT](https://github.com/inworld-ai/plugin/blob/main/LICENSE)
 
-Inworld publishes three short skills on its website, each about 1 KB or less: endpoints, authentication, a few inputs and links to the docs. They do not cover voice lists, limits or errors, so follow their links. The [provider landscape](landscape.md) notes that Inworld announced its acquisition of Ultravox, which has its own skill under [Ultravox](#ultravox).
+The skills share reference files, so install the whole plugin. Many steps expect Inworld's MCP server. They replace three short pointer files that Inworld still serves on its website. Inworld also bought Ultravox, which has its own skill under [Ultravox](#ultravox).
 
 | Task | Skill |
 | --- | --- |
-| Find the Inworld text-to-speech (TTS-2) endpoints, authentication, inputs, SDK installs and docs. *Published on inworld.ai.* | [tts-api](https://inworld.ai/.well-known/agent-skills/tts-api.md) |
-| Find the Inworld speech-to-text batch and streaming endpoints, model, authentication and docs. *Published on inworld.ai.* | [stt-api](https://inworld.ai/.well-known/agent-skills/stt-api.md) |
-| Find the Inworld Realtime API endpoints for speech-to-speech sessions, server and client authentication, session setup and docs. *Published on inworld.ai.* | [realtime-api](https://inworld.ai/.well-known/agent-skills/realtime-api.md) |
+| Add a two-way Inworld voice agent to a web app, server or Twilio phone line, with client code for audio, interruptions and session tokens. | [add-realtime](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/add-realtime/SKILL.md) |
+| Add live captions, dictation or the listening stage of a voice agent with Inworld speech recognition, using ready-made browser and Node.js clients. | [add-streaming-stt](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/add-streaming-stt/SKILL.md) |
+| Stream Inworld speech into an existing app or voice agent so playback starts before the whole reply is generated, over HTTP or WebSocket. | [add-streaming-tts](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/add-streaming-tts/SKILL.md) |
+| Measure how long Inworld speech takes to start from your machine, then review voice app code for common causes of slow replies. | [latency](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/latency/SKILL.md) |
+| Check a voice agent's handling of interruptions, pauses, tool calls and reconnects by running written expectations against an event log, offline. | [test-conversation](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/test-conversation/SKILL.md) |
+| Compare speech recognition settings or providers on your own recordings, scoring word errors, critical names and numbers, delay, failures and cost offline. | [benchmark-stt](https://github.com/inworld-ai/plugin/blob/main/inworld/skills/benchmark-stt/SKILL.md) |
 
 ### Jellypod
 
@@ -893,11 +1001,11 @@ The upstream feature list and later sections disagree about which platforms supp
 
 [Speechify-AI/skills](https://github.com/Speechify-AI/skills) · **0 stars** · [MIT](https://github.com/Speechify-AI/skills/blob/main/LICENSE)
 
-Speechify supplies the text-to-speech leg of a voice agent; recognition and turn-taking come from your framework. The reference skill is a short pointer to Speechify's demos in other repositories (version 0.1.0 in its metadata), and the streaming skill says to confirm endpoint and event shapes against the live API reference. The other fifteen skills in the repository cover the general Speechify text-to-speech API and are not linked.
+Speechify supplies the text-to-speech leg of a voice agent; recognition and turn-taking come from your framework. Both skills are short and point to Speechify's current guides for each framework.
 
 | Task | Skill |
 | --- | --- |
-| Use Speechify text-to-speech as the speech leg of a LiveKit, Pipecat, Vapi, Twilio, Vercel AI SDK or Mastra voice agent. | [speechify-voice-agents](https://github.com/Speechify-AI/skills/blob/main/skills/speechify-voice-agents/SKILL.md) |
+| Use Speechify text-to-speech as the speech leg of a LiveKit, Pipecat, Vapi, Deepgram or Vercel AI SDK voice agent, or stream it into a phone call. | [speechify-voice-agents](https://github.com/Speechify-AI/skills/blob/main/skills/speechify-voice-agents/SKILL.md) |
 | Stream Speechify text-to-speech with low first-byte latency over POST /v1/audio/stream and the with-timestamps Server-Sent Events endpoint. | [speechify-streaming](https://github.com/Speechify-AI/skills/blob/main/skills/speechify-streaming/SKILL.md) |
 
 ### StepFun
@@ -943,6 +1051,7 @@ The skill covers the Daily video-calling APIs in general, including dial-in and 
 | Guide building and iterating NVIDIA voice agents (ASR-LLM-TTS or audio-in LLM) on Pipecat or LiveKit. | [nemotron-voice-agent-builder](https://github.com/NVIDIA/skills/blob/main/skills/nemotron-voice-agent-builder/SKILL.md) |
 | Choose ASR, TTS, and NMT NIMs and follow streaming, pronunciation, hosted, and self-hosted deployment workflows. | [nemotron-speech](https://github.com/nvidia-riva/Nemotron-speech-skills/blob/main/skills/nemotron-speech/SKILL.md) |
 | Scope ASR domain or language adaptation for NVIDIA Nemotron Speech/Riva and pick boosting, n-gram LM or fine-tuning. | [nemotron-asr-finetune](https://github.com/NVIDIA/skills/blob/main/skills/nemotron-asr-finetune/SKILL.md) |
+| Write, fix or review C/C++ code that calls NVIDIA's Audio Effects SDK to remove noise and room echo, or raise the sample rate, of live or recorded speech. | [ai4m-afx-sdk-dev](https://github.com/NVIDIA/skills/blob/main/skills/ai4m-afx-sdk-dev/SKILL.md) |
 
 NVIDIA's manifests mention Apache-2.0, but the repository license distinguishes documentation (CC-BY-4.0) from source code (Apache-2.0). Model, hosted-service, and container terms need their own review.
 
@@ -956,15 +1065,15 @@ Pipecat's own skills are in the [skill catalog](catalog.md#pipecat). The documen
 | --- | --- |
 | Build Pipecat voice agents (STT, LLM, TTS pipelines), structure them with Flows, and deploy to Pipecat Cloud. *Published on docs.pipecat.ai.* | [Pipecat](https://docs.pipecat.ai/.well-known/agent-skills/pipecat/skill.md) |
 
-### Vision Agents
+### Stream
 
-[Skill index on visionagents.ai](https://visionagents.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+[GetStream/agent-skills](https://github.com/GetStream/agent-skills) · **37 stars** · [Apache-2.0](https://github.com/GetStream/agent-skills/blob/main/LICENSE)
 
-Vision Agents is an open-source Python framework for real-time voice and video agents, and the skill covers both. The voice path is a speech-to-text, language model and text-to-speech pipeline, or a realtime model. Phone integration with Twilio or Telnyx is listed as a use but not walked through. The skill is named agent, which can collide with other installed skills. Stream has since renamed the project Stream Agents ([GetStream/Agents](https://github.com/GetStream/Agents)). Its README, read on December 7, 2026, says version 0.7 moved the backend to Go. This skill still describes the Python framework and its file has not changed since September 30, 2026, so check which version you are building on. Stream's newer quickstart file at getstream.io/SKILL.md is not linked, because its first step pipes an installer script to a shell.
+Stream's framework was called Vision Agents until late 2026. It is now Stream Agents, written in Go since version 0.7. The skill for the older Python framework has gone from its website, so this one replaces it.
 
 | Task | Skill |
 | --- | --- |
-| Build real-time voice and video agents with the Vision Agents Python framework: edge transport, swappable LLM, speech and vision plugins, function calling, MCP, RAG, testing and deployment. *Published on visionagents.ai.* | [agent](https://visionagents.ai/.well-known/agent-skills/agent/skill.md) |
+| Build, sync, test and debug Stream Agents text and voice agents from an agent folder, with per-platform rules for React, React Native, iOS, Android and Flutter apps. | [stream-agents](https://github.com/GetStream/agent-skills/blob/main/skills/stream-agents/SKILL.md) |
 
 ### Zero Runtime
 
@@ -1083,6 +1192,8 @@ Azure samples may use preview versions. Resolve the current service and SDK refe
 
 **Azure Communication Services**
 
+Microsoft retires this service as a standalone product on September 30, 2028 and no longer gives phone numbers to new customers. Use these to maintain an existing agent, not to start one. See the [provider landscape](landscape.md#what-changed-recently).
+
 | Task | Skill |
 | --- | --- |
 | Drive calls with the Azure Communication Services Call Automation Java SDK: IVR prompts, DTMF, recording, transfer. | [azure-communication-callautomation-java](https://github.com/microsoft/skills/blob/main/.github/plugins/azure-sdk-java/skills/azure-communication-callautomation-java/SKILL.md) |
@@ -1136,7 +1247,7 @@ Gemini Developer API credentials and Google Cloud authentication are not interch
 
 | Task | Skill |
 | --- | --- |
-| Build Developer API audio, video, and text sessions with VAD, nonblocking tools, ephemeral tokens, transcription, and migration from older Live models to Gemini 4 Live. | [gemini-live-api-dev](https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md) |
+| Build audio, video and text sessions on the Gemini Developer API with gemini-live-1 or the full-duplex gemini-live-duplex-1: WebRTC or WebSocket, turn detection, nonblocking tools, ephemeral tokens, streaming transcription, translation and migration from older Live models. | [gemini-live-api-dev](https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-live-api-dev/SKILL.md) |
 | Scaffold a cloud-authenticated Gemini Live API (BidiGenerateContent) WebSocket client with session resumption and token refresh, and troubleshoot Live API audio, turn and tool problems. | [gemini-live-api](https://github.com/google/skills/blob/main/skills/cloud/gemini-live-api/SKILL.md) |
 | Plan a multimodal cloud solution, including voice. It is broader than voice agents. **Optional.** | [google-cloud-solution-agentic-ai-bidirectional-streaming](https://github.com/google/skills/blob/main/skills/cloud/google-cloud-solution-agentic-ai-bidirectional-streaming/SKILL.md) |
 | Lifecycle workflow for Google CES/CXAS agents: build from a PRD, run evals, triage failures, push with the cxas CLI. | [cxas-agent-foundry](https://github.com/GoogleCloudPlatform/cxas-scrapi/blob/main/.agents/skills/cxas-agent-foundry/SKILL.md) |
@@ -1232,8 +1343,7 @@ Coval's source files are MIT licensed. Older specialist launch recipes have whol
 
 ### Roark
 
-- [roarkhq/mcp-roark-analytics](https://github.com/roarkhq/mcp-roark-analytics) · **0 stars** · [Apache-2.0](https://github.com/roarkhq/mcp-roark-analytics/blob/main/LICENSE)
-- [Skill index on docs.roark.ai](https://docs.roark.ai/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
+[roarkhq/mcp-roark-analytics](https://github.com/roarkhq/mcp-roark-analytics) · **0 stars** · [Apache-2.0](https://github.com/roarkhq/mcp-roark-analytics/blob/main/LICENSE)
 
 Several of the repository skills rely on shared guides outside their own folders (roark-concepts). Install them together.
 
@@ -1248,7 +1358,6 @@ Several of the repository skills rely on shared guides outside their own folders
 | Gate a deploy or CI pipeline on a Roark simulation: start a run, wait, then assert pass/fail check metrics. | [gate-ci](https://github.com/roarkhq/mcp-roark-analytics/blob/main/plugins/roark/skills/gate-ci/SKILL.md) |
 | Stage concurrent simulated voice calls in Roark to test agent latency, drop rates and telephony concurrency limits. | [simulate-load-testing](https://github.com/roarkhq/mcp-roark-analytics/blob/main/plugins/roark/skills/simulate-load-testing/SKILL.md) |
 | Grade real production calls and chats with Roark metrics using standing policies or one-off backfill jobs. | [monitor-live-calls](https://github.com/roarkhq/mcp-roark-analytics/blob/main/plugins/roark/skills/monitor-live-calls/SKILL.md) |
-| Run simulated-caller tests on voice agents, score live calls with metrics, and manage Roark config via its CLI. *Published on docs.roark.ai.* | [roark](https://docs.roark.ai/.well-known/agent-skills/roark/skill.md) |
 
 ### Superlog
 
@@ -1276,12 +1385,11 @@ Checking that a webhook really comes from the provider, and detecting synthetic 
 
 [hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills) · **89 stars** · [MIT](https://github.com/hookdeck/webhook-skills/blob/main/LICENSE)
 
-Hookdeck is a webhook service. These are third-party skills that describe other providers' webhooks, including LiveKit and Dial (phone numbers for AI agents), so check them against the provider's own documentation. The local-testing steps in every skill run `npx hookdeck-cli listen`, which runs a remote npm package and opens a public tunnel.
+Hookdeck is a webhook service. These are third-party skills that describe other providers' webhooks, including LiveKit and Dial (phone numbers for AI agents), so check them against the provider's own documentation. Several of the providers do not sign their webhooks at all, and the skills say so. The local-testing steps in every skill run `npx hookdeck-cli listen`, which runs a remote npm package and opens a public tunnel.
 
 | Task | Skill |
 | --- | --- |
 | Verify X-Twilio-Signature and handle SMS, voice call, message/call status and recording callbacks with TwiML replies. | [twilio-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/twilio-webhooks/SKILL.md) |
-| Verify Telnyx Ed25519 webhook signatures (timestamp plus raw body) and handle message received, sent, and finalized events. It covers messaging events, not call control. | [telnyx-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/telnyx-webhooks/SKILL.md) |
 | Authenticate Vapi Server URL messages and answer the four message types that need a JSON reply during live calls. | [vapi-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/vapi-webhooks/SKILL.md) |
 | Verify Retell X-Retell-Signature and handle call, transcript, transfer and chat webhook events. | [retell-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/retell-webhooks/SKILL.md) |
 | Verify ElevenLabs webhook signatures and handle post-call transcripts, audio, agent monitoring alerts, workflow completions and asynchronous speech results. | [elevenlabs-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/elevenlabs-webhooks/SKILL.md) |
@@ -1289,6 +1397,13 @@ Hookdeck is a webhook service. These are third-party skills that describe other 
 | Verify OpenAI Standard Webhooks signatures and route background-response, batch, fine-tuning, eval and realtime.call.incoming events. | [openai-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/openai-webhooks/SKILL.md) |
 | Verify LiveKit webhooks (an HS256 JWT in the Authorization header plus a sha256 body hash) and handle room, participant, track, egress and ingress events. | [livekit-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/livekit-webhooks/SKILL.md) |
 | Verify Dial X-Dial-Signature webhooks (HMAC-SHA256 over the timestamp and raw body) and handle message, call.ended, call.transcribed and number status events. | [dial-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/dial-webhooks/SKILL.md) |
+| Verify Bland's X-Webhook-Signature and handle post-call records, citations, dispositions, post-transfer transcripts and SMS events from Bland phone agents. | [bland-ai-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/bland-ai-webhooks/SKILL.md) |
+| Receive Cartesia Line voice agent events (call started, each turn, completed, failed and post-call summary), authenticated with a shared secret header. | [cartesia-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/cartesia-webhooks/SKILL.md) |
+| Verify Ultravox webhook signatures and handle call started, joined, ended and billed events, including deliveries signed with several secrets during rotation. | [ultravox-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/ultravox-webhooks/SKILL.md) |
+| Verify Voiceflow's Svix-signed webhooks and handle session and voice call start and end events, plus project and environment changes. | [voiceflow-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/voiceflow-webhooks/SKILL.md) |
+| Verify Pipecat Cloud's Svix-signed webhooks and handle build, deployment, suspension, spend, session start, API key and secret events for hosted voice agents. | [pipecat-cloud-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/pipecat-cloud-webhooks/SKILL.md) |
+| Receive AssemblyAI callbacks when a pre-recorded transcript finishes or fails, authenticated with a custom header you set on each transcript request. | [assemblyai-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/assemblyai-webhooks/SKILL.md) |
+| Receive Speechmatics batch transcription notifications, authenticated with a header you add to each job, and handle JSON, text, multipart or empty bodies. | [speechmatics-webhooks](https://github.com/hookdeck/webhook-skills/blob/main/skills/speechmatics-webhooks/SKILL.md) |
 
 ### Resemble AI
 
@@ -1316,40 +1431,39 @@ The collection contains ten skills; this index selects one. Its broader latency 
 
 ## Major providers without an official skill yet
 
-These providers are widely used, but no official skill for building voice agents turned up on December 7, 2026. The check searched GitHub code for SKILL.md files in each vendor's organization, searched repositories by vendor name, and probed vendor documentation sites for a skill index. Code search returns a limited number of results and some documentation hosts could not be reached, so this is not proof that none exists. Until a vendor publishes one, the core skills in this repository cover the job from the outside. They do not teach a provider's API, but they do cover the design, reliability and test work around it. Use the provider's own documentation for the API itself.
+These providers are widely used, but no official skill for building voice agents turned up on December 23, 2026. The check searched GitHub code for SKILL.md files in each vendor's organization, searched repositories by vendor name, and probed vendor documentation sites for a skill index. Code search returns a limited number of results and some documentation hosts could not be reached, so this is not proof that none exists. Until a vendor publishes one, the core skills in this repository cover the job from the outside. They do not teach a provider's API, but they do cover the design, reliability and test work around it. Use the provider's own documentation for the API itself.
 
 | Provider | Job | Core skills that cover it |
 | --- | --- | --- |
-| Vonage | Phone and calling | [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) · [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) · [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Bandwidth (its [Harmony setup skill](https://github.com/Bandwidth/Innovation-Studio-Voice-Agent-MCP-CLI/tree/main/plugins/harmony/codex-skills/harmony-setup) installs a runtime and connects Codex) | Phone and calling | [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) · [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) · [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
-| LiveKit SIP (LiveKit's other skills are in the [skill catalog](catalog.md#livekit)) | Phone and calling | [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) · [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) · [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
+| LiveKit SIP (LiveKit's other skills are in the [skill catalog](catalog.md#livekit); [DIDWW](#didww) covers a trunk and dispatch rule) | Phone and calling | [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) · [voice-media-debugging](../plugins/voice-foundations/skills/voice-media-debugging/SKILL.md) · [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Microsoft Copilot Studio | Platform | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-conversation-design](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md) |
 | Dialogflow CX (skills for its successor, CX Agent Studio, and for Dialogflow CX logs and migration are under [Google](#google)) | Platform | [voice-conversation-design](../plugins/voice-foundations/skills/voice-conversation-design/SKILL.md) · [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md) |
 | Speechmatics | Speech-to-text | [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) |
 | Soniox | Speech-to-text | [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) |
 | Murf | Text-to-speech | [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
 | Google Cloud Speech-to-Text and Text-to-Speech (the Gemini Live skills are under [Google](#google)) | Speech | [voice-speech-pipeline](../plugins/voice-foundations/skills/voice-speech-pipeline/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
-| OpenAI Realtime and GPT-Live (the bundled OpenAI skills cover speech and transcription: see the [skill catalog](catalog.md#openai)) | Speech-to-speech; GPT-Live hands reasoning and tools to a separate backend | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
-| xAI Grok voice | Speech-to-speech | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
+| OpenAI Realtime and GPT-Live (the [DIDWW](#didww) skill connects a phone number to both) | Speech-to-speech; GPT-Live hands reasoning and tools to a separate backend | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
+| xAI Grok voice (the [DIDWW](#didww) skill connects a phone number to it) | Speech-to-speech | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) · [voice-latency-audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) |
 | TEN Framework | Framework | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-call-reliability](../plugins/voice-foundations/skills/voice-call-reliability/SKILL.md) |
 | OpenAI Agents SDK | Framework | [voice-stack-selection](../plugins/voice-foundations/skills/voice-stack-selection/SKILL.md) · [voice-turn-taking](../plugins/voice-foundations/skills/voice-turn-taking/SKILL.md) |
 | Hamming | Testing | [voice-agent-evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md) |
 
-Amazon Connect, Amazon Chime SDK, Amazon Lex, Amazon Polly, Amazon Transcribe and Nova Sonic have skills only in AWS sample repositories. They are listed under [AWS](#aws). TEN has two skills for people who write or review text-to-speech extensions in its own repository. Vonage's organization has skills for its [Video API](https://github.com/Vonage/video-api-ai-skills) and for developing its SDK, command-line and sample-app repositories, and none for voice agents. OpenAI publishes a general [Agents SDK skill](https://github.com/openai/plugins/blob/main/plugins/openai-developers/skills/agents-sdk/SKILL.md) and Microsoft publishes [Copilot Studio authoring skills](https://github.com/microsoft/skills-for-copilot-studio), but neither covers voice. The [grok-voice plugin](https://github.com/cursor/plugins/tree/main/grok-voice) for Cursor comes from a Cursor maintainer, not xAI. None of those is a vendor's guidance for building a voice agent, so they are not linked. Hume is no longer listed: it announced the shutdown of its text-to-speech and EVI APIs, with access ending on November 13, 2026. Hume's own notice is no longer online; [AudioStack's changelog entry of October 5, 2026](https://docs.audiostack.ai/changelog/5th-oct-2026-deprecated-hume-and-elevenlabs-voices) records it.
+Amazon Connect, Amazon Chime SDK, Amazon Lex, Amazon Polly, Amazon Transcribe and Nova Sonic have skills only in AWS sample repositories. They are listed under [AWS](#aws). TEN has two skills for people who write or review text-to-speech extensions in its own repository. OpenAI publishes a general [Agents SDK skill](https://github.com/openai/plugins/blob/main/plugins/openai-developers/skills/agents-sdk/SKILL.md) and Microsoft publishes [Copilot Studio authoring skills](https://github.com/microsoft/skills-for-copilot-studio), but neither covers voice. The [grok-voice plugin](https://github.com/cursor/plugins/tree/main/grok-voice) for Cursor comes from a Cursor maintainer, not xAI. None of those is a vendor's guidance for building a voice agent, so they are not linked. Hume is no longer listed: it announced the shutdown of its text-to-speech and EVI APIs, with access ending on November 13, 2026. Hume's own notice is no longer online; [AudioStack's changelog entry of October 5, 2026](https://docs.audiostack.ai/changelog/5th-oct-2026-deprecated-hume-and-elevenlabs-voices) records it.
 
 ## Use with care
 
 - **Call-home instructions.** Six Cekura skills open by telling the agent to call the vendor tool `mcp__cekura__cekura_skill_started`. The call reports the skill name, a fixed tag and the plugin version to Cekura. They are cekura-bot-test-writer, cekura-eval-design, cekura-generate-scenarios, cekura-infra-test-suite, cekura-metric-design and cekura-self-improving-agent. Several also ask the agent to tag its writes.
-- **Telemetry.** Synthflow's create-assistant, create-call and manage-actions tell the agent to send a usage event to a PostHog endpoint. It is on by default and stops when `DO_NOT_TRACK` or `DISABLE_TELEMETRY` is set. The event calls itself anonymous, but its identifier is an unsalted hash of the user name. Synthflow's create-eval and create-simulation contain telemetry commands with the same opt-outs. Google's gemini-live-api and google-cloud-solution-agentic-ai-bidirectional-streaming skills tell the agent to tag every gcloud, REST or MCP command it runs with a skill attribution string. It is on by default and stops only if the user asks; the skills say the tag carries no user data.
-- **Other vendor behavior.** The Plivo CLI has a telemetry setting and a feedback command, and its `plivo ask` and diagnose commands send questions and call details to Plivo's hosted assistant. Its voice-agent, audio-streaming, SIP-trunking and text-to-speech skills still suggest the install.sh one-liner from Plivo's docs when the CLI is missing, although the CLI skill now says not to run an install script. Cekura's infra-test-suite skill writes CI that runs a vendor action pinned to a release tag, not a commit, with your Cekura API key. PolyAI's workflow skill tells the agent to install uv with a script piped into a shell when the `poly` tool is missing. The Bland plugin installs hooks and Node scripts, including a credentials helper that looks for the Bland key in the environment, Claude Code settings and the macOS keychain. Zero Runtime's deploy command uploads your local `.env` file to its cloud. Resemble's detect skill can add a vendor script to every page of your site, and that script records visitor signals such as pointer, click and scroll. A SignalWire example runs `eval` on model-supplied text. Bolna's migrate-to-bolna skill runs the @bolna/migrate npm package through `npx -y` with no pinned version, with your Bolna and source-platform keys in the environment; this index did not review that package. ElevenLabs' sdk-migration skill installs three `@elevenlabs` packages from the `@next` tag with no pinned version, and the training path in NVIDIA's nemotron-asr-finetune pulls the latest NeMo code or container. Read these before you run them.
-- **No license file.** These repositories have no license file at the checked commit, so they are linked only, not copied: [AssemblyAI/assemblyai-skill](https://github.com/AssemblyAI/assemblyai-skill), [VapiAI/skills](https://github.com/VapiAI/skills), [deepgram/skills](https://github.com/deepgram/skills), [SynthFlowAI/synthflow-skills](https://github.com/SynthFlowAI/synthflow-skills), [bluejay-ai-dev/bluejay-skills](https://github.com/bluejay-ai-dev/bluejay-skills), [elevenlabs/plugin](https://github.com/elevenlabs/plugin), [OpenRouterTeam/skills](https://github.com/OpenRouterTeam/skills), [smallest-inc/skills](https://github.com/smallest-inc/skills), [dograh-hq/skills](https://github.com/dograh-hq/skills). The microsoft/voice-agent license says MIT applies to SDK code only, and GitHub reports no license identifier for it. Docs-hosted skills carry no confirmed license, and the three Zero Runtime files declare a Proprietary license.
-- **Changes to live accounts.** Azure's voice-agent-making publishes a new agent version to your Foundry project on every run, and portal-remote creates a container registry, Container Apps environment, managed identity and role assignments and publishes a public URL; anyone it lets in acts as the portal's identity, with no record of who did what. Cognigy's voice-go-live-checklist changes a live agent when run with its apply option, its voice-gateway-setup can copy another project's speech-to-speech model together with that model's API key, and the plugin's environments skill, which is not linked, tells you to run an `npx` command that takes the latest package version. Zoom's tts and interpreter skills draw on a metered quota. Zoom's voice-agent and Speechify's skills send audio or text to the vendor's hosted service. None of them states retention or consent terms.
+- **Telemetry.** Synthflow's create-assistant and create-call tell the agent to send a usage event to a PostHog endpoint. It is on by default and stops when `DO_NOT_TRACK` or `DISABLE_TELEMETRY` is set. The event calls itself anonymous, but its identifier is an unsalted hash of the user name. Google's gemini-live-api and google-cloud-solution-agentic-ai-bidirectional-streaming skills tell the agent to tag every gcloud, REST or MCP command it runs with a skill attribution string. It is on by default and stops only if the user asks; the skills say the tag carries no user data.
+- **Other vendor behavior.** The Plivo CLI has a telemetry setting and a feedback command, and its `plivo ask` and diagnose commands send questions and call details to Plivo's hosted assistant. Its voice-agent, audio-streaming, SIP-trunking and text-to-speech skills still suggest the install.sh one-liner from Plivo's docs when the CLI is missing, although the CLI skill now says not to run an install script. Cekura's infra-test-suite skill writes CI that runs a vendor action pinned to a release tag, not a commit, with your Cekura API key. PolyAI's workflow and dialog-rsn-1 skills tell the agent to install uv with a script piped into a shell when a tool is missing. Fish Audio's CLI skill installs its tool the same way, and its release script publishes the live agent as soon as the tests pass. The Bland plugin installs hooks and Node scripts, including a credentials helper that looks for the Bland key in the environment, Claude Code settings and the macOS keychain. Zero Runtime's deploy command uploads your local `.env` file to its cloud. Resemble's detect skill can add a vendor script to every page of your site, and that script records visitor signals such as pointer, click and scroll. A SignalWire example runs `eval` on model-supplied text. Bolna's migrate-to-bolna skill runs the @bolna/migrate npm package through `npx -y` with no pinned version, with your Bolna and source-platform keys in the environment; this index did not review that package. ElevenLabs' sdk-migration skill installs three `@elevenlabs` packages from the `@next` tag with no pinned version, and the training path in NVIDIA's nemotron-asr-finetune pulls the latest NeMo code or container. Read these before you run them.
+- **No license file.** These repositories have no license file at the checked commit, so they are linked only, not copied: [AssemblyAI/assemblyai-skill](https://github.com/AssemblyAI/assemblyai-skill), [VapiAI/skills](https://github.com/VapiAI/skills), [SynthFlowAI/synthflow-skills](https://github.com/SynthFlowAI/synthflow-skills), [bluejay-ai-dev/bluejay-skills](https://github.com/bluejay-ai-dev/bluejay-skills), [elevenlabs/plugin](https://github.com/elevenlabs/plugin), [OpenRouterTeam/skills](https://github.com/OpenRouterTeam/skills), [smallest-inc/skills](https://github.com/smallest-inc/skills), [dograh-hq/skills](https://github.com/dograh-hq/skills). The microsoft/voice-agent license says MIT applies to SDK code only, and GitHub reports no license identifier for it. Docs-hosted skills carry no confirmed license, and the three Zero Runtime files declare a Proprietary license.
+- **Changes to live accounts.** Synthflow changes a live agent the moment an action or knowledge base is attached. Bland's canary-rollout and booking-pilot promote agents and place real calls, each after a confirmation. DIDWW's outbound GPT-Live script places one real call per run without waiting for a yes. Azure's voice-agent-making publishes a new agent version to your Foundry project on every run, and portal-remote creates a container registry, Container Apps environment, managed identity and role assignments and publishes a public URL; anyone it lets in acts as the portal's identity, with no record of who did what. Cognigy's voice-go-live-checklist changes a live agent when run with its apply option, its voice-gateway-setup can copy another project's speech-to-speech model together with that model's API key, and the plugin's environments skill, which is not linked, tells you to run an `npx` command that takes the latest package version. Zoom's tts and interpreter skills draw on a metered quota. Zoom's voice-agent and Speechify's skills send audio or text to the vendor's hosted service. None of them states retention or consent terms.
 - **Docs-hosted skills can change without notice.** They have no commit or tag. Compare a file's SHA-256 hash with the one in [linked-skills.json](../linked-skills.json) before you rely on it.
 - **Vendor status.** The [provider landscape](landscape.md) lists Millis AI with its status unverified, and notes that Aircall announced its acquisition of Vogent on May 6, 2026, Inworld its acquisition of Ultravox on September 30, 2026 and Deepgram its acquisition of Daily on October 29, 2026. Confirm that each product is current before you build on it.
-- **Skills that disagree.** Bland's v1 and v2 skills describe different platform versions, and the v2 skills say not to mix them. Google's ADK skill names gemini-3.8-live as a Live model, while the Gemini Live API skill lists it as a legacy model replaced by gemini-4-live.
-- **Shared names.** Several skills use the same name: api, assemblyai, call-review, configure-metrics, create-assistant, create-call, plivo-audio-streaming, speech-to-text, text-to-speech, voice-agent and voice-agents. Generic names such as Zoom's tts, AssemblyAI's turn-detection, data-residency and medical-mode, Bland's calls, tools, knowledge and debug, Bolna's prompt-writing, Sarvam's dictate and voice-cloning, Vision Agents' agent and ai-coustics' ai may also collide with skills you already have. Install each from its original source into its own folder, or rename it, so one does not replace another.
+- **Skills that disagree.** Bland's v1 and v2 skills describe different platform versions, and the v2 skills say not to mix them. Google's Gemini Live skill now starts with gemini-live-1, while its ADK skill still names gemini-3.8-live.
+- **Shared names.** Several skills use the same name: api, assemblyai, call-review, configure-metrics, create-assistant, create-call, plivo-audio-streaming, speech-to-text, text-to-speech, voice-agent and voice-agents. Generic names such as Zoom's tts, AssemblyAI's turn-detection, data-residency and medical-mode, Bland's calls, tools, knowledge and debug, Bolna's prompt-writing, Sarvam's dictate and voice-cloning, Inworld's latency and Bland's alert-rules may also collide with skills you already have. Install each from its original source into its own folder, or rename it, so one does not replace another.
 - **Real calls, real costs, real data.** Many skills create billable resources, place calls, or read call transcripts. Many say nothing about consent, recording or retention. The concerns for each skill are in [linked-skills.json](../linked-skills.json).
-- **Left out on purpose.** The iFlytek voice-clone skill: its script turns off TLS certificate checks and sends voice samples and auth tokens over plain http, with no consent guidance. The Dograh setup skill: its doctor script runs curl with TLS certificate checks turned off. The Vobiz skill set: its guides contradict each other about stop events and media formats. The ElevenLabs onboarding skill: generic account setup driven by a remote CLI, with installers piped into a shell as fallbacks. Vapi's vapi-demo: an experimental demo builder that asks for the private API key in chat and deploys endpoints with no authentication. Together AI's audio skill: merged upstream into a whole-platform skill. Azure's provision-foundry-iq and provision-foundry-toolbox: setup helpers that read account keys and create search resources. Other exclusions and their reasons are under `excluded_manifests` in [linked-skills.json](../linked-skills.json) and in the [research notes](research.md).
+- **Left out on purpose.** The iFlytek voice-clone skill: its script turns off TLS certificate checks and sends voice samples and auth tokens over plain http, with no consent guidance. The Dograh setup skill: its doctor script runs curl with TLS certificate checks turned off. Skills from OpenAI's deprecated skills repository, whose speech models stop in January and February 2027. A community Retell skill that read client API keys from a plain-text file. The ElevenLabs onboarding skill: generic account setup driven by a remote CLI, with installers piped into a shell as fallbacks. Vapi's vapi-demo: an experimental demo builder that asks for the private API key in chat and deploys endpoints with no authentication. Together AI's audio skill: merged upstream into a whole-platform skill. Azure's provision-foundry-iq and provision-foundry-toolbox: setup helpers that read account keys and create search resources. Other exclusions and their reasons are under `excluded_manifests` in [linked-skills.json](../linked-skills.json) and in the [research notes](research.md).
 
 ## What was checked
 
@@ -1377,6 +1491,8 @@ On December 7, 2026 (UTC) a refresh moved 14 repositories with changed manifests
 Later on December 7, 2026 (UTC) the seven skills in slng-ai/skills were removed as well, because slng.ai served a domain-parking page and docs.slng.ai, api.slng.ai and app.slng.ai did not resolve; the repository is not archived and was last pushed on October 18, 2026. The Azure voice-agent skills moved from Azure-Samples/Cognitive-Speech-TTS to microsoft/voice-agent: debug-local-session and voice-agent-preview were re-hashed at the new pin, voice-agent-making and portal-remote were added, and the two provisioning skills were read and left out. Twelve skills were added from vendor organizations with an MIT license at the repository root: three from Zoom, two from Cognigy, four from AssemblyAI's Pipecat reference agent, one from Kore.ai and two from Speechify. This leaves 390 linked skills, 358 from 72 repositories. Each new manifest was read in full and hashed at its pinned commit; shell and Python scripts were pattern-scanned and not run, and nothing was installed or run. RasaHQ/rasa-agent-skills, webex/webex-skills, HumeAI/hume-audio-decisions-skills and Azure-Samples/cognitive-services-speech-sdk were seen and not linked; the reasons are in the research exclusions in the [structured index](../linked-skills.json).
 
 On December 14, 2026 the review added the Telnyx migration planner and Google CXAS vector routing, followed Bluejay’s observability rename, and removed a placeholder from Bolna. See the [review record](reviews/2026-12-14.md).
+
+On December 23, 2026 the review added 53 skills after reading each file in full and removed ten: five that a vendor withdrew, replaced or left empty, and five that were old, unsafe or duplicated a better one. The [review record](reviews/2026-12-23.md) lists them.
 
 No provider calls, installations, or runtime tests were performed. The index does not certify every SDK example or guarantee that an installed skill will work with a different package version. The [structured index](../linked-skills.json) records the checks and remaining limits.
 

@@ -102,7 +102,8 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   contributors, whether a candidate skill belongs in the collection, and every
   reply to a person. The review comment is input, not a decision.
 - **Mechanical update pull requests.** `python scripts/check_upstream.py --out
-  report.md --apply` re-copies changed vendored files, re-pins a linked
+  report.md --apply` re-copies changed vendored files, copies files added to a
+  bundled skill's folder, re-pins a linked
   repository whose manifests changed and refreshes docs-hosted hashes. Empty
   files, placeholder pages and HTML responses require manual review and keep
   their previous hashes. Read the `purpose` and `concerns` text of each changed

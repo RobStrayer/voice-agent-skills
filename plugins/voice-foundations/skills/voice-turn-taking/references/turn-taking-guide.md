@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Turn-taking skill](../SKILL.md)
 
-Reviewed against current primary sources on **2026-10-30 UTC**. A narrower pass on **2026-12-07 UTC** added the Silero VAD v6.3 note. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
+Reviewed against current primary sources on **2026-10-30 UTC**. A narrower pass on **2026-12-07 UTC** added the Silero VAD v6.3 note, and one on **2026-12-23 UTC** the Pipecat 1.18 and 1.19 defaults. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
 
 ## Contents
 
@@ -117,22 +117,7 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 
-~~~mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as Turn controller
-    participant P as Playback
-    participant T as Booking API
-    S->>T: Dispatch authorized B7
-    S->>P: Play R4
-    C->>S: Thursday instead
-    S->>S: Accept correction, invalidate R4
-    S->>P: Stop and clear R4
-    P-->>S: Played offset and stop result
-    S->>S: Repair history, retain B7 pending
-    T-->>S: B7 committed Tuesday
-    S-->>C: Report result, follow change workflow
-~~~
+![A sequence across caller, turn controller, playback and booking API. The controller sends booking B7, then plays reply R4. The caller says “Thursday instead.” The controller stops and clears R4, records how much was played and drops late R4 audio. B7 stays open until the API reports that Tuesday was booked, and the controller then tells the caller what was saved.](../assets/correction-sequence.svg)
 
 The caller gets the floor while action reconciliation continues. No Thursday booking is dispatched merely because Tuesday's speech stopped. A new response may acknowledge the correction before B7 settles, provided it does not imply cancellation succeeded.
 
@@ -221,6 +206,6 @@ LiveKit adaptive interruption is a separate model that decides whether speech ov
 
 Both LiveKit models run on LiveKit Inference and cost nothing extra for agents deployed to LiveKit Cloud. A self-hosted agent, including one in dev mode, draws on a monthly allowance per project for each model. Beyond it, the Ship and Scale plans bill per request; the Build plan refuses requests, and the session falls back to `v1-mini` or to VAD-only interruption. The turn detector sends a request at each user pause of 200 ms or more, and adaptive interruption checks overlapping speech every 100 ms by default. When a turn-detector request fails, the prediction in flight returns a default probability of 1.0 so the turn is not blocked, and the session uses `v1-mini` until it ends. Estimate request counts from session usage data before a load test, and include `v1-mini` in threshold tests. [Quotas and limits](https://docs.livekit.io/deploy/admin/quotas-and-limits/), [fallback behavior](https://docs.livekit.io/agents/logic/turns/turn-detector/#audio-fallback).
 
-Upgrades can move turn boundaries without an application change. In Pipecat 1.15.0 (published October 29, 2026), several stop strategies in one `UserTurnStrategies.stop` list must all agree before a user turn ends, because `stop_mode` defaults to `StrategyMode.ALL`. `StrategyMode.FIRST` restores the earlier first-decision behavior; a single stop strategy, such as the Smart Turn default, behaves as before. The same release cancels an answer that has already started when the user speaks again before the turn ends. Pipecat 1.13.0 (published October 19, 2026) bundles Silero VAD v6.2, whose speech-stop events can arrive slightly later than v6's. Silero VAD v6.3 (released November 23, 2026) keeps the same API and main model files (three rarely used model files were removed); its release notes say it ends speech sooner and is slightly stricter than v6.2 at the same threshold, so re-check a threshold tuned on v6.2. Pipecat's release notes through 1.18.0 do not mention v6.3. Rerun the early-commit, endpoint-delay, and resumed-speech cases after any of these upgrades. [Changelog at 1.15.0](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/CHANGELOG.md), [strategy defaults](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/src/pipecat/turns/user_turn_strategies.py), [Silero VAD v6.3](https://github.com/snakers4/silero-vad/releases/tag/v6.3).
+Upgrades can move turn boundaries without an application change. In Pipecat 1.15.0 (published October 29, 2026), several stop strategies in one `UserTurnStrategies.stop` list must all agree before a user turn ends, because `stop_mode` defaults to `StrategyMode.ALL`. `StrategyMode.FIRST` restores the earlier first-decision behavior; a single stop strategy, such as the Smart Turn default, behaves as before. The same release cancels an answer that has already started when the user speaks again before the turn ends. Pipecat 1.13.0 (published October 19, 2026) bundles Silero VAD v6.2, whose speech-stop events can arrive slightly later than v6's. Silero VAD v6.3 (released November 23, 2026) keeps the same API and main model files (three rarely used model files were removed); its release notes say it ends speech sooner and is slightly stricter than v6.2 at the same threshold, so re-check a threshold tuned on v6.2. Pipecat's release notes through 1.19.0 do not mention v6.3. Pipecat 1.18.0 sets its AssemblyAI service to manual turn mode by default, so Pipecat's own voice detection ends the turn instead of AssemblyAI. Pipecat 1.19.0 (published December 18, 2026) starts Silero voice detection by itself when you configured none and the turn strategies need one, so a pipeline that ran without it gets one after the upgrade. Rerun the early-commit, endpoint-delay, and resumed-speech cases after any of these upgrades. [Changelog at 1.19.0](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/CHANGELOG.md), [strategy defaults](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/src/pipecat/turns/user_turn_strategies.py), [Silero VAD v6.3](https://github.com/snakers4/silero-vad/releases/tag/v6.3).
 
 Choose using the installed SDK, observed language/audio path, deployment capacity, and the labeled failure costs. Recheck current sources through Context7 and their originals before copying settings. The review did not execute these SDKs or reproduce vendor accuracy and latency claims.

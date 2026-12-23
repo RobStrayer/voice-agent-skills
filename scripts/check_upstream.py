@@ -8,9 +8,9 @@ that reaches the report is neutralised first.
 
     GITHUB_TOKEN=... python scripts/check_upstream.py --out report.md [--apply] [--ack-candidates]
 
---apply does the mechanical part only: re-copy changed vendored files, re-pin a
-linked repository whose manifests changed, refresh changed docs-hosted hashes.
-It never edits prose. --ack-candidates records that every candidate skill in
+--apply does the mechanical part only: re-copy changed vendored files, copy files
+added to a bundled skill's folder, re-pin a linked repository whose manifests
+changed, refresh changed docs-hosted hashes. It never edits prose. --ack-candidates records that every candidate skill in
 this run's report has been reviewed, so the next run lists only newer ones.
 Exit 0 on success, 2 on an internal error.
 """
@@ -134,16 +134,19 @@ class Client:
                     'committed': (target.get('committedDate') or '').replace('Z', '+00:00') or None}
         return infos
 
-    def skill_paths(self, repo, ref):
-        """(SKILL.md paths in the tree at ref, truncated flag), or None on failure."""
+    def paths(self, repo, ref):
+        """(every file path in the tree at ref, truncated flag), or None on failure."""
         status, raw = self._open(f'{API}/repos/{repo}/git/trees/{ref}?recursive=1',
                                  auth=True, max_bytes=MAX_TREE_BYTES)
         if status != 200:
             return None
         tree = json.loads(raw)
-        paths = [item['path'] for item in tree['tree']
-                 if item['type'] == 'blob' and item['path'].split('/')[-1] == 'SKILL.md']
-        return paths, bool(tree.get('truncated'))
+        return [item['path'] for item in tree['tree'] if item['type'] == 'blob'], bool(tree.get('truncated'))
+
+    def skill_paths(self, repo, ref):
+        """(SKILL.md paths in the tree at ref, truncated flag), or None on failure."""
+        found = self.paths(repo, ref)
+        return found and ([p for p in found[0] if p.split('/')[-1] == 'SKILL.md'], found[1])
 
 
 def fetch_hashes(client, urls):
@@ -159,6 +162,20 @@ def github_repo(url):
     return match and f'{match[1]}/{match[2]}'
 
 
+def added_files(collection, paths):
+    """[{path, copied_path}] for upstream files inside a bundled skill's folder that have no copy here."""
+    files = collection['copied_files']
+    known = {f['upstream_path'] for f in files}
+    added = []
+    for item in files:
+        if item['upstream_path'].split('/')[-1] != 'SKILL.md' or '/' not in item['upstream_path']:
+            continue
+        folder, copy = (item[key].rsplit('/', 1)[0] for key in ('upstream_path', 'copied_path'))
+        added += [{'path': p, 'copied_path': copy + p[len(folder):]} for p in paths
+                  if p.startswith(folder + '/') and p not in known]
+    return added
+
+
 def check_vendored(data, infos, client):
     results = []
     for collection in data['sources']['collections']:
@@ -169,7 +186,16 @@ def check_vendored(data, infos, client):
         fetched = fetch_hashes(client, [f"{RAW}/{collection['repo']}/{info['head']}/{f['upstream_path']}"
                                         for f in files])
         result = {'repo': collection['repo'], 'old': collection['sha'], 'new': info['head'],
-                  'changed': [], 'removed': [], 'errors': [], 'unchanged': 0}
+                  'changed': [], 'added': [], 'removed': [], 'errors': [], 'unchanged': 0}
+        tree = client.paths(collection['repo'], info['head'])  # check_candidates reports a missing tree
+        added = added_files(collection, tree[0]) if tree else []
+        for item, (status, digest, body) in zip(
+                added, fetch_hashes(client, [f"{RAW}/{collection['repo']}/{info['head']}/{quote(a['path'])}"
+                                             for a in added])):
+            if status == 200:
+                result['added'].append(dict(item, sha256=digest, body=body))
+            else:
+                result['errors'].append(item['path'])
         for item, (status, digest, body) in zip(files, fetched):
             if status == 200 and digest == item['sha256']:
                 result['unchanged'] += 1
@@ -353,7 +379,7 @@ def check(data, client, today):
     candidates, errors = check_candidates(data, candidate_ranges(data, infos), client)
     return {
         'repos_checked': len(infos), 'heads_moved': len(moved),
-        'vendored': [r for r in vendored if r['changed'] or r['removed']],
+        'vendored': [r for r in vendored if r['changed'] or r['added'] or r['removed']],
         'linked': [r for r in linked if r['changed'] or r['removed']],
         'docs': check_docs(data, client), 'candidates': candidates,
         'status': check_status(data, infos), 'stale': check_stale(data['pages'], today),
@@ -379,9 +405,10 @@ def report(findings, today):
         lines += ['## Vendored files changed upstream', '']
         for r in findings['vendored']:
             lines.append(f"- **{r['repo']}** {compare(r['repo'], r['old'], r['new'])}: "
-                         f"{len(r['changed'])} changed, {len(r['removed'])} removed or moved, "
-                         f"{r['unchanged']} unchanged")
+                         f"{len(r['changed'])} changed, {len(r['added'])} added, "
+                         f"{len(r['removed'])} removed or moved, {r['unchanged']} unchanged")
             lines += [f"  - changed {code(f['item']['upstream_path'])}" for f in r['changed'][:LIST_CAP]]
+            lines += [f"  - added {code(f['path'])}" for f in r['added'][:LIST_CAP]]
             lines += [f"  - removed or moved {code(p)}" for p in r['removed'][:LIST_CAP]]
         lines.append('')
     if findings['linked']:
@@ -484,18 +511,29 @@ def apply(data, findings, root, now):
     """Mechanical refresh of the JSON records; returns the lines to print."""
     root, printed = Path(root), []
     sources, linked = data['sources'], data['linked']
+
+    def write(copied_path, body):
+        target = (root / copied_path).resolve()
+        # Vendored copies live in skills/; their retained licenses live in licenses/.
+        if not any(target.is_relative_to((root / name).resolve()) for name in ('skills', 'licenses')):
+            raise InternalError('Path is outside skills/ and licenses/: ' + copied_path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+
     for result in findings['_vendored_all']:
-        if not result['changed'] or result['removed'] or result['errors']:
+        if not (result['changed'] or result['added']) or result['removed'] or result['errors']:
             continue
         collection = next(c for c in sources['collections'] if c['repo'] == result['repo'])
         for change in result['changed']:
-            target = (root / change['item']['copied_path']).resolve()
-            # Vendored copies live in skills/; their retained licenses live in licenses/.
-            if not any(target.is_relative_to((root / name).resolve()) for name in ('skills', 'licenses')):
-                raise InternalError('Path is outside skills/ and licenses/: ' + change['item']['copied_path'])
-            target.write_bytes(change['body'])
+            write(change['item']['copied_path'], change['body'])
             change['item']['sha256'], change['item']['bytes'] = change['sha256'], len(change['body'])
             printed.append(f"vendored {result['repo']}: {change['item']['copied_path']}")
+        for new in result['added']:
+            write(new['copied_path'], new['body'])
+            collection['copied_files'].append({'upstream_path': new['path'], 'copied_path': new['copied_path'],
+                                               'sha256': new['sha256'], 'bytes': len(new['body'])})
+            sources['copied_file_count'] += 1
+            printed.append(f"vendored {result['repo']}: {new['copied_path']} (new file)")
         collection['sha'], collection['retrieved_at'] = result['new'], now
         collection['snapshot_url'] = collection['url'] + '/tree/' + result['new']
         if 'committed_at' in collection:  # a commit date recorded for the old snapshot would now be wrong
