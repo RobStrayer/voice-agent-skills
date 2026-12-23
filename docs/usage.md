@@ -7,7 +7,7 @@ A skill is a folder with a `SKILL.md` file (plus any `references/`, `assets/` or
 installed skill and loads the full instructions when a task matches. Install the
 **whole folder**, not just `SKILL.md`.
 
-![Three skill tiers — 13 original voice-foundations skills, 41 bundled vendor snapshots, and 391 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
+![Three skill tiers — 13 original voice-foundations skills, 39 bundled vendor snapshots, and 434 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
 
 The commands below add **this GitHub repository** as a custom plugin source.
 They work independently of listings in the [Claude directory](https://claude.ai/plugins)
@@ -16,7 +16,7 @@ commands in a terminal. They do not install anything into a ChatGPT chat.
 
 ## Claude Code: plugin marketplace
 
-Add the repository once, then choose from seven bundles.
+Add the repository once, then choose from six bundles.
 
 ```text
 /plugin marketplace add RobStrayer/voice-agent-skills
@@ -30,6 +30,11 @@ claude plugin marketplace add RobStrayer/voice-agent-skills
 claude plugin install voice-foundations@voice-agent-skills
 ```
 
+Recent versions do both steps in one command:
+`/plugin install voice-foundations --marketplace RobStrayer/voice-agent-skills`
+(Claude Code 2.1.275 or later; the same with `claude plugin install` in a shell
+needs 2.1.292 or later).
+
 | Plugin | What you get |
 | --- | --- |
 | `voice-foundations` | The provider-neutral skills written for this repo. Start here. |
@@ -38,7 +43,6 @@ claude plugin install voice-foundations@voice-agent-skills
 | `voice-elevenlabs` | ElevenLabs' official skills (dated copy) |
 | `voice-twilio` | Twilio's official voice skills (dated copy) |
 | `voice-cartesia` | Cartesia's official speech API and Managed Agents skills, including tools, testing, metrics and webhooks (dated copy) |
-| `voice-openai-speech` | OpenAI's file-based speech and transcription skills (dated copy) |
 
 Plugin skills are namespaced, so `voice-turn-taking` runs as
 `/voice-foundations:voice-turn-taking`. Claude also picks skills automatically
@@ -86,6 +90,9 @@ npx skills add RobStrayer/voice-agent-skills --list
 npx skills add RobStrayer/voice-agent-skills --skill voice-turn-taking
 ```
 
+It needs Node.js 22.20 or later and installs into the current project. Add `-g` to
+install for all your projects.
+
 ## Copy a folder by hand
 
 Clone the repo and copy the skill folders you want into your agent's skills
@@ -95,8 +102,8 @@ directory:
 | --- | --- | --- |
 | Claude Code | `~/.claude/skills/<name>/` | `.claude/skills/<name>/` |
 | OpenAI Codex | `~/.agents/skills/<name>/` (older Codex versions: `~/.codex/skills/`) | `.agents/skills/<name>/` ([Codex skills docs](https://learn.chatgpt.com/docs/build-skills)) |
-| Hermes Agent | `~/.hermes/skills/<name>/` | `.agents/skills/<name>/` |
-| Grok Build (formerly Cursor) | `~/.cursor/skills/<name>/` | `.cursor/skills/<name>/` |
+| Hermes Agent | `~/.hermes/skills/<name>/` | `.agents/skills/<name>/`, then run `hermes skills trust` once in that project ([Hermes skills docs](https://hermesagent.com/docs/user-guide/features/skills)) |
+| Grok Build (formerly Cursor) | `~/.agents/skills/<name>/`, the one folder both its app and its terminal version read | App: `.agents/skills/<name>/`. Terminal: `.grok/skills/<name>/` ([Grok Build skills docs](https://docs.grok.com/build/agents-window/skills)) |
 | GitHub Copilot | `~/.copilot/skills/<name>/` | `.github/skills/<name>/` |
 | Gemini CLI | `~/.gemini/skills/<name>/` | `.gemini/skills/<name>/` |
 | Google Antigravity (replacing Gemini CLI) | `~/.gemini/config/skills/<name>/` or `~/.agents/skills/<name>/` | `.agents/skills/<name>/` ([Antigravity skills docs](https://antigravity.google/docs/skills/)) |
@@ -110,7 +117,7 @@ cp -r voice-agent-skills/plugins/voice-foundations/skills/voice-turn-taking ~/.c
 ## Fresh copies versus snapshots
 
 The `voice-foundations` skills are written and maintained here. The provider folders
-(`livekit`, `pipecat`, `elevenlabs`, `twilio`, `cartesia`, `openai`) are **dated
+(`livekit`, `pipecat`, `elevenlabs`, `twilio`, `cartesia`) are **dated
 copies** of each vendor's official skills, pinned to the commits in
 [`sources.json`](../sources.json). They don't update themselves. For the newest
 version, install from the vendor's own repo; every entry in the
@@ -136,36 +143,19 @@ LiveKit, ElevenLabs, Cartesia and Twilio bundles were refreshed. Check the
 | Pipecat | Python project and Pipecat CLI; hosting credentials for deploy. The pinned init/deploy skills use older `pipecat-ai-cli` installation wording. Use the current CLI instructions below. |
 | Cartesia | Use API access for Sonic TTS, Ink STT, voices and localization. For Managed Agents you can start in Playground Preview or sign into the hosted Cartesia MCP server to configure an agent. Work on a development copy. Check shared tools, knowledge documents and webhook destinations before changing them. Use synthetic values in mock endpoints and get approval before routing live traffic. |
 | Twilio | Account/API or Twilio MCP access appropriate to the workflow. Additional Twilio skills are mentioned by name but are outside this voice subset; get them from the full upstream pack if needed. Phone numbers, outbound calls, recordings, and infrastructure changes need task-specific authorization. |
-| OpenAI | Python and the OpenAI SDK for the included scripts; API access for actual speech/transcription requests. These are file-oriented workflows, not a realtime conversational runtime. Both skills default to models OpenAI has deprecated; see [OpenAI speech and transcription model deprecations](#openai-speech-and-transcription-model-deprecations). |
 
 Pipecat init/deploy mention Claude-specific `AskUserQuestion`; talk expects MCP
 start/speak/listen/stop tools and its own confirmations. Hosts without those tools
-need an equivalent supported workflow. OpenAI script examples assume paths below
-`~/.codex/skills/`; adjust the CLI path to the folder where you actually copied the
-skill. Markdown format compatibility doesn't prove runtime compatibility.
+need an equivalent supported workflow.
+Markdown format compatibility doesn't prove runtime compatibility.
 
 Seventeen upstream skills (ten Cartesia, seven ElevenLabs) use the Agent Skills
 specification's `compatibility` field;
 Twilio's architect skill also uses a provider-specific `tier` field. Codex's
-skill-creator validator rejects these extra fields, although all 54 headers
+skill-creator validator rejects these extra fields, although all 52 headers
 parse as YAML and their required names/descriptions pass the collection checks.
 Upstream content is preserved. If a host requires a narrower schema, adapt a local
 installation copy and retain the original snapshot and attribution here.
-
-## Included executable examples
-
-Two upstream Python scripts are included, under OpenAI speech and transcribe.
-They were read and syntax-checked during curation; paid operations were not run.
-
-- **Transcribe:** output paths can overwrite existing transcript files. Use a
-  fresh output directory and distinct input basenames. `--out-dir` alone does not
-  prevent two files such as `customer-a/call.wav` and `customer-b/call.wav` from
-  producing the same output name. Known-speaker reference
-  audio is request data; dry-run output can include its encoding. Do not log or
-  share dry-run payloads containing private audio.
-- **Speech:** batch output names are trusted-input examples and can contain parent
-  path segments. Supply controlled paths; do not expose the script directly as an
-  untrusted upload endpoint.
 
 No install hooks, background jobs, or provider accounts are configured by this repo.
 The exception to watch is upstream text: the ElevenLabs setup line asks the agent
@@ -225,7 +215,7 @@ states: "Any currently generating request will continue sending responses until
 completion." For an interrupted turn, your application must also discard obsolete
 chunks and stop queued playback. Test that behavior on the actual transport.
 [Cartesia Managed Agents](https://docs.cartesia.ai/agents/introduction) provide managed speech
-orchestration (Cartesia stops hosting Line SDK agents on January 1, 2027, moved from December 1, 2026); using the standalone speech API leaves more of that work with your
+orchestration ([Cartesia stops hosting Line SDK agents](https://docs.cartesia.ai/agents/migrate-from-line-sdk) on January 1, 2027; Line agents you host yourself keep working); using the standalone speech API leaves more of that work with your
 application.
 
 For LiveKit metrics, tools, and turn handling, use the dated source notes in
@@ -245,30 +235,23 @@ on), and don't read an empty result as nothing to migrate.
 
 ### OpenAI speech and transcription model deprecations
 
-Checked 2026-10-30 on OpenAI's
-[deprecations page](https://developers.openai.com/api/docs/deprecations). The
-pinned skills match upstream `main` on that date, so a fresh install has the
-same defaults.
+This repo bundled OpenAI's `speech` and `transcribe` skills (the
+`voice-openai-speech` plugin) until version 1.5.2. They were removed on December 23,
+2026. OpenAI has marked [their source repository](https://github.com/openai/skills)
+as deprecated, and its [deprecations page](https://developers.openai.com/api/docs/deprecations)
+ends every model they use.
 
-- **Text to speech (notice dated 2026-10-01).** `tts-1`, `tts-1-hd` and
-  `gpt-4o-mini-tts`, including the `gpt-4o-mini-tts-2025-12-15` snapshot, are
-  removed from the API on January 6, 2027. The listed replacement is
-  `gpt-realtime-2.1-mini`, and the notice points to the Realtime API guide for
-  the migration. **The bundled `speech` skill defaults to
-  `gpt-4o-mini-tts-2025-12-15`** (in `SKILL.md` and
-  `scripts/text_to_speech.py`), and the other models it documents, `tts-1` and
-  `tts-1-hd`, are on the same list. Its script calls the Audio speech endpoint
-  (`client.audio.speech`). OpenAI's
-  [text to speech guide](https://developers.openai.com/api/docs/guides/text-to-speech)
-  says `gpt-realtime-2.1-mini` isn't a supported model for that endpoint, so
-  changing only the model name will not work. The script has to move to the
-  Realtime API.
-- **Transcription (notice dated 2026-08-26).** `whisper-1`,
-  `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and
-  `gpt-4o-transcribe-diarize` are removed on February 26, 2027, with
-  `gpt-live-transcribe` or `gpt-transcribe` as the replacements. The bundled
-  `transcribe` skill defaults to `gpt-4o-mini-transcribe` and uses
-  `gpt-4o-transcribe-diarize` for speaker labels.
+- **Text to speech.** `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` stop on January 6,
+  2027. The listed replacement, `gpt-realtime-2.1-mini`, does not work with the
+  Audio speech endpoint that the skill's script calls, so a new model name alone
+  does not fix it. The code has to move to the Realtime API or to another
+  [text-to-speech provider](landscape.md#e-low-latency-text-to-speech).
+- **Transcription.** `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and
+  `gpt-4o-transcribe-diarize` stop on February 26, 2027. OpenAI names
+  `gpt-live-transcribe` or `gpt-transcribe` instead.
+
+If you installed the plugin, remove it with
+`claude plugin uninstall voice-openai-speech@voice-agent-skills`.
 
 ## Refreshing a snapshot
 

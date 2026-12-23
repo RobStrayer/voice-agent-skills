@@ -4,8 +4,8 @@
   "snapshot_timezone": "America/New_York",
   "link_policy": "Original upstream default-branch URLs are primary; bundled files are dated snapshots.",
   "checked_at": "2026-12-23T04:02:56.944305+00:00",
-  "skill_count": 54,
-  "copied_file_count": 122,
+  "skill_count": 52,
+  "copied_file_count": 99,
   "verification": "Every copied file was compared byte-for-byte with its commit-pinned source. Full upstream skill folder trees retained, including nested licenses and optional metadata/assets.",
   "collections": [
     {
@@ -775,205 +775,12 @@
       "stars": 27814,
       "stars_source": "https://api.github.com/repos/openai/skills",
       "sha": "49f948faa9258a0c61caceaf225e179651397431",
-      "retrieved_at": "2026-09-30T02:37:58.449483+00:00",
-      "decision": "vendored",
-      "provider": "openai",
-      "license": "Apache-2.0 (per-skill)",
+      "decision": "link-only",
       "license_paths": [
-        "skills/.curated/aspnet-core/LICENSE.txt",
-        "skills/.curated/chatgpt-apps/LICENSE.txt",
-        "skills/.curated/cli-creator/LICENSE.txt",
-        "skills/.curated/cloudflare-deploy/LICENSE.txt",
-        "skills/.curated/define-goal/LICENSE.txt",
-        "skills/.curated/figma-code-connect-components/LICENSE.TXT",
-        "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
-        "skills/.curated/figma-create-new-file/LICENSE.TXT",
-        "skills/.curated/figma-generate-design/LICENSE.TXT",
-        "skills/.curated/figma-generate-library/LICENSE.TXT",
-        "skills/.curated/figma-implement-design/LICENSE.txt",
-        "skills/.curated/figma-use/LICENSE.TXT",
-        "skills/.curated/figma/LICENSE.txt",
-        "skills/.curated/gh-address-comments/LICENSE.txt",
-        "skills/.curated/gh-fix-ci/LICENSE.txt",
-        "skills/.curated/hatch-pet/LICENSE.txt",
-        "skills/.curated/jupyter-notebook/LICENSE.txt",
-        "skills/.curated/linear/LICENSE.txt",
-        "skills/.curated/migrate-to-codex/LICENSE.txt",
-        "skills/.curated/netlify-deploy/LICENSE.txt",
-        "skills/.curated/notion-knowledge-capture/LICENSE.txt",
-        "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
-        "skills/.curated/notion-research-documentation/LICENSE.txt",
-        "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
-        "skills/.curated/openai-docs/LICENSE.txt",
-        "skills/.curated/pdf/LICENSE.txt",
-        "skills/.curated/playwright-interactive/LICENSE.txt",
-        "skills/.curated/playwright-interactive/NOTICE.txt",
-        "skills/.curated/playwright/LICENSE.txt",
-        "skills/.curated/playwright/NOTICE.txt",
-        "skills/.curated/render-deploy/LICENSE.txt",
-        "skills/.curated/screenshot/LICENSE.txt",
-        "skills/.curated/security-best-practices/LICENSE.txt",
-        "skills/.curated/security-ownership-map/LICENSE.txt",
-        "skills/.curated/security-threat-model/LICENSE.txt",
-        "skills/.curated/sentry/LICENSE.txt",
         "skills/.curated/speech/LICENSE.txt",
-        "skills/.curated/transcribe/LICENSE.txt",
-        "skills/.curated/vercel-deploy/LICENSE.txt",
-        "skills/.curated/winui-app/LICENSE.txt",
-        "skills/.curated/yeet/LICENSE.txt",
-        "skills/.system/imagegen/LICENSE.txt",
-        "skills/.system/openai-docs/LICENSE.txt",
-        "skills/.system/plugin-creator/LICENSE.txt",
-        "skills/.system/skill-creator/LICENSE.txt",
-        "skills/.system/skill-installer/LICENSE.txt"
+        "skills/.curated/transcribe/LICENSE.txt"
       ],
-      "vendored_skill_roots": [
-        "skills/.curated/speech",
-        "skills/.curated/transcribe"
-      ],
-      "vendored_skill_count": 2,
-      "copied_files": [
-        {
-          "upstream_path": "skills/.curated/speech/LICENSE.txt",
-          "copied_path": "skills/openai/speech/LICENSE.txt",
-          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
-          "bytes": 10776
-        },
-        {
-          "upstream_path": "skills/.curated/speech/SKILL.md",
-          "copied_path": "skills/openai/speech/SKILL.md",
-          "sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52",
-          "bytes": 7241
-        },
-        {
-          "upstream_path": "skills/.curated/speech/agents/openai.yaml",
-          "copied_path": "skills/openai/speech/agents/openai.yaml",
-          "sha256": "1a152d9e7e66b86100db33b8e6ff3327955bf107bb9e77044a1ad6dfb10d6e18",
-          "bytes": 299
-        },
-        {
-          "upstream_path": "skills/.curated/speech/assets/speech-small.svg",
-          "copied_path": "skills/openai/speech/assets/speech-small.svg",
-          "sha256": "b879fe9fc476f183e1c9bfd0e2883b8b2c28c708ca3d90f409bed051fe6a173e",
-          "bytes": 742
-        },
-        {
-          "upstream_path": "skills/.curated/speech/assets/speech.png",
-          "copied_path": "skills/openai/speech/assets/speech.png",
-          "sha256": "b5abb383bba63a309f73a4da1060b50b6c92b1b5f974f44b8f609b3da10112f9",
-          "bytes": 1234
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/accessibility.md",
-          "copied_path": "skills/openai/speech/references/accessibility.md",
-          "sha256": "34cd91bc6a3ef65c8da8997e312d163babcdfc3241f9e359418b3f5a76f15b76",
-          "bytes": 696
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/audio-api.md",
-          "copied_path": "skills/openai/speech/references/audio-api.md",
-          "sha256": "dba58cfc0d5e125cf1ac13875193950233aa948639b268ed7799ca17bca66bfe",
-          "bytes": 902
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/cli.md",
-          "copied_path": "skills/openai/speech/references/cli.md",
-          "sha256": "77e6a0c01036ac0092cf37c3d5c88dc6800b223524c5b9c8920d10fc4f68e0cc",
-          "bytes": 3275
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/codex-network.md",
-          "copied_path": "skills/openai/speech/references/codex-network.md",
-          "sha256": "c956a51d3e67246cfb43982aa8c82065350fcce4ef7b94bd89e599c575c94d9c",
-          "bytes": 1148
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/ivr.md",
-          "copied_path": "skills/openai/speech/references/ivr.md",
-          "sha256": "2aaf225b7cea9277fe5413eb0360a845de035c00ea0d6f30348b5ce7138803fc",
-          "bytes": 708
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/narration.md",
-          "copied_path": "skills/openai/speech/references/narration.md",
-          "sha256": "3e68829fe4a5a47c3d37cbe9a1ed95ff3cedf1b303ff02a10501e56ad5e7c74a",
-          "bytes": 671
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/prompting.md",
-          "copied_path": "skills/openai/speech/references/prompting.md",
-          "sha256": "2adcb001813be04e56918eb0d34d9a45f9326aa0fb240526ae74a926522b6554",
-          "bytes": 1553
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/sample-prompts.md",
-          "copied_path": "skills/openai/speech/references/sample-prompts.md",
-          "sha256": "c14e1b1c526f2fe555ab2dc86c0e8aead33d38238d2bfcfbf9de0c18d28bde03",
-          "bytes": 991
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/voice-directions.md",
-          "copied_path": "skills/openai/speech/references/voice-directions.md",
-          "sha256": "5da0a4c59bdadb47d1795f51a9708b515fbf2901f0ca808cc5c66d83a336986d",
-          "bytes": 2155
-        },
-        {
-          "upstream_path": "skills/.curated/speech/references/voiceover.md",
-          "copied_path": "skills/openai/speech/references/voiceover.md",
-          "sha256": "a4bb96c31c8be6a62d35a103f9d7fc700b8004df2efd10595d00b63f0c096486",
-          "bytes": 790
-        },
-        {
-          "upstream_path": "skills/.curated/speech/scripts/text_to_speech.py",
-          "copied_path": "skills/openai/speech/scripts/text_to_speech.py",
-          "sha256": "0000014efdf1194512c017ffa0d0574ae65881f6a1340b7ed822053b6e3d3c44",
-          "bytes": 15592
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/LICENSE.txt",
-          "copied_path": "skills/openai/transcribe/LICENSE.txt",
-          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
-          "bytes": 10776
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/SKILL.md",
-          "copied_path": "skills/openai/transcribe/SKILL.md",
-          "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
-          "bytes": 2834
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/agents/openai.yaml",
-          "copied_path": "skills/openai/transcribe/agents/openai.yaml",
-          "sha256": "fe7a20b9c03ce027e2f3023a4fd363c2d958ceeae1b7daaef77d1f6d055d97a4",
-          "bytes": 414
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/assets/transcribe-small.svg",
-          "copied_path": "skills/openai/transcribe/assets/transcribe-small.svg",
-          "sha256": "7d67890abf0f145a77f5fb87752bb6337b394fd4e26f5969c57d82d40e369a14",
-          "bytes": 750
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/assets/transcribe.png",
-          "copied_path": "skills/openai/transcribe/assets/transcribe.png",
-          "sha256": "0860df58af6b9e58f4445a81baca7bfd94029a447742ae9b9e896e7c5b748688",
-          "bytes": 1288
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/references/api.md",
-          "copied_path": "skills/openai/transcribe/references/api.md",
-          "sha256": "a2bf7e59d69aa127b176255c5c01afbafda4e3029b12b4413e75074233ffb36d",
-          "bytes": 457
-        },
-        {
-          "upstream_path": "skills/.curated/transcribe/scripts/transcribe_diarize.py",
-          "copied_path": "skills/openai/transcribe/scripts/transcribe_diarize.py",
-          "sha256": "d623b1fed1491b7ca4b7b5b393089165e3581a83d90d5a57868241f1b2a5d951",
-          "bytes": 8684
-        }
-      ],
-      "default_branch": "main",
-      "live_url": "https://github.com/openai/skills/tree/main"
+      "note": "Bundled until version 1.5.2. Removed on 2026-12-23: the upstream repository is marked deprecated, and OpenAI shuts down the models these two skills use on 2027-01-06 (speech) and 2027-02-26 (transcribe)."
     },
     {
       "repo": "Generovo/claude-voice-skills",

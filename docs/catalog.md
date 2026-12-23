@@ -2,7 +2,7 @@
 
 [Home](../README.md) / Skill catalog
 
-**54 skills in this repo** · **13 original foundations** · **41 provider skills**
+**52 skills in this repo** · **13 original foundations** · **39 provider skills**
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
@@ -23,7 +23,7 @@ Reviewed: **2026-12-17 UTC**. [More upstream skills](more-skills.md) cover addit
 | Stay legal on the phone, or fix spam-labeled numbers | [voice-phone-compliance](../plugins/voice-foundations/skills/voice-phone-compliance/SKILL.md) |
 | Review security before launch | [voice-agent-security](../plugins/voice-foundations/skills/voice-agent-security/SKILL.md) |
 
-**Provider skills:** [LiveKit](#livekit)&nbsp;`10` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`12` · [OpenAI](#openai)&nbsp;`2`
+**Provider skills:** [LiveKit](#livekit)&nbsp;`10` · [ElevenLabs](#elevenlabs)&nbsp;`8` · [Twilio](#twilio)&nbsp;`6` · [Pipecat](#pipecat)&nbsp;`3` · [Cartesia](#cartesia)&nbsp;`12`
 
 ## Foundations
 
@@ -168,25 +168,5 @@ Test on a separate development agent. Tools and knowledge documents can be share
 <summary>Source, snapshot, license and dated stars</summary>
 
 Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/5f780b499587e1e3515053f4d13fa1ed8b2b7f3b). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
-
-</details>
-
-
-
-## OpenAI
-
-Official file-based speech workflows. Included Python scripts need Python/OpenAI SDK and API access.
-
-OpenAI has scheduled the models these two skills default to for removal: text to speech on January 6, 2027 and transcription on February 26, 2027. The install guide lists the [models and their replacements](usage.md#openai-speech-and-transcription-model-deprecations).
-
-| Skill and original source | What it helps with | Bundled copy |
-| --- | --- | --- |
-| [speech](https://github.com/openai/skills/blob/main/skills/.curated/speech/SKILL.md) | Generate speech from text using the OpenAI audio API and included CLI. | [Snapshot](../skills/openai/speech/SKILL.md) |
-| [transcribe](https://github.com/openai/skills/blob/main/skills/.curated/transcribe/SKILL.md) | Transcribe recorded audio, with optional diarization and known-speaker references. | [Snapshot](../skills/openai/transcribe/SKILL.md) |
-
-<details>
-<summary>Source, snapshot, license and dated stars</summary>
-
-Current source: [openai/skills](https://github.com/openai/skills/tree/main). [Recorded snapshot](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431). License: Apache-2.0 (per-skill). Source repository stars: 27,814 (dated snapshot; applies to the source collection).
 
 </details>

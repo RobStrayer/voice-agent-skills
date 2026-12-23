@@ -385,10 +385,7 @@ def verify(root=ROOT):
             assert source.get('snapshot_url') in (None, source['url'] + '/tree/' + source['sha']), source['repo']
             assert source['license'], source['repo']
             copied_paths = {item['copied_path'] for item in source['copied_files']}
-            license_paths = ({'skills/openai/speech/LICENSE.txt',
-                              'skills/openai/transcribe/LICENSE.txt'}
-                             if source['provider'] == 'openai'
-                             else {'licenses/' + source['provider'] + '/LICENSE'})
+            license_paths = {'licenses/' + source['provider'] + '/LICENSE'}
             assert license_paths <= copied_paths, 'Missing retained license: ' + source['repo']
             assert source['live_url'] == source['url'] + '/tree/' + source['default_branch']
             assert f'](skills/{source["provider"]}/' not in readme, 'Provider README links must use original sources'

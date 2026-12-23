@@ -100,7 +100,7 @@
           "label": "Skill catalog",
           "wide": true,
           "filter": "Filter the skills by name or provider",
-          "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio, Cartesia and OpenAI."
+          "description": "All {skills} skills in the repo: {original} original foundations and {bundled} provider skills for LiveKit, Pipecat, ElevenLabs, Twilio and Cartesia."
         },
         {
           "source": "docs/more-skills.md",
