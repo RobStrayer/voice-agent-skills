@@ -458,6 +458,11 @@ def verify(root=ROOT):
             if source['license_path']:
                 assert source['license_url'] == ('https://github.com/' + source['repo'] +
                        '/blob/' + source['default_branch'] + '/' + source['license_path'])
+            # The weekly check stops reporting a recorded archive, so the page has to say it.
+            assert not source.get('archived') or all(
+                'archived' in section.lower() for section in re.split(r'^#{2,3} ', linked_catalog, flags=re.M)
+                if f"](https://github.com/{source['repo']}/blob/" in section), (
+                f"docs/more-skills.md must say that {source['repo']} is archived")
         for item in entries:
             source = origins[item['repository']]
             assert item['default_branch'] == source['default_branch'], item['name']
