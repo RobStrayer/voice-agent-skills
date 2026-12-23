@@ -53,7 +53,7 @@ class Fake(cu.Client):
     def get(self, url):
         return self.files.get(url, (404, b''))
 
-    def skill_paths(self, repo, ref):
+    def paths(self, repo, ref):
         return self.trees.get((repo, ref))
 
 
@@ -247,6 +247,49 @@ def test_apply_refreshes_records_and_keeps_format():
     assert linked['verification']['head_updates'][0]['manifests_rehashed'] == 1
     assert linked['docs_hosted_skills'][0]['sha256'] == cu.sha256(b'other')
     assert len(printed) == 3
+
+
+GUIDE = 'demo/references/guide.md'
+
+
+def with_new_guide():
+    # A bundled skill gains a reference file; its SKILL.md starts to point at it.
+    files, trees = urls(), dict(TREES)
+    files[f'{cu.RAW}/acme/vendored/{NEW}/{GUIDE}'] = (200, b'# Guide\n')
+    trees[('acme/vendored', NEW)] = (['demo/SKILL.md', GUIDE, 'README.md', 'demo-two/notes.md'], False)
+    return Fake(files=files, trees=trees)
+
+
+def test_a_file_added_to_a_bundled_folder_is_drift():
+    findings = run(with_new_guide())
+    assert [f['path'] for f in findings['vendored'][0]['added']] == [GUIDE]  # nothing outside the skill's folder
+    text = cu.report(findings, FAKE_TODAY)
+    assert f'added `{GUIDE}`' in text and '1 added' in text
+
+
+def test_apply_copies_and_records_a_file_added_to_a_bundled_folder():
+    data = fixture()
+    data['sources']['copied_file_count'] = 1
+    with tempfile.TemporaryDirectory() as directory:
+        printed = cu.apply(data, run(with_new_guide(), data), directory, 'NOW')
+        assert (Path(directory) / 'skills/acme' / GUIDE).read_bytes() == b'# Guide\n'
+    collection = data['sources']['collections'][0]
+    assert collection['sha'] == NEW and collection['copied_files'][-1] == {
+        'upstream_path': GUIDE, 'copied_path': 'skills/acme/' + GUIDE,
+        'sha256': cu.sha256(b'# Guide\n'), 'bytes': 8}
+    assert data['sources']['copied_file_count'] == 2
+    assert printed == ['vendored acme/vendored: skills/acme/' + GUIDE + ' (new file)']
+
+
+def test_an_added_file_that_cannot_be_fetched_blocks_the_refresh():
+    client = with_new_guide()
+    del client.files[f'{cu.RAW}/acme/vendored/{NEW}/{GUIDE}']
+    data = fixture()
+    findings = run(client, data)
+    with tempfile.TemporaryDirectory() as directory:
+        assert not cu.apply(data, findings, directory, 'NOW')
+    assert data['sources'] == fixture()['sources']
+    assert any(GUIDE in e for e in findings['errors'])
 
 
 def test_apply_skips_a_repository_with_removed_files():
