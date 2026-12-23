@@ -128,8 +128,9 @@ MCP server. This repo supplies the instructions, not those tools, API keys or
 accounts. Skills never expand what you've authorized: live calls, phone numbers
 and paid API requests still need your go-ahead.
 
-The first snapshots date to September 29, 2026. On December 14, 2026 the
-LiveKit, ElevenLabs, Cartesia and Twilio bundles were refreshed. Check the
+The first snapshots date to September 29, 2026. The ElevenLabs and Twilio
+bundles were last refreshed on December 17, 2026, and the LiveKit and Cartesia
+bundles on December 23. Check the
 [skill catalog](catalog.md) for each exact revision and the
 [documentation review](documentation-review.md) for the sources checked.
 
@@ -222,6 +223,13 @@ For LiveKit metrics, tools, and turn handling, use the dated source notes in
 [latency audit](../plugins/voice-foundations/skills/voice-latency-audit/SKILL.md) and
 [agent evaluation](../plugins/voice-foundations/skills/voice-agent-evaluation/SKILL.md). Match
 examples to the installed SDK version before copying event handlers.
+
+### LiveKit's GPT-Live example
+
+The `building-livekit-agents` skill sets the session model to `openai/gpt-live-1`.
+OpenAI [shuts that model down](https://developers.openai.com/api/docs/deprecations)
+on June 1, 2027. For a new agent, use `openai/gpt-live-1.1`, the replacement OpenAI
+names. [LiveKit Inference](https://docs.livekit.io/agents/models/realtime/) lists both.
 
 ### ElevenLabs Realtime inventory command
 
