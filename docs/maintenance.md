@@ -197,7 +197,9 @@ version, in the same pull request as the change:
 1. Choose the number. Raise the last part for corrections and routine upstream
    syncs (1.3.0 to 1.3.1), the middle part when skills, providers, guides or
    figures are added (1.3.0 to 1.4.0), and the first part only when installed
-   skills are renamed or removed.
+   skills are renamed or removed. Never reuse a number that was published, even
+   if its release was deleted: GitHub refuses the tag and the `release` workflow
+   fails. 1.6.0 was used and withdrawn on December 16, 2026.
 2. Set it in both plugin manifests and update the Codex `release_notes` in
    `plugin.json`. A pinned version keeps existing installs on their cached copy
    until it changes, so anything changed under `plugins/voice-foundations/`

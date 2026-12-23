@@ -6,7 +6,7 @@
   <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
   <br>
   <a href="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/RobStrayer/voice-agent-skills/actions/workflows/verify.yml/badge.svg"></a>
-  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v1.6.0" src="assets/badges/version.svg?v=1.6.0"></a>
+  <a href="https://github.com/RobStrayer/voice-agent-skills/releases/latest"><img alt="Version v2.0.0" src="assets/badges/version.svg?v=2.0.0"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/RobStrayer/voice-agent-skills/commits/main"><img alt="Last commit" src="https://badgen.net/github/last-commit/RobStrayer/voice-agent-skills"></a>
   <a href="docs/usage.md"><img alt="Clones" src="https://raw.githubusercontent.com/RobStrayer/voice-agent-skills/badges/clones.svg"></a>
