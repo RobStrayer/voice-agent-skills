@@ -114,13 +114,13 @@
           "how": "$1/hr / 60"
         },
         {
-          "label": "LLM: OpenAI gpt-6-astra",
+          "label": "LLM: OpenAI gpt-6.3-astra",
           "entry": "openai-gpt-6",
-          "as_displayed": "$10.00 input / $1.00 cached input / $12.50 cache writes / $50.00 output",
-          "item": "gpt-6-astra, Standard",
+          "as_displayed": "$8.00 input / $0.40 cached input / $40.00 output",
+          "item": "gpt-6.3-astra, Standard",
           "url": "https://developers.openai.com/api/docs/pricing",
-          "usd_per_min": 0.03875,
-          "how": "3000 x $10/1M + 175 x $50/1M"
+          "usd_per_min": 0.031,
+          "how": "3000 x $8/1M + 175 x $40/1M"
         },
         {
           "label": "TTS: ElevenLabs Eleven v4, list price",
@@ -159,7 +159,7 @@
           "how": "as displayed"
         }
       ],
-      "total": 0.1318
+      "total": 0.1241
     }
   },
   "cascade_llm_sensitivity": {
@@ -171,20 +171,38 @@
       0.000388,
       0.003088
     ],
-    "gpt-6-astra": [
-      0.03875,
-      0.30875
+    "gpt-6.3-astra": [
+      0.031,
+      0.247
     ]
   },
   "managed": [
     {
-      "name": "Mistral Voice Agents API",
-      "entry": "mistral-voice-agents",
-      "figure": "$0.04/min (Mistral Small 4) to $0.08/min (larger models); status unverified: not on the live pricing page on 2026-12-07, last seen in an archive copy dated 2026-11-01",
-      "low": 0.04,
-      "high": 0.08,
-      "includes": "voice-agent engine and language model; telephony billed separately",
-      "url": "http://web.archive.org/web/20261101130106/https://docs.mistral.ai/inference/pricing"
+      "name": "Cartesia Managed Agents",
+      "entry": "cartesia-line",
+      "figure": "$0.03/min through 2026-12-31 (previous price shown as $0.06/min)",
+      "low": 0.03,
+      "high": 0.03,
+      "includes": "runtime, transcription and voices; LLM billed separately; phone number +$0.014/min",
+      "url": "https://www.cartesia.ai/pricing"
+    },
+    {
+      "name": "Plivo Voice AI Agents",
+      "entry": "plivo-voice-ai-agents",
+      "figure": "$0.03/min excluding telephony",
+      "low": 0.03,
+      "high": 0.03,
+      "includes": "voice models, transcription and orchestration; telephony extra",
+      "url": "https://www.plivo.com/pricing"
+    },
+    {
+      "name": "Fish Audio Voice Agents",
+      "entry": "fish-audio-voice-agents",
+      "figure": "$0.035/min through 2026-12-31, then $0.07/min",
+      "low": 0.035,
+      "high": 0.07,
+      "includes": "speech recognition, voice, basic LLMs and knowledge base; phone calls +$0.01/min",
+      "url": "https://docs.fish.audio/agents/pricing"
     },
     {
       "name": "Telnyx AI Assistants",
@@ -284,26 +302,35 @@
       "high": 0.3,
       "includes": "platform, Dialog-RSN-1 and standard voice on pay as you go; telephony not stated; Enterprise rates not published",
       "url": "https://poly.ai/pricing"
+    },
+    {
+      "name": "Smallest.ai Voice Agents",
+      "entry": "smallest-ai-voice-agents",
+      "figure": "$0.09-$0.21/min, depending on the models",
+      "low": 0.09,
+      "high": 0.21,
+      "includes": "STT, LLM, TTS and a $0.01/min hosting fee",
+      "url": "https://smallest.ai/pricing"
     }
   ],
   "managed_range": [
-    0.04,
+    0.03,
     0.44
   ],
   "s2s": [
     {
-      "name": "Gemini Live gemini-4-live and gemini-3.8-live (audio in + audio out)",
+      "name": "Gemini Live gemini-live-1, gemini-4-live and gemini-3.8-live (audio in + audio out)",
       "entry": "google-gemini-live",
       "as_displayed": "Input $3.00 per 1M tokens or $0.005/min; output $12.00 per 1M tokens or $0.018/min (audio)",
-      "url": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+      "url": "https://aistudio.google.com/docs/pricing",
       "usd_per_min": 0.023,
-      "how": "$0.005/min in + $0.018/min out, both as displayed; the same for both models",
+      "how": "$0.005/min in + $0.018/min out, both as displayed; the same for all three models",
       "kind": "vendor-stated per-minute figures"
     },
     {
-      "name": "OpenAI GPT-Live-1.1",
+      "name": "OpenAI GPT-Live (gpt-live-1.2)",
       "entry": "openai-gpt-live",
-      "as_displayed": "$0.05 per minute active, $0.02 per minute standby; billed per second",
+      "as_displayed": "$0.05 per minute active ($0.07 with video), $0.02 per minute standby; billed per second",
       "url": "https://developers.openai.com/api/docs/pricing.md",
       "usd_per_min": 0.05,
       "how": "flat per-minute (active rate), billed per second; backend model and tool usage extra",
@@ -313,7 +340,7 @@
       "name": "xAI Grok Speech to Speech",
       "entry": "xai-grok-voice",
       "as_displayed": "$0.08 / min ($4.80 / hr); $0.004 / text input",
-      "url": "https://docs.x.ai/developers/pricing.md",
+      "url": "https://docs.grok.com/developers/pricing.md",
       "usd_per_min": 0.08,
       "how": "flat per-minute; the $0.004 / text input line is extra",
       "kind": "vendor-stated per-minute price"
@@ -355,7 +382,7 @@
       "kind": "vendor-stated per-minute price"
     },
     {
-      "name": "Phonic (Phonic-1)",
+      "name": "Phonic (Phonic-1.1)",
       "entry": "phonic",
       "as_displayed": "$0.07/min Starter ($0.065/min Pro with $200/mo minimum)",
       "url": "https://phonic.ai/pricing",
@@ -371,10 +398,73 @@
       "usd_per_min": 0.02,
       "how": "flat per connected minute; text tokens extra (not derived)",
       "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Boson AI Higgs Realtime",
+      "entry": "boson-higgs-realtime",
+      "as_displayed": "audio input (estimated) $0.0023 / min; audio output (estimated) $0.014 / min",
+      "url": "https://docs.boson.ai/pricing.md",
+      "usd_per_min": 0.0163,
+      "how": "$0.0023/min in + $0.014/min out",
+      "kind": "vendor estimate"
+    },
+    {
+      "name": "Meta Muse Realtime Voice",
+      "entry": "meta-muse-realtime-voice",
+      "as_displayed": "$0.02 per minute, metered per second",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "usd_per_min": 0.02,
+      "how": "flat per session minute, silence included; delegated model calls extra",
+      "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Fish Realtime (realtime-1-mini)",
+      "entry": "fish-realtime",
+      "as_displayed": "$1.20 per session hour",
+      "url": "https://docs.fish.audio/api-reference/endpoint/websocket/realtime.md",
+      "usd_per_min": 0.02,
+      "how": "$1.20 / 60",
+      "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Resia Fullplex-1",
+      "entry": "resia-fullplex-1",
+      "as_displayed": "$0.025 per session minute",
+      "url": "https://www.resia.ai/pricing",
+      "usd_per_min": 0.025,
+      "how": "flat per session minute; task model tokens extra",
+      "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Soniox Omnio v1",
+      "entry": "soniox-omnio",
+      "as_displayed": "$2.40 per connected hour",
+      "url": "https://soniox.com/pricing",
+      "usd_per_min": 0.04,
+      "how": "$2.40 / 60",
+      "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Rime Prism",
+      "entry": "rime-prism",
+      "as_displayed": "$0.080 / min (Flex)",
+      "url": "https://www.rime.ai/pricing",
+      "usd_per_min": 0.08,
+      "how": "flat per minute; $0.064 on Scale",
+      "kind": "vendor-stated per-minute price"
+    },
+    {
+      "name": "Gemini Live Duplex 1",
+      "entry": "google-gemini-live",
+      "as_displayed": "$0.09 per minute, billed per second",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "usd_per_min": 0.09,
+      "how": "flat per minute; $0.105 with video, $0.02 standby; thinking tokens extra",
+      "kind": "vendor-stated per-minute price"
     }
   ],
   "s2s_range_derived_and_stated": [
-    0.02,
+    0.016,
     0.096
   ],
   "telephony_add_range": [

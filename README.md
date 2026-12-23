@@ -22,7 +22,7 @@ coding agents to work on your own project.
 ## Start here
 
 - **Build your first agent.** [Pick a project](docs/what-to-build.md#good-first-projects) and [get it talking](docs/getting-started.md).
-- **Choose a stack.** [Follow the decision chart](#where-should-you-start) or [compare 212 products](docs/landscape.md).
+- **Choose a stack.** [Follow the decision chart](#where-should-you-start) or [compare 241 products](docs/landscape.md).
 - **Use a coding agent.** [Install the skills](#install-the-skills) and [pick one for the job](#find-a-skill-for-the-job).
 - **Find a provider.** Browse the [bundled collections](#provider-skills) or the [provider index](#skills-by-provider).
 - **Fix a call.** [Look up a symptom](#troubleshoot-by-symptom) or [trace one call end to end](docs/walkthrough.md).
