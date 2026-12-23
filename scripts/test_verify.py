@@ -124,6 +124,15 @@ if __name__ == '__main__':
             print('PASS: a renamed heading that breaks links to it is rejected.')
         else:
             raise AssertionError('A link to a heading that no longer exists was accepted')
+        section = original_more.split('\n### Smallest AI\n')[1].split('\n### ')[0]
+        more.write_text(original_more.replace(section, section.replace('Archived', 'Checked')), encoding='utf-8')
+        try:
+            verify(copy)
+        except AssertionError as error:
+            assert 'must say that smallest-inc/skills is archived' in str(error), error
+            print('PASS: an archived source that the index does not mark as archived is rejected.')
+        else:
+            raise AssertionError('An archived source without a note was accepted')
         more.write_text(original_more, encoding='utf-8')
         front = copy / 'README.md'
         original_front = front.read_text(encoding='utf-8')

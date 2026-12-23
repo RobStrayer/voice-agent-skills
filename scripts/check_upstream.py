@@ -310,7 +310,7 @@ def check_status(data, infos):
     """Archived, renamed, removed, default-branch and licence changes for every recorded repository."""
     records = [(c['repo'], 'sources.json', c.get('license'), c['default_branch'], None)
                for c in data['sources']['collections'] if c['decision'] == 'vendored']
-    records += [(s['repo'], 'linked-skills.json', s.get('license'), s['default_branch'], None)
+    records += [(s['repo'], 'linked-skills.json', s.get('license'), s['default_branch'], s.get('archived'))
                 for s in data['linked']['sources']]
     for item in data['resources']:
         repo = github_repo(item['url'])

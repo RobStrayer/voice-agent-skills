@@ -171,6 +171,15 @@ def test_repository_status_changes():
     assert 'not found' in findings['status'][0][2]
 
 
+def test_recorded_archived_repository_is_not_reported_again():
+    infos = {'acme/linked': {'name': 'acme/linked', 'archived': True, 'license': 'MIT', 'branch': 'main',
+                             'head': OLD, 'committed': None}}
+    data = fixture()
+    assert 'archived' in [what for _, _, what in run(Fake(files=urls(), infos=infos), data)['status']]
+    data['linked']['sources'][0]['archived'] = True
+    assert 'archived' not in [what for _, _, what in run(Fake(files=urls(), infos=infos), data)['status']]
+
+
 def test_stale_pages_use_their_own_limits():
     stale = cu.check_stale(fixture()['pages'], FAKE_TODAY)
     assert [name for name, *_ in stale] == ['landscape.md']  # 121 days old; catalog.md is only 29

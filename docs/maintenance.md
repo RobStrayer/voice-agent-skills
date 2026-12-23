@@ -87,7 +87,9 @@ Most upkeep is automatic, and AI is spent only when something really changed.
   busy repository cannot hide the rest), pages whose dated Checked, Reviewed or
   as-of line near the top is past its review window (90 days for the landscape
   page, 180 for the rest; a page with no such line is not checked) and broken
-  external links. Results go to
+  external links. To keep linking a repository after its owner archives it, set
+  `archived` to true on its entry under `sources` in `linked-skills.json` and
+  say so in its section of `docs/more-skills.md`. Results go to
   one standing issue labeled `upstream-drift`, titled "Upstream changes", which
   the workflow updates in place and closes when nothing is left to report.
 - **Manual PR review.** A maintainer or administrator can open **Actions →
