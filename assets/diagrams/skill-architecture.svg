@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 616" width="1080" height="616" role="img" aria-labelledby="t d">
 <title id="t">How the three skill layers reach your coding agent</title>
-<desc id="d">The repo includes 13 original skills and 41 bundled vendor snapshots. The 391 linked skills stay with their publishers. Add the GitHub repository as a custom source in Claude Code for seven bundles or in Codex CLI for voice-foundations. These commands work independently of public directory listings. Individual skills can also be installed with the skills CLI or by copying the whole folder.</desc>
+<desc id="d">The repo includes 13 original skills and 39 bundled vendor snapshots. The 434 linked skills stay with their publishers. Add the GitHub repository as a custom source in Claude Code for six bundles or in Codex CLI for voice-foundations. These commands work independently of public directory listings. Individual skills can also be installed with the skills CLI or by copying the whole folder.</desc>
 <style>
 svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2}
 @media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d}}
@@ -48,9 +48,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="net" x="48" y="296" width="406" height="5" clip-path="url(#c2)"/>
 <circle class="t-net" cx="416" cy="336" r="22"/>
 <g class="ico s-net" transform="translate(404 324)"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></g>
-<text class="eyebrow net" x="66" y="326">LAYER 2 · 41 SKILLS</text>
+<text class="eyebrow net" x="66" y="326">LAYER 2 · 39 SKILLS</text>
 <text class="h2" x="66" y="350">Bundled provider snapshots</text>
-<text class="desc" x="66" y="373">LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia, OpenAI</text>
+<text class="desc" x="66" y="373">LiveKit, ElevenLabs, Twilio, Pipecat, Cartesia</text>
 <text class="desc" x="66" y="394">Dated copies pinned to exact upstream commits.</text>
 <text class="mono" x="66" y="416">skills/</text>
 <clipPath id="c3"><rect x="48" y="440" width="406" height="132" rx="14"/></clipPath>
@@ -58,10 +58,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <rect class="net" x="48" y="440" width="406" height="5" clip-path="url(#c3)"/>
 <circle class="t-net" cx="416" cy="480" r="22"/>
 <g class="ico s-net" transform="translate(404 468)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
-<text class="eyebrow net" x="66" y="470">LAYER 3 · 391 SKILLS</text>
+<text class="eyebrow net" x="66" y="470">LAYER 3 · 434 SKILLS</text>
 <text class="h2" x="66" y="494">Linked index</text>
-<text class="desc" x="66" y="517">360 GitHub repo skills + 31 vendor docs skills</text>
-<text class="desc" x="66" y="538">64 providers; install upstream after checking the pin.</text>
+<text class="desc" x="66" y="517">407 GitHub repo skills + 27 vendor docs skills</text>
+<text class="desc" x="66" y="538">70 providers; install upstream after checking the pin.</text>
 <text class="mono" x="66" y="560">docs/more-skills.md + linked-skills.json</text>
 
 <!-- right column: two ways to reach the agent -->
@@ -73,7 +73,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <g class="ico s-net" transform="translate(998 180)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></g>
 <text class="eyebrow net" x="532" y="182">ADD THIS GITHUB REPOSITORY</text>
 <text class="h2" x="532" y="206">Claude Code and Codex CLI</text>
-<text class="desc" x="532" y="229">Claude Code offers 7 bundles. Codex offers voice-foundations.</text>
+<text class="desc" x="532" y="229">Claude Code offers 6 bundles. Codex offers voice-foundations.</text>
 <rect class="chip" x="526" y="248" width="510" height="34" rx="8"/>
 <text class="monoink" x="536" y="270.5">/plugin marketplace add RobStrayer/voice-agent-skills</text>
 <rect class="chip" x="526" y="294" width="510" height="34" rx="8"/>
@@ -85,7 +85,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helveti
 <g class="ico s-net" transform="translate(998 382)"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
 <text class="eyebrow net" x="532" y="384">OPEN SKILL FOLDERS AND CLI</text>
 <text class="h2" x="532" y="408">Install individual skills</text>
-<text class="desc" x="532" y="431">Hermes, Grok Build, Copilot, Gemini CLI, Devin</text>
+<text class="desc" x="532" y="431">Hermes, Grok Build, Copilot, Antigravity, Devin</text>
 <rect class="chip" x="526" y="450" width="510" height="34" rx="8"/>
 <text class="monoink" x="536" y="472.5">npx skills add RobStrayer/voice-agent-skills --list</text>
 <text class="desc" x="532" y="510">Or copy a whole skill folder (with references/ and scripts/) to:</text>
