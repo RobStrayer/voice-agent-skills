@@ -32,17 +32,7 @@ A phone agent has a control path that routes and ends calls, and a media path th
 
 This conceptual diagram assigns responsibilities. Its labels are not provider event names.
 
-```mermaid
-flowchart LR
-    Caller[Caller] <-->|PSTN audio| Carrier[Carrier or SIP trunk]
-    Carrier <-->|RTP or provider stream| Bridge[Media bridge]
-    Bridge <-->|Agent audio| Agent[Voice runtime]
-    Carrier -.->|Call progress and control| Control[Call controller]
-    Bridge -.->|Stream state and counters| Control
-    Control -.->|Route, transfer, end legs| Carrier
-    Agent -.->|Proposed action| Gateway[Business action gateway]
-    Gateway -->|Authorized request| Records[Business records]
-```
+![Audio travels both ways between the caller, the carrier or SIP trunk, the media bridge and the voice runtime. The call controller carries no audio: it routes, transfers and ends call legs at the carrier, and receives call progress from the carrier and stream state from the bridge. The runtime proposes an action, and an action gateway authorizes it before it reaches the business records.](../assets/call-paths.svg)
 
 WebRTC may need TURN on restrictive networks. coturn supplies STUN/TURN traversal
 and supported authentication, but phone numbers, SIP call control, and business

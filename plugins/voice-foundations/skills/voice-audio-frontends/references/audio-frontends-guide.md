@@ -51,13 +51,9 @@ A browser or native capture SDK can see device input and playback. An agent serv
 
 Capture processing can include AEC, suppression, and AGC, depending on the device. The server enhancement is optional, and its input is already capture-processed when those features are enabled. The AEC reference belongs to the rendering endpoint; the arrow does not imply that a remote server automatically receives it.
 
-```mermaid
-flowchart LR
-    P[Phone capture and endpoint processing] --> N[Carrier codec and media transport]
-    N --> D[Server decode]
-    D --> E[Optional speech enhancement]
-    E --> V[VAD and speech model]
-```
+On a phone call the audio passes through these stages in order: phone capture and
+endpoint processing, the carrier codec and media transport, server decode, optional
+speech enhancement, then VAD and the speech model.
 
 For a phone call, investigate echo at the caller's endpoint and the actual carrier/media path. The agent's generated TTS file alone lacks the caller's playback timing, speaker behavior, and capture clock. A noise filter on received media cannot substitute for a working endpoint echo-reference path.
 

@@ -29,6 +29,9 @@ CSS custom properties, and `@media (prefers-color-scheme: dark)`.
 - **Honest.** No invented numbers. A figure with timings or prices labels itself
   as illustrative and cites its source in the surrounding Markdown.
 - **No logos.** Providers appear as plain text names.
+- **No Mermaid.** GitHub draws a Mermaid block but the website shows it as code, so
+  the site build rejects one. Put the same information in the figure's alt text:
+  a coding agent reads the guide as text and never sees the picture.
 
 ## Colour roles
 

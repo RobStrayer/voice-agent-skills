@@ -71,11 +71,12 @@ not require operating its runtime yourself.
 
 ### Choose the speech architecture
 
-![A speech chain separates recognition, text reasoning, and synthesis; speech-to-speech uses one audio session; a delegated conversational layer calls an existing backend workflow.](../assets/speech-architectures.svg)
+![A cascade separates recognition, text reasoning, and synthesis; speech-to-speech uses one audio session; a hybrid puts a spoken interface in front of an existing backend workflow.](../assets/speech-architectures.svg)
 
 [Editable comparison](../assets/speech-architectures.svg). These are architectural boundaries, not model-version or performance claims.
 
-OpenAI's current guide distinguishes three paths:
+OpenAI's current guide distinguishes three paths. Chain is its name for a cascade, and
+GPT-Live is its hybrid:
 
 | Path | Documented responsibility |
 | --- | --- |
@@ -94,8 +95,8 @@ migration plan or another text-to-speech provider (engineering judgment).
 | Task requirement | Candidate to test | Boundary to verify |
 | --- | --- | --- |
 | Conversational timing and prosody; no text checkpoint before every answer | Native speech-to-speech | Application controls, timing, and playback |
-| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A speech chain | Recognition, text-agent, and synthesis contracts |
-| Keep an existing backend workflow | A delegated conversational layer | Availability and integration; replacement is not automatic |
+| Inspect or transform intermediate text, reuse a text agent, or choose speech components separately | A cascade | Recognition, text-agent, and synthesis contracts |
+| Keep an existing backend workflow | A hybrid | Availability and integration; replacement is not automatic |
 
 No speech architecture guarantees lower latency. Streaming, endpointing, model behavior,
 and playback affect the result; native speech-to-speech still needs application controls.

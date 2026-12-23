@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 506" width="1080" height="506" role="img" aria-labelledby="t d">
+<title id="t">Join the evidence, then split it by use</title>
+<desc id="d">Four kinds of evidence feed one correlation record per call attempt: carrier and media evidence, worker, model and playback evidence, authoritative tool and transfer outcomes, and version and route metadata. The record maps every identifier that belongs to the same call and keeps the clock each time came from. It feeds two outputs. Traces and a timeline for one call are redacted, access controlled and hold the high-cardinality identifiers. Counts and indicators across calls use a small fixed set of labels and never call identifiers.</desc>
+<style>
+svg{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--ink:#1f2328;--ink2:#59636e;--net:#57606a;--net-t:#eaeef2;--think:#4a3aa7;--think-t:#eae8f8;--good:#1a7f37;--good-t:#dafbe1}
+@media (prefers-color-scheme:dark){svg{--bg:#0d1117;--card:#161b22;--line:#30363d;--ink:#e6edf3;--ink2:#9198a1;--net:#8b949e;--net-t:#21262d;--think:#a29af0;--think-t:#262045;--good:#3fb950;--good-t:#12301a}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.bg{fill:var(--bg);stroke:var(--line)}
+.card{fill:var(--card);stroke:var(--line)}
+.h1{font-size:27px;font-weight:700}
+.sub{font-size:16px;fill:var(--ink2)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:1.4px}
+.h2{font-size:20px;font-weight:700}
+.name{font-size:16px;font-weight:600}
+.desc{font-size:15px;fill:var(--ink2)}
+.flow{fill:none;stroke:var(--ink2);stroke-width:2}
+.ah{fill:var(--ink2)}
+.ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.net{fill:var(--net)}
+.t-net{fill:var(--net-t)}
+.s-net{stroke:var(--net)}
+.think{fill:var(--think)}
+.t-think{fill:var(--think-t)}
+.s-think{stroke:var(--think)}
+.good{fill:var(--good)}
+.t-good{fill:var(--good-t)}
+.s-good{stroke:var(--good)}
+</style>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+</defs>
+<rect class="bg" x="0.5" y="0.5" width="1079" height="505" rx="16"/>
+<text class="h1" x="32" y="50">Join the evidence, then split it by use</text>
+<text class="sub" x="32" y="78">Each layer names the same call differently. One record ties the names together.</text>
+<rect class="card" x="32" y="116" width="312" height="72" rx="12"/><rect class="net" x="32" y="126" width="5" height="52" rx="2.5"/><circle class="t-net" cx="66" cy="152" r="16"/><g class="ico s-net" transform="translate(55.824 141.824) scale(0.848)"><path d="M12 12v9M8.5 21h7M8 15.5a5.5 5.5 0 1 1 8 0M5 18a9.5 9.5 0 1 1 14 0"/><circle cx="12" cy="11.5" r="1"/></g><text class="name" x="94" y="148">Carrier and media</text><text class="desc" x="94" y="169">Call legs, SIP dialogs, streams</text>
+<rect class="card" x="32" y="204" width="312" height="72" rx="12"/><rect class="think" x="32" y="214" width="5" height="52" rx="2.5"/><circle class="t-think" cx="66" cy="240" r="16"/><g class="ico s-think" transform="translate(55.824 229.824) scale(0.848)"><path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5L3.5 12 10 10z"/></g><text class="name" x="94" y="236">Worker, model, playback</text><text class="desc" x="94" y="257">Jobs, turns, played audio</text>
+<rect class="card" x="32" y="292" width="312" height="72" rx="12"/><rect class="good" x="32" y="302" width="5" height="52" rx="2.5"/><circle class="t-good" cx="66" cy="328" r="16"/><g class="ico s-good" transform="translate(55.824 317.824) scale(0.848)"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></g><text class="name" x="94" y="324">Tools and transfers</text><text class="desc" x="94" y="345">What the system of record says</text>
+<rect class="card" x="32" y="380" width="312" height="72" rx="12"/><rect class="net" x="32" y="390" width="5" height="52" rx="2.5"/><circle class="t-net" cx="66" cy="416" r="16"/><g class="ico s-net" transform="translate(55.824 405.824) scale(0.848)"><path d="M4 4h7l9 9-7 7-9-9z"/><path d="M8 8h.01"/></g><text class="name" x="94" y="412">Version and route</text><text class="desc" x="94" y="433">Deployment and configuration</text>
+<path class="flow" d="M344 152H380Q388 152 388 160V408Q388 416 380 416H344M344 240H388M344 328H388"/>
+<path class="flow" d="M388 284H418" marker-end="url(#a)"/>
+<rect class="card" x="420" y="196" width="240" height="176" rx="12"/><rect class="think" x="420" y="196" width="240" height="5" rx="2.5"/><circle class="t-think" cx="454" cy="236" r="20"/><g class="ico s-think" transform="translate(441.28 223.28) scale(1.06)"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g><text class="eyebrow think" x="484" y="232">ONE ATTEMPT</text><text class="h2" x="484" y="254">Correlation</text><text class="h2" x="484" y="278">record</text><path d="M436 298H644" stroke="var(--line)"/><text class="desc" x="436" y="322">Maps every ID that belongs</text><text class="desc" x="436" y="341">to one call, and notes</text><text class="desc" x="436" y="360">which clock each time uses.</text>
+<path class="flow" d="M660 284H692"/><path class="flow" d="M722 188H700Q692 188 692 196V372Q692 380 700 380H722" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect class="card" x="724" y="116" width="324" height="146" rx="12"/><rect class="net" x="724" y="116" width="324" height="5" rx="2.5"/><circle class="t-net" cx="758" cy="156" r="20"/><g class="ico s-net" transform="translate(745.28 143.28) scale(1.06)"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></g><text class="eyebrow net" x="788" y="152">PER CALL</text><text class="h2" x="788" y="174">Traces and timeline</text><text class="desc" x="740" y="212">Redacted, with access control.</text><text class="desc" x="740" y="231">High-cardinality IDs live here.</text><text class="desc" x="740" y="250">Use it to explain one call.</text>
+<rect class="card" x="724" y="306" width="324" height="146" rx="12"/><rect class="net" x="724" y="306" width="324" height="5" rx="2.5"/><circle class="t-net" cx="758" cy="346" r="20"/><g class="ico s-net" transform="translate(745.28 333.28) scale(1.06)"><path d="M6 20v-6M12 20V9M18 20V4"/></g><text class="eyebrow net" x="788" y="342">ACROSS CALLS</text><text class="h2" x="788" y="364">Counts and indicators</text><text class="desc" x="740" y="402">A small, fixed set of labels.</text><text class="desc" x="740" y="421">No call IDs in metric labels.</text><text class="desc" x="740" y="440">Use it to see a trend.</text>
+<text class="desc" x="32" y="486">Conceptual model. Use the identifiers your providers document, and add your own record where their names differ.</text>
+</svg>

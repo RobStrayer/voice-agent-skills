@@ -185,6 +185,34 @@ def catalog_entries(root: Path, source: str, tokens: list) -> dict:
     return {}
 
 
+def label_cells(tokens: list) -> None:
+    """Name each cell's column in tables of three or more columns; site.css stacks those rows on a phone.
+
+    The roles keep the table a table for screen readers once CSS changes how it is displayed.
+    """
+    roles = {'thead_open': 'rowgroup', 'tbody_open': 'rowgroup', 'tr_open': 'row', 'th_open': 'columnheader'}
+    table, labels, column = None, [], 0
+    for index, token in enumerate(tokens):
+        if token.type == 'table_open':
+            headers = tokens[index:next(i for i in range(index, len(tokens)) if tokens[i].type == 'thead_close')]
+            labels = [''.join(child.content for child in headers[i + 1].children
+                              if child.type in ('text', 'code_inline')).strip()
+                      for i, item in enumerate(headers) if item.type == 'th_open']
+            table = token if len(labels) >= 3 else None
+            if table:
+                table.attrSet('role', 'table')
+        elif not table:
+            continue
+        elif token.type in roles:
+            token.attrSet('role', roles[token.type])
+            column = 0
+        elif token.type == 'td_open':
+            token.attrSet('role', 'cell')
+            if labels[column]:
+                token.attrSet('data-label', labels[column] + ('' if labels[column].endswith('?') else ':'))
+            column += 1
+
+
 def mark_skill(page: Page, link: Token, entry: tuple) -> None:
     provider, name, kind, task = entry
     anchor = slug_of(f'skill-{kind}-{provider}-{name}')
@@ -264,6 +292,9 @@ class Site:
                     link.content = (f' <a class="anchor" href="#{anchor}" '
                                     f'aria-label="Link to this section: {html.escape(plain)}">#</a>')
                     inline.children.append(link)
+            elif token.type == 'fence' and token.info.strip().lower() == 'mermaid':
+                raise BuildError(f'{page.source}: a Mermaid block shows as code on the website; '
+                                 'draw it as an SVG (docs/diagram-style.md)')
             elif token.type == 'html_block':
                 token.content = self.rewrite_html(page, token.content)
             elif token.type == 'inline':
@@ -288,8 +319,12 @@ class Site:
                           if token.type == 'paragraph_open' and not tokens[i + 1].content.startswith(('[', '!'))), '')
             first = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', first)
             page.description = shorten(re.sub(r'[*`_]', '', first))
+        if page.kind != 'home':
+            label_cells(tokens)
         body = self.markdown.renderer.render(tokens, self.markdown.options, {})
-        body = body.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
+        body = (body.replace('<table>', '<div class="table-wrap"><table>')
+                .replace('<table role="table">', '<div class="table-wrap stack"><table role="table">')
+                .replace('</table>', '</table></div>'))
         # A figure on its own line opens at full size, which is how a phone reader zooms in.
         body = re.sub(r'<p>(<img src="([^"]+)"[^>]*>)</p>', r'<p><a class="figure" href="\2">\1</a></p>', body)
         if page.layout:

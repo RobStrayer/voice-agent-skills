@@ -73,6 +73,11 @@ if __name__ == '__main__':
             'the site lists sections itself, so a guide\'s own list is left out'
         assert 'href="#contents"' not in reference
         assert problems.count('data-label="what-happens"') == 20 and problems.count('<p class="refs">') == 20
+        # On a phone a table of three or more columns becomes one card per row, so its cells name their column.
+        assert '<div class="table-wrap stack"><table role="table">' in landscape
+        assert '<td role="cell" data-label="What it covers:">' in landscape
+        assert 'class="table-wrap stack"' not in home, 'the README tables have their own phone layout'
+        assert '<div class="table-wrap"><table>' in catalogs['more-skills'], 'two columns fit a phone as they are'
         assert (out / 'static/site.js').is_file() and (out / 'static/fonts/OFL.txt').is_file()
         assert 'https://fonts.' not in home and '<script src="http' not in home, 'pages load nothing from another server'
         print(f'PASS: search index of {len(index)} entries, section links, filters and page layouts are built.')
@@ -87,6 +92,11 @@ if __name__ == '__main__':
         rejected(copy, out, 'has no matching heading')
         guide.write_text(original, encoding='utf-8')
         print('PASS: a link to a heading that does not exist is rejected.')
+
+        guide.write_text(original + '\n```mermaid\nflowchart LR\n    A --> B\n```\n', encoding='utf-8')
+        rejected(copy, out, 'Mermaid')
+        guide.write_text(original, encoding='utf-8')
+        print('PASS: a Mermaid block, which the site would print as code, is rejected.')
 
         stray = copy / 'docs/unlisted.md'
         stray.write_text('# Unlisted\n', encoding='utf-8')

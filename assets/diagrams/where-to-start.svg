@@ -71,7 +71,7 @@ text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica
     <path class="icon" color="var(--ink)" d="M-8-10H-4L-2-4L-5-1Q-3 3 1 5L4 2L10 4V8Q10 11 7 10C-3 9-9 3-10-7Q-11-10-8-10Z"/>
   </g>
   <text class="choice" x="534" y="43">Phone provider and server</text>
-  <text class="caption" x="534" y="68">Twilio ConversationRelay, Telnyx or Plivo</text>
+  <text class="caption" x="534" y="68">Twilio, Telnyx, Plivo or SignalWire</text>
 </g>
 <rect class="panel" x="32" y="522" width="816" height="94" rx="14"/>
 <g transform="translate(68 569)">

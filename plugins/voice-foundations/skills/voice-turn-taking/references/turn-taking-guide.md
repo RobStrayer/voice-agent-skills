@@ -117,22 +117,7 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 
-~~~mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as Turn controller
-    participant P as Playback
-    participant T as Booking API
-    S->>T: Dispatch authorized B7
-    S->>P: Play R4
-    C->>S: Thursday instead
-    S->>S: Accept correction, invalidate R4
-    S->>P: Stop and clear R4
-    P-->>S: Played offset and stop result
-    S->>S: Repair history, retain B7 pending
-    T-->>S: B7 committed Tuesday
-    S-->>C: Report result, follow change workflow
-~~~
+![A sequence across caller, turn controller, playback and booking API. The controller sends booking B7, then plays reply R4. The caller says “Thursday instead.” The controller stops and clears R4, records how much was played and drops late R4 audio. B7 stays open until the API reports that Tuesday was booked, and the controller then tells the caller what was saved.](../assets/correction-sequence.svg)
 
 The caller gets the floor while action reconciliation continues. No Thursday booking is dispatched merely because Tuesday's speech stopped. A new response may acknowledge the correction before B7 settles, provided it does not imply cancellation succeeded.
 

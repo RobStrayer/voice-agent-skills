@@ -88,16 +88,7 @@ LiveKit's production startup mode documents graceful shutdown: stop accepting jo
 
 This conceptual state model is a deployment policy, not a runtime API.
 
-```mermaid
-stateDiagram-v2
-    [*] --> Ready
-    Ready --> Serving: Admit verified new sessions
-    Serving --> Draining: Stop new assignments
-    Draining --> Stopped: Active sessions end and outcomes reconcile
-    Draining --> Recovery: Deadline, crash, or dependency failure
-    Recovery --> Stopped: Controlled closure and reconciliation
-    Stopped --> [*]
-```
+![A worker moves from Ready to Serving when it admits sessions, to Draining when a rollout stops new assignments, and to Stopped once active sessions end and outcomes are reconciled. A deadline, crash or dependency failure during draining leads to Recovery, which closes the remaining calls in a controlled way and reconciles them before Stopped.](../assets/drain-lifecycle.svg)
 
 Autoscaling usually changes where new work lands. Do not describe it as live migration of an established audio session. LiveKit documents replacement-agent dispatch after unexpected disconnection, but recovering a room does not automatically recover private memory, pending tool results, or caller-heard history. Recover durable state and test the caller experience before claiming session continuity. [Lifecycle recovery](https://docs.livekit.io/agents/server/lifecycle/).
 
@@ -117,15 +108,7 @@ Failover checklist:
 
 Map one attempt across carrier call legs/SIP dialogs, room/participant, worker job, stream, turn, model response, transfer, and business action. Use documented identifiers and an application correlation record when namespaces differ. Keep high-cardinality identifiers in access-controlled traces/logs rather than creating a metrics series per call.
 
-```mermaid
-flowchart TB
-    Calls[Carrier and media evidence] --> Join[Correlation record]
-    Runtime[Worker, model, and playback evidence] --> Join
-    Actions[Authoritative tool and transfer outcomes] --> Join
-    Join --> Traces[Redacted traces and incident timeline]
-    Join --> Counts[Bounded aggregate outcomes and SLIs]
-    Config[Version, route, and deployment metadata] --> Join
-```
+![Carrier and media evidence, worker, model and playback evidence, authoritative tool and transfer outcomes, and version and route metadata feed one correlation record per call attempt. The record feeds redacted traces and an incident timeline for one call, and bounded aggregate counts and service indicators across calls.](../assets/evidence-join.svg)
 
 Timing checklist:
 
