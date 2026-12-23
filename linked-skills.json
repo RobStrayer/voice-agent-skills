@@ -1035,7 +1035,8 @@
       "license_url": null,
       "retrieved_at": "2026-09-30T18:02:28.026112+00:00",
       "license_path": null,
-      "publisher_relation": "provider-org"
+      "publisher_relation": "provider-org",
+      "archived": true
     },
     {
       "repo": "stepfun-ai/StepAudio-Skills",
@@ -11724,6 +11725,7 @@
         "setup-api-key skill for key setup (referenced by name; not in this batch)"
       ],
       "concerns": [
+        "The vendor archived this repository by December 22, 2026, so it no longer gets updates; the last skill change was in June 2026. Check model names and endpoints against the current docs.",
         "No root LICENSE or NOTICE file found. Manifest declares MIT, but keep this as a link-only source pending supporting-file licensing clarity.",
         "Endpoint and example place the long-lived API key in the WebSocket URL query string; the skill warns against shipping it to browsers but does not describe the token-minting step.",
         "Streams live microphone audio to a hosted model; retention and privacy handling are not stated.",
@@ -11764,6 +11766,7 @@
         "Preserve supporting references when installing"
       ],
       "concerns": [
+        "The vendor archived this repository by December 22, 2026, so it no longer gets updates; the last skill change was in June 2026. Check model names and endpoints against the current docs.",
         "No root LICENSE or NOTICE file found. Manifest declares MIT, but keep this as a link-only source pending supporting-file licensing clarity.",
         "Transcribes call recordings and voicemails and offers diarization, emotion and gender detection and PII redaction without stating consent, retention or regulatory handling.",
         "Async mode posts the full transcript to a caller-supplied webhook_url; webhook authentication is not described in the skill.",
@@ -11806,6 +11809,8 @@
         "Preserve supporting references when installing"
       ],
       "concerns": [
+        "The vendor archived this repository by December 22, 2026, so it no longer gets updates; the last skill change was in June 2026. Check model names and endpoints against the current docs.",
+        "The file defaults to lightning_v3.1. Smallest AI has served and billed that model as Lightning V3.1 Pro since December 17, 2026.",
         "No root LICENSE or NOTICE file found. Manifest declares MIT, but keep this as a link-only source pending supporting-file licensing clarity.",
         "Voice cloning is offered (by link) without consent or rights guidance.",
         "The API does not reject mismatched voice and model pairings; a Pro-only voice on the standard model can return wrong audio silently.",
@@ -11846,6 +11851,7 @@
         "Preserve supporting references when installing"
       ],
       "concerns": [
+        "The vendor archived this repository by December 22, 2026, so it no longer gets updates; the last skill change was in June 2026. Check model names and endpoints against the current docs.",
         "No root LICENSE or NOTICE file found. Manifest declares MIT, but keep this as a link-only source pending supporting-file licensing clarity.",
         "Outbound call and bulk campaign endpoints place real phone calls and may incur usage; no consent, calling-hours or recording-compliance guidance is stated.",
         "Agent, campaign and knowledge-base endpoints create, archive or delete remote resources; live agents must be edited through fork, edit, publish, activate, and the legacy PATCH /workflow/{id} silently bypasses versioning."
@@ -18038,9 +18044,9 @@
       "host": "docs.ai-coustics.com",
       "index_url": "https://docs.ai-coustics.com/.well-known/agent-skills/index.json",
       "url": "https://docs.ai-coustics.com/.well-known/agent-skills/ai/skill.md",
-      "sha256": "00fcf77c83eb266029711ab1520c0bbf29967f1aa1dfe542d8212bdb0f34bbc2",
-      "bytes": 8488,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "688673d090f5d9c264c62b706af14d7b714cb0568a3d03ce590be1c9ad766ac4",
+      "bytes": 9282,
+      "retrieved_at": "2026-12-23T04:50:00+00:00",
       "selection": "optional-speech-api",
       "language": "Cross-language",
       "purpose": "Integrate the ai-coustics SDK for speech enhancement, voice activity detection and Tyto audio-quality analysis in voice agents and transcription pipelines.",
@@ -18049,13 +18055,13 @@
       "dependencies": [
         "AIC SDK license key (AIC_SDK_LICENSE on servers, or short-lived JWTs minted by your backend for clients)",
         "ai-coustics SDK for Python, Node.js, C, C++, Rust or WebAssembly, plus .aicmodel files from the vendor model catalog",
-        "Network access for activation, usage reporting and token refresh",
-        "Paired original and enhanced recordings with a human reference transcript for the WER comparison workflow"
+        "Network access for activation, usage reporting and token refresh"
       ],
       "concerns": [
-        "Processing is local, but the file says offline operation is not automatic: it needs an offline license from ai-coustics and models installed beforehand.",
+        "Processing is local, but license checks and usage reporting need network access. The file says downloading a model beforehand does not make it work offline.",
+        "SDK error reporting is on unless you set DO_NOT_TRACK=1.",
         "Client-side use needs a backend that mints short-lived tokens; the skill says never to embed keys in client bundles or URLs.",
-        "Examples pin model ids such as quail-vf-2.3-l-16khz, and the skill says deprecated ids are not aliases for current models, so examples can go stale.",
+        "Examples pin model ids such as quail-vf-2.3-l-16khz and one SDK version, and the file says old ids are not interchangeable with current ones, so examples can go stale.",
         "The generic skill name ai can collide with other installed skills.",
         "Covers call audio and recordings with no consent or retention guidance.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
@@ -18068,9 +18074,9 @@
       "host": "assemblyai.com",
       "index_url": "https://assemblyai.com/docs/.well-known/agent-skills/index.json",
       "url": "https://assemblyai.com/docs/.well-known/agent-skills/assemblyai/skill.md",
-      "sha256": "3209f02ab4e3ce6342310e97fc0bfa7d312882e04a64e967efeada308f46cf07",
-      "bytes": 7708,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "d02684ef416b163d1dbe2e269e688259ce8d774a452352cbdf3581164887b2fa",
+      "bytes": 7505,
+      "retrieved_at": "2026-12-23T04:52:00+00:00",
       "selection": "optional-speech-api",
       "language": "Cross-language",
       "purpose": "Use AssemblyAI speech-to-text, streaming, text-to-speech, speech understanding and LLM Gateway for voice applications.",
@@ -18086,7 +18092,7 @@
       "concerns": [
         "Streaming is charged for total connection duration, not audio sent; sessions auto-close after 3 hours, and the skill says to always send Terminate to close them.",
         "Covers call audio, transcripts and PII redaction, and suggests sending transcripts to third-party models through LLM Gateway, with no consent or retention guidance.",
-        "The file still routes phone agents to the Voice Agent API, which AssemblyAI stops for everyone on February 1, 2027. Use a framework with its Realtime-Agent speech-to-text model instead.",
+        "The file now points voice agents to streaming speech-to-text with assemblyai-stt-3-7-realtime-agent. It still names the Voice Agent API without saying that AssemblyAI stops it for everyone on February 1, 2027.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
