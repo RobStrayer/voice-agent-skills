@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Call reliability skill](../SKILL.md)
 
-Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. The Twilio Media Streams DTMF paragraph was re-checked on December 7, 2026. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
+Reviewed against current primary documentation on **September 30, 2026 UTC**. This is a review date, not a publication date. The Twilio Media Streams DTMF paragraph was re-checked on December 7, 2026 and the LiveKit cold-transfer timeouts on December 29, 2026. Provider-specific statements are linked; the state machines and failure policies below are engineering guidance. Check the installed SDK, carrier configuration, and exact API version before using field names or transfer behavior.
 
 ## Contents
 
@@ -122,7 +122,7 @@ This conceptual sequence is an application policy, not an API recipe.
 
 [Editable diagram](../assets/recoverable-handoff.svg). Warm handoff retains the caller leg while acceptance and connection are checked; failure returns to a supported fallback.
 
-LiveKit's current cold-transfer guide documents a `ringing_timeout`: unsuccessful timeout leaves the caller in the room. Verify that behavior in the installed integration. Do not generalize it to another carrier's REFER or bridge. A request acknowledgement can leave downstream progress unresolved, and some transfer mechanisms relinquish the original bot's control. [LiveKit cold transfer](https://docs.livekit.io/telephony/features/transfers/cold/).
+LiveKit's current cold-transfer guide documents a `ringing_timeout` (30 seconds by default): if the destination does not answer in time, the caller stays in the room. There is an exception. Some providers stop sending audio as soon as they accept the REFER, and the call's media timeout then ends the call after 15 seconds by default, with `STR_CALL_ENDED`. For a longer ringing timeout, set `media_timeout` higher than `ringing_timeout`. Verify that behavior in the installed integration. Do not generalize it to another carrier's REFER or bridge. A request acknowledgement can leave downstream progress unresolved, and some transfer mechanisms relinquish the original bot's control. [LiveKit cold transfer](https://docs.livekit.io/telephony/features/transfers/cold/).
 
 When the human queue is unavailable, use a preapproved return-to-agent, bounded waiting, contact instructions, or a separately authorized callback workflow. Do not claim “connected to a person” from ringing, a conference join, or a transfer request alone.
 

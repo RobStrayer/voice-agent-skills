@@ -102,11 +102,11 @@ Use a stateful resampler and preserve continuous timestamps across chunks. Relab
 | LiveKit enhanced processing | Frontend, agent input, or SIP trunk, as supported | Cloud provides the Krisp/ai-coustics route. The agent-side ai-coustics plugin also supports a self-hosted SFU with a separately supplied license key and direct ai-coustics billing. The Python Krisp plugin can instead use a Krisp license key and `.kef` model file ([plugin reference](https://docs.livekit.io/reference/python/livekit/plugins/krisp/index.html)). Commercial model terms remain separate from the framework license. |
 | Provider speech processing | Provider input buffer or supported native SDK | Check exact API, language, platform, and service/SDK terms. The provider may expose no processed samples or internal quality metric. |
 
-LiveKit's [current cancellation guide](https://docs.livekit.io/transport/media/noise-cancellation) (checked 2026-10-30) distinguishes these integrations:
+LiveKit's [current cancellation guide](https://docs.livekit.io/transport/media/noise-cancellation) (checked 2026-12-29) distinguishes these integrations:
 
 | Location | Models and APIs named in the guide |
 | --- | --- |
-| Agent input, voice isolation (extra cost) | Krisp VIVA and VIVA telephony: Python `krisp.voice_isolation()` and `krisp.voice_isolation_telephony()`, Node.js `krisp.voiceIsolation()` and `krisp.voiceIsolationTelephony()`. ai-coustics Voice Focus 2.1 S and L (`QUAIL_VF_S`, `QUAIL_VF_L`) |
+| Agent input, voice isolation (extra cost) | Krisp VIVA and VIVA telephony: Python `krisp.voice_isolation()` and `krisp.voice_isolation_telephony()`, Node.js `krisp.voiceIsolation()` and `krisp.voiceIsolationTelephony()`. ai-coustics Voice Focus S and L (`QUAIL_VF_S`, `QUAIL_VF_L`) |
 | Agent input, background noise suppression | Krisp NC (Python `noise_cancellation.NC()`) and ai-coustics `QUAIL_L` |
 | Frontend | JavaScript SDK: NC and BVC; check `isKrispNoiseFilterSupported()` first. Android, Swift, React Native and Flutter SDKs: NC only |
 | SIP trunk | NC only. The guide recommends agent-side cancellation when an agent handles the call |

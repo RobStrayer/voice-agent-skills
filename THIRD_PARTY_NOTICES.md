@@ -7,7 +7,7 @@ Upstream files remain under their original licenses and copyright notices. The r
 | [elevenlabs/skills](https://github.com/elevenlabs/skills/tree/0b96c4747da23706eb3dcd1a305f3424417d3c10) | `skills/elevenlabs/`, 8 skills | [MIT](licenses/elevenlabs/LICENSE) |
 | [livekit/agent-skills](https://github.com/livekit/agent-skills/tree/9449021672d9bcf43c8d645a62fc84339117450f) | `skills/livekit/`, 10 skills | [MIT](licenses/livekit/LICENSE) |
 | [pipecat-ai/skills](https://github.com/pipecat-ai/skills/tree/cca35d3b85665fb417fddb2bc8ec8a5c3805aa57) | `skills/pipecat/`, 3 skills | [BSD-2-Clause](licenses/pipecat/LICENSE) |
-| [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/5f780b499587e1e3515053f4d13fa1ed8b2b7f3b) | `skills/cartesia/`, 12 skills | [MIT](licenses/cartesia/LICENSE) |
+| [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/b1528fe9bfa7f719c71218098c0fbd41116abd22) | `skills/cartesia/`, 12 skills | [MIT](licenses/cartesia/LICENSE) |
 | [twilio/ai](https://github.com/twilio/ai/tree/c2331591314b145259374a2df534e495bf8a82d5) | `skills/twilio/`, 6 skills | [MIT](licenses/twilio/LICENSE) |
 
 Complete upstream skill folders are retained with supporting references, metadata, assets, and scripts where present. Group license files are copied without modification. No license is inferred from a different SDK, provider brand, or general repository popularity.

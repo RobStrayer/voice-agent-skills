@@ -3,7 +3,7 @@
   "snapshot_date": "2026-09-29",
   "snapshot_timezone": "America/New_York",
   "link_policy": "Original upstream default-branch URLs are primary; bundled files are dated snapshots.",
-  "checked_at": "2026-12-23T04:02:56.944305+00:00",
+  "checked_at": "2026-12-29T20:55:47.658330+00:00",
   "skill_count": 52,
   "copied_file_count": 99,
   "verification": "Every copied file was compared byte-for-byte with its commit-pinned source. Full upstream skill folder trees retained, including nested licenses and optional metadata/assets.",
@@ -453,8 +453,8 @@
       "url": "https://github.com/cartesia-ai/skills",
       "stars": 6,
       "stars_source": "https://api.github.com/repos/cartesia-ai/skills",
-      "sha": "5f780b499587e1e3515053f4d13fa1ed8b2b7f3b",
-      "retrieved_at": "2026-12-23T04:02:56.944305+00:00",
+      "sha": "b1528fe9bfa7f719c71218098c0fbd41116abd22",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "decision": "vendored",
       "provider": "cartesia",
       "license": "MIT",
@@ -492,8 +492,8 @@
         {
           "upstream_path": "skills/cartesia-agents/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-agents/SKILL.md",
-          "sha256": "ea46aa2f23bf99d2287709ef98cbd6c12618ab3381ff1f7b2476f6ac8498a060",
-          "bytes": 11242
+          "sha256": "8923d7fbefc00647482a0f9ea0c789a71aebcbadd777bfce5b76abe84ddfac5b",
+          "bytes": 11445
         },
         {
           "upstream_path": "skills/cartesia-agents-intake/SKILL.md",
@@ -528,8 +528,8 @@
         {
           "upstream_path": "skills/cartesia-agents-multilingual/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-agents-multilingual/SKILL.md",
-          "sha256": "dec2e4208ce88a923c5b85cf976f61473ef9daf436bf89b191437c8797a3da12",
-          "bytes": 8822
+          "sha256": "6f685d11e8ce08c0b837a38083aebd53f1dfe5d065ae185278efdcdf692a3ccb",
+          "bytes": 9801
         },
         {
           "upstream_path": "LICENSE",
@@ -576,20 +576,20 @@
         {
           "upstream_path": "skills/cartesia-agents-testing/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-agents-testing/SKILL.md",
-          "sha256": "9a226ce216d2567043a2d972cfbd6f62a345ef8ea769bb8059b87bdab104e12f",
-          "bytes": 9833
+          "sha256": "a6e5be66289af0190f69a6fd9fdf9084267b64e4f10531f4b87c0a0b0a45bbd0",
+          "bytes": 11516
         },
         {
           "upstream_path": "skills/cartesia-agents-webhooks/SKILL.md",
           "copied_path": "skills/cartesia/cartesia-agents-webhooks/SKILL.md",
-          "sha256": "b174779d240dbd8d1a56ed5b36485304327390d2ad7a4b0df72d188cd9ca77c2",
-          "bytes": 11007
+          "sha256": "7116b37f50a871729f096b6305f65c64598123c5fc0cd460276371c0da93861d",
+          "bytes": 11288
         }
       ],
       "default_branch": "main",
       "live_url": "https://github.com/cartesia-ai/skills/tree/main",
-      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/5f780b499587e1e3515053f4d13fa1ed8b2b7f3b",
-      "committed_at": "2026-12-23T01:15:40Z"
+      "snapshot_url": "https://github.com/cartesia-ai/skills/tree/b1528fe9bfa7f719c71218098c0fbd41116abd22",
+      "committed_at": "2026-12-26T19:01:14Z"
     },
     {
       "repo": "twilio/ai",

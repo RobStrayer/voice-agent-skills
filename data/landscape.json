@@ -1978,7 +1978,7 @@
     "name": "Dasha (Dasha BlackBox)",
     "vendor": "Dasha AI (site name in page metadata)",
     "status": "active",
-    "status_notes": "No acquisition or rename found. The product named in the current docs is Dasha BlackBox (blackbox.dasha.ai); the dasha-ai GitHub org holds only older repos from the earlier Dasha Studio SDK (last push 2020-10-27). Homepage and pricing page were live on 2026-09-30. Re-read 2026-12-23: The Developer plan is free and self-serve (1,000 minutes, one concurrent call, no card). Only Growth goes through sales.",
+    "status_notes": "No acquisition or rename found. The product named in the current docs is Dasha BlackBox (blackbox.dasha.ai); the dasha-ai GitHub org holds only older repos from the earlier Dasha Studio SDK (last push 2020-10-27). Homepage and pricing page were live on 2026-09-30. Re-read 2026-12-23: The Developer plan is free and self-serve (1,000 minutes, one concurrent call, no card). Only Growth goes through sales. Re-read 2026-12-29: The Developer and Growth plans are gone. The page now lists a free trial ($10 credit), self-serve pay as you go at $0.08 per connected minute, and Enterprise.",
     "status_sources": [
       "https://dasha.ai/",
       "https://blackbox.dasha.ai/docs/",
@@ -1986,31 +1986,31 @@
     ],
     "activity_evidence": "Blog archive lists posts dated 2026-09-18 to 2026-09-28 at https://dasha.ai/blog/archive (content posts; no product changelog found); docs at blackbox.dasha.ai and the pricing page were live on 2026-09-30.",
     "what_it_is": "Hosted platform and REST API (Dasha BlackBox) for building AI voice agents that handle phone calls and web conversations, with a dashboard builder, selectable LLM and TTS providers, SIP or Twilio telephony, webhooks, WebSocket and WebRTC options, and call analytics.",
-    "best_for": "Developers who want a per-minute hosted voice-agent API with a free developer tier (1,000 free minutes) and SIP or Twilio connectivity; Dasha quotes volume and committed-usage discounts on its Growth plan.",
+    "best_for": "Developers who want a per-minute hosted voice-agent API with a free trial credit and SIP or Twilio connectivity; volume and committed-usage discounts are on the Enterprise plan.",
     "open_source": "no",
     "license": "proprietary",
     "open_source_notes": "Hosted service. The dasha-ai GitHub org has only older repos from the earlier Dasha Studio SDK (dasha-studio, Apache-2.0, last pushed 2020-10-27); no public BlackBox source was found.",
-    "pricing_model": "Free developer tier with 1,000 free minutes; Growth plan per-minute pricing starting at $0.08 with volume and committed-usage discounts; one-second billing; VoIP and LLM tokens billed separately.",
-    "headline_price": "Developer: free (1,000 free minutes, one concurrent call); Growth: starting at $0.08 per minute (page states all-inclusive except VoIP and LLM tokens; button reads Contact Us); one-second billing; no charge for call attempts that do not connect.",
-    "pricing_gated": true,
+    "pricing_model": "Free trial with $10 of credit; pay as you go at $0.08 per connected minute with no monthly fee; Enterprise custom with volume and committed-usage discounts; one-second billing; LLM tokens billed separately.",
+    "headline_price": "$0.08 per connected minute, pay as you go, with speech recognition, voices and turn-taking included; LLM tokens extra; free trial with $10 credit; Enterprise custom.",
+    "pricing_gated": false,
     "pricing_details": [
       {
-        "item": "Developer plan",
-        "price": "Free (1,000 free minutes)",
+        "item": "Free trial",
+        "price": "$0 with a $10 welcome credit",
         "price_usd": null,
         "unit": "n/a",
-        "conditions": "One concurrent call; full access to API; email support",
+        "conditions": "No card needed; 1 concurrent call; trial LLMs or your own key",
         "url": "https://dasha.ai/pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       },
       {
-        "item": "Growth plan",
-        "price": "Starting at $0.08 per minute",
+        "item": "Pay as you go",
+        "price": "$0.08 per connected minute",
         "price_usd": 0.08,
         "unit": "per minute",
-        "conditions": "Page lists: unlimited concurrent calls (up to 1,000 per AI agent or more); 99.99% uptime target; 'All-inclusive except VoIP and LLM tokens'; priority support via private channel; volume and committed-usage discounts; button reads Contact Us",
+        "conditions": "No monthly fee; top up from $10; 5 concurrent calls after one top-up; LLM tokens billed separately; own LLM and VoIP accounts at 0% markup",
         "url": "https://dasha.ai/pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       },
       {
         "item": "Billing increment",
@@ -2054,11 +2054,11 @@
     ],
     "limits": [
       {
-        "text": "The Developer plan has one concurrent call and email support; Growth is priced 'starting at' $0.08 per minute with a Contact Us button, and VoIP and LLM tokens are excluded from that rate.",
+        "text": "The free trial has one concurrent call and pay as you go has five after one top-up; LLM tokens are billed on top of the $0.08 rate.",
         "url": "https://dasha.ai/pricing"
       },
       {
-        "text": "Docs say the concurrency limit is set by subscription tier and calls queue at full utilization; the pricing page lists one concurrent call on Developer, up to 1,000 per agent 'or more' on Growth and says higher limits are raised on request, so no plan's actual cap is stated.",
+        "text": "Docs say the concurrency limit is set by subscription tier and calls queue at full utilization; higher limits are raised on request.",
         "url": "https://blackbox.dasha.ai/docs/monitor/concurrency-monitoring.md"
       },
       {
@@ -2092,7 +2092,6 @@
       "compliance certifications (none stated in pages opened)",
       "supported language count (30+ vs 40+)",
       "response latency (vendor claims conflict)",
-      "what the Growth per-minute rate includes beyond 'all-inclusive except VoIP and LLM tokens'",
       "changelog or release notes",
       "legal entity name, funding and ownership"
     ],
@@ -3329,7 +3328,7 @@
         "price": "4 cents (Rs 3.68) per minute",
         "price_usd": 0.04,
         "unit": "per minute",
-        "conditions": "All three models (transcriber, LLM, voice) are Value models; page says speech-to-text, the LLM, text-to-speech, telephony and the platform fee are included when the agent uses Bolna's bundled models",
+        "conditions": "All three models (transcriber, LLM, voice) are Value models; page says speech-to-text, the LLM, text-to-speech, telephony and the platform fee are included when the agent uses Bolna's bundled models; the docs (https://www.bolna.ai/docs/pricing/call-pricing.md, read 2026-12-29) say telephony is included only for calls in India on Bolna numbers, and other calls add the carrier's cost",
         "url": "https://www.bolna.ai/pricing",
         "seen": "2026-12-17"
       },
@@ -3400,7 +3399,7 @@
     "open_source": "partial",
     "license": "MIT",
     "pricing_model": "Hosted: prepaid per-minute plans and pay-as-you-go credits billed on tokens, with BYOK for LLM, TTS and ASR; enterprise custom. Self-hosting the MIT repo has no Bolna fee.",
-    "headline_price": "Pay-as-you-go from 4 cents/min (Value rate) or 6 cents/min (Standard rate), including STT, LLM, TTS, telephony and platform fee on bundled models; Pilots plan from 4.2 cents/min; credits $10-$5000; $5 free credits; BYOK supported (re-read 2026-12-17).",
+    "headline_price": "Pay-as-you-go from 4 cents/min (Value rate) or 6 cents/min (Standard rate), including STT, LLM, TTS and platform fee on bundled models, plus telephony for calls in India only; Pilots plan from 4.2 cents/min; credits $10-$5000; $5 free credits; BYOK supported (re-read 2026-12-17).",
     "pricing_source_url": "https://www.bolna.ai/pricing",
     "pricing_seen": "2026-09-30",
     "strengths": [
@@ -5630,7 +5629,7 @@
       "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes"
     ],
     "activity_evidence": "Voice Live overview page 'Last updated on 2026-09-29' lists gpt-realtime-2.1 and gpt-5.6 models; how-to shows WebSocket endpoint api-version=2026-04-10; Retail Prices API rows with effective dates up to 2026-09-01 (all opened 2026-09-30). Overview page metadata updated_at 2026-10-27 (read 2026-10-30).",
-    "what_it_is": "A managed API from Azure Speech that bundles speech recognition, a selectable generative model (gpt-realtime family, GPT-5/4.1/4o variants, Phi), text to speech (standard or custom voices) and optional avatars; its events are designed for compatibility with the Azure OpenAI Realtime API. It also offers azure-realtime, Microsoft's own speech-to-speech model with azure-realtime-native voices (Pro tier), generally available since 2026-07-25.",
+    "what_it_is": "A managed API from Azure Speech that bundles speech recognition, a selectable generative model (gpt-realtime family, GPT-5/4.1/4o variants, Phi), text to speech (standard or custom voices) and optional avatars; its events are designed for compatibility with the Azure OpenAI Realtime API. It also offers azure-realtime, Microsoft's own speech-to-speech model with azure-realtime-native voices (Pro tier), generally available since 2026-07-25, and lists microsoft-realtime-flash-1 in preview in the Lite tier (read 2026-12-29).",
     "best_for": "Teams on Azure that want one managed endpoint combining Azure Speech recognition and voices (140+ STT locales, 600+ standard voices per Microsoft) with OpenAI or Phi models, optionally with custom voice or avatar.",
     "open_source": "no",
     "license": "proprietary",
@@ -5930,7 +5929,7 @@
     "subcategory": "speech-to-speech-api",
     "also_listed_in": [],
     "name": "xAI Grok Speech to Speech API (grok-voice-3.0)",
-    "vendor": "xAI (docs and pricing pages refer to the provider as SpaceXAI)",
+    "vendor": "xAI (its developer docs call the provider SpaceXSI)",
     "status": "active",
     "status_notes": "Release notes, October 2026 section (no day given): grok-voice-3.0 is available at the same price as Grok Voice 2.0, grok-voice-latest now points to it, and grok-voice-2.0 is deprecated. The docs now name the previous model grok-voice-2.0; this entry recorded it as grok-voice-think-fast-2.0 on 2026-09-30. On 2026-10-30 the docs are headed SpaceXSI. Release notes: grok-voice-think-fast-2.0 announced in the July section; grok-voice-latest routes to it from 2026-08-05. docs.x.ai pages call the provider 'SpaceXAI'; no rename announcement was opened. The Speech to Speech price lines ($0.08 / min ($4.80 / hr) and $0.004 / text input, grok-voice-2.0 marked Deprecated) were re-read on https://docs.x.ai/developers/pricing on 2026-12-07; the rest of this record was last checked 2026-10-30. Re-read 2026-12-23: The docs moved to docs.grok.com (docs.x.ai redirects) and name only api.grok.com as the API host. No page says whether api.x.ai will stop.",
     "status_sources": [
@@ -8451,7 +8450,7 @@
     "status_sources": [],
     "derived_notes": "DERIVED (our arithmetic, Ship plan, per minute, beyond included allowances): using the vendor calculator's assumptions (3,000 LLM input and 175 output tokens per minute; 600 TTS characters per minute) and Nova-3 Monolingual + GPT-4.1 mini + Sonic 3: LLM 3,000*$0.40/1M + 175*$1.60/1M = $0.00148; STT $0.0048; TTS 600*$50/1M = $0.0300; agent session $0.0100; total about $0.0463/min before WebRTC (about $0.001/min estimate) or telephony (+$0.01/min for US local inbound). The livekit-docs MCP get_pricing_info output on 2026-09-30 matched the livekit.com/pricing page for plan prices, included minutes and concurrency.",
     "agent_skills_repo_url": "https://github.com/livekit/agent-skills",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": "LiveKit Docs MCP server (tools docs_search, get_pages, get_pricing_info, get_changelog) was available to this research session; its endpoint URL was not checked.",
     "unverified_fields": [
@@ -8868,10 +8867,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'LiveKit'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://livekit.com/blog/introducing-livekit-mcp-and-cli-3-0",
+      "https://api.livekit.cloud/mcp",
       "https://docs.livekit.io/mcp",
       "https://docs.livekit.io/reference/developer-tools/docs-mcp/"
     ],
-    "mcp_notes": "Cat C. Official status confirmed from LiveKit's own docs page, not from the connected tool. No API-acting LiveKit MCP found in the livekit org (110 repos).",
+    "mcp_notes": "Cat C. LiveKit MCP launched on 2026-12-10: a hosted server that acts on a LiveKit Cloud project after sign-in (the endpoint comes from LiveKit's agent-skills repository). A separate docs server is at https://docs.livekit.io/mcp (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -11790,7 +11791,7 @@
     "name": "AssemblyAI streaming speech-to-text (AssemblyAI-STT-3.7-Realtime and -Realtime-Agent)",
     "vendor": "AssemblyAI",
     "status": "active",
-    "status_notes": "AssemblyAI's pricing page (re-read 2026-12-07) lists AssemblyAI-STT-3.7-Realtime and AssemblyAI-STT-3.7-Realtime-Agent and no longer lists Universal-Streaming. AssemblyAI's changelog dates the STT-3.7 release November 18, 2026 and its model reference says November 17. The changelog says Universal-3.5 Pro Realtime retires on February 1, 2027; the model reference and the deprecations page (https://www.assemblyai.com/docs/deprecations) list Universal-Streaming English and Multilingual for the same tentative date too (deprecated November 17, 2026), and the changelog entry does not name them (sources differ). Universal-3.6 Pro Realtime still runs and is replaced by the Realtime-Agent model.",
+    "status_notes": "AssemblyAI's pricing page (re-read 2026-12-07) lists AssemblyAI-STT-3.7-Realtime and AssemblyAI-STT-3.7-Realtime-Agent and no longer lists Universal-Streaming. AssemblyAI's changelog dates the STT-3.7 release November 18, 2026 and its model reference says November 17. The changelog says Universal-3.5 Pro Realtime retires on February 1, 2027; the model reference and the deprecations page (https://www.assemblyai.com/docs/deprecations) list Universal-Streaming English and Multilingual for the same tentative date too (deprecated November 17, 2026), and the changelog entry does not name them (sources differ). Universal-3.6 Pro Realtime still runs and is replaced by the Realtime-Agent model. Re-read 2026-12-29: whisper-rt, the streaming Whisper model, was deprecated on 2026-12-28 with tentative retirement on 2027-03-31 (replacement assemblyai-stt-3-7-realtime).",
     "status_sources": [
       "https://www.assemblyai.com/docs/streaming/select-the-speech-model",
       "https://www.assemblyai.com/pricing",
@@ -11917,7 +11918,7 @@
     ],
     "docs_url": "https://www.assemblyai.com/docs/streaming/select-the-speech-model",
     "agent_skills_repo_url": "https://github.com/AssemblyAI/assemblyai-skill",
-    "mcp_server": "official-local",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "sources": [
@@ -11977,10 +11978,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'AssemblyAI'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://www.assemblyai.com/docs/mcp-server",
+      "https://mcp.assemblyai.com/mcp",
       "https://github.com/AssemblyAI/assemblyai-mcp",
       "https://assemblyai.com/docs/mcp"
     ],
-    "mcp_notes": "Cat D, G. Docs list only the hosted docs MCP (https://assemblyai.com/docs/mcp, Streamable HTTP). The API-tool repo AssemblyAI/assemblyai-mcp (pushed 2026-09-24) has no license file or release in API metadata and its README uses a placeholder host, so it is self-host; I did not see it linked from the docs page.",
+    "mcp_notes": "Cat D, G. Hosted server at https://mcp.assemblyai.com/mcp (Streamable HTTP; AssemblyAI sign-in or an API key; usage is billed to the account) that transcribes, summarizes and analyzes audio. A separate docs server at https://assemblyai.com/docs/mcp only searches the docs (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [
       {
@@ -12004,7 +12007,7 @@
     "name": "Speechmatics real-time STT (Realtime API and Agent STT)",
     "vendor": "Speechmatics",
     "status": "active",
-    "status_notes": "Pricing page re-read 2026-12-07: Melia 1 (new multilingual model, 55+ languages) and Oak 1 (medical) are listed for both pre-recorded and real-time; Linden 1 is real-time only and is the model behind Agent STT. Real-time rates: Melia 1 $0.27/hr, Enhanced $0.54/hr, Oak 1 $0.31/hr, Linden 1 $0.20/hr, Standard $0.30/hr. Pre-recorded rates: Melia 1 $0.16/hr, Enhanced $0.50/hr, Oak 1 $0.20/hr, Standard $0.30/hr. A 33% model-training discount is offered.",
+    "status_notes": "Pricing page re-read 2026-12-07: Melia 1 (new multilingual model, 55+ languages) and Oak 1 (medical) are listed for both pre-recorded and real-time; Linden 1 is real-time only and is the model behind Agent STT. Real-time rates: Melia 1 $0.27/hr, Enhanced $0.54/hr, Oak 1 $0.31/hr, Linden 1 $0.20/hr, Standard $0.30/hr. Pre-recorded rates: Melia 1 $0.16/hr, Enhanced $0.50/hr, Oak 1 $0.20/hr, Standard $0.30/hr. A 33% model-training discount is offered. Re-read 2026-12-29: From January 2027 Melia 1 and Oak 1 transcripts include fillers by default; set transcript_filtering_config.remove_disfluencies to true to keep clean transcripts. Realtime jobs on those two models reject additional_vocab for now.",
     "status_sources": [
       "https://www.speechmatics.com/pricing",
       "https://docs.speechmatics.com/speech-to-text/models.md"
@@ -12730,7 +12733,7 @@
       "https://docs.cartesia.ai/build-with-cartesia/stt/older-models.md"
     ],
     "activity_evidence": "Docs STT page lists ink-2 (October 13, 2026) and ink-preview (November 17, 2026); pricing page lists Ink-2 plan allowances.",
-    "what_it_is": "Cartesia's speech-to-text models: ink-2 (streaming, five languages, built-in turn events via /stt/turns/websocket) and the older ink-whisper (realtime and batch, 100 listed language codes).",
+    "what_it_is": "Cartesia's speech-to-text models: ink-2 (streaming, five languages, built-in turn events via /stt/turns/websocket), ink-preview (Preview, 44 languages) and the older ink-whisper (realtime and batch, 100 listed language codes).",
     "best_for": "Voice-agent builders who want turn events (turn.start, turn.eager_end, turn.resume, turn.end) from the STT API in English, French, Hindi, Japanese or Spanish, or a lower per-second credit cost on ink-whisper with a broader language list.",
     "open_source": "no",
     "license": "proprietary",
@@ -17041,7 +17044,7 @@
     ],
     "docs_url": "https://www.assemblyai.com/products/text-to-speech",
     "agent_skills_repo_url": "https://github.com/AssemblyAI/assemblyai-skill",
-    "mcp_server": "official-local",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "sources": [
@@ -17080,10 +17083,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'AssemblyAI'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://www.assemblyai.com/docs/mcp-server",
+      "https://mcp.assemblyai.com/mcp",
       "https://github.com/AssemblyAI/assemblyai-mcp",
       "https://assemblyai.com/docs/mcp"
     ],
-    "mcp_notes": "Cat E. Vendor-wide AssemblyAI MCP (see assemblyai-streaming); not confirmed to cover TTS.",
+    "mcp_notes": "Cat E. Hosted server at https://mcp.assemblyai.com/mcp (Streamable HTTP; AssemblyAI sign-in or an API key; usage is billed to the account) that transcribes, summarizes and analyzes audio. A separate docs server at https://assemblyai.com/docs/mcp only searches the docs (read 2026-12-29). Not confirmed to cover text-to-speech.",
     "mcp_vendor_level": true,
     "related_events": [
       {
@@ -17565,7 +17570,7 @@
     "name": "Google Cloud Text-to-Speech (Chirp 3: HD voices, Gemini-TTS)",
     "vendor": "Google Cloud",
     "status": "active",
-    "status_notes": "Re-read 2026-12-23: The Cloud Text-to-Speech API retires its Gemini-TTS models: gemini-2.5-flash-lite-preview-tts on 2027-01-28, gemini-3.1-flash-tts-preview on 2027-02-28, gemini-2.5-flash-tts and gemini-2.5-pro-tts on 2027-06-15. Gemini 3.8 TTS is not offered through this API. Long Audio Synthesis stops 2027-01-28.",
+    "status_notes": "Re-read 2026-12-23: The Cloud Text-to-Speech API retires its Gemini-TTS models: gemini-2.5-flash-lite-preview-tts on 2027-01-28, gemini-3.1-flash-tts-preview on 2027-02-28, gemini-2.5-flash-tts and gemini-2.5-pro-tts on 2027-06-15. Gemini 3.8 TTS is not offered through this API. Long Audio Synthesis stops 2027-01-28. Re-read 2026-12-29: The Gemini-TTS page now says the Gemini 3.8 TTS models are generally available through the Agent Platform API and not through the Cloud Text-to-Speech API. Chirp 3: HD SSML is no longer labelled Preview.",
     "status_sources": [],
     "activity_evidence": "Chirp 3: HD and Gemini-TTS docs pages show 'Last updated 2026-09-24 UTC' (opened 2026-09-30); the pricing page lists Gemini 3.8 Flash TTS (Preview) rates for through 2026-12-31 and from 2027-01-01.",
     "what_it_is": "Managed Google Cloud API that converts text to speech with Chirp 3: HD voices (billed per character), Gemini-TTS models (billed per text and audio token) and older WaveNet, Neural2, Studio, Standard and Polyglot voices, with unary and bidirectional streaming synthesis.",
@@ -17704,7 +17709,7 @@
         "url": "https://cloud.google.com/text-to-speech/docs/chirp3-hd"
       },
       {
-        "text": "The pricing page lists Gemini 3.8 Flash TTS (Preview) and Gemini 3.8 Flash-Lite TTS (Preview) that the Gemini-TTS model docs (last updated 2026-09-24) do not list; all Gemini 3.1 Flash TTS voices are labelled Preview in the docs.",
+        "text": "The pricing page labels Gemini 3.8 Flash TTS and Flash-Lite TTS Preview, while the Gemini-TTS docs (updated 2026-12-15) call them generally available through the Agent Platform API and not offered through the Cloud Text-to-Speech API.",
         "url": "https://cloud.google.com/text-to-speech/pricing"
       },
       {
@@ -20648,7 +20653,7 @@
     "name": "ZONOS3-Mini (Zyphra)",
     "vendor": "Zyphra",
     "status": "active",
-    "status_notes": "Replaces the dormant Zonos-v0.1 (no pushes since 2025-03-05).",
+    "status_notes": "Replaces the dormant Zonos-v0.1 (no pushes since 2025-03-05). Re-read 2026-12-29: Zyphra released a larger model, ZONOS3-Small (61B parameters, 3.9B active, Apache-2.0 weights), on 2026-12-17; it adds speech-to-text and voice design, and Zyphra still recommends ZONOS3-Mini for browsers, phones and laptops.",
     "status_sources": [
       "https://www.zyphra.com/our-work/zonos3-mini"
     ],
@@ -22080,7 +22085,7 @@
     ],
     "docs_url": "https://developer.vonage.com/en/voice/voice-api/overview",
     "agent_skills_repo_url": "https://github.com/Vonage/cloud-runtime-cli",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-local",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "checked_at": "2026-12-23",
@@ -22142,9 +22147,10 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'Vonage'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://developer.vonage.com/en/blog/introducing-the-vonage-mcp-tooling-server",
       "https://github.com/Vonage/vonage-mcp-server-documentation"
     ],
-    "mcp_notes": "Documentation, code snippets and API reference only.",
+    "mcp_notes": "Vonage MCP Tooling Server: an npm package (@vonage/vonage-mcp-server-api-bindings) you run yourself for SMS, voice and WhatsApp operations. A separate documentation server only searches the docs (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": [
@@ -23521,7 +23527,7 @@
     "status_notes": "",
     "status_sources": [],
     "agent_skills_repo_url": "https://github.com/livekit/agent-skills",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "derived_notes": "LiveKit's pricing-calculator notes (docs MCP get_pricing_info tool output on 2026-09-30, no public URL) say third-party SIP providers such as Twilio or Telnyx bill separately and that about $0.008/min is a good estimate. This is LiveKit's estimate, not a provider price.",
@@ -23883,10 +23889,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'LiveKit'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://livekit.com/blog/introducing-livekit-mcp-and-cli-3-0",
+      "https://api.livekit.cloud/mcp",
       "https://docs.livekit.io/mcp",
       "https://docs.livekit.io/reference/developer-tools/docs-mcp/"
     ],
-    "mcp_notes": "Cat F. Official status confirmed from LiveKit's own docs page, not from the connected tool. No API-acting LiveKit MCP found in the livekit org (110 repos).",
+    "mcp_notes": "Cat F. LiveKit MCP launched on 2026-12-10: a hosted server that acts on a LiveKit Cloud project after sign-in (the endpoint comes from LiveKit's agent-skills repository). A separate docs server is at https://docs.livekit.io/mcp (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -23922,25 +23930,25 @@
     "license": "proprietary (Daily platform); Pipecat is covered in category C",
     "open_source_notes": "Daily's hosted platform is closed; Pipecat (BSD-2-Clause per the repo owner's index) is covered separately in category C.",
     "pricing_model": "Per participant-minute usage with automatic volume discounts; per-minute telephony; 10,000 free minutes per month",
-    "headline_price": "Audio-only $0.00036* to $0.00099 per participant-minute; video and audio $0.0015* to $0.004; SIP dial-in/out $0.003 to $0.02* per minute; PSTN dial-in/out $0.018 to $0.03* per minute; PSTN phone number $2/month; 10,000 free minutes/month (* = automatic volume discount)",
+    "headline_price": "Audio-only $0.00099 per participant-minute; video and audio $0.004; volume discounts through sales; SIP dial-in/out $0.003 to $0.02* per minute; PSTN dial-in/out $0.018 to $0.03* per minute; PSTN phone number $2/month; 10,000 free minutes/month (* = automatic volume discount)",
     "pricing_details": [
       {
         "item": "Audio-only participant minute",
-        "price": "$0.00036* and $0.00099 (two figures shown; asterisk = automatic discounts as you grow)",
-        "price_usd": null,
+        "price": "$0.00099; volume discounts through sales",
+        "price_usd": 0.00099,
         "unit": "per participant-minute",
         "conditions": "applies when a session has no video tracks",
         "url": "https://www.daily.co/pricing/video-sdk/",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       },
       {
         "item": "Video and audio participant minute",
-        "price": "$0.0015* and $0.004 (two figures shown; asterisk = automatic discounts as you grow)",
-        "price_usd": null,
+        "price": "$0.004; volume discounts through sales",
+        "price_usd": 0.004,
         "unit": "per participant-minute",
         "conditions": "",
         "url": "https://www.daily.co/pricing/video-sdk/",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       },
       {
         "item": "Daily SIP dial-in/dial-out",
@@ -24683,7 +24691,7 @@
     ],
     "derived_notes": "",
     "agent_skills_repo_url": "https://github.com/livekit/agent-skills",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "checked_at": "2026-12-23",
@@ -25034,10 +25042,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'LiveKit'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://livekit.com/blog/introducing-livekit-mcp-and-cli-3-0",
+      "https://api.livekit.cloud/mcp",
       "https://docs.livekit.io/mcp",
       "https://docs.livekit.io/reference/developer-tools/docs-mcp/"
     ],
-    "mcp_notes": "Cat G. Official status confirmed from LiveKit's own docs page, not from the connected tool. No API-acting LiveKit MCP found in the livekit org (110 repos).",
+    "mcp_notes": "Cat G. LiveKit MCP launched on 2026-12-10: a hosted server that acts on a LiveKit Cloud project after sign-in (the endpoint comes from LiveKit's agent-skills repository). A separate docs server is at https://docs.livekit.io/mcp (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -25050,7 +25060,7 @@
     "status_sources": [],
     "derived_notes": "",
     "agent_skills_repo_url": "https://github.com/livekit/agent-skills",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "checked_at": "2026-12-23",
@@ -25067,7 +25077,7 @@
         "seen": "2026-09-30"
       },
       {
-        "item": "Voice isolation (Krisp VIVA, VIVA telephony, ai-coustics Voice Focus 2.1 S/L), Build plan",
+        "item": "Voice isolation (Krisp VIVA, VIVA telephony, ai-coustics Voice Focus S/L), Build plan",
         "price": "100 minutes included",
         "price_usd": null,
         "unit": "per month",
@@ -25110,7 +25120,7 @@
     "vendor": "LiveKit (models from Krisp and ai-coustics)",
     "status": "active",
     "activity_evidence": "LiveKit docs page rendered 2026-09-30 and livekit.com/pricing opened 2026-09-30 list the current model set.",
-    "what_it_is": "Option in LiveKit Cloud and the Agents SDK that filters inbound agent audio with third-party models: background noise suppression (Krisp NC, ai-coustics QUAIL_L) and voice isolation (Krisp VIVA, Krisp VIVA telephony, ai-coustics Voice Focus 2.1 QUAIL_VF_S / QUAIL_VF_L).",
+    "what_it_is": "Option in LiveKit Cloud and the Agents SDK that filters inbound agent audio with third-party models: background noise suppression (Krisp NC, ai-coustics QUAIL_L) and voice isolation (Krisp VIVA, Krisp VIVA telephony, ai-coustics Voice Focus QUAIL_VF_S / QUAIL_VF_L).",
     "best_for": "LiveKit Cloud agents that need cleaner input for STT and turn detection, including SIP callers and rooms with competing speakers.",
     "open_source": "no",
     "license": "proprietary (third-party Krisp and ai-coustics models exposed through LiveKit)",
@@ -25395,10 +25405,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'LiveKit'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://livekit.com/blog/introducing-livekit-mcp-and-cli-3-0",
+      "https://api.livekit.cloud/mcp",
       "https://docs.livekit.io/mcp",
       "https://docs.livekit.io/reference/developer-tools/docs-mcp/"
     ],
-    "mcp_notes": "Cat C. Official status confirmed from LiveKit's own docs page, not from the connected tool. No API-acting LiveKit MCP found in the livekit org (110 repos).",
+    "mcp_notes": "Cat C. LiveKit MCP launched on 2026-12-10: a hosted server that acts on a LiveKit Cloud project after sign-in (the endpoint comes from LiveKit's agent-skills repository). A separate docs server is at https://docs.livekit.io/mcp (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -25947,7 +25959,7 @@
     ],
     "derived_notes": "DERIVED: $0.45/hr = $0.0075/min and $0.30/hr = $0.005/min (price divided by 60); not figures shown on the page.",
     "agent_skills_repo_url": "https://github.com/AssemblyAI/assemblyai-skill",
-    "mcp_server": "official-local",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "checked_at": "2026-12-23",
@@ -26081,10 +26093,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'AssemblyAI'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://www.assemblyai.com/docs/mcp-server",
+      "https://mcp.assemblyai.com/mcp",
       "https://github.com/AssemblyAI/assemblyai-mcp",
       "https://assemblyai.com/docs/mcp"
     ],
-    "mcp_notes": "Cat D, G. Docs list only the hosted docs MCP (https://assemblyai.com/docs/mcp, Streamable HTTP). The API-tool repo AssemblyAI/assemblyai-mcp (pushed 2026-09-24) has no license file or release in API metadata and its README uses a placeholder host, so it is self-host; I did not see it linked from the docs page.",
+    "mcp_notes": "Cat D, G. Hosted server at https://mcp.assemblyai.com/mcp (Streamable HTTP; AssemblyAI sign-in or an API key; usage is billed to the account) that transcribes, summarizes and analyzes audio. A separate docs server at https://assemblyai.com/docs/mcp only searches the docs (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [
       {
@@ -27981,8 +27995,8 @@
     "open_source": "no",
     "license": "proprietary",
     "open_source_notes": "GitHub org HammingHQ lists example and CI repos and forks only; no product source found. Docs site is behind an access code.",
-    "pricing_model": "not published; Startup, Agency and Enterprise plans are all 'Contact us'",
-    "headline_price": "Contact us (no public price): Startup, Agency and Enterprise plans all show 'Contact us'",
+    "pricing_model": "not published; the pricing address redirects to the Enterprise page",
+    "headline_price": "Contact us (no public price or plan list)",
     "pricing_source_url": "https://hamming.ai/pricing",
     "strengths": [
       {
@@ -28756,7 +28770,7 @@
     "status_notes": "Agent Simulations is marked BETA in the docs. livekit-agents 1.8.3 released 2026-09-26. Re-read 2026-12-23: LiveKit now prices simulations per turn and added Evals, which score production sessions. The docs no longer say beta, but no general availability notice was found.",
     "status_sources": [],
     "agent_skills_repo_url": "https://github.com/livekit/agent-skills",
-    "mcp_server": "docs-only",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": null,
     "mcp_hint": null,
     "checked_at": "2026-12-23",
@@ -29108,10 +29122,12 @@
     ],
     "agent_skills_scope_note": "Vendor-level census (K1 vendor key 'LiveKit'): the primary repo is listed for the vendor, not confirmed per product; see 'covers' in agent_skills_repos.",
     "mcp_server_urls": [
+      "https://livekit.com/blog/introducing-livekit-mcp-and-cli-3-0",
+      "https://api.livekit.cloud/mcp",
       "https://docs.livekit.io/mcp",
       "https://docs.livekit.io/reference/developer-tools/docs-mcp/"
     ],
-    "mcp_notes": "Cat G. Official status confirmed from LiveKit's own docs page, not from the connected tool. No API-acting LiveKit MCP found in the livekit org (110 repos).",
+    "mcp_notes": "Cat G. LiveKit MCP launched on 2026-12-10: a hosted server that acts on a LiveKit Cloud project after sign-in (the endpoint comes from LiveKit's agent-skills repository). A separate docs server is at https://docs.livekit.io/mcp (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -29345,12 +29361,12 @@
       },
       {
         "item": "Conductor copilot",
-        "price": "$0.20 per message after daily allowance",
+        "price": "$0.20 per credit after a weekly allowance",
         "price_usd": 0.2,
-        "unit": "per message",
-        "conditions": "Free up to 30 messages per user and 200 per workspace per day; billed only if an admin enables pay-as-you-go for Conductor",
+        "unit": "per credit",
+        "conditions": "Free up to 210 credits per user and 1,400 per workspace each week; a message uses 0.5, 1 or 3 credits; billed only if an admin enables pay-as-you-go for Conductor",
         "url": "https://docs.retellai.com/test/testing-pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       },
       {
         "item": "Free credits",
@@ -29374,7 +29390,7 @@
     "license": "proprietary",
     "open_source_notes": "Retell's TypeScript and Python SDKs are Apache-2.0 on GitHub; the hosted platform is closed.",
     "pricing_model": "testing bills at production rates: text tests per message, voice tests per minute; AI QA per analyzed minute after 100 free minutes",
-    "headline_price": "Testing billed at production rates (text about $0.001-$0.05/message; voice about $0.07-$0.31/min per Retell's docs); AI QA first 100 min free then $0.10/min; Conductor $0.20/message after a free daily allowance",
+    "headline_price": "Testing billed at production rates (text about $0.001-$0.05/message; voice about $0.07-$0.31/min per Retell's docs); AI QA first 100 min free then $0.10/min; Conductor $0.20 per credit after a free weekly allowance",
     "pricing_source_url": "https://docs.retellai.com/test/testing-pricing",
     "strengths": [
       {
@@ -29643,7 +29659,7 @@
     "vendor": "Braintrust",
     "status": "active",
     "activity_evidence": "GitHub braintrustdata repos (autoevals, SDKs, proxy) pushed 2026-09-30 (https://github.com/braintrustdata).",
-    "what_it_is": "Hosted platform for tracing, evals and scoring of LLM applications; voice teams use it by tracing LiveKit Agents or Pipecat pipelines and scoring audio or transcripts.",
+    "what_it_is": "Hosted platform for tracing, evals and scoring of LLM applications. Voice teams trace LiveKit Agents or Pipecat pipelines into it, and its voice evals (public preview, read 2026-12-29) also simulate calls.",
     "best_for": "Teams that want a general eval and tracing platform and trace voice pipelines (LiveKit Agents, Pipecat, ElevenLabs) into it, rather than a voice-specific simulator.",
     "open_source": "no",
     "license": "proprietary",
@@ -29675,7 +29691,7 @@
         "url": "https://www.braintrust.dev/pricing"
       },
       {
-        "text": "Docs opened describe tracing and eval workflows for voice pipelines; they describe no built-in voice simulator.",
+        "text": "Voice evals, including simulated callers, are in public preview and can change before general availability.",
         "url": "https://www.braintrust.dev/docs/llms.txt"
       }
     ],
@@ -30024,22 +30040,13 @@
         "seen": "2026-09-30"
       },
       {
-        "item": "LangChain Compute Unit (LCU)",
-        "price": "$1.50 / LCU",
-        "price_usd": 1.5,
-        "unit": "per LCU",
-        "conditions": "Usage calculator: LCU covers work done and compute",
-        "url": "https://www.langchain.com/pricing",
-        "seen": "2026-09-30"
-      },
-      {
-        "item": "LangChain Storage Unit (LSU)",
+        "item": "LangChain Standard Unit (LSU)",
         "price": "$1.00 / LSU",
         "price_usd": 1.0,
         "unit": "per LSU",
-        "conditions": "Usage calculator: LSU covers traces and storage",
+        "conditions": "The single pay-as-you-go usage unit; it replaced separate compute and storage units",
         "url": "https://www.langchain.com/pricing",
-        "seen": "2026-09-30"
+        "seen": "2026-12-29"
       }
     ],
     "id": "langsmith",
@@ -30053,8 +30060,8 @@
     "open_source": "no",
     "license": "proprietary",
     "open_source_notes": "langsmith-sdk is MIT on GitHub; the LangSmith platform is closed; Enterprise lists self-hosted and hybrid deployment.",
-    "pricing_model": "per-seat plans plus pay-as-you-go usage in LangChain Compute Units (LCU) and Storage Units (LSU)",
-    "headline_price": "Developer $0/seat/month; Plus $39/seat/month; Enterprise custom; usage LCU $1.50 and LSU $1.00",
+    "pricing_model": "per-seat plans plus pay-as-you-go usage in LangChain Standard Units (LSU)",
+    "headline_price": "Developer $0/seat/month; Plus $39/seat/month; Enterprise custom; usage $1.00 per LangChain Standard Unit (LSU)",
     "pricing_source_url": "https://www.langchain.com/pricing",
     "strengths": [
       {
@@ -30158,7 +30165,7 @@
         "price": "$0 with $20 of one-time credits",
         "price_usd": null,
         "unit": "per month",
-        "conditions": "No card required; 1M text-simulation tokens and 60 voice-simulation minutes per month; 50 GB storage",
+        "conditions": "No card required; no monthly free voice minutes; 1 GB of free storage",
         "url": "https://futureagi.com/pricing/",
         "seen": "2026-12-23"
       },
@@ -30199,8 +30206,8 @@
     "what_it_is": "Open-source (Apache-2.0), self-hostable platform for tracing, evals, guardrails and simulation; Simulate runs persona-driven text and voice conversations against agents, with voice covering LiveKit, Retell and Pipecat per the README.",
     "best_for": "Teams that want an open-source, self-hostable eval and simulation stack with a usage-priced cloud option and a free voice-simulation allowance.",
     "open_source": "yes",
-    "license": "Apache-2.0",
-    "open_source_notes": "future-agi/future-agi and traceAI are Apache-2.0; simulate-sdk is Apache-2.0 but archived; the agent-learning-kit repo shows NOASSERTION.",
+    "license": "Apache-2.0, except ee/ folders",
+    "open_source_notes": "future-agi/future-agi is Apache-2.0 except code in ee/ folders, which is under the Future AGI Enterprise License; traceAI is Apache-2.0; simulate-sdk is Apache-2.0 but archived; the agent-learning-kit repo shows NOASSERTION.",
     "pricing_model": "free tier plus usage-based pricing across storage, AI credits, gateway and simulation",
     "headline_price": "Developer $0 with $20 of one-time credits; voice simulation $0.25/min ($0.20 on Business) with speech-to-text, model and text-to-speech included; Team $29/month and Business $150/month usage minimum",
     "pricing_source_url": "https://futureagi.com/pricing",
@@ -30228,7 +30235,7 @@
         "url": "https://github.com/future-agi/simulate-sdk"
       },
       {
-        "text": "Free tier includes 60 voice-simulation minutes per month.",
+        "text": "The free plan has $20 of one-time credits and no monthly free voice minutes.",
         "url": "https://futureagi.com/pricing"
       }
     ],
@@ -31257,7 +31264,7 @@
     "name": "Claude Sonnet 5.6 (claude-sonnet-5-6), with Opus 5.6 and Fable 5.2 prices for reference",
     "vendor": "Anthropic",
     "activity_evidence": "Model deprecations page (opened 2026-09-30) contains a notice dated 2026-09-30 and lists claude-sonnet-5-5 as Active.",
-    "what_it_is": "Anthropic's Claude Sonnet 5.5: adaptive thinking, 1M-token context window and 128K max output; priced between Haiku 4.5 and Opus 5.5 on Anthropic's pricing table.",
+    "what_it_is": "Anthropic's mid-tier Claude models. Claude Sonnet 5.6 (2026-12-21) always thinks: a request that disables thinking returns an error, and the default effort is medium. Sonnet 5.5 stays available with adaptive thinking, a 1M-token context window and 128K max output.",
     "best_for": "Voice agents that need stronger reasoning or tool use than a small tier and can absorb a higher per-minute LLM cost.",
     "pricing_model": "per-token (input, output) per million tokens (MTok); prompt-cache multipliers; Batch API 50% discount",
     "headline_price": "Sonnet 5.6 $2 / MTok input, $10 / MTok output; cache hits $0.10 / MTok; Opus 5.6 $4 / $20; Fable 5.2 $8 / $40",
@@ -31328,7 +31335,7 @@
         "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
       },
       {
-        "text": "Cache hits cost 0.1x base input ($0.20 per MTok); 5-minute cache writes cost 1.25x.",
+        "text": "Cache hits cost 0.05x base input ($0.10 per MTok); 5-minute cache writes cost 1.25x.",
         "url": "https://platform.claude.com/docs/en/about-claude/pricing"
       }
     ],
@@ -31867,7 +31874,7 @@
     "id": "xai-grok-text",
     "subcategory": "closed-weight LLM API",
     "name": "Grok text models (grok-4.3, grok-4.7; docs headed SpaceXSI / xAI)",
-    "vendor": "SpaceXAI (xAI)",
+    "vendor": "SpaceXSI (xAI)",
     "activity_evidence": "Release notes (opened 2026-09-30): the top 'September' section (no year shown; it also mentions a retirement on November 2, 2026) has a Grok 4.7 entry and a Grok Voice Transcribe 2.0 entry.",
     "what_it_is": "xAI's Grok text models served over an OpenAI-compatible API: grok-4.3 (1M-token context) and grok-4.7 (500k-token context), both with text and image input and text output.",
     "best_for": "Teams wanting a 1M-token-context model at $1.25 / $2.50 per 1M tokens, or xAI's newest model, inside a cascaded voice agent.",
@@ -33936,8 +33943,8 @@
     "what_it_is": "Log monitoring service that posts problems to Slack. Its open skills include OpenTelemetry guidance for LiveKit Agents.",
     "best_for": "LiveKit Agents teams standardizing OpenTelemetry traces and voice turn metrics.",
     "open_source": "partial",
-    "license": "Apache-2.0 (skills)",
-    "open_source_notes": "Publishes Apache-2.0 OpenTelemetry instrumentation skills for LiveKit Agents.",
+    "license": "Apache-2.0 (platform and skills)",
+    "open_source_notes": "The web application, API, worker and database code are public under Apache-2.0 (superloglabs/responder-oss), as are the OpenTelemetry skills for LiveKit Agents. Finding and investigating problems runs only on Superlog Cloud (read 2026-12-29).",
     "pricing_model": "Unverified",
     "headline_price": "Pro $100/month (50 findings), Team $200/month (100 findings), then $2.50 per finding; skills free",
     "pricing_gated": false,
@@ -33959,7 +33966,7 @@
     "limits": [],
     "docs_url": "https://github.com/superloglabs/skills",
     "agent_skills_repo_url": "https://github.com/superloglabs/skills",
-    "mcp_server": "none",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": "https://github.com/superloglabs/skills",
     "mcp_hint": "Publishes official skill at superloglabs/skills.",
     "sources": [
@@ -33972,8 +33979,11 @@
     "agent_skills_status": "official-repo",
     "agent_skills_repos": [],
     "agent_skills_scope_note": "",
-    "mcp_server_urls": [],
-    "mcp_notes": "Publishes official skill at superloglabs/skills.",
+    "mcp_server_urls": [
+      "https://docs.superlog.sh/api-reference/mcp",
+      "https://superlog.sh/api/mcp"
+    ],
+    "mcp_notes": "Hosted server that manages a workspace, with OAuth sign-in or an API key (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -34179,7 +34189,7 @@
     "subcategory": "hosted-streaming-stt",
     "also_listed_in": [],
     "name": "xAI speech-to-text (grok-voice-transcribe-2.0)",
-    "vendor": "xAI (docs and pricing pages refer to the provider as SpaceXAI)",
+    "vendor": "xAI (its developer docs call the provider SpaceXSI)",
     "status": "active",
     "status_notes": "Model grok-voice-transcribe-2.0 is the default; see the related market change for the September 2026 release and the end of life of version 1.0. Re-read 2026-12-23: The docs moved to docs.grok.com (docs.x.ai redirects) and name only api.grok.com as the API host. No page says whether api.x.ai will stop.",
     "status_sources": [
@@ -34274,7 +34284,7 @@
     "subcategory": "hosted-tts-api",
     "also_listed_in": [],
     "name": "xAI text-to-speech (Grok voices)",
-    "vendor": "xAI (docs and pricing pages refer to the provider as SpaceXAI)",
+    "vendor": "xAI (its developer docs call the provider SpaceXSI)",
     "status": "active",
     "status_notes": "Re-read 2026-12-23: The docs moved to docs.grok.com (docs.x.ai redirects) and name only api.grok.com as the API host. No page says whether api.x.ai will stop.",
     "status_sources": [
@@ -36773,7 +36783,7 @@
     "limits": [],
     "docs_url": "https://docs.exotel.com/exotel-agentstream",
     "agent_skills_repo_url": "",
-    "mcp_server": "unverified",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": "",
     "mcp_hint": "",
     "sources": [
@@ -36782,14 +36792,16 @@
     "checked_at": "2026-12-23",
     "unverified_fields": [
       "pricing",
-      "agent skills",
-      "MCP server"
+      "agent skills"
     ],
     "agent_skills_status": "not-covered",
     "agent_skills_repos": [],
     "agent_skills_scope_note": "",
-    "mcp_server_urls": [],
-    "mcp_notes": "Not checked.",
+    "mcp_server_urls": [
+      "https://docs.exotel.com/mcp-server/mcp-overview",
+      "https://mcp.exotel.com/mcp"
+    ],
+    "mcp_notes": "Hosted server that acts on an Exotel account (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -36842,7 +36854,7 @@
     "limits": [],
     "docs_url": "https://okareo.com/",
     "agent_skills_repo_url": "",
-    "mcp_server": "unverified",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": "",
     "mcp_hint": "",
     "sources": [
@@ -36850,14 +36862,16 @@
     ],
     "checked_at": "2026-12-23",
     "unverified_fields": [
-      "agent skills",
-      "MCP server"
+      "agent skills"
     ],
     "agent_skills_status": "not-covered",
     "agent_skills_repos": [],
     "agent_skills_scope_note": "",
-    "mcp_server_urls": [],
-    "mcp_notes": "Not checked.",
+    "mcp_server_urls": [
+      "https://docs.okareo.com/mcp/introduction",
+      "https://tools.okareo.com/mcp"
+    ],
+    "mcp_notes": "Hosted server with browser sign-in (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []
@@ -36910,7 +36924,7 @@
     "limits": [],
     "docs_url": "https://usetuner.ai/",
     "agent_skills_repo_url": "",
-    "mcp_server": "unverified",
+    "mcp_server": "official-hosted",
     "agent_skills_hint": "",
     "mcp_hint": "",
     "sources": [
@@ -36918,14 +36932,16 @@
     ],
     "checked_at": "2026-12-23",
     "unverified_fields": [
-      "agent skills",
-      "MCP server"
+      "agent skills"
     ],
     "agent_skills_status": "not-covered",
     "agent_skills_repos": [],
     "agent_skills_scope_note": "",
-    "mcp_server_urls": [],
-    "mcp_notes": "Not checked.",
+    "mcp_server_urls": [
+      "https://docs.usetuner.ai/docs/mcp/setup",
+      "https://api.usetuner.ai/mcp/"
+    ],
+    "mcp_notes": "Hosted server in beta; reads and changes a Tuner workspace (read 2026-12-29).",
     "mcp_vendor_level": false,
     "related_events": [],
     "source_notes": []

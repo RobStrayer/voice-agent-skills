@@ -12,7 +12,7 @@ limits of the review. It is not an inventory of every voice skill on the interne
 | --- | --- | --- |
 | Original foundations | 13 skills | Architecture, conversation, turn taking, audio frontends, recognition/synthesis, call reliability, latency, evaluation, media debugging, cost, compliance, security, and data capture; maintained here. |
 | Core provider skills | 39 skills from 5 repositories | Current original links, plus 99 licensed files preserved at recorded commits. |
-| Additional source links | 434 skills: 407 from 80 repositories and 27 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
+| Additional source links | 436 skills: 409 from 80 repositories and 27 on vendor documentation sites | Voice-specific provider workflows, SDK language variants, and clearly marked optional entries; no new third-party copies. |
 | Runtime resources | 44 unique projects | Frameworks, models, transport, evaluation, and learning material with dated metadata and license qualifications. |
 
 The counts in this table are kept current; the rest of this page describes the

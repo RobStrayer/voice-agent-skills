@@ -210,7 +210,7 @@
       "figure": "$0.0596/min (vendor example: voice engine $0.05 + telephony $0.0032 + LLM $0.0064 on Telnyx GPUs, local inbound US)",
       "low": 0.0596,
       "high": 0.0596,
-      "includes": "voice engine (orchestration, STT, TTS), telephony, LLM on Telnyx-hosted model",
+      "includes": "voice engine (orchestration, STT, TTS), telephony, LLM on Telnyx-hosted model; not in the example: a $0.002/min Voice API fee and rounding each call up to a full minute",
       "url": "https://telnyx.com/pricing/voice-ai-agents"
     },
     {
@@ -273,16 +273,16 @@
       "figure": "pay-as-you-go from 4 cents/min (Value rate; Standard rate 6 cents/min); Pilots plan from 4.2 cents/min",
       "low": 0.04,
       "high": 0.06,
-      "includes": "STT, LLM, TTS, telephony and platform fee on Bolna's bundled models (BYOK supported)",
+      "includes": "STT, LLM, TTS and platform fee on Bolna's bundled models, plus telephony for calls in India only (BYOK supported)",
       "url": "https://www.bolna.ai/pricing"
     },
     {
       "name": "Dasha",
       "entry": "dasha",
-      "figure": "Growth plan starting at $0.08/min (page: all-inclusive except VoIP and LLM tokens; 'Contact Us' button)",
+      "figure": "$0.08 per connected minute, pay as you go (free trial: $10 credit)",
       "low": 0.08,
       "high": 0.08,
-      "includes": "platform; VoIP and LLM tokens extra",
+      "includes": "speech recognition, voices and turn-taking; LLM tokens and phone carrier minutes extra",
       "url": "https://dasha.ai/pricing"
     },
     {
@@ -297,7 +297,7 @@
     {
       "name": "PolyAI",
       "entry": "polyai",
-      "figure": "Pay as you go from 9.5c/min (platform 5c, Dialog-RSN-1 3c, standard voice 1.5c); Essentials, Plus and Scale plans ($49, $199 and $299/month) include minutes, then 30c, 25c and 20c/min",
+      "figure": "Pay as you go from 9.5c/min (platform 5c, Dialog-RSN-1 3c, standard voice 1.5c); Essentials, Plus and Scale plans ($49, $199 and $299 per location a month) include minutes, then 30c, 25c and 20c/min",
       "low": 0.095,
       "high": 0.3,
       "includes": "platform, Dialog-RSN-1 and standard voice on pay as you go; telephony not stated; Enterprise rates not published",
