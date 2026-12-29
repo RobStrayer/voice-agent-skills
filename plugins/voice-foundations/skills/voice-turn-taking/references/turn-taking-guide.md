@@ -186,7 +186,7 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Input and version requirements |
 | --- | --- |
-| LiveKit multimodal turn detector (`TurnDetector`; called the audio turn detector before November 2026) | Built into Python Agents 1.8.12+ or Node 1.10.0+, on top of VAD; no user transcript required. It also reads the agent's last message. With it, endpointing delays you do not set default to `min_delay` 0.3 s and `max_delay` 2.5 s instead of 0.5 s and 3.0 s, so retest endpoint timing after an upgrade (checked December 17, 2026) |
+| LiveKit multimodal turn detector (`TurnDetector`; called the audio turn detector before November 2026) | Built into Python Agents 1.8.12+ or Node 1.10.0+, on top of VAD; no user transcript required. The full v1 model also reads the agent's last message; v1-mini uses audio only. With it, endpointing delays you do not set default to `min_delay` 0.3 s and `max_delay` 2.5 s instead of 0.5 s and 3.0 s, so retest endpoint timing after an upgrade (checked December 17, 2026) |
 | LiveKit text turn detector | Transcript-driven, open weights; deprecated and slated for removal in Agents 2.0, a staging-only beta since 2.0.0b1 (published October 12, 2026) |
 | Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence |
 | Silero VAD | 8/16 kHz probabilities; current direct ONNX wrapper uses 256/512-sample chunks respectively |
@@ -198,7 +198,7 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 | LiveKit text | Preserve legacy STT timing/language coverage; multimodal and text configurations are different integrations. |
 | Smart Turn | Re-evaluate after resumed speech; check the installed analyzer's model artifact. Pipeline commitment may also wait for STT. |
 | Silero | Buffer/resample correctly, isolate state per stream, and supply completion/interruption policy. |
-| Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. |
+| Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. OpenAI GPT-Live has one reply-timing setting, `session.speech_eagerness` (`low`, `medium` by default, or `high`), set only at session start ([changelog, December 18, 2026](https://developers.openai.com/api/docs/changelog)). |
 
 Sources: [LiveKit multimodal and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
 

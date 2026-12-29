@@ -6,7 +6,7 @@
 
 Choose a foundation for the engineering problem, then a provider skill for the implementation. All provider names below open the original maintained source; **Snapshot** opens the dated copy kept here.
 
-Reviewed: **2026-12-17 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
+Reviewed: **2026-12-29 UTC**. [More upstream skills](more-skills.md) cover additional providers and language-specific SDKs. [Usage notes](usage.md) explain host compatibility, tools, and runtime caveats. Install from the original source for its latest instructions; frontmatter names are preserved.
 
 ## Choose your starting point
 
@@ -167,6 +167,6 @@ Test on a separate development agent. Tools and knowledge documents can be share
 <details>
 <summary>Source, snapshot, license and dated stars</summary>
 
-Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/5f780b499587e1e3515053f4d13fa1ed8b2b7f3b). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
+Current source: [cartesia-ai/skills](https://github.com/cartesia-ai/skills/tree/main). [Recorded snapshot](https://github.com/cartesia-ai/skills/tree/b1528fe9bfa7f719c71218098c0fbd41116abd22). License: MIT. Source repository stars: 6 (dated snapshot; applies to the source collection).
 
 </details>

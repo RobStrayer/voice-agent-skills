@@ -408,7 +408,7 @@ them to mobile phones and homes generally need the person's prior consent, and
 prior written consent for telemarketing. An artificial-voice message must name
 the business at the start. Telemarketing must also honor do-not-call requests
 and calling hours (8 a.m. to 9 p.m. the called person's time under federal rules;
-many states are stricter: Pennsylvania allows 9 a.m. to 7 p.m. and no Sundays or legal holidays, and Florida ends at 8 p.m.). Courts and the FCC are still changing parts of the
+many states are stricter: Pennsylvania allows 9 a.m. to 7 p.m. and no Sundays or legal holidays, and Florida ends at 8 p.m.; Maine bans artificial-voice sales calls to homes and mobiles without prior written consent). Courts and the FCC are still changing parts of the
 consent rules ([new FCC rules on honoring stop requests](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls)
 took effect on November 25, 2026), so check the current state before you dial.
 Wiretap lawsuits over recording and AI transcription are moving fast, and courts are split on whether an AI vendor in the audio path counts as a third-party eavesdropper. In the
@@ -425,7 +425,7 @@ voice agent compliant.
 ---
 
 **How this page was made.** Researched on September 30, 2026; the phone-rules
-item was updated on December 7, 2026. Problems are
+item was updated on December 29, 2026. Problems are
 ranked by judgment, weighing how many builder sources report them, how loudly,
 and how first-hand the reports are. The sample is English-language and
 search-ranked, and Reddit, Discord and Slack were largely out of reach, so small

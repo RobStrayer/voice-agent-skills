@@ -345,7 +345,7 @@ MIT; an example, not a production template. It names the model `gpt-realtime`, w
 
 **Twilio Agent Connect**
 
-MIT. The Python SDK; a TypeScript one and packages for AWS, Microsoft and Google are linked from its README. It replaces Call GPT here, whose model was shut down in October 2026.
+MIT. The Python SDK; a TypeScript one and packages for AWS, Microsoft and Google are linked from its README. Use version 2.7.0 or later: earlier ones can write request details to error logs, and in TypeScript the API key secret ([Twilio](https://www.twilio.com/en-us/changelog/twilio-agent-connect-error-logging)). It replaces Call GPT here, whose model was shut down in October 2026.
 
 **NVIDIA Nemotron Voice Agent**
 

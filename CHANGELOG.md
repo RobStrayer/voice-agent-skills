@@ -5,6 +5,20 @@ notes of the GitHub release with the same version. The dated
 [review records](docs/reviews/) give the sources behind each change and say
 what a review could not check.
 
+## v2.1.0 (2026-12-29)
+
+- **Some states ban artificial-voice sales calls at any hour.** The [phone compliance guide](plugins/voice-foundations/skills/voice-phone-compliance/references/legal-requirements-guide.md#state-telemarketing-laws) listed only calling hours for Maine. Maine also bans sales calls with an automated or artificial voice to homes and mobiles without prior written consent, and Washington bans unsolicited ones from automatic dialing and announcing devices. The guide adds Kentucky (no calls before 10 a.m.), North Carolina's new caller ID rule, and limits in California, Rhode Island and South Dakota. The safe default window now starts at 10 a.m. Whether these bans cover a live AI agent is untested, so ask counsel.
+- **Security updates to install.** The [agent security guide](plugins/voice-foundations/skills/voice-agent-security/references/security-guide.md) adds LiveKit server 1.14.0, Twilio's Voice JavaScript SDK 2.19.1 and the Node.js `ws` package. It also corrects how long LiveKit Cloud blocks a removed caller (10 minutes), when it records calls, and what Twilio's Turn Detection may handle.
+- **Prices and products that moved.** 27 rows of the [landscape](docs/landscape.md) are corrected. Bolna's 4-cent rate includes the phone line only for calls in India. Dasha now sells pay as you go at $0.08 a minute. Ten products, including LiveKit, have an official MCP server that acts on your account.
+- **New dates to plan for.** Five are added to [upcoming dates](docs/landscape.md#upcoming-dates), and Retell AI's GPT-4.1 date is corrected: agents still on it are switched on April 10, 2027, with limited capacity from January 14.
+- **Two linked skills added, for 436.** One [moves OpenAI text to speech to Fish Audio](docs/more-skills.md#fish-audio) before OpenAI's January 6 shutdown. The other [tunes ai-coustics speech detection](docs/more-skills.md#ai-coustics) on your own recordings. The notes on 27 skills whose files changed were checked again.
+- **Corrected guides.** [Data capture](plugins/voice-foundations/skills/voice-data-capture/references/recognition-aids.md) (vocabulary limits for Azure, Google and Speechmatics), [call reliability](plugins/voice-foundations/skills/voice-call-reliability/references/telephony-guide.md) (a LiveKit transfer can drop the caller after 15 seconds), [turn taking](plugins/voice-foundations/skills/voice-turn-taking/references/turn-taking-guide.md), [audio](plugins/voice-foundations/skills/voice-audio-frontends/references/audio-frontends-guide.md) and [latency](plugins/voice-foundations/skills/voice-latency-audit/SKILL.md).
+- **Provider updates.** Four [Cartesia](docs/catalog.md#cartesia) skills are re-copied from upstream.
+
+Update the `voice-foundations` plugin and the Cartesia provider plugin to get the corrected files.
+
+See the [December 29 review](docs/reviews/2026-12-29.md) for sources and test limits.
+
 ## v2.0.0 (2026-12-23)
 
 The first number changes because this release removes a plugin you may have

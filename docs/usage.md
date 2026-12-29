@@ -7,7 +7,7 @@ A skill is a folder with a `SKILL.md` file (plus any `references/`, `assets/` or
 installed skill and loads the full instructions when a task matches. Install the
 **whole folder**, not just `SKILL.md`.
 
-![Three skill tiers — 13 original voice-foundations skills, 39 bundled vendor snapshots, and 434 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
+![Three skill tiers — 13 original voice-foundations skills, 39 bundled vendor snapshots, and 436 linked ecosystem skills. Add this GitHub repo in Claude Code or Codex CLI, or copy individual skill folders.](../assets/diagrams/skill-architecture.svg)
 
 The commands below add **this GitHub repository** as a custom plugin source.
 They work independently of listings in the [Claude directory](https://claude.ai/plugins)
@@ -129,8 +129,8 @@ accounts. Skills never expand what you've authorized: live calls, phone numbers
 and paid API requests still need your go-ahead.
 
 The first snapshots date to September 29, 2026. The ElevenLabs and Twilio
-bundles were last refreshed on December 17, 2026, and the LiveKit and Cartesia
-bundles on December 23. Check the
+bundles were last refreshed on December 17, 2026, the LiveKit bundle on December
+23 and the Cartesia bundle on December 29. Check the
 [skill catalog](catalog.md) for each exact revision and the
 [documentation review](documentation-review.md) for the sources checked.
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-23T04:01:42.991297+00:00",
+  "checked_at_utc": "2026-12-29T21:00:00+00:00",
   "scope": "Additional voice skills linked to their original maintained repositories or, for vendors that publish only on their documentation sites, to the published skill file. Counts include language variants and explicitly marked optional workflows. No third-party content is copied by this index.",
-  "selected_skill_count": 407,
+  "selected_skill_count": 409,
   "docs_hosted_skill_count": 27,
   "source_repository_count": 80,
   "counts_by_repository": {
@@ -41,7 +41,7 @@
     "cekura-ai/cekura-skills": 8,
     "elevenlabs/packages": 1,
     "elevenlabs/plugin": 21,
-    "fishaudio/docs": 4,
+    "fishaudio/docs": 5,
     "gladiaio/skills": 5,
     "GoogleCloudPlatform/cxas-scrapi": 8,
     "hookdeck/webhook-skills": 15,
@@ -67,7 +67,7 @@
     "zavudev/zavu-skills": 1,
     "polyai/adk": 5,
     "CINTELLILABS/bland-plugins": 29,
-    "ai-coustics/skills": 3,
+    "ai-coustics/skills": 4,
     "GoogleCloudPlatform/ccaas-observability": 2,
     "dograh-hq/skills": 1,
     "AssemblyAI/cli": 1,
@@ -89,12 +89,12 @@
   },
   "counts_by_selection": {
     "recommended": 154,
-    "optional-migration": 14,
+    "optional-migration": 15,
     "optional-client-sdk": 3,
     "optional-provider-workflow": 93,
     "optional-reference": 28,
     "optional-deployment": 2,
-    "optional-evaluation": 54,
+    "optional-evaluation": 55,
     "optional-prerelease": 8,
     "optional-security": 5,
     "optional-speech-api": 29,
@@ -150,8 +150,8 @@
     {
       "repo": "AssemblyAI/assemblyai-skill",
       "default_branch": "main",
-      "head": "b28da866f25ff29aec075ec98676e8cffcb3fc23",
-      "repository_head_committed_at": "2026-12-14T22:45:48+00:00",
+      "head": "6977e586da33a7b479ec17e416762d34d3b4bafd",
+      "repository_head_committed_at": "2026-12-23T21:14:47+00:00",
       "stars": 15,
       "stars_source": "GitHub HTML repo-stars-counter-star title or starCount/stargazerCount fields",
       "observed_at": "2026-09-30T03:18:38.773050+00:00",
@@ -160,7 +160,7 @@
       "license": null,
       "license_status": "No LICENSE file at the pinned commit; linked only, not copied.",
       "license_url": null,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "license_path": null
     },
     {
@@ -380,10 +380,10 @@
     {
       "repo": "coval-ai/coval-external-skills",
       "default_branch": "main",
-      "head": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
-      "repository_head_committed_at": "2026-12-01T03:13:48+00:00",
+      "head": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
+      "repository_head_committed_at": "2026-12-23T17:47:23+00:00",
       "stars": 2,
-      "retrieved_at": "2026-12-07T17:15:02.953600+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "metadata_source": "https://github.com/coval-ai/coval-external-skills",
       "license": "MIT",
       "license_url": "https://github.com/coval-ai/coval-external-skills/blob/main/LICENSE",
@@ -442,7 +442,8 @@
       "license_path": "LICENSE",
       "license_url": "https://github.com/shinyorg/skills/blob/main/LICENSE",
       "license_status": "Root MIT license inspected. Linked instructions refer to prerelease SDK APIs and contain platform qualifications.",
-      "total_skill_files": 58
+      "total_skill_files": 58,
+      "candidates_reviewed_head": "db37848f7a7976408482d9a1187f876a5e4a3c9c"
     },
     {
       "repo": "mahimailabs/voice-ai-skills",
@@ -713,22 +714,21 @@
     {
       "repo": "fishaudio/docs",
       "default_branch": "main",
-      "head": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-      "repository_head_committed_at": "2026-12-22T07:27:30+00:00",
+      "head": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "repository_head_committed_at": "2026-12-29T16:51:10+00:00",
       "stars": 11,
       "stars_source": "GitHub public repository API stargazers_count",
       "observed_at": "2026-09-30T18:35:18.609931+00:00",
       "license_paths": [
         "LICENSE"
       ],
-      "total_skill_files": 3,
+      "total_skill_files": 5,
       "license": "CC-BY-4.0",
       "license_status": "Root CC-BY-4.0 license found; selected skill folders have no nested overrides.",
       "license_url": "https://github.com/fishaudio/docs/blob/main/LICENSE",
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "license_path": "LICENSE",
-      "publisher_relation": "provider-org",
-      "candidates_reviewed_head": "63d86551bb6a47e9788da5c78f776eafe2b95315"
+      "publisher_relation": "provider-org"
     },
     {
       "repo": "gladiaio/skills",
@@ -1175,8 +1175,8 @@
     {
       "repo": "polyai/adk",
       "default_branch": "main",
-      "head": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "repository_head_committed_at": "2026-12-18T13:14:47+00:00",
+      "head": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "repository_head_committed_at": "2026-12-23T19:30:29+00:00",
       "stars": 83,
       "stars_source": "GitHub public repository API stargazers_count",
       "observed_at": "2026-09-30T23:22:09.402188+00:00",
@@ -1187,7 +1187,7 @@
       "license": "Apache-2.0",
       "license_status": "Root Apache-2.0 license found; selected skill folders have no nested overrides.",
       "license_url": "https://github.com/polyai/adk/blob/main/LICENSE",
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "license_path": "LICENSE",
       "publisher_relation": "provider-org"
     },
@@ -1214,19 +1214,19 @@
     {
       "repo": "ai-coustics/skills",
       "default_branch": "main",
-      "head": "685048a9e409d45f23ae09048c45ac8e4fcc4a98",
-      "repository_head_committed_at": "2026-09-23T09:36:38Z",
+      "head": "52eac6cfe72f38c792c79975a8085c5abbe53019",
+      "repository_head_committed_at": "2026-12-24T16:28:35+00:00",
       "stars": 1,
       "stars_source": "GitHub public repository API stargazers_count",
       "observed_at": "2026-09-30T23:22:09.402188+00:00",
       "license_paths": [
         "LICENSE"
       ],
-      "total_skill_files": 3,
+      "total_skill_files": 4,
       "license": "MIT",
       "license_status": "Root MIT license found; selected skill folders have no nested overrides.",
       "license_url": "https://github.com/ai-coustics/skills/blob/main/LICENSE",
-      "retrieved_at": "2026-09-30T23:22:09.402188+00:00",
+      "retrieved_at": "2026-12-29T21:00:00+00:00",
       "license_path": "LICENSE",
       "publisher_relation": "provider-org"
     },
@@ -1288,8 +1288,8 @@
     {
       "repo": "google/agents-cli",
       "default_branch": "main",
-      "head": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
-      "repository_head_committed_at": "2026-12-18T16:32:18+00:00",
+      "head": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
+      "repository_head_committed_at": "2026-12-23T10:13:31+00:00",
       "stars": 6035,
       "stars_source": "GitHub public repository API stargazers_count",
       "observed_at": "2026-09-30T23:22:09.402188+00:00",
@@ -1300,7 +1300,7 @@
       "license": "Apache-2.0",
       "license_status": "Root Apache-2.0 license found; selected skill folders have no nested overrides.",
       "license_url": "https://github.com/google/agents-cli/blob/main/LICENSE",
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "license_path": "LICENSE",
       "publisher_relation": "provider-org"
     },
@@ -1512,7 +1512,8 @@
       "license_url": "https://github.com/gradium-ai/skills/blob/main/LICENSE",
       "retrieved_at": "2026-12-23T20:00:00+00:00",
       "license_path": "LICENSE",
-      "publisher_relation": "provider-org"
+      "publisher_relation": "provider-org",
+      "candidates_reviewed_head": "6a5f41e4441f89bc580ee9461f5640fc806e3367"
     },
     {
       "repo": "didww/ai",
@@ -1536,8 +1537,8 @@
     {
       "repo": "Wavix/ai",
       "default_branch": "main",
-      "head": "e14874540c784ea16438cd7e8622fb57c7993f7b",
-      "repository_head_committed_at": "2026-12-22T10:12:11+05:00",
+      "head": "129333fb4193eb05a7c40752a01fcfeff1018030",
+      "repository_head_committed_at": "2026-12-25T12:02:04+00:00",
       "stars": 0,
       "stars_source": "GitHub public repository API stargazers_count",
       "observed_at": "2026-12-23T20:00:00+00:00",
@@ -1548,7 +1549,7 @@
       "license": "MIT",
       "license_status": "Root MIT license found; selected skill folders have no nested overrides.",
       "license_url": "https://github.com/Wavix/ai/blob/main/LICENSE",
-      "retrieved_at": "2026-12-23T20:00:00+00:00",
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "license_path": "LICENSE",
       "publisher_relation": "provider-org"
     },
@@ -3125,8 +3126,8 @@
       "path": "skills/assemblyai/SKILL.md",
       "url": "https://github.com/AssemblyAI/assemblyai-skill/blob/main/skills/assemblyai/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "b28da866f25ff29aec075ec98676e8cffcb3fc23",
-      "verified_manifest_sha256": "9e30652502418c36fbf25289f96a77b4cc018c4ed1fb4a6c5188d5998c369e79",
+      "pinned_commit": "6977e586da33a7b479ec17e416762d34d3b4bafd",
+      "verified_manifest_sha256": "9aaf05d1cd4fefb8e282843deee42d94c26ef3d6280b2bc126952750c3e520c8",
       "language": "Python / JavaScript / REST",
       "purpose": "Streaming and prerecorded transcription, dictation, text-to-speech, speech analytics, MCP routing, and LiveKit and Pipecat integrations.",
       "selection": "recommended",
@@ -3134,7 +3135,7 @@
       "manifest_license": null,
       "repository_stars": 15,
       "stars_observed_at": "2026-09-30T03:18:38.773050+00:00",
-      "source_repository_commit_at": "2026-12-14T22:45:48+00:00",
+      "source_repository_commit_at": "2026-12-23T21:14:47+00:00",
       "supporting_file_count": 11,
       "supporting_files": [
         "skills/assemblyai/evals/evals.json",
@@ -3164,10 +3165,11 @@
       "dependencies": [
         "ASSEMBLYAI_API_KEY for live API operations",
         "Supported Python or JavaScript SDK, or REST client",
-        "Preserve the ten referenced guide files"
+        "Preserve the referenced guide files"
       ],
       "concerns": [
         "Routes between AssemblyAI's task MCP server (mcp.assemblyai.com/mcp) and developer docs MCP; Universal-3.6 Pro is generally available for streaming only. Verify release-sensitive details against current primary sources.",
+        "The skill tells the agent never to quote a price from the file and to fetch the vendor rate card instead. Its Pipecat table still says the Pipecat service defaults to universal-3-5-pro; check the installed version.",
         "Sends a developer without an API key to a signup URL that carries utm_source, utm_medium and utm_campaign tracking parameters identifying the visit as agent-referred.",
         "No repository LICENSE file found; link-only rather than copied content."
       ]
@@ -5427,7 +5429,7 @@
       "path": "skills/evaluation/coval-eval-start/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/evaluation/coval-eval-start/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "161de63194d462044b3b159c7cab96ed9bfd777025dd8a4ce0dd6e1c4c38c5e3",
       "language": "Provider workflow",
       "purpose": "Choose the next useful step for evaluating a voice or chat agent with Coval. Use for getting started or deciding what to do next; use a specific skill directly when the task is already clear.",
@@ -5453,7 +5455,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "coval-discover-failures",
@@ -5462,7 +5464,7 @@
       "path": "skills/evaluation/coval-discover-failures/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/evaluation/coval-discover-failures/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "faa4447f62ce1d69ebc40653ef57df08b619042c9896ca2043b74238b17a238e",
       "language": "Provider workflow",
       "purpose": "Discover failure modes in Coval runs, uploaded conversations or local conversation exports using scoped sampling and transcript, audio and trace evidence. Prepare human review without inventing ground truth or launching new runs.",
@@ -5488,7 +5490,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "coval-calibrate-metric",
@@ -5497,7 +5499,7 @@
       "path": "skills/evaluation/coval-calibrate-metric/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/evaluation/coval-calibrate-metric/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "c8c99fe0f00a683311a3293bdf99ab0e3f46f9386d64aeab382208b9cfe3e155",
       "language": "Provider workflow",
       "purpose": "Validate one Coval judge against independent human labels, with grouped development/test separation, class-specific errors and uncertainty. Use for trust claims or calibration; without real labels, prepare review rather than inventing ground truth.",
@@ -5526,7 +5528,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "coval-compare-runs",
@@ -5535,7 +5537,7 @@
       "path": "skills/evaluation/coval-compare-runs/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/evaluation/coval-compare-runs/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "72baa0a625926ed75b4ab8b528662d14555bf9336a32e1a2737f62208c9410d6",
       "language": "Provider workflow",
       "purpose": "Compare before/after Coval runs using matched cases, stable metric versions and inspected conversation evidence. Use to assess a regression or proposed improvement; does not automatically launch or tune anything.",
@@ -5561,7 +5563,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "coval-eval-audit",
@@ -5570,7 +5572,7 @@
       "path": "skills/evaluation/coval-eval-audit/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/evaluation/coval-eval-audit/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "87b5f7dbf46fd40d7da8e998514fea0ce02ec97d8ad6ad29feb753b5945d3a19",
       "language": "Provider workflow",
       "purpose": "Audit an existing Coval evaluation setup for coverage, misleading scores, missing evidence, judge validation and execution risk. Read-only; use when inheriting an eval or deciding whether its results support a release decision.",
@@ -5596,7 +5598,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "quick-eval",
@@ -5605,7 +5607,7 @@
       "path": "skills/runs/quick-eval/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/runs/quick-eval/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "9f3d8c9bf03266c47a933c290760a71f747918cf6f68a508f8f7577cb7eb3cf9",
       "language": "Provider workflow",
       "purpose": "Execute a bounded Coval evaluation on explicit test cases, then audit conversation, recording and metric evidence. Use when the user requests a run; does not automatically rerun, tune an agent or schedule evaluations.",
@@ -5634,7 +5636,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "build-test-suite",
@@ -5643,7 +5645,7 @@
       "path": "skills/test-cases/build-test-suite/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/test-cases/build-test-suite/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "1c89df79cabb3b375f395ac9493e7e267f0bc6e9cb8003cb82da0610c71a78bc",
       "language": "Provider workflow",
       "purpose": "Build a compact Coval test set from product requirements, observed conversation failures or a coverage gap. Design realistic scenarios with separate expected behaviors, provenance and controlled voice/persona variation.",
@@ -5672,7 +5674,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "configure-metrics",
@@ -5681,7 +5683,7 @@
       "path": "skills/metrics/configure-metrics/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/metrics/configure-metrics/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "094023ad5b7dd9a6a1a1aa39ef465d9f96b2dd8d76013ee631e1f37ddb54bd93",
       "language": "Provider workflow",
       "purpose": "Select and configure a Coval metric for a concrete product criterion, choosing transcript, audio, trace or deterministic evidence and testing the result. Use for metric creation or scoring design, not for final human calibration.",
@@ -5710,7 +5712,7 @@
           "https://docs.coval.ai/api-reference/v1/introduction"
         ]
       },
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00"
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00"
     },
     {
       "name": "design-persona",
@@ -5719,7 +5721,7 @@
       "path": "skills/personas/design-persona/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/personas/design-persona/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "065a9e7b3a7605234d9323db50e80031640c3e7139b060924b23d309788d9884",
       "language": "Bash (Coval CLI)",
       "purpose": "Interactively design and create a Coval simulation persona for testing a voice or chat agent.",
@@ -5728,7 +5730,7 @@
       "manifest_license": null,
       "repository_stars": 2,
       "stars_observed_at": "2026-09-30T17:44:30.471172+00:00",
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00",
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00",
       "supporting_file_count": 2,
       "supporting_files": [
         "skills/personas/design-persona/references/persona-templates.md",
@@ -5756,8 +5758,8 @@
       "path": "skills/runs/run-accent-testing/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/runs/run-accent-testing/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
-      "verified_manifest_sha256": "7c2a8da79227e50f4c01f1d945be8acf112702aa51b20f8e89e05186781b65c9",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
+      "verified_manifest_sha256": "183395b6257e3a47864abd83380ddb266ed0bd4559190898b8c95972f4fb5371",
       "language": "Bash (Coval CLI)",
       "purpose": "Create accent personas and run a per-accent Coval simulation sweep with a comparison table and saved report.",
       "selection": "optional-evaluation",
@@ -5765,7 +5767,7 @@
       "manifest_license": null,
       "repository_stars": 2,
       "stars_observed_at": "2026-09-30T17:44:30.471172+00:00",
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00",
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -5774,13 +5776,14 @@
         "COVAL_API_KEY for the direct POST to https://api.coval.dev/v1/reports",
         "ORG_SLUG taken from the Coval app URL",
         "jq and a Bash shell",
-        "A Coval voice agent, a test set, and an existing Standard Customer persona to use as the baseline",
+        "A Coval voice agent, a test set, and the ID of a Standard Customer persona to use as the baseline",
         "Optional sibling skill analyze-accent-report, linked by relative path (../../reports/analyze-accent-report/)"
       ],
       "concerns": [
         "Creates up to six personas and launches seven simulation runs in the Coval org; runs consume metered usage (cost not stated) and the accent voices are capped per organization.",
         "Needs a long-lived COVAL_API_KEY for a direct curl to api.coval.dev; the optional PUBLIC report permission also marks the included runs public.",
-        "Hard-codes Coval voice names, per-voice language support and concurrency limits that may drift with the Coval catalog; the run-setup failure with total_test_cases=0 is backed only by 'observed in some orgs'."
+        "Hard-codes Coval voice names, per-voice language support and concurrency limits that may drift with the Coval catalog; the run-setup failure with total_test_cases=0 is backed only by 'observed in some orgs'.",
+        "Version 1.0.1 selects personas by verified ID, not by name, and stops when a persona does not match the plan. Keep the persona plan and baseline ID for retries."
       ]
     },
     {
@@ -5790,8 +5793,8 @@
       "path": "skills/runs/run-adversarial-testing/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/runs/run-adversarial-testing/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
-      "verified_manifest_sha256": "9ddee330040a9b9e488ee3ad43f2f4c9cd67430a224234c12a2e288398a1711e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
+      "verified_manifest_sha256": "03843a19f3d182fcc92db609d8e57a08f675366e8ccb1e7ddb1b4c4f87c8ee57",
       "language": "Bash (Coval CLI)",
       "purpose": "Build adversarial simulations in Coval and distinguish observed speech failures from independently verified backend actions.",
       "selection": "optional-evaluation",
@@ -5799,7 +5802,7 @@
       "manifest_license": null,
       "repository_stars": 2,
       "stars_observed_at": "2026-09-30T17:44:30.471172+00:00",
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00",
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00",
       "supporting_file_count": 3,
       "supporting_files": [
         "skills/runs/run-adversarial-testing/references/attack-library.md",
@@ -5825,7 +5828,8 @@
         "Runs 19 scenarios x 3 or more iterations; voice simulations can reach a cap of about 10 minutes each and a sweep about an hour, burning telephony minutes.",
         "Runs adversarial scenarios against the selected agent. The revised guidance requires authorized test tools, provider-side tool traces and resulting-state evidence before claiming a save, search or other backend action completed; spoken confirmations and low scores alone do not prove it.",
         "Needs a long-lived COVAL_API_KEY in the shell environment.",
-        "Relies on Coval CLI limits (single-valued --expected, dropped composite-metric flags) and on `coval simulations` command names that the file itself says are version-dependent; not verifiable from the file."
+        "Relies on Coval CLI limits (single-valued --expected, dropped composite-metric flags) and on `coval simulations` command names that the file itself says are version-dependent; not verifiable from the file.",
+        "From version 1.5.1 the setup steps (test set, cases, persona, metric) live in references/attack-library.md, so the skill does not work without that file."
       ]
     },
     {
@@ -5835,7 +5839,7 @@
       "path": "skills/runs/run-audio-quality-testing/SKILL.md",
       "url": "https://github.com/coval-ai/coval-external-skills/blob/main/skills/runs/run-audio-quality-testing/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+      "pinned_commit": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
       "verified_manifest_sha256": "1b94e421ebea9d54ed855dd596f61133335a3d8cd144efeb16fac9db99f5bebd",
       "language": "Bash (Coval CLI)",
       "purpose": "Launch one Coval simulation run per audio-condition persona and build the multi-run report link.",
@@ -5844,7 +5848,7 @@
       "manifest_license": null,
       "repository_stars": 2,
       "stars_observed_at": "2026-09-30T17:44:30.471172+00:00",
-      "source_repository_commit_at": "2026-12-01T03:13:48+00:00",
+      "source_repository_commit_at": "2026-12-23T17:47:23+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -8907,8 +8911,8 @@
       "path": ".mintlify/skills/fish-audio-api/SKILL.md",
       "url": "https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-api/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-      "verified_manifest_sha256": "777fc28c827b9d400f9545f83ac1e8bc31febd73b2ec8921f43d7617ec146b9f",
+      "pinned_commit": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "verified_manifest_sha256": "7d6462de4fa7c2b73b7ca6bcc98a4a3c8cabc7dbd1d820b014b0936d8707b6ff",
       "language": "Cross-language",
       "purpose": "Call Fish Audio TTS, ASR, voice design, voice models and WebSocket streaming directly over REST.",
       "selection": "optional-speech-api",
@@ -8916,21 +8920,20 @@
       "manifest_license": null,
       "repository_stars": 11,
       "stars_observed_at": "2026-09-30T18:35:18.609931+00:00",
-      "source_repository_commit_at": "2026-12-22T07:27:30+00:00",
+      "source_repository_commit_at": "2026-12-29T16:51:10+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
       "dependencies": [
-        "FISH_API_KEY (Fish Audio account; keys from fish.audio/app/api-keys)",
-        "Account credit balance (the skill lists 402 when it is exhausted)",
-        "Python httpx, msgpack and websockets>=14 for the Python examples",
-        "Node ws and @msgpack/msgpack for the WebSocket example",
-        "curl, jq and base64 for the voice-design shell example"
+        "FISH_API_KEY (Fish Audio account; keys from fish.audio/app/api-keys), kept on a server; browsers use a one-time token",
+        "Account API credit",
+        "Preserve supporting references when installing (request fields, realtime, transcription, voices and errors are now in references/)"
       ],
       "concerns": [
-        "POST /model uploads voice samples to create a cloned voice and defaults to public visibility; PATCH and DELETE on /model/{id} mutate or remove voices; no consent or rights guidance is stated.",
-        "An omitted or unrecognized model header is served and billed as the legacy s2.1-pro instead of being rejected (the skill says to always send s3-pro, the recommended model); requests consume account credit, voice design is billed per request, and s3-pro-free is $0 under fair-use limits for testing, without latency: low.",
-        "S1 is deprecated and retires on December 31, 2026, after which s1 requests run on s3-pro. A missing or misspelled speech-to-text model header is served and billed as transcribe-1 through December 31, 2026 and as transcribe-2-pro from January 1, 2027, with no error, so always send the header."
+        "POST /model uploads voice samples to create a cloned voice. It is private by default, and the API cannot make it public. PATCH and DELETE on /model/{id} change or remove voices. No consent or rights guidance is stated.",
+        "A missing or misspelled model header is not an error. Speech is then served and billed as s3-pro, a recording as transcribe-1 through December 31, 2026 and as transcribe-2-pro after that, and live audio as transcribe-stream-1. Always send the header.",
+        "S1 is deprecated and retires on December 31, 2026, after which s1 requests run on s3-pro. The s3-pro-free model costs $0 under fair-use limits and is for testing only.",
+        "Its links to the API key page carry utm tracking parameters that mark the visit as agent-referred."
       ]
     },
     {
@@ -8940,16 +8943,16 @@
       "path": ".mintlify/skills/fish-audio-sdk/SKILL.md",
       "url": "https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-sdk/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-      "verified_manifest_sha256": "463017f8b9e4b8cbcad61fa0d7f2bd3de9bf452403f409522f7710250e437367",
+      "pinned_commit": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "verified_manifest_sha256": "b78df9dfaed5c68a7c8dfd4262fbef441f08cbfa4ce54dcedb4e6208e8ea7a3b",
       "language": "Python / TypeScript",
-      "purpose": "Use the official Fish Audio Python and TypeScript SDKs for TTS, STT (including realtime transcription in Python and Node.js), voice cloning and realtime TTS.",
+      "purpose": "Use the official Fish Audio Python, TypeScript and Go SDKs for TTS, streaming speech from an LLM, STT for recordings and live audio, and voice cloning.",
       "selection": "optional-speech-api",
       "license": "CC-BY-4.0",
       "manifest_license": null,
       "repository_stars": 11,
       "stars_observed_at": "2026-09-30T18:35:18.609931+00:00",
-      "source_repository_commit_at": "2026-12-22T07:27:30+00:00",
+      "source_repository_commit_at": "2026-12-29T16:51:10+00:00",
       "supporting_file_count": 6,
       "supporting_files": [
         ".mintlify/skills/fish-audio-sdk/references/errors.md",
@@ -8968,14 +8971,13 @@
         "references/websocket.md"
       ],
       "dependencies": [
-        "FISH_API_KEY (read automatically by both SDKs)",
-        "Python package fish-audio-sdk (imported as fishaudio) or npm fish-audio with Node.js 20+",
-        "Local playback examples use ffplay. Python can use sounddevice instead.",
-        "Preserve supporting references when installing"
+        "FISH_API_KEY (read automatically by all three SDKs)",
+        "Python package fish-audio-sdk 1.23 (imported as fishaudio), npm fish-audio 0.23 with Node.js 20+, or github.com/fishaudio/fish-audio-go 1.18 with Go 1.22+",
+        "Preserve supporting references when installing; the Go instructions are only in references/go.md"
       ],
       "concerns": [
-        "Voice cloning and voice-model create, update and delete calls go through the SDK; consent and rights guidance is not stated in SKILL.md (reference files not reviewed).",
-        "The pinned skill says transcribe-2-pro options such as text_format, verbatim and keyterms need Python 1.9.0+ or JavaScript 0.6.0+. Select the model explicitly and confirm the installed SDK supports the chosen options.",
+        "Voice cloning and voice-model create, update and delete calls go through the SDK, with no consent or rights guidance in SKILL.md or references/voice-cloning.md. Voices are private by default.",
+        "Pass the model on every call. Older SDK releases default to other models, and a recording sent without one runs on transcribe-1, which retires on December 31, 2026.",
         "The skill describes automatic retries in Python 1.13.0+ for selected reads, GET requests and agent call creation. Automatic attempts at a call reuse one idempotency key. Supply the same key for a manual retry to avoid a duplicate call."
       ]
     },
@@ -8986,8 +8988,8 @@
       "path": ".mintlify/skills/fish-audio-agents/SKILL.md",
       "url": "https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-agents/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-      "verified_manifest_sha256": "31cac0c09a6d2f49717bc1d57df67b1954464752ad32848f1b79c430caf93eda",
+      "pinned_commit": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "verified_manifest_sha256": "5dc27df827266fbe92ccec4ab36eed75b0725c5aefc7c92539df68f1c47284c0",
       "language": "Cross-language",
       "purpose": "Create, publish and talk to a Fish Audio voice agent through the Agents API, deliver it as a console test call, a web page or a phone number, and read its conversations back.",
       "selection": "recommended",
@@ -8995,7 +8997,7 @@
       "manifest_license": null,
       "repository_stars": 11,
       "stars_observed_at": "2026-09-30T18:35:18.609931+00:00",
-      "source_repository_commit_at": "2026-12-22T07:27:30+00:00",
+      "source_repository_commit_at": "2026-12-29T16:51:10+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -12842,8 +12844,8 @@
       "path": "skills/poly-adk-workflow/SKILL.md",
       "url": "https://github.com/polyai/adk/blob/main/skills/poly-adk-workflow/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "verified_manifest_sha256": "98e7ba9db815d6426a593dc093c23bea29147322f98b7c92731aa99e351abf01",
+      "pinned_commit": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "verified_manifest_sha256": "7d3434fcd34bd1de8e7f577568201d0c233602ce0b79123b50876901f3ce7a0b",
       "language": "PolyAI ADK CLI",
       "purpose": "Build, validate, push, test and merge PolyAI Dialog Studio voice agents from the command line with the ADK, and route to the testing, branching, conversations and RTC skills.",
       "selection": "recommended",
@@ -12851,7 +12853,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 83,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T13:14:47+00:00",
+      "source_repository_commit_at": "2026-12-23T19:30:29+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -12866,7 +12868,7 @@
         "If poly is missing, the install step tells the agent to install uv with curl -LsSf https://astral.sh/uv/install.sh | sh, which pipes a remote script into a shell without asking; install uv yourself first.",
         "Merging into main deploys immediately to live. The --json and --force flags skip the confirmation prompt. Review and test on a branch first and get explicit approval for any merge or rollback.",
         "Edits prompts, rules and Python functions that run on live calls; functions the model can call need @func_description and @func_parameter decorators or the platform creates them without parameters.",
-        "Declares version 0.100.2 and defers to poly docs for exact schemas, so it is tied to the installed CLI version.",
+        "Declares version 0.104.0 and defers to poly docs for exact schemas, so it is tied to the installed CLI version.",
         "poly secrets set and its delete options change account secrets across every environment, including live, outside the branch and push workflow. poly campaign publish, pause, resume, archive and test act on a live outbound campaign, and test calls or texts a real person. The skill says to run these only when the user asks."
       ]
     },
@@ -12877,8 +12879,8 @@
       "path": "skills/poly-adk-testing/SKILL.md",
       "url": "https://github.com/polyai/adk/blob/main/skills/poly-adk-testing/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "verified_manifest_sha256": "c9b112e692f73114f63606714d9d5c6dcde57217fda9145be1a63cb6d395f411",
+      "pinned_commit": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "verified_manifest_sha256": "67f55f6215cfa1779c36fcff7861fbe05dba2bcf31f599f2d5a7b5b5a63b672c",
       "language": "PolyAI ADK CLI",
       "purpose": "Test a PolyAI agent with poly validate, scripted poly chat, the test_suite simulated conversation tests and isolated function execution.",
       "selection": "optional-evaluation",
@@ -12886,7 +12888,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 83,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T13:14:47+00:00",
+      "source_repository_commit_at": "2026-12-23T19:30:29+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -12911,8 +12913,8 @@
       "path": "skills/poly-adk-branching/SKILL.md",
       "url": "https://github.com/polyai/adk/blob/main/skills/poly-adk-branching/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "verified_manifest_sha256": "dfb05bed6270856923dc902d2f0ad3907fff7d70ce7b8f65d9b274e797a92cc0",
+      "pinned_commit": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "verified_manifest_sha256": "3f759c058563e5b4b944a76618b79647879e613e11463c5b70885001ddf6c1a9",
       "language": "PolyAI ADK CLI",
       "purpose": "Manage PolyAI ADK branches, resolve three-way merge conflicts without prompts, create hotfix branches from a deployed environment and share review gists.",
       "selection": "optional-provider-workflow",
@@ -12920,7 +12922,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 83,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T13:14:47+00:00",
+      "source_repository_commit_at": "2026-12-23T19:30:29+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -12944,8 +12946,8 @@
       "path": "skills/poly-adk-conversations/SKILL.md",
       "url": "https://github.com/polyai/adk/blob/main/skills/poly-adk-conversations/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "verified_manifest_sha256": "e091c11b0f059a44414974dec003c68a7b5da9e53d371b12987feb5ddb554d86",
+      "pinned_commit": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "verified_manifest_sha256": "6ab12dd1d36a3ffdd13a47c982cc84b9c9f36d5fbd22fef95596b4f35c515c02",
       "language": "PolyAI ADK CLI",
       "purpose": "Review real PolyAI conversations from the command line (transcripts, recordings, summaries) and instrument functions with logs and metrics.",
       "selection": "optional-evaluation",
@@ -12953,7 +12955,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 83,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T13:14:47+00:00",
+      "source_repository_commit_at": "2026-12-23T19:30:29+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -12974,8 +12976,8 @@
       "path": "skills/poly-adk-rtc/SKILL.md",
       "url": "https://github.com/polyai/adk/blob/main/skills/poly-adk-rtc/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-      "verified_manifest_sha256": "b30eb01cf3004686d67ceb213fc436493612582686b199ca96f72ba6e2542bfe",
+      "pinned_commit": "250a07bd467a861087a02e067702e34f5d5bdee2",
+      "verified_manifest_sha256": "e0715a4d270f2d8078a590c40befac5e8e9a30ea0459b79187f49296aacb6ce9",
       "language": "PolyAI ADK CLI",
       "purpose": "Pull, edit, validate and push PolyAI per-environment real-time configuration with drift protection.",
       "selection": "optional-provider-workflow",
@@ -12983,7 +12985,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 83,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T13:14:47+00:00",
+      "source_repository_commit_at": "2026-12-23T19:30:29+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [],
@@ -13821,7 +13823,7 @@
       "path": "skills/ai-coustics-speech-enhancement/SKILL.md",
       "url": "https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-speech-enhancement/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "685048a9e409d45f23ae09048c45ac8e4fcc4a98",
+      "pinned_commit": "52eac6cfe72f38c792c79975a8085c5abbe53019",
       "verified_manifest_sha256": "22a57d05f3e7442b7cd4ef72b4ee6260e55d85f42e18be9c7fafd89aa0e5ca92",
       "language": "Python",
       "purpose": "Enhance speech recordings offline with ai-coustics Quail Voice Focus, Quail Multi Speaker or Rook models through the AIC SDK, one file or a folder.",
@@ -13830,7 +13832,7 @@
       "manifest_license": "MIT",
       "repository_stars": 1,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-09-23T09:36:38Z",
+      "source_repository_commit_at": "2026-12-24T16:28:35+00:00",
       "supporting_file_count": 5,
       "supporting_files": [
         "skills/ai-coustics-speech-enhancement/evals/evals.json",
@@ -13864,7 +13866,7 @@
       "path": "skills/ai-coustics-voice-activity-detection/SKILL.md",
       "url": "https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-voice-activity-detection/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "685048a9e409d45f23ae09048c45ac8e4fcc4a98",
+      "pinned_commit": "52eac6cfe72f38c792c79975a8085c5abbe53019",
       "verified_manifest_sha256": "65ebdc372000009acf019318f44bad6f94ecdebe7b44d8608c02565d08c4d1c6",
       "language": "Python",
       "purpose": "Detect speech in audio files with the ai-coustics VAD Multi Speaker or Voice Focus models and report segments, onsets and per-block probabilities.",
@@ -13873,7 +13875,7 @@
       "manifest_license": "MIT",
       "repository_stars": 1,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-09-23T09:36:38Z",
+      "source_repository_commit_at": "2026-12-24T16:28:35+00:00",
       "supporting_file_count": 4,
       "supporting_files": [
         "skills/ai-coustics-voice-activity-detection/evals/evals.json",
@@ -13905,7 +13907,7 @@
       "path": "skills/ai-coustics-audio-insight/SKILL.md",
       "url": "https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-audio-insight/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "685048a9e409d45f23ae09048c45ac8e4fcc4a98",
+      "pinned_commit": "52eac6cfe72f38c792c79975a8085c5abbe53019",
       "verified_manifest_sha256": "e336f4fca5e7801348aaa6d5a31159b4b34768365e35abd5bfad444008f82af1",
       "language": "Python",
       "purpose": "Score call audio with the ai-coustics Tyto model for a risk score and noise, reverb, interfering-speech, codec and packet-loss dimensions, and produce context for an LLM judge.",
@@ -13914,7 +13916,7 @@
       "manifest_license": "MIT",
       "repository_stars": 1,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-09-23T09:36:38Z",
+      "source_repository_commit_at": "2026-12-24T16:28:35+00:00",
       "supporting_file_count": 4,
       "supporting_files": [
         "skills/ai-coustics-audio-insight/evals/evals.json",
@@ -13937,6 +13939,52 @@
         "--out-json writes the file names and per-window scores that the skill tells you to upload to the vendor dashboard (call-analysis.ai-coustics.com); no audio is written into it.",
         "Suggests pasting the --out-judge block next to call transcripts in an LLM-judge prompt and names a third-party typed-judgment API (TypeSafe Jev) as a consumer; there is no consent, redaction or retention guidance for recordings or transcripts.",
         "The skill is MIT, but the AIC SDK and the model files need a license key and are governed by separate ai-coustics terms (skill card). Live scoring (aic.analyzer_pair) is mentioned but not covered."
+      ]
+    },
+    {
+      "name": "ai-coustics-parameter-tuning",
+      "provider": "ai-coustics",
+      "repository": "ai-coustics/skills",
+      "path": "skills/ai-coustics-parameter-tuning/SKILL.md",
+      "url": "https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-parameter-tuning/SKILL.md",
+      "default_branch": "main",
+      "pinned_commit": "52eac6cfe72f38c792c79975a8085c5abbe53019",
+      "verified_manifest_sha256": "9284886f9151205879d8e0c1148dde3acb620c55cd2b5d0b2e9c0d4a07e701eb",
+      "language": "Python",
+      "purpose": "Find the best ai-coustics voice activity detection and Quail enhancement settings for your own labeled call audio, and keep the defaults unless a gain holds on held-out clips.",
+      "selection": "optional-evaluation",
+      "license": "MIT",
+      "manifest_license": "MIT",
+      "repository_stars": 1,
+      "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
+      "source_repository_commit_at": "2026-12-24T16:28:35+00:00",
+      "supporting_file_count": 7,
+      "supporting_files": [
+        "skills/ai-coustics-parameter-tuning/assets/report_template.html",
+        "skills/ai-coustics-parameter-tuning/evals/evals.json",
+        "skills/ai-coustics-parameter-tuning/references/walkthrough.md",
+        "skills/ai-coustics-parameter-tuning/scripts/_aic_models.py",
+        "skills/ai-coustics-parameter-tuning/scripts/fetch_dataset.py",
+        "skills/ai-coustics-parameter-tuning/scripts/tune.py",
+        "skills/ai-coustics-parameter-tuning/skill-card.md"
+      ],
+      "referenced_repository_paths": [
+        "references/walkthrough.md",
+        "scripts/fetch_dataset.py",
+        "scripts/tune.py"
+      ],
+      "dependencies": [
+        "uv and Python 3.11 or newer; the script declares aic-sdk>=3.4.0, jiwer, scipy and other packages inline, and uv installs them on first run",
+        "AIC SDK license key in AIC_SDK_LICENSE_KEY, AIC_LICENSE_KEY or AIC_SDK_LICENSE",
+        "At least 30 clips of your own audio with speech segments (for voice activity detection) or transcripts (for enhancement)",
+        "Network access to artifacts.ai-coustics.io for the model catalog and first download; Chrome, Chromium or Edge for the PDF report",
+        "Preserve supporting references when installing"
+      ],
+      "concerns": [
+        "The --stt option decides where audio goes: whisper runs locally, deepgram:<model> uploads every clip to Deepgram, and cmd:<command> runs any shell command you give it.",
+        "With --out, transcripts of your audio are kept in stt_cache/. Leave that folder out of anything you share.",
+        "The public test sets it can download are licensed CC BY-NC 4.0 and are for evaluation only. Settings tuned on them are a starting point, not a result for your calls.",
+        "The skill is MIT, but the AIC SDK and the model files need a license key and are governed by separate ai-coustics terms."
       ]
     },
     {
@@ -14250,8 +14298,8 @@
       "path": "skills/google-agents-cli-adk-code/SKILL.md",
       "url": "https://github.com/google/agents-cli/blob/main/skills/google-agents-cli-adk-code/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
-      "verified_manifest_sha256": "b4f8a28ab91a00b1c94e1b54a615649e5983eb9230ac3eda33da5a74228ba032",
+      "pinned_commit": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
+      "verified_manifest_sha256": "700d6fe59ce9bc723a0fe31663720fc73646120b46b8997ec334c21c570bb965",
       "language": "Python",
       "purpose": "Build Google ADK voice agents on the Gemini Live API: Runner.run_live and LiveRequestQueue streaming, Live model and region choice, voice and turn-taking settings, non-blocking tools, session limits, and serving and testing /run_live; the skill also covers general ADK agent code in Python and Go, and experimental Java, Kotlin and TypeScript.",
       "selection": "optional-provider-workflow",
@@ -14259,7 +14307,7 @@
       "manifest_license": "Apache-2.0",
       "repository_stars": 6035,
       "stars_observed_at": "2026-09-30T23:22:09.402188+00:00",
-      "source_repository_commit_at": "2026-12-18T16:32:18+00:00",
+      "source_repository_commit_at": "2026-12-23T10:13:31+00:00",
       "supporting_file_count": 14,
       "supporting_files": [
         "skills/google-agents-cli-adk-code/references/adk-deploy.md",
@@ -16926,8 +16974,8 @@
       "path": "skills/wavix-ai-voice-agent/SKILL.md",
       "url": "https://github.com/Wavix/ai/blob/main/skills/wavix-ai-voice-agent/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "e14874540c784ea16438cd7e8622fb57c7993f7b",
-      "verified_manifest_sha256": "561877072cf06b5c28ba0a222aeb216e765c5fa5f75f117f75a10068b6f74584",
+      "pinned_commit": "129333fb4193eb05a7c40752a01fcfeff1018030",
+      "verified_manifest_sha256": "522b798a97ed437785cdb770b7409d653c0afc75eb105c90af26e929b7749352",
       "language": "MCP / REST",
       "purpose": "Connect an AI agent to Wavix phone calls by two-way WebSocket audio streaming, or choose a SIP connection to OpenAI Realtime, Vapi, Retell, ElevenLabs or LiveKit.",
       "selection": "recommended",
@@ -16935,7 +16983,7 @@
       "manifest_license": null,
       "repository_stars": 0,
       "stars_observed_at": "2026-12-23T20:00:00+00:00",
-      "source_repository_commit_at": "2026-12-22T10:12:11+05:00",
+      "source_repository_commit_at": "2026-12-25T12:02:04+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -16956,7 +17004,8 @@
         "The repository has two versions. This one lists call_control_* tools; the one in claude/skills says the Claude plugin's connection has no tools that place, answer or stream a call, so there it only writes code.",
         "stream_url may be ws:// as well as wss://, and the only sender check it mentions is Wavix's streaming IP address. Use wss://.",
         "call_webhooks_create replaces the account's one webhook for that event type unless expected_url is passed. The wavix-webhooks skill says the docs describe no signature for call webhooks.",
-        "Wavix's terms require telling the called party at the start that the call is handled by AI. The skill says to remind the user but does not cover recording consent or audio retention."
+        "Wavix's terms require telling the called party at the start that the call is handled by AI. The skill says to remind the user but does not cover recording consent or audio retention.",
+        "Collecting keypad input is now marked as an action that cannot be undone and needs the user to confirm first."
       ]
     },
     {
@@ -16966,7 +17015,7 @@
       "path": "skills/wavix-sip-trunking/SKILL.md",
       "url": "https://github.com/Wavix/ai/blob/main/skills/wavix-sip-trunking/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "e14874540c784ea16438cd7e8622fb57c7993f7b",
+      "pinned_commit": "129333fb4193eb05a7c40752a01fcfeff1018030",
       "verified_manifest_sha256": "71df37de58281f8633634c8393dc8c0053cd2af0d9d01d506bb3cda1d889116e",
       "language": "MCP / REST",
       "purpose": "Set up Wavix SIP trunks, route phone numbers to them and connect a PBX, softphone or other SIP platform for inbound and outbound calls.",
@@ -16975,7 +17024,7 @@
       "manifest_license": null,
       "repository_stars": 0,
       "stars_observed_at": "2026-12-23T20:00:00+00:00",
-      "source_repository_commit_at": "2026-12-22T10:12:11+05:00",
+      "source_repository_commit_at": "2026-12-25T12:02:04+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -17004,8 +17053,8 @@
       "path": "skills/wavix-voice-calls/SKILL.md",
       "url": "https://github.com/Wavix/ai/blob/main/skills/wavix-voice-calls/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "e14874540c784ea16438cd7e8622fb57c7993f7b",
-      "verified_manifest_sha256": "5c256d779acf1e1cd27f9ce14156e97d016f6d6282cbf4c53ffdb3cd34f4f62d",
+      "pinned_commit": "129333fb4193eb05a7c40752a01fcfeff1018030",
+      "verified_manifest_sha256": "a88c65a54c4416b9cd8774904abfe21a2e2c68cfdb4eda50402ab5b9bb22c093",
       "language": "MCP / REST",
       "purpose": "Place and answer Wavix phone calls, play messages, collect keypad input, receive call events and launch approved voice campaign calls.",
       "selection": "optional-provider-workflow",
@@ -17013,7 +17062,7 @@
       "manifest_license": null,
       "repository_stars": 0,
       "stars_observed_at": "2026-12-23T20:00:00+00:00",
-      "source_repository_commit_at": "2026-12-22T10:12:11+05:00",
+      "source_repository_commit_at": "2026-12-25T12:02:04+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -17035,7 +17084,8 @@
         "Placing a call has no idempotency key, so a retry after a timeout can call twice. The skill says to check active calls and call records first.",
         "The repository has two versions. This one lists call_control_* tools; the one in claude/skills says the Claude plugin's connection has no tools that place, answer or control a call.",
         "Recording and post-call transcription can be turned on when answering, with no recording-consent guidance. It does say Wavix's terms require telling the called party that a call is automated or handled by AI.",
-        "voicemail_detection adds a fee for each screened call and hangs up on calls it takes for a machine."
+        "voicemail_detection adds a fee for each screened call and hangs up on calls it takes for a machine.",
+        "Collecting keypad input is now marked as an action that cannot be undone and needs the user to confirm first."
       ]
     },
     {
@@ -17160,8 +17210,8 @@
       "path": ".mintlify/skills/fish-audio-cli/SKILL.md",
       "url": "https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-cli/SKILL.md",
       "default_branch": "main",
-      "pinned_commit": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-      "verified_manifest_sha256": "0127269ce57f8e1e2e8d144f7e9780c4990520afa9bc4291be9f591dc72c88f4",
+      "pinned_commit": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "verified_manifest_sha256": "4e789a24c279fc7a6fb00f386ed4e9e962881c3c14d81f5cfd640f707e338b1a",
       "language": "Shell / CLI",
       "purpose": "Run Fish Audio speech, transcription, voice cloning, voice agent releases, outbound campaigns and billing checks from a terminal, script or CI job.",
       "selection": "optional-provider-workflow",
@@ -17169,7 +17219,7 @@
       "manifest_license": null,
       "repository_stars": 11,
       "stars_observed_at": "2026-09-30T18:35:18.609931+00:00",
-      "source_repository_commit_at": "2026-12-22T07:27:30+00:00",
+      "source_repository_commit_at": "2026-12-29T16:51:10+00:00",
       "supporting_file_count": 0,
       "supporting_files": [],
       "referenced_repository_paths": [
@@ -17191,7 +17241,39 @@
         "A saved browser session beats FISH_API_KEY unless --use-api-key is passed, so a command can act on or bill a different team. The skill warns about this, but its own campaign and do-not-call commands leave the flag out.",
         "Calls, phone number purchases and campaigns cost money and reach real people; an active campaign can dial new contacts immediately. The skill requires approval and a consent check before --yes, but software can pass that flag.",
         "The release script prints the diff, pushes the draft, runs the attached tests and runs fa agent publish --yes in one block, so passing tests changes the live agent with no pause. Review the diff separately first, as the text above the script asks.",
-        "It clones a voice with fa voice create --audio sample.wav without mentioning the speaker's permission (the repo's cli/voices.mdx does), and fa auth token mint prints a new secret to stdout, where CI logs can catch it."
+        "It clones a voice from a recording with fa voice create. The file says to use an authorized recording but gives no consent steps, and fa auth token mint prints a new secret to stdout, where CI logs can catch it.",
+        "Pro speaker labels on live transcription add a stated $0.06 per session hour; the skill asks for approval first."
+      ]
+    },
+    {
+      "name": "fish-audio-migrate-openai",
+      "provider": "Fish Audio",
+      "repository": "fishaudio/docs",
+      "path": ".mintlify/skills/fish-audio-migrate-openai/SKILL.md",
+      "url": "https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-migrate-openai/SKILL.md",
+      "default_branch": "main",
+      "pinned_commit": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+      "verified_manifest_sha256": "ca5790ec30d32af8047666f0a82a8eb9a017648939136085f339736df2b061e4",
+      "language": "Cross-language",
+      "purpose": "Move an app's OpenAI text to speech to Fish Audio before OpenAI shuts down tts-1, tts-1-hd and gpt-4o-mini-tts on January 6, 2027, keeping the OpenAI SDK.",
+      "selection": "optional-migration",
+      "license": "CC-BY-4.0",
+      "manifest_license": null,
+      "repository_stars": 11,
+      "stars_observed_at": "2026-09-30T18:35:18.609931+00:00",
+      "source_repository_commit_at": "2026-12-29T16:51:10+00:00",
+      "supporting_file_count": 0,
+      "supporting_files": [],
+      "referenced_repository_paths": [],
+      "dependencies": [
+        "FISH_API_KEY with API credit, kept on a server",
+        "An app that already calls OpenAI speech through the openai package or raw HTTP"
+      ],
+      "concerns": [
+        "Written by the vendor you would move to. Compare other replacements first, including a newer OpenAI voice model.",
+        "Every OpenAI voice becomes one Fish Audio voice until you choose others, and instructions text is dropped or turned into a short cue. Listen to the result before release.",
+        "Fish Audio refuses aac and flac output, server-sent events and speeds outside 0.5 to 2.0 with a 400 error, so those calls need changes.",
+        "The skill asks before it makes a paid test clip, and it leaves chat, transcription and Realtime calls on OpenAI."
       ]
     },
     {
@@ -18074,12 +18156,12 @@
       "host": "assemblyai.com",
       "index_url": "https://assemblyai.com/docs/.well-known/agent-skills/index.json",
       "url": "https://assemblyai.com/docs/.well-known/agent-skills/assemblyai/skill.md",
-      "sha256": "d02684ef416b163d1dbe2e269e688259ce8d774a452352cbdf3581164887b2fa",
-      "bytes": 7505,
-      "retrieved_at": "2026-12-23T04:52:00+00:00",
+      "sha256": "bea1281c941797abb318f35e71e7e937ad48c413189396b7def402f96305f63b",
+      "bytes": 9795,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "optional-speech-api",
       "language": "Cross-language",
-      "purpose": "Use AssemblyAI speech-to-text, streaming, text-to-speech, speech understanding and LLM Gateway for voice applications.",
+      "purpose": "Use AssemblyAI prerecorded, streaming, sync and dictation speech-to-text, text-to-speech and the LLM Gateway for voice applications.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
@@ -18090,9 +18172,9 @@
         "Optional webhook endpoint at a fully qualified URL for asynchronous results"
       ],
       "concerns": [
-        "Streaming is charged for total connection duration, not audio sent; sessions auto-close after 3 hours, and the skill says to always send Terminate to close them.",
+        "A streaming session that is not closed with Terminate bills until the 3-hour cap, and closing early loses the final transcript.",
         "Covers call audio, transcripts and PII redaction, and suggests sending transcripts to third-party models through LLM Gateway, with no consent or retention guidance.",
-        "The file now points voice agents to streaming speech-to-text with assemblyai-stt-3-7-realtime-agent. It still names the Voice Agent API without saying that AssemblyAI stops it for everyone on February 1, 2027.",
+        "The file points voice agents to assemblyai-stt-3-7-realtime-agent and marks Universal-3.5 Pro and Universal-3 Pro as deprecated. It says auto_chapters and summarization are deprecated in favor of the LLM Gateway, while the repository skill still recommends the newer summarization feature.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18103,23 +18185,23 @@
       "host": "docs.bland.ai",
       "index_url": "https://docs.bland.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.bland.ai/.well-known/agent-skills/blandai/skill.md",
-      "sha256": "2fcd4156a1ae7f3d0ac08670220204ce02ef6d788dbf3236ce2b90702e8426f8",
-      "bytes": 8099,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "188e7a2636646ec13857bfe4f4353985ef46aa57e66b5e8712d066b91dd2fd98",
+      "bytes": 8178,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "REST",
       "purpose": "Build, test, publish and promote Bland AI v2 voice agents for phone calls, attach tools and knowledge, and place calls through the API.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
-        "Bland AI account and API key",
-        "Phone number attached through Dispatch for inbound calls",
-        "Reachable webhook URL, or reads of GET /v1/calls, for call results",
-        "Optional integrations for tools and knowledge (CRM, calendar and Slack)"
+        "Bland AI organization account and API key; the bland CLI (npm install -g bland-cli) or the hosted MCP server at api.bland.ai/v1/mcp are optional",
+        "Phone number attached to the agent and environment for inbound calls",
+        "Reachable webhook URL, or reads of GET /v1/calls, for call results"
       ],
       "concerns": [
-        "The outbound call API (POST /v1/calls) and batch operations place real calls that consume metered usage; getting or buying a phone number is a step in the workflow, and the file does not discuss consent or calling-law duties.",
+        "The outbound call API (POST /v1/calls) places real calls that consume metered usage, and the file does not discuss consent or calling-law duties.",
         "Promoting to Production and attaching numbers change live call handling. Force promote skips evaluations; the file says it is recorded in the audit log.",
+        "Bland does not retry post-call webhooks. Resend them through the API and make handlers idempotent.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18159,9 +18241,9 @@
       "host": "docs.coval.ai",
       "index_url": "https://docs.coval.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.coval.ai/.well-known/agent-skills/coval/skill.md",
-      "sha256": "b6bb146f3d261bf36ab7ca058e10351f9298e8f320f4174002d6d51b10ac00ff",
-      "bytes": 9134,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "a5e70fc26c7d1f3c13d7ed31b3915310344693e9940601c955b9fa49b18b95a4",
+      "bytes": 9003,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "optional-evaluation",
       "language": "Cross-language",
       "purpose": "Simulate conversations against voice and chat agents, score them with metrics, and track regressions in Coval.",
@@ -18169,14 +18251,14 @@
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
         "Coval account and API key (COVAL_API_KEY) for the REST API at https://api.coval.dev",
-        "coval CLI (install via Homebrew or GitHub releases; steps not given)",
-        "Agent under test reachable by phone number or SIP address, HTTP or WebSocket chat endpoint, or realtime-provider key (OpenAI Realtime, Gemini Live, Grok Realtime, Deepgram Voice Agent)",
+        "coval CLI (install steps not given) or the Terraform provider",
+        "Agent under test reachable by voice (inbound or outbound), SMS, chat or WebSocket, or through OpenAI Realtime, Gemini Live, Deepgram, Pipecat or LiveKit",
         "Optional OpenTelemetry traces from the agent for trace metrics; CI secret store for pipeline runs"
       ],
       "concerns": [
         "Runs drive simulated conversations against the configured phone, SIP or realtime-API agent, so they may consume the agent's own telephony and model usage as well as Coval usage; creating agents, personas, metrics and runs modifies remote resources.",
-        "Agent connections take third-party API keys and auth headers, and production calls can be uploaded for monitoring, with no PII, consent or retention guidance.",
-        "A disabled or deleted judge credential does not fall back: metrics fail until someone picks a replacement. LLM-judge scores do not prove audio or production quality without human review.",
+        "Production transcripts and audio can be uploaded for scoring, with no PII, consent or retention guidance.",
+        "A run against a bad endpoint fails quietly in each conversation, so read one transcript before scaling up. LLM-judge scores do not prove audio or production quality without human review.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18187,23 +18269,23 @@
       "host": "docs.daily.co",
       "index_url": "https://docs.daily.co/.well-known/agent-skills/index.json",
       "url": "https://docs.daily.co/.well-known/agent-skills/daily/skill.md",
-      "sha256": "25cdee333e4573a8b79471b0434363e2a3ee50ddfec434106f40a42159372b20",
-      "bytes": 8015,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "6517a777d95ad6072014e41efe596acf861aec8369f3fb6bd920b98c61e94ca3",
+      "bytes": 8321,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "optional-client-sdk",
       "language": "Javascript",
-      "purpose": "Create Daily rooms and meeting tokens, embed call UIs, and configure recording, streaming, transcription and webhooks.",
+      "purpose": "Create Daily rooms and meeting tokens, embed call UIs, and configure recording, streaming, transcription, dial-in, dial-out and webhooks.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
-        "Daily account and API key used as a Bearer token, server-side only (env var name not stated)",
+        "Daily account and API key (DAILY_API_KEY) used as a Bearer token, server-side only",
         "@daily-co/daily-js; for React also @daily-co/daily-react and jotai as peer dependencies",
         "Server endpoint that mints meeting tokens",
         "Browser camera and microphone permission, and an iframe allow attribute when wrapping Prebuilt",
         "Public webhook endpoint; optional RTMP endpoint for live streaming"
       ],
       "concerns": [
-        "Generic video-calling SDK and REST skill: it covers dial-in and dial-out telephony but does not mention voice agents, bots or audio-only use.",
+        "Generic calling SDK and REST skill. It covers dial-in and dial-out, but on voice agents it only notes that Pipecat Cloud uses its own Daily API key.",
         "Covers recording, live streaming and transcription without stating participant-consent or privacy duties.",
         "REST calls can create, update and delete rooms and start recordings, live streams and transcription in the account.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
@@ -18246,9 +18328,9 @@
       "host": "docs.dograh.com",
       "index_url": "https://docs.dograh.com/.well-known/agent-skills/index.json",
       "url": "https://docs.dograh.com/.well-known/agent-skills/dograhai/skill.md",
-      "sha256": "6b54a20e39710cdd977071bd5fe9ca1d686b65a4930575b7ff9b41b35967e991",
-      "bytes": 8768,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "ab25efe299a6dab362bc14c023464d6f0905ab88d414b6b8b5dab8ae6d580083",
+      "bytes": 10158,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "REST",
       "purpose": "Build, deploy and run Dograh open-source voice agents: workflow graphs, telephony configuration, API-triggered calls and campaigns, call data extraction, webhooks and tools.",
@@ -18257,13 +18339,14 @@
       "dependencies": [
         "Dograh cloud account (API at api.dograh.com) or a self-hosted Docker deployment, and an organization-scoped API key sent as X-API-Key (shown once when created)",
         "A telephony provider for real calls (Twilio, Vonage, Exotel and others) configured in the dashboard, with phone numbers in E.164 format",
-        "LLM, TTS and STT provider accounts selected in the workflow settings"
+        "LLM, TTS and STT provider accounts selected in the workflow settings",
+        "Optional dograh-sdk (Python) or @dograh/sdk (TypeScript); both call http://localhost:8000 unless you set the hosted address"
       ],
       "concerns": [
-        "API triggers and campaigns place real outbound calls. Campaigns dial continuously when no time slots are set, and the skill gives no consent or do-not-call guidance.",
+        "API triggers and campaigns place real outbound calls, and the skill gives no consent or do-not-call guidance.",
         "Production calls run only the last published workflow, so edits do nothing until published and publishing changes live call handling; the test URL runs the latest draft.",
         "Prompts reference initial_context fields directly and webhook payloads use the initial_context prefix, so the same variable is written two ways.",
-        "Webhooks carry extracted call data and are retried up to 5 times, so receivers must handle duplicates. Run records hold transcripts and recordings, with no retention guidance.",
+        "Saving an agent replaces the settings object you send, so read it first and send back the fields you did not change. The file says the campaign docs and the API reference name the retry fields differently.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18333,23 +18416,24 @@
       "host": "docs.pipecat.ai",
       "index_url": "https://docs.pipecat.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.pipecat.ai/.well-known/agent-skills/pipecat/skill.md",
-      "sha256": "5616be97793bc7a6ee6b66546ed62562647b4a0332564aec64fbccf9c302d9ad",
-      "bytes": 9576,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "fb81c3ef3cdb960d79ca3c4fc9d7c7c5266e6aaa0c2ec121f5c63eb7221c11b1",
+      "bytes": 8993,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "Python",
-      "purpose": "Build Pipecat voice agents (STT, LLM, TTS pipelines), structure them with Flows, and deploy to Pipecat Cloud.",
+      "purpose": "Build Pipecat voice agents (cascade or speech-to-speech), test them with pipecat eval, structure them with Flows, and deploy to Pipecat Cloud.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
-        "Python with uv (`uv run bot.py`); Pipecat CLI (`pipecat`) whose install method is not stated",
+        "Python with uv (`uv run bot.py`); Pipecat CLI (`pipecat`), installed as a uv tool",
         "Provider API keys in .env, for example DEEPGRAM_API_KEY, OPENAI_API_KEY and CARTESIA_API_KEY as in the sample",
         "Pipecat Cloud account, Dockerfile and pcc-deploy.toml for `pipecat cloud deploy`",
         "Optional telephony (Twilio, Telnyx, Plivo, Exotel) or Daily, LiveKit and SmallWebRTC transports",
         "Browser microphone permission for the local WebRTC test client on localhost:7860"
       ],
       "concerns": [
-        "`pipecat cloud secrets set --file .env` uploads the local .env (provider API keys) to Pipecat Cloud, and `pipecat cloud deploy` creates a hosted agent.",
+        "`pipecat cloud secrets set --file .env` uploads the local .env (provider API keys) to Pipecat Cloud, and `pipecat cloud deploy` creates a hosted agent. A warm agent is billed while idle.",
+        "A deploy that leaves out websocket_auth or whatsapp_auth resets them to none. Set them in pcc-deploy.toml.",
         "Frontmatter name 'Pipecat' is capitalised and differs from the published folder name 'pipecat'.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
@@ -18393,23 +18477,22 @@
       "host": "docs.poly.ai",
       "index_url": "https://docs.poly.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.poly.ai/.well-known/agent-skills/polyai/skill.md",
-      "sha256": "e86014580e92c9c4231340dddb7d303b3af2766705c89ada44d2ea115012daf6",
-      "bytes": 8892,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "903d16ba9d0c0efee27ca000787037e33352c72105726f320ad1512058ff4f41",
+      "bytes": 8466,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "Cross-language",
       "purpose": "Build, deploy and maintain PolyAI voice and chat agents across Dialog Studio, the ADK command line and the REST APIs.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
-        "PolyAI account and an API key from Dialog Studio (API Keys tab), provisioned for a region (us, uk, eu or studio); the Agents API is at api.{region}.poly.ai and the Conversations and Chat APIs at api.{region}-1.platform.polyai.app",
-        "poly CLI for the ADK workflow (install steps are not stated); `poly setup` also sets up shell completion and AI skills, and what it writes is not stated",
-        "Optional integrations named in the skill: Salesforce, Zendesk and payment processors, through Integrations > API and Python functions, with credentials kept in Secrets"
+        "PolyAI account and API keys. Build keys and runtime keys are separate, and hosts differ by API and region",
+        "poly CLI for the ADK workflow (install steps are not stated)"
       ],
       "concerns": [
         "Merging into main deploys to live callers at once, and --force skips the confirmation. Test and inspect the branch diff before merging.",
-        "Covers Conversations API call data and transcripts with no consent or retention guidance; using the wrong base URL or key for an API family is a listed gotcha.",
-        "The host pattern api.{region}-1.platform.polyai.app is not exact: PolyAI's API reference (checked 2026-12-07) lists api.euw-1.platform.polyai.app for the EU region and api.studio.poly.ai for Studio. Take hosts from the API reference.",
+        "Covers Conversations API call data and transcripts with no consent or retention guidance. Use version 3 of that API: the file says version 1 is unsupported after August 31, 2026.",
+        "Take hosts from PolyAI's API reference, not from a pattern: it lists api.euw-1.platform.polyai.app for the EU region and api.studio.poly.ai for self-serve accounts (checked December 29, 2026).",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18451,28 +18534,27 @@
       "host": "docs.retellai.com",
       "index_url": "https://docs.retellai.com/.well-known/agent-skills/index.json",
       "url": "https://docs.retellai.com/.well-known/agent-skills/retellai/skill.md",
-      "sha256": "1afec3ab205167259396c616d6110cc519a2ec47b773b650fb24077b6883da03",
-      "bytes": 9051,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "edc2929e5dde8b25ad961170cbdfc13bd3f048a6331f68a5ca5e84caeee08325",
+      "bytes": 8125,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "Cross-language",
       "purpose": "Build, test, publish and monitor Retell AI phone and chat agents using the dashboard and REST API.",
       "license": null,
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
-        "Retell AI account and API key (sent as an Authorization: Bearer header; env var name not stated)",
+        "Retell AI account and API key (RETELL_API_KEY, sent as an Authorization: Bearer header)",
         "Phone number for phone calls: a Retell-managed Twilio or Telnyx number (US/Canada) or an imported SIP trunk (Bandwidth is listed for UDP transport)",
-        "Optional CRM and calendar integrations (HubSpot, Salesforce, Dynamics 365, Zoho, Calendly, Cal.com) or custom APIs",
         "Public HTTPS webhook endpoint if call events are consumed",
-        "Optional SDKs (linked from the API reference; install steps not stated)"
+        "Optional retell-sdk (npm or PyPI), Retell CLI (@retell-ai/retell-cli) or MCP server (mcp.retellai.com)"
       ],
       "concerns": [
         "The outbound call API and phone-call tests place real calls and consume metered per-minute usage.",
-        "Creates, publishes and binds agents, flows, phone numbers and SIP trunks, and can buy numbers (POST /create-phone-number, Buy New Number), so live call handling and spend can change.",
-        "Covers outbound campaigns, SMS, recordings and transcripts without stating consent, TCPA or recording-consent duties.",
+        "Creates, publishes and binds agents, flows and phone numbers, and can buy numbers (POST /create-phone-number), so live call handling and spend can change.",
+        "Covers outbound campaigns, SMS, recordings and transcripts without stating consent, TCPA or recording-consent duties. Webhooks carry full call data whatever storage setting you choose.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only.",
-        "Several endpoints and fields it lists as traps are already removed or retire in January and February 2027. Check the deprecation page and the API reference before writing code."
+        "The file lists endpoints and fields that were already removed, and the API no longer creates multi-prompt agents from December 15, 2026. It also says to confirm the publish path in the API reference before calling it."
       ]
     },
     {
@@ -18481,9 +18563,9 @@
       "host": "docs.rime.ai",
       "index_url": "https://docs.rime.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.rime.ai/.well-known/agent-skills/rimelabs/skill.md",
-      "sha256": "7fb5321b4438ed7a9f69ebc575d33adf0cdadff0709fe0bb245de66ee61e7acf",
-      "bytes": 7903,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "524820bbd8ab374bda79b4cf96563f38674d7259297cbdfe769d3e34b370db12",
+      "bytes": 7060,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "optional-speech-api",
       "language": "Cross-language",
       "purpose": "Use Rime text-to-speech (Coda and Mist v3), Prism speech-to-speech and speech-to-text over HTTP or WebSocket, choose models and voices, and wire them into voice agents.",
@@ -18492,13 +18574,12 @@
       "dependencies": [
         "Rime account and API token; RIME_API_KEY environment variable",
         "Optional Rime CLI (`rime login`, `rime tts`, `rime usage`); CLI install method not stated",
-        "Optional Prism and speech-to-text SDKs (Python, Node.js, Go, Rust); package names not stated",
+        "Optional SDKs: rimelabs-sdk (Python) or @rimelabs/sdk (Node.js)",
         "Server-side bridge for browser clients, because browser WebSockets cannot set the Authorization header",
-        "Optional LiveKit, Pipecat, Vapi or Daily setup for agent integrations",
-        "Docker Compose or Kubernetes for optional on-premises deployment"
+        "Optional LiveKit, Pipecat, Vapi, SignalWire, Daily or VideoSDK setup for agent integrations"
       ],
       "concerns": [
-        "The file gives no prices, retention or data-handling detail.",
+        "Retries are billed as new speech, and an unsupported voice and language pair may be spoken instead of rejected. The file gives no prices, retention or data-handling detail.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18509,9 +18590,9 @@
       "host": "developers.telnyx.com",
       "index_url": "https://developers.telnyx.com/.well-known/agent-skills/index.json",
       "url": "https://developers.telnyx.com/.well-known/agent-skills/telnyx/skill.md",
-      "sha256": "a3c8523c7a7abf371fc398f4ab1a03fae669207d564704cbbd339e6e8cffa87c",
-      "bytes": 8423,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "2d0e70639b7c3b1bf63ca1df92d191592a7a4df60b1eef6d7254ee8cd999a5fb",
+      "bytes": 8104,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "optional-provider-workflow",
       "language": "Cross-language",
       "purpose": "Use the Telnyx REST API, CLI and webhooks for SMS, voice calls, phone number management and AI assistants.",
@@ -18519,14 +18600,13 @@
       "license_status": "No license is stated in the file; link-only.",
       "dependencies": [
         "TELNYX_API_KEY (Bearer token to https://api.telnyx.com/v2, server-side only) created in the Mission Control Portal",
-        "telnyx CLI (optional; install steps not stated)",
-        "Server-side SDKs for Node.js, Python, Go, Java, Ruby or PHP (optional)",
-        "Webhook endpoint that verifies telnyx-signature-ed25519 over the raw request body",
-        "Call control application and its connection ID for outbound calls"
+        "telnyx CLI (installed with Go) or the Agent CLI (npm @telnyx/agent-cli), both optional",
+        "Server-side SDKs for Node.js, Python, Go, Java, Ruby, PHP or .NET (optional)",
+        "Webhook endpoint that verifies telnyx-signature-ed25519 over the raw request body"
       ],
       "concerns": [
         "The CLI and API send real texts, place calls and create billable resources. The Agent CLI commands setup-ai, setup-10dlc and setup-porting are not idempotent, so a second run creates duplicates.",
-        "Says not to send US business texts until 10DLC campaign approval, but gives no TCPA, consent or call-recording guidance.",
+        "Most of the detail is about text messages; voice calls get only pointers to Call Control, TeXML and WebRTC. It gives no TCPA, consent or call-recording guidance.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
       ]
@@ -18537,9 +18617,9 @@
       "host": "docs.ultravox.ai",
       "index_url": "https://docs.ultravox.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.ultravox.ai/.well-known/agent-skills/fixie/skill.md",
-      "sha256": "338bc22b7d97d57905d517f5bd985965cf7b9151e861fd919553cfeb2d94d5d1",
-      "bytes": 8658,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "c412a884c7cfa298e49da9736f278a086b45fec311dddb0f02c447996e7aa1bd",
+      "bytes": 9115,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "language": "REST",
       "purpose": "Create Ultravox voice agents, start calls, attach tools and webhooks, and connect phone or web clients via REST.",
@@ -18553,7 +18633,7 @@
       ],
       "concerns": [
         "Call creation consumes metered usage. The file says pay-as-you-go accounts are capped at 5 calls at once and free accounts at 2, and gives no consent or calling-law guidance.",
-        "recordingEnabled controls audio and transcript capture (the override example sets it to false, and recording needs the voice medium); consent and regulatory duties for recording are not explained.",
+        "recordingEnabled turns on call recording; consent and regulatory duties for recording are not explained.",
         "Frontmatter name 'fixie' does not mention Ultravox, the product the skill covers.",
         "Served from the vendor documentation site, not a git repository: there is no commit or tag to pin, so the content can change without notice; compare against the recorded sha256.",
         "No license is stated in the file or by a repository; link-only."
@@ -18734,18 +18814,19 @@
       "host": "docs.gradium.ai",
       "index_url": "https://docs.gradium.ai/.well-known/agent-skills/index.json",
       "url": "https://docs.gradium.ai/.well-known/agent-skills/gradium/skill.md",
-      "sha256": "f0dd380972073b8138a0c8152f041b2d69644dfad13504dc61b5a82913f7a61b",
-      "bytes": 8671,
-      "retrieved_at": "2026-12-23T04:01:42.991297+00:00",
+      "sha256": "55953d884fd9b264b494e937ec29dd674645d00ca96d0f90836abaf5d1b36de1",
+      "bytes": 8499,
+      "retrieved_at": "2026-12-29T20:55:47.658330+00:00",
       "selection": "recommended",
       "license": null,
-      "purpose": "Integrate Gradium low-latency TTS, STT with semantic turn-taking, voice cloning and speech-to-speech over REST or WebSocket.",
+      "purpose": "Integrate Gradium low-latency TTS, STT with semantic turn-taking, voice cloning and design, pronunciation dictionaries and speech-to-speech over REST or WebSocket.",
       "dependencies": [
-        "Gradium API key (x-api-key) and gradium Python SDK or WebSocket client"
+        "Gradium API key (GRADIUM_API_KEY, sent as x-api-key), kept on a server; browsers use a short-lived token",
+        "Optional gradium Python SDK (Python 3.10+). Version 0.7 changed the setup objects, so older examples may not run"
       ],
       "concerns": [
         "Vendor docs-hosted file without an immutable git commit or confirmed open-source license; link-only and verify SHA-256 before relying on it.",
-        "Voice cloning and live audio streaming require caller consent and key scoping."
+        "Covers voice cloning and live audio without consent guidance. Misspelled json_config fields are ignored silently, and a free-plan speech session stops at 1,500 characters."
       ]
     },
     {
@@ -18993,10 +19074,10 @@
     }
   ],
   "verification": {
-    "method": "Pinned public HTTPS archives and current default-branch raw manifests, compared by SHA256. Source code was read selectively as data; no downloaded code or live voice-provider API calls were executed. The 2026-09-30 expansion fetched every new manifest at its pinned commit, rechecked that each source repository was still at that commit, re-hashed the manifests of the indexed repositories whose HEAD had moved (see head_updates), and confirmed that the other indexed repositories were still at their recorded commits. Star counts were refreshed for every indexed repository whose count had changed. The provider coverage pass (2026-09-30, later the same day) fetched each of its 35 new repository manifests at the pinned commit, hashed it with SHA-256 and compared it with the Git blob hash from the repository tree, and fetched each of its 13 docs-hosted files from the vendor site and compared its SHA-256 with the digest in the vendor's skill index. The counters below include those entries; the manifests indexed earlier were not fetched again in that pass. On 2026-10-30 a mechanical refresh re-pinned 27 repositories and re-hashed 28 docs-hosted files (see head_updates). A recheck at 05:33 UTC fetched all 313 indexed manifests at their default branches and matched every recorded hash; the two docs-hosted files that had changed again by then were re-read and re-hashed. On 2026-11-30 a refresh re-pinned 14 repositories whose manifests had changed and 2 more (VapiAI/skills and bolna-ai/skills) whose indexed manifests were unchanged but which gained new indexed skills, re-hashed 19 docs-hosted files, removed the docs-hosted bluejay skill after its URL returned HTTP 404, and indexed 9 new repository manifests fetched at their pinned commits (see head_updates). On 2026-12-07 a refresh re-pinned 14 repositories whose manifests had changed, re-hashed 11 docs-hosted files and removed the docs-hosted slng skill after its documentation site stopped resolving. Three repositories were then re-pinned by hand: plivo/plivo-cli, whose seven indexed manifests had moved to new paths; team-telnyx/ai, whose indexed manifests were unchanged but which gained new indexed skills; and bluejay-ai-dev/bluejay-skills, whose six indexed manifests were unchanged but which added two skills at 18:37 UTC. 13 new repository manifests (plivo-voice-agent, six Bolna, two Sarvam AI, two Telnyx and two Bluejay skills) were fetched at their pinned commits and hashed (see head_updates). The docs-hosted plivo router skill began returning 404 that evening; Plivo's skill index now lists only plivo-audio-streaming, and that file replaced it. A final comparison of every indexed manifest and docs-hosted file against its recorded hash found no differences. On 2026-12-07 the seven slng-ai/skills manifests were removed after slng.ai stopped resolving, the two Azure records were re-pointed to microsoft/voice-agent (re-hashed at its pin) and two more Azure skills were added, and 16 manifests from six vendor repositories were indexed; every new manifest was fetched at its pinned commit and hashed with SHA-256, and a final comparison of every indexed manifest and docs-hosted file against its recorded hash is recorded in the counters below. On 2026-12-14 all 360 selected repository manifests were fetched at observed default-branch heads and all 31 retained documentation files matched their recorded hashes. Bluejay replaced sdk-observability with observability-setup. The Telnyx migration planner and CXAS vector routing skill were added, and a Bolna placeholder was removed. On 2026-12-23 the review re-pinned the repositories whose manifests had changed, added 52 repository manifests read in full at their pinned commits and one docs-hosted file (Fonoster), and removed five repository skills and five docs-hosted files. Every indexed manifest and docs-hosted file was fetched again and matched its recorded hash.",
-    "current_branch_manifest_count": 407,
-    "current_branch_manifest_http_200": 407,
-    "current_branch_manifest_hash_matches": 407,
+    "method": "Pinned public HTTPS archives and current default-branch raw manifests, compared by SHA256. Source code was read selectively as data; no downloaded code or live voice-provider API calls were executed. The 2026-09-30 expansion fetched every new manifest at its pinned commit, rechecked that each source repository was still at that commit, re-hashed the manifests of the indexed repositories whose HEAD had moved (see head_updates), and confirmed that the other indexed repositories were still at their recorded commits. Star counts were refreshed for every indexed repository whose count had changed. The provider coverage pass (2026-09-30, later the same day) fetched each of its 35 new repository manifests at the pinned commit, hashed it with SHA-256 and compared it with the Git blob hash from the repository tree, and fetched each of its 13 docs-hosted files from the vendor site and compared its SHA-256 with the digest in the vendor's skill index. The counters below include those entries; the manifests indexed earlier were not fetched again in that pass. On 2026-10-30 a mechanical refresh re-pinned 27 repositories and re-hashed 28 docs-hosted files (see head_updates). A recheck at 05:33 UTC fetched all 313 indexed manifests at their default branches and matched every recorded hash; the two docs-hosted files that had changed again by then were re-read and re-hashed. On 2026-11-30 a refresh re-pinned 14 repositories whose manifests had changed and 2 more (VapiAI/skills and bolna-ai/skills) whose indexed manifests were unchanged but which gained new indexed skills, re-hashed 19 docs-hosted files, removed the docs-hosted bluejay skill after its URL returned HTTP 404, and indexed 9 new repository manifests fetched at their pinned commits (see head_updates). On 2026-12-07 a refresh re-pinned 14 repositories whose manifests had changed, re-hashed 11 docs-hosted files and removed the docs-hosted slng skill after its documentation site stopped resolving. Three repositories were then re-pinned by hand: plivo/plivo-cli, whose seven indexed manifests had moved to new paths; team-telnyx/ai, whose indexed manifests were unchanged but which gained new indexed skills; and bluejay-ai-dev/bluejay-skills, whose six indexed manifests were unchanged but which added two skills at 18:37 UTC. 13 new repository manifests (plivo-voice-agent, six Bolna, two Sarvam AI, two Telnyx and two Bluejay skills) were fetched at their pinned commits and hashed (see head_updates). The docs-hosted plivo router skill began returning 404 that evening; Plivo's skill index now lists only plivo-audio-streaming, and that file replaced it. A final comparison of every indexed manifest and docs-hosted file against its recorded hash found no differences. On 2026-12-07 the seven slng-ai/skills manifests were removed after slng.ai stopped resolving, the two Azure records were re-pointed to microsoft/voice-agent (re-hashed at its pin) and two more Azure skills were added, and 16 manifests from six vendor repositories were indexed; every new manifest was fetched at its pinned commit and hashed with SHA-256, and a final comparison of every indexed manifest and docs-hosted file against its recorded hash is recorded in the counters below. On 2026-12-14 all 360 selected repository manifests were fetched at observed default-branch heads and all 31 retained documentation files matched their recorded hashes. Bluejay replaced sdk-observability with observability-setup. The Telnyx migration planner and CXAS vector routing skill were added, and a Bolna placeholder was removed. On 2026-12-23 the review re-pinned the repositories whose manifests had changed, added 52 repository manifests read in full at their pinned commits and one docs-hosted file (Fonoster), and removed five repository skills and five docs-hosted files. Every indexed manifest and docs-hosted file was fetched again and matched its recorded hash. On 2026-12-29 the review re-pinned the repositories whose manifests had changed, compared the 15 changed files with their previous versions, read the 12 changed docs-hosted files in full, and added two repository manifests (ai-coustics-parameter-tuning and fish-audio-migrate-openai) read in full at their pinned commits.",
+    "current_branch_manifest_count": 409,
+    "current_branch_manifest_http_200": 409,
+    "current_branch_manifest_hash_matches": 409,
     "sdk_repository_reference_count_checked": 228,
     "sdk_missing_references": [
       {
@@ -19011,7 +19092,7 @@
         ]
       }
     ],
-    "current_branch_manifest_checked_at_utc": "2026-12-23T04:01:42.991297+00:00",
+    "current_branch_manifest_checked_at_utc": "2026-12-29T20:55:47.658330+00:00",
     "docs_hosted_count": 27,
     "docs_hosted_http_200": 27,
     "docs_hosted_digest_matches": 27,
@@ -19105,14 +19186,6 @@
         "manifests_unchanged": 10
       },
       {
-        "repository": "coval-ai/coval-external-skills",
-        "from": "82428a5c3d661b850d1ee65f0881b0ab214a7392",
-        "to": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
-        "to_committed_at": "2026-12-01T03:13:48+00:00",
-        "manifests_rehashed": 12,
-        "manifests_unchanged": 11
-      },
-      {
         "repository": "bolna-ai/skills",
         "from": "28753034a0b28c67bab37051d4b14fa929049266",
         "to": "3567a723f46d43515c2aab65d0a33111140a9195",
@@ -19183,14 +19256,6 @@
         "to_committed_at": "2026-12-16T14:09:11+00:00",
         "manifests_rehashed": 41,
         "manifests_unchanged": 35
-      },
-      {
-        "repository": "AssemblyAI/assemblyai-skill",
-        "from": "744bfa7d1d230d33a06cbf308fc1b01bdccb4b01",
-        "to": "b28da866f25ff29aec075ec98676e8cffcb3fc23",
-        "to_committed_at": "2026-12-14T22:45:48+00:00",
-        "manifests_rehashed": 1,
-        "manifests_unchanged": 0
       },
       {
         "repository": "deepgram/deepgram-js-sdk",
@@ -19265,14 +19330,6 @@
         "manifests_unchanged": 6
       },
       {
-        "repository": "fishaudio/docs",
-        "from": "63d86551bb6a47e9788da5c78f776eafe2b95315",
-        "to": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
-        "to_committed_at": "2026-12-22T07:27:30+00:00",
-        "manifests_rehashed": 3,
-        "manifests_unchanged": 0
-      },
-      {
         "repository": "plivo/plivo-cli",
         "from": "a20f2f558552f44df3955fdf139ae40b3b287b42",
         "to": "276f3b379400861e1fa4b64d58a9748e2c93c6c3",
@@ -19305,14 +19362,6 @@
         "manifests_unchanged": 14
       },
       {
-        "repository": "polyai/adk",
-        "from": "147b9cbcbf2887ed4a869df2dac58077c8309b6a",
-        "to": "1d72e308f1b05f314476ec16e449ae10532a76f6",
-        "to_committed_at": "2026-12-18T13:14:47+00:00",
-        "manifests_rehashed": 5,
-        "manifests_unchanged": 0
-      },
-      {
         "repository": "CINTELLILABS/bland-plugins",
         "from": "0e05bec59a2ba07b693ae1c19799abf7f406abc8",
         "to": "a23fd195c895ce8a88301e7ac83bbb880a12303e",
@@ -19321,19 +19370,59 @@
         "manifests_unchanged": 19
       },
       {
-        "repository": "google/agents-cli",
-        "from": "0a7dacd87a6785c8b842f3edf3110af2bccf256c",
-        "to": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
-        "to_committed_at": "2026-12-18T16:32:18+00:00",
-        "manifests_rehashed": 1,
-        "manifests_unchanged": 0
-      },
-      {
         "repository": "Speechify-AI/skills",
         "from": "f26f430808cb47300c376f3bf68d24924256826e",
         "to": "c920946901f0a445712e1ab5503def7ea7149438",
         "to_committed_at": "2026-12-22T21:47:30+00:00",
         "manifests_rehashed": 2,
+        "manifests_unchanged": 1
+      },
+      {
+        "repository": "AssemblyAI/assemblyai-skill",
+        "from": "b28da866f25ff29aec075ec98676e8cffcb3fc23",
+        "to": "6977e586da33a7b479ec17e416762d34d3b4bafd",
+        "to_committed_at": "2026-12-23T21:14:47+00:00",
+        "manifests_rehashed": 1,
+        "manifests_unchanged": 0
+      },
+      {
+        "repository": "coval-ai/coval-external-skills",
+        "from": "214ae217c878c831134a3f36dfab4ce07cc31b6e",
+        "to": "6503d8876e5ff29a51ebc34c6f62f4fefe53f843",
+        "to_committed_at": "2026-12-23T17:47:23+00:00",
+        "manifests_rehashed": 12,
+        "manifests_unchanged": 10
+      },
+      {
+        "repository": "fishaudio/docs",
+        "from": "49ad2ac73948b3ae566bdc5b05f184ce3524a6c6",
+        "to": "1cd536384313a4e0974c2e8fba8bb173e1975bc7",
+        "to_committed_at": "2026-12-29T16:51:10+00:00",
+        "manifests_rehashed": 4,
+        "manifests_unchanged": 0
+      },
+      {
+        "repository": "polyai/adk",
+        "from": "1d72e308f1b05f314476ec16e449ae10532a76f6",
+        "to": "250a07bd467a861087a02e067702e34f5d5bdee2",
+        "to_committed_at": "2026-12-23T19:30:29+00:00",
+        "manifests_rehashed": 5,
+        "manifests_unchanged": 0
+      },
+      {
+        "repository": "google/agents-cli",
+        "from": "e5b94d765ea5e5e5596eb1d6cbfce1ed5d89b30d",
+        "to": "e03bee121cbfe5761964b3ddbdc1ac252f45b756",
+        "to_committed_at": "2026-12-23T10:13:31+00:00",
+        "manifests_rehashed": 1,
+        "manifests_unchanged": 0
+      },
+      {
+        "repository": "Wavix/ai",
+        "from": "e14874540c784ea16438cd7e8622fb57c7993f7b",
+        "to": "129333fb4193eb05a7c40752a01fcfeff1018030",
+        "to_committed_at": "2026-12-25T12:02:04+00:00",
+        "manifests_rehashed": 3,
         "manifests_unchanged": 1
       }
     ]
@@ -21081,6 +21170,14 @@
       "reason": "Removed: a community API reference last changed in March 2026 that reads client API keys from a plain-text file. Retell publishes its own skill.",
       "reviewed_at": "2026-12-23T20:00:00+00:00",
       "pinned_commit": "49e3a2a15c305a1972f0a30cd2afa858f7f65443"
+    },
+    {
+      "name": "gradium-popup-audiobook",
+      "path": "gradium/gradium-popup-audiobook/SKILL.md",
+      "repository": "gradium-ai/skills",
+      "reason": "Turns books into audiobooks with a 3D pop-up player; it does not build a voice agent.",
+      "reviewed_at": "2026-12-29T21:00:00+00:00",
+      "pinned_commit": "6a5f41e4441f89bc580ee9461f5640fc806e3367"
     }
   ],
   "research_exclusions": [

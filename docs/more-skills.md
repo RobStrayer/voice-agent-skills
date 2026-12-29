@@ -2,7 +2,7 @@
 
 [Home](../README.md) / [Skill catalog](catalog.md) / More voice skills
 
-**434 linked skills** · **407 in 80 source repositories** · **27 on vendor documentation sites** · **70 providers** · **Checked December 23, 2026 UTC**
+**436 linked skills** · **409 in 80 source repositories** · **27 on vendor documentation sites** · **70 providers** · **Checked December 29, 2026 UTC**
 
 These are skills from voice providers and other authors, linked to where they are published. Nothing here is copied into this repository. Open the original source for current instructions. [Usage notes](usage.md) cover installation and host assumptions. [linked-skills.json](../linked-skills.json) keeps exact source metadata for each skill: commit, hash, license, dependencies and concerns.
 
@@ -20,9 +20,9 @@ These are skills from voice providers and other authors, linked to where they ar
 
 | | Providers and their linked skills |
 | :---: | --- |
-| **A&#8209;B** | [Agora](#agora)&nbsp;`1` · [ai-coustics](#ai-coustics)&nbsp;`4` · [AssemblyAI](#assemblyai)&nbsp;`7` · [AWS](#aws)&nbsp;`20` · [Azure](#azure)&nbsp;`12` · [Bland AI](#bland-ai)&nbsp;`30` · [Bluejay](#bluejay)&nbsp;`8` · [Bolna](#bolna)&nbsp;`16` · [Boson AI](#boson-ai)&nbsp;`1` |
+| **A&#8209;B** | [Agora](#agora)&nbsp;`1` · [ai-coustics](#ai-coustics)&nbsp;`5` · [AssemblyAI](#assemblyai)&nbsp;`7` · [AWS](#aws)&nbsp;`20` · [Azure](#azure)&nbsp;`12` · [Bland AI](#bland-ai)&nbsp;`30` · [Bluejay](#bluejay)&nbsp;`8` · [Bolna](#bolna)&nbsp;`16` · [Boson AI](#boson-ai)&nbsp;`1` |
 | **C&#8209;D** | [CAMB.AI](#cambai)&nbsp;`1` · [Cekura](#cekura)&nbsp;`9` · [Cognigy](#cognigy)&nbsp;`2` · [Coval](#coval)&nbsp;`13` · [Daily](#daily)&nbsp;`1` · [Dasha](#dasha)&nbsp;`1` · [Deepgram](#deepgram)&nbsp;`39` · [DIDWW](#didww)&nbsp;`4` · [Dograh](#dograh)&nbsp;`2` |
-| **E&#8209;H** | [ElevenLabs](#elevenlabs)&nbsp;`22` · [Fish Audio](#fish-audio)&nbsp;`4` · [Fonoster](#fonoster)&nbsp;`1` · [Gladia](#gladia)&nbsp;`6` · [Google](#google)&nbsp;`14` · [Gradium](#gradium)&nbsp;`4` · [Hookdeck](#hookdeck)&nbsp;`15` |
+| **E&#8209;H** | [ElevenLabs](#elevenlabs)&nbsp;`22` · [Fish Audio](#fish-audio)&nbsp;`5` · [Fonoster](#fonoster)&nbsp;`1` · [Gladia](#gladia)&nbsp;`6` · [Google](#google)&nbsp;`14` · [Gradium](#gradium)&nbsp;`4` · [Hookdeck](#hookdeck)&nbsp;`15` |
 | **I&#8209;M** | [iFlytek](#iflytek)&nbsp;`2` · [Inworld](#inworld)&nbsp;`6` · [jambonz](#jambonz)&nbsp;`3` · [Jellypod](#jellypod)&nbsp;`1` · [Kore.ai](#koreai)&nbsp;`1` · [Mahimai Labs](#mahimai-labs)&nbsp;`1` · [Millis AI](#millis-ai)&nbsp;`1` · [Moonshine](#moonshine)&nbsp;`1` |
 | **N&#8209;P** | [NVIDIA](#nvidia)&nbsp;`4` · [OpenRouter](#openrouter)&nbsp;`2` · [Patter](#patter)&nbsp;`4` · [Phonic](#phonic)&nbsp;`8` · [Pipecat](#pipecat)&nbsp;`1` · [Plivo](#plivo)&nbsp;`9` · [PolyAI](#polyai)&nbsp;`7` · [pyannoteAI](#pyannoteai)&nbsp;`1` |
 | **R** | [Resemble AI](#resemble-ai)&nbsp;`1` · [Retell AI](#retell-ai)&nbsp;`1` · [Rime](#rime)&nbsp;`1` · [Roark](#roark)&nbsp;`9` |
@@ -36,14 +36,14 @@ These are skills from voice providers and other authors, linked to where they ar
 | --- | --- | ---: |
 | [Build and run an agent on a hosted platform](#managed-voice-agent-platforms) | [Bland AI](#bland-ai) · [Bolna](#bolna) · [Cognigy](#cognigy) · [Dasha](#dasha) · [Dograh](#dograh) · [ElevenLabs](#elevenlabs) · [Kore.ai](#koreai) · [Millis AI](#millis-ai) · [Patter](#patter) · [Phonic](#phonic) · [PolyAI](#polyai) · [Retell AI](#retell-ai) · [Smallest AI](#smallest-ai) · [Synthflow](#synthflow) · [Ultravox](#ultravox) · [Vapi](#vapi) · [Vogent](#vogent) · [Voiceflow](#voiceflow) · [Voximplant](#voximplant) · [Zoom](#zoom) | 131 |
 | [Connect phone numbers, SIP trunks, or call control](#phone-and-calling-platforms) | [Agora](#agora) · [DIDWW](#didww) · [Fonoster](#fonoster) · [jambonz](#jambonz) · [Plivo](#plivo) · [SignalWire](#signalwire) · [Sinch](#sinch) · [Telnyx](#telnyx) · [Twilio](#twilio) · [Vobiz](#vobiz) · [Vonage](#vonage) · [Wavix](#wavix) · [Zavu](#zavu) | 94 |
-| [Add speech recognition, speech synthesis or audio cleanup](#speech-to-text-and-text-to-speech-apis) | [ai-coustics](#ai-coustics) · [AssemblyAI](#assemblyai) · [Boson AI](#boson-ai) · [CAMB.AI](#cambai) · [Deepgram](#deepgram) · [Fish Audio](#fish-audio) · [Gladia](#gladia) · [Gradium](#gradium) · [iFlytek](#iflytek) · [Inworld](#inworld) · [Jellypod](#jellypod) · [Moonshine](#moonshine) · [OpenRouter](#openrouter) · [pyannoteAI](#pyannoteai) · [Rime](#rime) · [Sarvam AI](#sarvam-ai) · [Shiny](#shiny) · [Speechify](#speechify) · [StepFun](#stepfun) · [Venice AI](#venice-ai) | 95 |
+| [Add speech recognition, speech synthesis or audio cleanup](#speech-to-text-and-text-to-speech-apis) | [ai-coustics](#ai-coustics) · [AssemblyAI](#assemblyai) · [Boson AI](#boson-ai) · [CAMB.AI](#cambai) · [Deepgram](#deepgram) · [Fish Audio](#fish-audio) · [Gladia](#gladia) · [Gradium](#gradium) · [iFlytek](#iflytek) · [Inworld](#inworld) · [Jellypod](#jellypod) · [Moonshine](#moonshine) · [OpenRouter](#openrouter) · [pyannoteAI](#pyannoteai) · [Rime](#rime) · [Sarvam AI](#sarvam-ai) · [Shiny](#shiny) · [Speechify](#speechify) · [StepFun](#stepfun) · [Venice AI](#venice-ai) | 97 |
 | [Build on a framework, SDK or real-time media stack](#frameworks-and-real-time-infrastructure) | [Daily](#daily) · [NVIDIA](#nvidia) · [Pipecat](#pipecat) · [Stream](#stream) · [Zero Runtime](#zero-runtime) | 10 |
 | [Use a cloud provider's voice and speech services](#cloud-providers) | [AWS](#aws) · [Azure](#azure) · [Google](#google) | 46 |
 | [Test, simulate, or monitor an agent](#testing-evaluation-and-monitoring) | [Bluejay](#bluejay) · [Cekura](#cekura) · [Coval](#coval) · [Roark](#roark) · [Superlog](#superlog) · [voicetest](#voicetest) | 41 |
 | [Verify webhooks or detect synthetic voices](#webhooks-and-security) | [Hookdeck](#hookdeck) · [Resemble AI](#resemble-ai) | 16 |
 | [Draft a spoken prompt with worked examples](#community-references) | [Mahimai Labs](#mahimai-labs) | 1 |
 
-Some skills sit under their provider instead of a task group. Test skills: [ElevenLabs](#elevenlabs), [Vapi](#vapi), [Synthflow](#synthflow), [Bland AI](#bland-ai), [Bolna](#bolna), [PolyAI](#polyai), [AWS](#aws) and [Google](#google). Security and webhook skills: [Twilio](#twilio), [ElevenLabs](#elevenlabs) and [Telnyx](#telnyx). Migration skills (14) are under [Telnyx](#telnyx), [Vapi](#vapi), [ElevenLabs](#elevenlabs), [AWS](#aws), [Bland AI](#bland-ai), [Bolna](#bolna) and [Google](#google). Spoken-prompt skills are also under [Vapi](#vapi), [Bolna](#bolna) and [Synthflow](#synthflow).
+Some skills sit under their provider instead of a task group. Test skills: [ElevenLabs](#elevenlabs), [Vapi](#vapi), [Synthflow](#synthflow), [Bland AI](#bland-ai), [Bolna](#bolna), [PolyAI](#polyai), [AWS](#aws) and [Google](#google). Security and webhook skills: [Twilio](#twilio), [ElevenLabs](#elevenlabs) and [Telnyx](#telnyx). Migration skills (15) are under [Telnyx](#telnyx), [Vapi](#vapi), [ElevenLabs](#elevenlabs), [AWS](#aws), [Bland AI](#bland-ai), [Bolna](#bolna), [Google](#google) and [Fish Audio](#fish-audio). Spoken-prompt skills are also under [Vapi](#vapi), [Bolna](#bolna) and [Synthflow](#synthflow).
 
 ## Managed voice-agent platforms
 
@@ -351,7 +351,7 @@ Retell publishes its skill on its documentation site. Webhook signature checks f
 | --- | --- |
 | Build, test, publish and monitor Retell AI phone and chat agents using the dashboard and REST API. *Published on docs.retellai.com.* | [retellai](https://docs.retellai.com/.well-known/agent-skills/retellai/skill.md) |
 
-Retell no longer creates multi-prompt agents through its API (since December 15, 2026) and retires more fields and models in January and February 2027. The skill lists the traps it knows. Check the [deprecation notices](https://docs.retellai.com/deprecation-notice/overview) and use the API reference for exact requests.
+Retell no longer creates multi-prompt agents through its API (since December 15, 2026) and retires more fields and models from January 2027. The skill lists the traps it knows. Check the [deprecation notices](https://docs.retellai.com/deprecation-notice/overview) and use the API reference for exact requests.
 
 ### Smallest AI
 
@@ -741,13 +741,14 @@ Each skill here covers one speech API: recognition, synthesis or both. The excep
 - [ai-coustics/skills](https://github.com/ai-coustics/skills) · **1 star** · [MIT](https://github.com/ai-coustics/skills/blob/main/LICENSE)
 - [Skill index on docs.ai-coustics.com](https://docs.ai-coustics.com/.well-known/agent-skills/index.json) · **Vendor documentation site, not a repository** · **No license confirmed: linked only**
 
-ai-coustics makes speech enhancement and voice activity detection models. Its skills clean up and score call audio before a recognizer or a person hears it. They do not cover recognition or synthesis. The skills are MIT, but the AIC SDK and the model files need a license key and are governed by separate ai-coustics terms. The SDK also needs online authorization and usage reporting, so downloading a model does not make offline use possible.
+ai-coustics makes speech enhancement and voice activity detection models. Its skills clean up and score call audio before a recognizer or a person hears it, and tune the settings on your own recordings. They do not cover recognition or synthesis. The skills are MIT, but the AIC SDK and the model files need a license key and are governed by separate ai-coustics terms. The SDK also needs online authorization and usage reporting, so downloading a model does not make offline use possible.
 
 | Task | Skill |
 | --- | --- |
 | Enhance speech recordings offline with the Quail Voice Focus, Quail Multi Speaker or Rook models, one file or a folder. | [ai-coustics-speech-enhancement](https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-speech-enhancement/SKILL.md) |
 | Detect speech in audio files with the VAD Multi Speaker or Voice Focus models and report segments, onsets and per-block probabilities. | [ai-coustics-voice-activity-detection](https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-voice-activity-detection/SKILL.md) |
 | Score call audio with the Tyto model for a risk score and for noise, reverb, interfering speech, codec and packet-loss dimensions. | [ai-coustics-audio-insight](https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-audio-insight/SKILL.md) |
+| Find the best voice activity detection and Quail enhancement settings for your own labeled call audio. It keeps the defaults unless a gain holds on clips it did not tune on. | [ai-coustics-parameter-tuning](https://github.com/ai-coustics/skills/blob/main/skills/ai-coustics-parameter-tuning/SKILL.md) |
 | Integrate the ai-coustics SDK for speech enhancement, voice activity detection and audio-quality analysis in voice agents and transcription pipelines. *Published on docs.ai-coustics.com.* | [ai](https://docs.ai-coustics.com/.well-known/agent-skills/ai/skill.md) |
 
 ### AssemblyAI
@@ -767,7 +768,7 @@ Keep the repository skill's reference guides beside its manifest, and use a supp
 | Improve spelling of names, brands and jargon in AssemblyAI streaming transcription with keyterms_prompt and prompt, including mid-call updates. | [keyterms-and-prompt](https://github.com/AssemblyAI/assemblyai-pipecat-reference-voice-agent/blob/main/skills/keyterms-and-prompt/SKILL.md) |
 | Point AssemblyAI streaming speech-to-text, text-to-speech and LLM Gateway at EU hosts. It covers only those three services, not your tools, logs or storage. | [data-residency](https://github.com/AssemblyAI/assemblyai-pipecat-reference-voice-agent/blob/main/skills/data-residency/SKILL.md) |
 | Turn on AssemblyAI Medical Mode for medication, dose and condition vocabulary in streaming transcription, with guidance on health data and a BAA. | [medical-mode](https://github.com/AssemblyAI/assemblyai-pipecat-reference-voice-agent/blob/main/skills/medical-mode/SKILL.md) |
-| Use AssemblyAI speech-to-text, streaming, text-to-speech, speech understanding and LLM Gateway for voice applications. *Published on assemblyai.com.* | [assemblyai](https://assemblyai.com/docs/.well-known/agent-skills/assemblyai/skill.md) |
+| Use AssemblyAI prerecorded, streaming, sync and dictation speech-to-text, text-to-speech and the LLM Gateway for voice applications. *Published on assemblyai.com.* | [assemblyai](https://assemblyai.com/docs/.well-known/agent-skills/assemblyai/skill.md) |
 
 The October 28 upstream revision adds text-to-speech, moves its SDK examples to Python 1.8.2 and JavaScript 4.42.0, and drops its Voice Agent API section. [Universal-3.6 Pro Realtime](https://www.assemblyai.com/blog/universal-3-6-pro-realtime) (`universal-3-6-pro`) is generally available for streaming only, so use `universal-3-5-pro` for prerecorded and Sync STT. Match the streaming API and installed SDK to the example.
 
@@ -851,9 +852,10 @@ against the [shipped browser contract](https://developers.deepgram.com/docs/brow
 | Task | Skill |
 | --- | --- |
 | Call Fish Audio TTS, ASR, voice design, voice models and WebSocket streaming directly over REST. | [fish-audio-api](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-api/SKILL.md) |
-| Use the official Fish Audio Python and TypeScript SDKs for TTS, STT (including realtime transcription in Python and Node.js), voice cloning and realtime TTS. | [fish-audio-sdk](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-sdk/SKILL.md) |
+| Use the official Fish Audio Python, TypeScript and Go SDKs for TTS, streaming speech from an LLM, STT for recordings and live audio, and voice cloning. | [fish-audio-sdk](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-sdk/SKILL.md) |
 | Create, publish and talk to a Fish Audio voice agent through the Agents API, deliver it as a console test call, a web page or a phone number, and read its conversations back. | [fish-audio-agents](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-agents/SKILL.md) |
 | Run Fish Audio speech, transcription, voice cloning, voice agent releases, outbound campaigns and billing checks from a terminal, script or CI job. | [fish-audio-cli](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-cli/SKILL.md) |
+| Move an app's OpenAI text to speech to Fish Audio before OpenAI shuts down `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` on January 6, 2027, keeping the OpenAI SDK. | [fish-audio-migrate-openai](https://github.com/fishaudio/docs/blob/main/.mintlify/skills/fish-audio-migrate-openai/SKILL.md) |
 
 ### Gladia
 
@@ -881,7 +883,7 @@ The repository skills were written for version 0.6 of Gradium's Python SDK. Vers
 | Transcribe recordings or live audio with Gradium, detect when a caller has finished talking, and boost names and jargon the model misspells. | [gradium-speech-to-text](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-speech-to-text/SKILL.md) |
 | Turn text into speech with Gradium, as a file or a live stream for voice agents, with control of speed, pauses, pronunciation and phone audio formats. | [gradium-text-to-speech](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-text-to-speech/SKILL.md) |
 | Write Python code with Gradium's SDK for speech synthesis, transcription, speech translation and voice cloning, as one-shot, streamed or realtime calls. | [gradium-sdk](https://github.com/gradium-ai/skills/blob/main/gradium/gradium-sdk/SKILL.md) |
-| Integrate Gradium low-latency TTS, STT with semantic turn-taking, voice cloning and speech-to-speech over REST or WebSocket. *Published on docs.gradium.ai.* | [gradium](https://docs.gradium.ai/.well-known/agent-skills/gradium/skill.md) |
+| Integrate Gradium low-latency TTS, STT with semantic turn-taking, voice cloning and design, pronunciation dictionaries and speech-to-speech over REST or WebSocket. *Published on docs.gradium.ai.* | [gradium](https://docs.gradium.ai/.well-known/agent-skills/gradium/skill.md) |
 
 ### iFlytek
 
@@ -1039,7 +1041,7 @@ The skill covers the Daily video-calling APIs in general, including dial-in and 
 
 | Task | Skill |
 | --- | --- |
-| Create Daily rooms and meeting tokens, embed call UIs, and configure recording, streaming, transcription and webhooks. *Published on docs.daily.co.* | [daily](https://docs.daily.co/.well-known/agent-skills/daily/skill.md) |
+| Create Daily rooms and meeting tokens, embed call UIs, and configure recording, streaming, transcription, dial-in, dial-out and webhooks. *Published on docs.daily.co.* | [daily](https://docs.daily.co/.well-known/agent-skills/daily/skill.md) |
 
 ### NVIDIA
 
@@ -1063,7 +1065,7 @@ Pipecat's own skills are in the [skill catalog](catalog.md#pipecat). The documen
 
 | Task | Skill |
 | --- | --- |
-| Build Pipecat voice agents (STT, LLM, TTS pipelines), structure them with Flows, and deploy to Pipecat Cloud. *Published on docs.pipecat.ai.* | [Pipecat](https://docs.pipecat.ai/.well-known/agent-skills/pipecat/skill.md) |
+| Build Pipecat voice agents (cascade or speech-to-speech), test them with `pipecat eval`, structure them with Flows, and deploy to Pipecat Cloud. *Published on docs.pipecat.ai.* | [Pipecat](https://docs.pipecat.ai/.well-known/agent-skills/pipecat/skill.md) |
 
 ### Stream
 
@@ -1493,6 +1495,8 @@ Later on December 7, 2026 (UTC) the seven skills in slng-ai/skills were removed 
 On December 14, 2026 the review added the Telnyx migration planner and Google CXAS vector routing, followed Bluejay’s observability rename, and removed a placeholder from Bolna. See the [review record](reviews/2026-12-14.md).
 
 On December 23, 2026 the review added 53 skills after reading each file in full and removed ten: five that a vendor withdrew, replaced or left empty, and five that were old, unsafe or duplicated a better one. The [review record](reviews/2026-12-23.md) lists them.
+
+On December 29, 2026 the review compared each of the 15 changed repository files with its previous version, read the 12 changed docs-hosted files in full and corrected the recorded notes. It added two skills and left out one. The [review record](reviews/2026-12-29.md) lists them.
 
 No provider calls, installations, or runtime tests were performed. The index does not certify every SDK example or guarantee that an installed skill will work with a different package version. The [structured index](../linked-skills.json) records the checks and remaining limits.
 
