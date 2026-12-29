@@ -2,7 +2,7 @@
 
 [Handbook](https://github.com/RobStrayer/voice-agent-skills/blob/main/docs/handbook.md) / [Turn-taking skill](../SKILL.md)
 
-Reviewed against current primary sources on **2026-10-30 UTC**. A narrower pass on **2026-12-07 UTC** added the Silero VAD v6.3 note. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
+Reviewed against current primary sources on **2026-10-30 UTC**. A narrower pass on **2026-12-07 UTC** added the Silero VAD v6.3 note, and one on **2026-12-23 UTC** the Pipecat 1.18 and 1.19 defaults. Provider facts below describe the cited integration; design rules and the worked timeline are engineering recommendations. Synthetic times illustrate ordering and are not benchmarks.
 
 ## Contents
 
@@ -117,22 +117,7 @@ Assume the caller already authorized a Tuesday booking. The booking API provides
 | 1,450 ms | Corrected turn finalized | Record Thursday intent; B7 remains unresolved |
 | 1,900 ms | B7 reports Tuesday committed | Explain the actual result and follow the authorized change/cancel workflow |
 
-~~~mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as Turn controller
-    participant P as Playback
-    participant T as Booking API
-    S->>T: Dispatch authorized B7
-    S->>P: Play R4
-    C->>S: Thursday instead
-    S->>S: Accept correction, invalidate R4
-    S->>P: Stop and clear R4
-    P-->>S: Played offset and stop result
-    S->>S: Repair history, retain B7 pending
-    T-->>S: B7 committed Tuesday
-    S-->>C: Report result, follow change workflow
-~~~
+**How it works.** A sequence across caller, turn controller, playback and booking API. The controller sends booking B7, then plays reply R4. The caller says “Thursday instead.” The controller stops and clears R4, records how much was played and drops late R4 audio. B7 stays open until the API reports that Tuesday was booked, and the controller then tells the caller what was saved.
 
 The caller gets the floor while action reconciliation continues. No Thursday booking is dispatched merely because Tuesday's speech stopped. A new response may acknowledge the correction before B7 settles, provided it does not imply cancellation succeeded.
 
@@ -201,7 +186,7 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Input and version requirements |
 | --- | --- |
-| LiveKit audio turn detector | Python Agents 1.6.1+ or Node 1.4.7+, VAD, and minimum VAD silence duration of at least 250 ms; no transcript required |
+| LiveKit multimodal turn detector (`TurnDetector`; called the audio turn detector before November 2026) | Built into Python Agents 1.8.12+ or Node 1.10.0+, on top of VAD; no user transcript required. The full v1 model also reads the agent's last message; v1-mini uses audio only. With it, endpointing delays you do not set default to `min_delay` 0.3 s and `max_delay` 2.5 s instead of 0.5 s and 3.0 s, so retest endpoint timing after an upgrade (checked December 17, 2026) |
 | LiveKit text turn detector | Transcript-driven, open weights; deprecated and slated for removal in Agents 2.0, a staging-only beta since 2.0.0b1 (published October 12, 2026) |
 | Pipecat Smart Turn | Current v3.2: 16 kHz mono, up to eight seconds of context, evaluation after VAD silence |
 | Silero VAD | 8/16 kHz probabilities; current direct ONNX wrapper uses 256/512-sample chunks respectively |
@@ -209,18 +194,18 @@ Replay tests diagnose detector behavior. Also test the authorized browser or tel
 
 | Option | Deployment and policy work |
 | --- | --- |
-| LiveKit audio | Full v1 on LiveKit Inference; v1-mini local. Observe fallback and language thresholds. |
-| LiveKit text | Preserve legacy STT timing/language coverage; audio and text configurations are different integrations. |
+| LiveKit multimodal | Full v1 on LiveKit Inference; v1-mini local. Observe fallback and language thresholds. |
+| LiveKit text | Preserve legacy STT timing/language coverage; multimodal and text configurations are different integrations. |
 | Smart Turn | Re-evaluate after resumed speech; check the installed analyzer's model artifact. Pipeline commitment may also wait for STT. |
 | Silero | Buffer/resample correctly, isolate state per stream, and supply completion/interruption policy. |
-| Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. |
+| Provider-native | Fewer application detectors; confirm client/server ownership, transcription, cancellation, and buffering. Avoid a second response trigger. OpenAI GPT-Live has one reply-timing setting, `session.speech_eagerness` (`low`, `medium` by default, or `high`), set only at session start ([changelog, December 18, 2026](https://developers.openai.com/api/docs/changelog)). |
 
-Sources: [LiveKit audio and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
+Sources: [LiveKit multimodal and text models](https://docs.livekit.io/agents/logic/turns/turn-detector/), [Agents 2.0 beta README](https://github.com/livekit/agents/blob/livekit-agents@2.0.0b1/README.md), [Smart Turn model](https://github.com/pipecat-ai/smart-turn), [Pipecat turn strategies](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies), [Silero source and input checks](https://github.com/snakers4/silero-vad/blob/master/src/silero_vad/utils_vad.py).
 
 LiveKit adaptive interruption is a separate model that decides whether speech over the agent is a real interruption or a backchannel. It is on by default for agents deployed to LiveKit Cloud, or running in dev mode with LiveKit Cloud credentials, when the session has VAD and either an STT or a realtime model with its server-side turn detection off. A self-hosted agent outside dev mode sets the interruption `mode` to `"adaptive"`. The current guide says it works with any STT, with or without aligned transcripts; Python 1.7.1 (published August 27, 2026) made it work without word timestamps. With a realtime model, a confirmed backchannel drops the whole buffered user turn, while the STT pipeline drops only the backchannel words. If LiveKit Inference fails or the usage limit is reached, the session falls back to VAD-only interruption. Since Python 1.8.9 (published October 24, 2026), an inference error moves to that fallback without retrying the connection by default. EOT accuracy does not establish interruption accuracy. [Adaptive interruption](https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/), [1.7.1 release](https://github.com/livekit/agents/releases/tag/livekit-agents@1.7.1), [1.8.9 release](https://github.com/livekit/agents/releases/tag/livekit-agents@1.8.9), [interruption source](https://github.com/livekit/agents/blob/livekit-agents@1.8.9/livekit-agents/livekit/agents/inference/interruption.py).
 
 Both LiveKit models run on LiveKit Inference and cost nothing extra for agents deployed to LiveKit Cloud. A self-hosted agent, including one in dev mode, draws on a monthly allowance per project for each model. Beyond it, the Ship and Scale plans bill per request; the Build plan refuses requests, and the session falls back to `v1-mini` or to VAD-only interruption. The turn detector sends a request at each user pause of 200 ms or more, and adaptive interruption checks overlapping speech every 100 ms by default. When a turn-detector request fails, the prediction in flight returns a default probability of 1.0 so the turn is not blocked, and the session uses `v1-mini` until it ends. Estimate request counts from session usage data before a load test, and include `v1-mini` in threshold tests. [Quotas and limits](https://docs.livekit.io/deploy/admin/quotas-and-limits/), [fallback behavior](https://docs.livekit.io/agents/logic/turns/turn-detector/#audio-fallback).
 
-Upgrades can move turn boundaries without an application change. In Pipecat 1.15.0 (published October 29, 2026), several stop strategies in one `UserTurnStrategies.stop` list must all agree before a user turn ends, because `stop_mode` defaults to `StrategyMode.ALL`. `StrategyMode.FIRST` restores the earlier first-decision behavior; a single stop strategy, such as the Smart Turn default, behaves as before. The same release cancels an answer that has already started when the user speaks again before the turn ends. Pipecat 1.13.0 (published October 19, 2026) bundles Silero VAD v6.2, whose speech-stop events can arrive slightly later than v6's. Silero VAD v6.3 (released November 23, 2026) keeps the same API and main model files (three rarely used model files were removed); its release notes say it ends speech sooner and is slightly stricter than v6.2 at the same threshold, so re-check a threshold tuned on v6.2. Pipecat's release notes through 1.18.0 do not mention v6.3. Rerun the early-commit, endpoint-delay, and resumed-speech cases after any of these upgrades. [Changelog at 1.15.0](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/CHANGELOG.md), [strategy defaults](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/src/pipecat/turns/user_turn_strategies.py), [Silero VAD v6.3](https://github.com/snakers4/silero-vad/releases/tag/v6.3).
+Upgrades can move turn boundaries without an application change. In Pipecat 1.15.0 (published October 29, 2026), several stop strategies in one `UserTurnStrategies.stop` list must all agree before a user turn ends, because `stop_mode` defaults to `StrategyMode.ALL`. `StrategyMode.FIRST` restores the earlier first-decision behavior; a single stop strategy, such as the Smart Turn default, behaves as before. The same release cancels an answer that has already started when the user speaks again before the turn ends. Pipecat 1.13.0 (published October 19, 2026) bundles Silero VAD v6.2, whose speech-stop events can arrive slightly later than v6's. Silero VAD v6.3 (released November 23, 2026) keeps the same API and main model files (three rarely used model files were removed); its release notes say it ends speech sooner and is slightly stricter than v6.2 at the same threshold, so re-check a threshold tuned on v6.2. Pipecat's release notes through 1.19.0 do not mention v6.3. Pipecat 1.18.0 sets its AssemblyAI service to manual turn mode by default, so Pipecat's own voice detection ends the turn instead of AssemblyAI. Pipecat 1.19.0 (published December 18, 2026) starts Silero voice detection by itself when you configured none and the turn strategies need one, so a pipeline that ran without it gets one after the upgrade. Rerun the early-commit, endpoint-delay, and resumed-speech cases after any of these upgrades. [Changelog at 1.19.0](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/CHANGELOG.md), [strategy defaults](https://github.com/pipecat-ai/pipecat/blob/v1.15.0/src/pipecat/turns/user_turn_strategies.py), [Silero VAD v6.3](https://github.com/snakers4/silero-vad/releases/tag/v6.3).
 
 Choose using the installed SDK, observed language/audio path, deployment capacity, and the labeled failure costs. Check the current primary sources before copying settings. The review did not execute these SDKs or reproduce vendor accuracy and latency claims.

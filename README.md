@@ -29,7 +29,7 @@ It has no tools, scripts, hosted services or account setup. Diagrams are
 described in words. The cost and data capture skills include worked examples
 you can check by hand.
 
-The [full GitHub edition](https://github.com/RobStrayer/voice-agent-skills/tree/v1.5.0/plugins/voice-foundations)
+The [full GitHub edition](https://github.com/RobStrayer/voice-agent-skills/tree/v2.1.0/plugins/voice-foundations)
 also has diagrams and optional Python utilities. The provider snapshots and
 linked index are separate from this plugin.
 

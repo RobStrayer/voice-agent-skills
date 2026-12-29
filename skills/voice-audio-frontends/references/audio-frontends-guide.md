@@ -51,13 +51,9 @@ Endpoint capture uses its own render reference. The server enhancement stage is 
 
 Capture processing can include AEC, suppression, and AGC, depending on the device. The server enhancement is optional, and its input is already capture-processed when those features are enabled. The AEC reference belongs to the rendering endpoint; the arrow does not imply that a remote server automatically receives it.
 
-```mermaid
-flowchart LR
-    P[Phone capture and endpoint processing] --> N[Carrier codec and media transport]
-    N --> D[Server decode]
-    D --> E[Optional speech enhancement]
-    E --> V[VAD and speech model]
-```
+On a phone call the audio passes through these stages in order: phone capture and
+endpoint processing, the carrier codec and media transport, server decode, optional
+speech enhancement, then VAD and the speech model.
 
 For a phone call, investigate echo at the caller's endpoint and the actual carrier/media path. The agent's generated TTS file alone lacks the caller's playback timing, speaker behavior, and capture clock. A noise filter on received media cannot substitute for a working endpoint echo-reference path.
 
@@ -106,11 +102,11 @@ Use a stateful resampler and preserve continuous timestamps across chunks. Relab
 | LiveKit enhanced processing | Frontend, agent input, or SIP trunk, as supported | Cloud provides the Krisp/ai-coustics route. The agent-side ai-coustics plugin also supports a self-hosted SFU with a separately supplied license key and direct ai-coustics billing. The Python Krisp plugin can instead use a Krisp license key and `.kef` model file ([plugin reference](https://docs.livekit.io/reference/python/livekit/plugins/krisp/index.html)). Commercial model terms remain separate from the framework license. |
 | Provider speech processing | Provider input buffer or supported native SDK | Check exact API, language, platform, and service/SDK terms. The provider may expose no processed samples or internal quality metric. |
 
-LiveKit's [current cancellation guide](https://docs.livekit.io/transport/media/noise-cancellation) (checked 2026-10-30) distinguishes these integrations:
+LiveKit's [current cancellation guide](https://docs.livekit.io/transport/media/noise-cancellation) (checked 2026-12-29) distinguishes these integrations:
 
 | Location | Models and APIs named in the guide |
 | --- | --- |
-| Agent input, voice isolation (extra cost) | Krisp VIVA and VIVA telephony: Python `krisp.voice_isolation()` and `krisp.voice_isolation_telephony()`, Node.js `krisp.voiceIsolation()` and `krisp.voiceIsolationTelephony()`. ai-coustics Voice Focus 2.1 S and L (`QUAIL_VF_S`, `QUAIL_VF_L`) |
+| Agent input, voice isolation (extra cost) | Krisp VIVA and VIVA telephony: Python `krisp.voice_isolation()` and `krisp.voice_isolation_telephony()`, Node.js `krisp.voiceIsolation()` and `krisp.voiceIsolationTelephony()`. ai-coustics Voice Focus S and L (`QUAIL_VF_S`, `QUAIL_VF_L`) |
 | Agent input, background noise suppression | Krisp NC (Python `noise_cancellation.NC()`) and ai-coustics `QUAIL_L` |
 | Frontend | JavaScript SDK: NC and BVC; check `isKrispNoiseFilterSupported()` first. Android, Swift, React Native and Flutter SDKs: NC only |
 | SIP trunk | NC only. The guide recommends agent-side cancellation when an agent handles the call |

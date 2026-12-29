@@ -37,7 +37,7 @@ Read the installed SDK version, event producers, and raw schema before selecting
 fields. In the LiveKit documentation reviewed below, per-turn values live on
 `ChatMessage.metrics`; `session_usage_updated` tracks usage. Session-level
 `metrics_collected` is deprecated, while per-plugin metrics events remain supported.
-An older installed version can expose a different surface.
+An older installed version can expose a different surface. Pipecat reports time-to-first-byte, processing and usage metrics by default since 1.19.0 (December 2026); on earlier versions set `enable_metrics` and `enable_usage_metrics` in `PipelineParams` ([changelog](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/CHANGELOG.md)).
 
 LiveKit's current per-turn fields include `end_of_turn_delay`,
 `transcription_delay`, `llm_node_ttft`, `tts_node_ttfb`, `playback_latency`, and

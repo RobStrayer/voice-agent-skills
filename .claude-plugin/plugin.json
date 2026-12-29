@@ -1,7 +1,7 @@
 {
   "name": "voice-foundations",
   "displayName": "Voice Agent Skills",
-  "version": "1.5.0",
+  "version": "2.1.0",
   "description": "Design and debug voice agents with 13 guides on interruptions, call audio, latency, transfers, testing and cost.",
   "author": {
     "name": "Rob Strayer",

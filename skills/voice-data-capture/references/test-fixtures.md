@@ -153,7 +153,7 @@ Run each field's fixtures across these conditions, and record the condition with
 | CD-5 | A code that does not exist, but is one character from a real one | No near match from another customer is offered. After two misses the flow changes channel |
 | CD-6 | A long pause in the middle of the code | The turn is not ended early, or the parts are joined. Nothing is looked up on half a code |
 | CD-7 | A numeric code on the keypad, and a short one | The exact digits are kept and a short entry is re-asked |
-| CD-8 | A code whose check symbol is `*`, `~`, `$`, `=` or `U` | Not issued, or callers are given a spoken name for the symbol. `checksym` shows which codes get one |
+| CD-8 | A code whose check symbol is `*`, `~`, `$`, `=` or `U` | Not issued, or callers are given a spoken name for the symbol |
 
 ### Yes, no and negation (YN)
 
