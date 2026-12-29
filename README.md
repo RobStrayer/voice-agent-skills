@@ -1,7 +1,7 @@
 ![Voice Agent Skills: skills, guides and diagrams for building AI voice agents people enjoy talking to. A sound wave runs from green listening bars through violet thinking dots to orange speaking bars.](assets/diagrams/hero.svg)
 
 <p align="center">
-  <a href="docs/usage.md"><img alt="Works with Claude Code, Codex, Hermes and Cursor" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Hermes%20%7C%20Cursor-6e56cf"></a>
+  <a href="docs/usage.md"><img alt="Works with Claude Code, Codex, Hermes and Grok Build" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Hermes%20%7C%20Grok%20Build-6e56cf"></a>
   <a href="https://robstrayer.github.io/voice-agent-skills/"><img alt="Website: read the guides" src="https://img.shields.io/badge/website-read%20the%20guides-0b7a53"></a>
   <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
   <br>
