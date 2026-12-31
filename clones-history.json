@@ -1,8 +1,8 @@
 {
   "repository": "RobStrayer/voice-agent-skills",
-  "updated_at": "2026-12-30T06:35:24Z",
-  "total_clones": 2006,
-  "daily_uniques_sum": 838,
+  "updated_at": "2026-12-31T06:36:29Z",
+  "total_clones": 2310,
+  "daily_uniques_sum": 917,
   "daily": {
     "2026-11-01": {
       "count": 31,
@@ -203,6 +203,14 @@
     "2026-12-28": {
       "count": 30,
       "uniques": 19
+    },
+    "2026-12-29": {
+      "count": 253,
+      "uniques": 41
+    },
+    "2026-12-30": {
+      "count": 51,
+      "uniques": 38
     }
   }
 }
